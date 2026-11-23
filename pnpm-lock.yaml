@@ -391,7 +391,7 @@ importers:
         specifier: ^10.6.7
         version: 10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1)
       typescript:
-        specifier: 5.9.3
+        specifier: 'catalog:'
         version: 5.9.3
       vite:
         specifier: ^8.0.10
@@ -13020,6 +13020,27 @@ snapshots:
 
   '@types/deep-eql@4.0.2': {}
 
+  '@types/ember@4.0.11':
+    dependencies:
+      '@types/ember__application': 4.0.11(@babel/core@7.29.13)
+      '@types/ember__array': 4.0.10(@babel/core@7.29.13)
+      '@types/ember__component': 4.0.22(@babel/core@7.29.13)
+      '@types/ember__controller': 4.0.12(@babel/core@7.29.13)
+      '@types/ember__debug': 4.0.8(@babel/core@7.29.13)
+      '@types/ember__engine': 4.0.11(@babel/core@7.29.13)
+      '@types/ember__error': 4.0.6
+      '@types/ember__object': 4.0.12(@babel/core@7.29.13)
+      '@types/ember__polyfills': 4.0.6
+      '@types/ember__routing': 4.0.21(@babel/core@7.29.13)
+      '@types/ember__runloop': 4.0.10
+      '@types/ember__service': 4.0.9(@babel/core@7.29.13)
+      '@types/ember__string': 3.0.15
+      '@types/ember__template': 4.0.7
+      '@types/ember__test': 4.0.6(@babel/core@7.29.13)
+      '@types/ember__utils': 4.0.7
+      '@types/rsvp': 4.0.9
+    optional: true
+
   '@types/ember@4.0.11(@babel/core@7.29.13)':
     dependencies:
       '@types/ember__application': 4.0.11(@babel/core@7.29.13)
@@ -13047,7 +13068,7 @@ snapshots:
   '@types/ember__application@4.0.11(@babel/core@7.29.13)':
     dependencies:
       '@glimmer/component': 1.1.2(@babel/core@7.29.13)
-      '@types/ember': 4.0.11(@babel/core@7.29.13)
+      '@types/ember': 4.0.11
       '@types/ember__engine': 4.0.11(@babel/core@7.29.13)
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__owner': 4.0.9
@@ -13130,6 +13151,11 @@ snapshots:
       - supports-color
     optional: true
 
+  '@types/ember__runloop@4.0.10':
+    dependencies:
+      '@types/ember': 4.0.11
+    optional: true
+
   '@types/ember__runloop@4.0.10(@babel/core@7.29.13)':
     dependencies:
       '@types/ember': 4.0.11(@babel/core@7.29.13)
@@ -13158,6 +13184,11 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
+    optional: true
+
+  '@types/ember__utils@4.0.7':
+    dependencies:
+      '@types/ember': 4.0.11
     optional: true
 
   '@types/ember__utils@4.0.7(@babel/core@7.29.13)':
