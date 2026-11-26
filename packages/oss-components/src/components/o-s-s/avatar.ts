@@ -44,8 +44,8 @@ export interface OSSAvatarArgs {
   loading?: boolean;
   /** Adjust the skin of the avatar component */
   skin?: SkinType;
-  /** Arguments of an OSS::Badge (icon, image, text, skin, plain) displayed on the bottom-right corner of the avatar */
-  badge?: Partial<Omit<OSSBadgeArgs, 'size'>>;
+  /** Arguments of an OSS::Badge (icon, image, text, skin, plain) and an optional tooltip, displayed on the bottom-right corner of the avatar */
+  badge?: Partial<Omit<OSSBadgeArgs, 'size'>> & { tooltip?: string };
 }
 
 export interface OSSAvatarSignature {
