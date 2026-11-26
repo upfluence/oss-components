@@ -26,6 +26,7 @@ export const AvatarSkins = [
 ] as const;
 
 export type SkinType = (typeof AvatarSkins)[number];
+export type AvatarBadgeType = Partial<Omit<OSSBadgeArgs, 'size'>> & { tooltip?: string };
 
 export interface OSSAvatarArgs {
   /** URL of an image */
@@ -45,7 +46,7 @@ export interface OSSAvatarArgs {
   /** Adjust the skin of the avatar component */
   skin?: SkinType;
   /** Arguments of an OSS::Badge (icon, image, text, skin, plain) and an optional tooltip, displayed on the bottom-right corner of the avatar */
-  badge?: Partial<Omit<OSSBadgeArgs, 'size'>> & { tooltip?: string };
+  badge?: AvatarBadgeType;
 }
 
 export interface OSSAvatarSignature {
