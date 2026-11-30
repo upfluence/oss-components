@@ -285,6 +285,44 @@ module('Integration | Component | o-s-s/power-select', function (hooks) {
     });
   });
 
+  module('with @searchEnabled', () => {
+    test('does not render the search field when disabled', async function (assert) {
+      await render(hbs`
+        <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
+                          @searchEnabled={{false}}>
+          <:selected-item as |selectedItem|>
+            {{selectedItem}}
+          </:selected-item>
+          <:option-item as |item|>
+            {{item}}
+          </:option-item>
+        </OSS::PowerSelect>
+      `);
+
+      await click('.upf-power-select__array-container');
+
+      assert.dom('.upf-infinite-select input').doesNotExist();
+    });
+
+    test('renders the search field when enabled', async function (assert) {
+      await render(hbs`
+        <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
+                          @onSearch={{this.onSearch}} @searchEnabled={{true}}>
+          <:selected-item as |selectedItem|>
+            {{selectedItem}}
+          </:selected-item>
+          <:option-item as |item|>
+            {{item}}
+          </:option-item>
+        </OSS::PowerSelect>
+      `);
+
+      await click('.upf-power-select__array-container');
+
+      assert.dom('.upf-infinite-select input').exists();
+    });
+  });
+
   module('with @onBottomReached', (hooks) => {
     hooks.beforeEach(function () {
       this.items = ['value1', 'value2', 'value3'];

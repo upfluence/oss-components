@@ -142,6 +142,16 @@ export default {
       },
       control: { type: 'text' }
     },
+    searchEnabled: {
+      description: 'Display the search field in the dropdown',
+      table: {
+        type: {
+          summary: 'boolean'
+        },
+        defaultValue: { summary: 'true' }
+      },
+      control: { type: 'boolean' }
+    },
     onChange: {
       description: 'Action executed when item is selected from selection section',
       type: { required: true },
@@ -200,4 +210,10 @@ export const WithoutSelectedItem = {
   args: {
     selectedItems: []
   }
+};
+
+export const WithoutSearch = Template.bind({});
+WithoutSearch.args = {
+  ...defaultArgs,
+  ...{ searchEnabled: false }
 };
