@@ -530,6 +530,14 @@
           <OSS::Button @skin="primary" @label="Button" />
         </:actions>
       </OSS::EmptyState>
+      <OSS::EmptyState @subtitle="Subtitle" @badgeIcon="fa-thumbs-up">
+        <:title>
+          <div class="fx-row fx-gap-px-3">
+            <span>Title in named-block</span>
+            <OSS::Tag @label="New" @plain={{true}} />
+          </div>
+        </:title>
+      </OSS::EmptyState>
     </div>
   </div>
 

@@ -69,6 +69,39 @@ module('Integration | Component | o-s-s/empty-state', function (hooks) {
     assert.dom('button').hasText('Retry');
   });
 
+  test('it renders a title named block without @title', async function (assert) {
+    await render(hbs`
+      <OSS::EmptyState @subtitle="Try again later">
+        <:title><em>No Data</em></:title>
+      </OSS::EmptyState>
+    `);
+
+    assert.dom('div.font-color-gray-900 em').hasText('No Data');
+  });
+
+  test('it prefers the title named block over @title', async function (assert) {
+    await render(hbs`
+      <OSS::EmptyState @title="Fallback" @subtitle="Try again later">
+        <:title>No Data</:title>
+      </OSS::EmptyState>
+    `);
+
+    assert.dom('div.font-color-gray-900').hasText('No Data');
+  });
+
+  test('it renders only @title when the title named block is omitted', async function (assert) {
+    await render(hbs`
+      <OSS::EmptyState @title="Fallback" @subtitle="Try again later">
+        <:actions>
+          <button type="button">Retry</button>
+        </:actions>
+      </OSS::EmptyState>
+    `);
+
+    assert.dom('div.font-color-gray-900').exists({ count: 1 });
+    assert.dom('div.font-color-gray-900').hasText('Fallback');
+  });
+
   module('component size', function () {
     test('it applies md sizes by default', async function (assert) {
       await render(hbs`<OSS::EmptyState @title="No Data" @subtitle="Try again later" />`);
@@ -96,12 +129,12 @@ module('Integration | Component | o-s-s/empty-state', function (hooks) {
   });
 
   module('error management', function () {
-    test('it throws an error if the @title parameter is not passed', async function (assert) {
+    test('it throws an error without @title or a title named block', async function (assert) {
       assert.expect(1);
       setupOnerror((err: any) => {
         assert.strictEqual(
           err.message,
-          'Assertion Failed: [component][OSS::EmptyState] The title parameter is mandatory'
+          'Assertion Failed: [component][OSS::EmptyState] You must pass a title via @title or the "title" named block.'
         );
       });
 
