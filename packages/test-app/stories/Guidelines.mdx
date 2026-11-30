@@ -39,6 +39,72 @@ rules. You can find all settings for Prettier in `.prettierrc.js`.
 For Installation based off your favorite code editor, please follow Prettier's
 [Editor Integration documentation](https://prettier.io/docs/en/editors.html)
 
+## Components and stories
+
+Storybook builds a component's controls and API docs from its TypeScript signature, so the docs can't drift from
+the code.
+
+### Component signature
+
+Declare the args with JSDoc on each of them (a `@default` when there is one), then a signature that references them.
+Keep the `…Args` interface exported when it already is: consumer apps import some of them.
+
+```typescript
+export interface OSSTagArgs {
+  /** Text displayed in the tag */
+  label?: string;
+  /**
+   * Visual style of the tag
+   * @default 'primary'
+   */
+  skin?: SkinType;
+}
+
+export interface OSSTagSignature {
+  Args: OSSTagArgs;
+  Blocks: {
+    /** Content rendered before the label */
+    prefix: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSTag extends Component<OSSTagSignature> {}
+```
+
+- Leave out `Blocks` when the template yields nothing, and `Element` when it doesn't use `...attributes`.
+- Type args with their union (`skin?: SkinType`, not `string`), so Storybook offers a select.
+- A generic base component keeps its type parameter as the args type, and its constructor takes it:
+  `class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends Component<OSSButtonSignature<T>>`, with
+  `constructor(owner: Owner, args: T)`.
+
+### Stories
+
+Stories live next to their component as `<name>.stories.gts`. Their templates stay `hbs`, and `component` is the
+class itself, imported with a relative path **including its extension**:
+
+```typescript
+import { hbs } from 'ember-cli-htmlbars';
+
+import OSSTag from './tag.ts';
+
+export default {
+  title: 'Components/OSS::Tag',
+  component: OSSTag,
+  render: (args) => ({ template: hbs`<OSS::Tag @label={{this.label}} @skin={{this.skin}} />`, context: args }),
+  args: { label: 'Label', skin: 'primary' }
+};
+
+export const Default = {};
+```
+
+- Only add `argTypes` for what the signature can't say: a story-only arg, a `control: false`, a renamed control.
+- Storybook reads nothing, without any error, from a `.stories.js` file, a `component` given as a string, an import
+  without its extension, or a component that extends another OSS component. Check the Controls panel after writing a
+  story.
+- After changing a signature or its JSDoc, restart `pnpm storybook`: the docs are only re-read at startup.
+- The **Code** tab next to Controls shows the story's template filled in with the current values, ready to copy.
+
 ## Custom Assertions
 
 To help testing the component, new `QUnit.assert` functions can be setup by adding the following code in `test-helper.ts`
