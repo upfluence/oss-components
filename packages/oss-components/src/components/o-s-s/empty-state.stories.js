@@ -29,7 +29,7 @@ export default {
       control: { type: 'text' }
     },
     title: {
-      description: 'A title displayed below the icon or badge in the component',
+      description: 'A title displayed below the icon or badge when the title named block is not provided',
       table: {
         type: {
           summary: 'string'
@@ -91,6 +91,15 @@ const ActionTemplate = (args) => ({
   context: args
 });
 
+const TitleTemplate = (args) => ({
+  template: hbs`<OSS::EmptyState @badgeIcon={{this.badgeIcon}} @subtitle={{this.subtitle}} @size={{this.size}}>
+    <:title>
+      <span>{{this.title}}</span>
+    </:title>
+  </OSS::EmptyState>`,
+  context: args
+});
+
 export const Default = {};
 
 export const UsageWithImage = {
@@ -99,4 +108,8 @@ export const UsageWithImage = {
 
 export const UsageWithActions = {
   render: ActionTemplate
+};
+
+export const UsageWithTitleBlock = {
+  render: TitleTemplate
 };

@@ -1,4 +1,5 @@
 import { assert } from '@ember/debug';
+import { action } from '@ember/object';
 import type Owner from '@ember/owner';
 import type { htmlSafe } from '@ember/template';
 import Component from '@glimmer/component';
@@ -7,7 +8,7 @@ import { isSafeString } from '../../utils';
 
 interface OSSEmptyStateComponentSignature {
   badgeIcon?: string;
-  title: ReturnType<typeof htmlSafe>;
+  title?: string | ReturnType<typeof htmlSafe>;
   subtitle: ReturnType<typeof htmlSafe>;
   size?: 'sm' | 'md';
 }
@@ -18,10 +19,6 @@ export default class OSSEmptyStateComponent extends Component<OSSEmptyStateCompo
   constructor(owner: Owner, args: OSSEmptyStateComponentSignature) {
     super(owner, args);
 
-    assert(
-      '[component][OSS::EmptyState] The title parameter is mandatory',
-      typeof args.title === 'string' || isSafeString(args.title)
-    );
     assert(
       '[component][OSS::EmptyState] The subtitle parameter is mandatory',
       typeof args.subtitle === 'string' || isSafeString(args.subtitle)
@@ -34,5 +31,13 @@ export default class OSSEmptyStateComponent extends Component<OSSEmptyStateCompo
 
   get size(): string {
     return this.args.size && ALLOWED_SIZES.includes(this.args.size) ? this.args.size : 'md';
+  }
+
+  @action
+  ensureTitlePresence(hasTitleBlock: boolean): void {
+    assert(
+      '[component][OSS::EmptyState] You must pass a title via @title or the "title" named block.',
+      hasTitleBlock || typeof this.args.title === 'string' || isSafeString(this.args.title)
+    );
   }
 }
