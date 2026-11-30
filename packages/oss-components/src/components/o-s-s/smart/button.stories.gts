@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSSmartButton from './button.ts';
+
 const SkinTypes = ['primary', 'secondary'];
 const SizeTypes = ['xs', 'sm', 'md', 'lg'];
 
@@ -26,7 +28,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Smart::Button',
-  component: 'button',
+  component: OSSSmartButton,
   render: Template,
   args: defaultArgs,
   argTypes: {

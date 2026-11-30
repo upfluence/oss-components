@@ -13,14 +13,26 @@ export type ContextMenuItem = {
   [key: string]: unknown;
 };
 
-interface OSSContextMenuArgs extends OSSButtonArgs {
+export interface OSSContextMenuArgs extends Omit<OSSButtonArgs, 'suffixIcon'> {
+  /** An array of context menu items to be displayed in the panel */
   items: ContextMenuItem[];
+  /**
+   * If true, the menu will close when the mouse leaves the panel
+   * @default false
+   */
   closeOnMouseLeave?: boolean;
+  /** Callback function called when the menu panel is opened */
   onMenuOpened?: () => void;
+  /** Callback function called when the menu panel is closed */
   onMenuClosed?: () => void;
 }
 
-export default class OSSContextMenuComponent extends Component<OSSContextMenuArgs> {
+export interface OSSContextMenuSignature {
+  Args: OSSContextMenuArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSContextMenuComponent extends Component<OSSContextMenuSignature> {
   @tracked displayContextMenuPanel: boolean = false;
   @tracked declare referenceTarget: HTMLElement;
   @tracked private contextMenuPanels: HTMLElement[] = [];

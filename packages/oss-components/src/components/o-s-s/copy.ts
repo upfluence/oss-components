@@ -9,15 +9,38 @@ import type { IntlService } from 'ember-intl';
 
 import ToastService from '../../services/toast';
 
-interface OSSCopyArgs {
+export interface OSSCopyArgs {
+  /** The value to copy in the clipboard */
   value: string;
+  /**
+   * Set to true for inline copy
+   * @default false
+   */
   inline?: boolean;
+  /**
+   * Set the custom icon
+   * @default 'far fa-copy'
+   */
   icon?: string;
+  /**
+   * Set the custom tooltip value
+   * @default 'Copy'
+   */
   tooltip?: string;
+  /**
+   * Enables a green checkmark animation (3 seconds) when the user clicks on the button. It also disables the
+   * success feedback toast.
+   * @default false
+   */
   animated?: boolean;
 }
 
-export default class OSSCopy extends Component<OSSCopyArgs> {
+export interface OSSCopySignature {
+  Args: OSSCopyArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSCopy extends Component<OSSCopySignature> {
   @service declare intl: IntlService;
   @service declare toast: ToastService;
 

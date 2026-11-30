@@ -12,18 +12,38 @@ export const DEFAULT_PLACEMENT = 'bottom-start';
 export const DEFAULT_OFFSET = { mainAxis: 0, crossAxis: 0 };
 export const SUBPANEL_OFFSET = -6;
 
-interface OSSContextMenuPanelComponentSignature {
+export interface OSSContextMenuPanelArgs {
+  /** An array of context menu items to be displayed in the panel */
   items: ContextMenuItem[];
+  /** The reference HTMLElement to which the context menu panel is anchored */
   referenceTarget?: HTMLElement;
-  placement: 'bottom-start' | 'right-start';
-  offset: number | { mainAxis: number; crossAxis: number };
+  /**
+   * The placement of the context menu panel relative to its reference target
+   * @default 'bottom-start'
+   */
+  placement?: 'bottom-start' | 'right-start';
+  /**
+   * The offset distance between the context menu panel and its reference target. Can be a number or an object
+   * specifying mainAxis and crossAxis offsets.
+   * @default { mainAxis: 0, crossAxis: 0 }
+   */
+  offset?: number | { mainAxis: number; crossAxis: number };
+  /** Callback function called when the mouse leaves the context menu panel */
   onMouseLeave?: (event: MouseEvent) => void;
+  /** Callback function called when the context menu panel should be closed */
   onClose?: () => void;
+  /** Callback function called on render, to register the current element */
   registerPanel?: (element: HTMLElement) => void;
+  /** Callback function called on destroy, to notify the current element does not exist anymore */
   unregisterPanel?: (element: HTMLElement) => void;
 }
 
-export default class OSSContextMenuPanelComponent extends Component<OSSContextMenuPanelComponentSignature> {
+export interface OSSContextMenuPanelSignature {
+  Args: OSSContextMenuPanelArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSContextMenuPanelComponent extends Component<OSSContextMenuPanelSignature> {
   declare portalTarget: HTMLElement;
   declare currentPanel: HTMLElement;
   portalId: string = guidFor(this);

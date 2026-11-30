@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSPanelRow from './row.js';
+
 const Template = (args) => ({
   template: hbs`
     <OSS::Panel>
@@ -19,7 +21,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Panel::Row',
-  component: 'Row',
+  component: OSSPanelRow,
   render: Template,
   args: defaultArgs,
   argTypes: {
