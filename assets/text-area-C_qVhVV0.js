@@ -1,0 +1,1 @@
+import{n as r}from"./rolldown-runtime-Db735jMf.js";import{n as t}from"./text-area-C3tgfoxN.js";function o(){return(o=r(()=>{t()}))()}export{o as t};
