@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSContentPanel from './content-panel.ts';
+
 const BasicUsageTemplate = (args) => ({
   template: hbs`
     <div class="font-color-black">
@@ -16,10 +18,9 @@ const defaultArgs = {};
 
 export default {
   title: 'Components/OSS::ContentPanel',
-  component: 'code-panel',
+  component: OSSContentPanel,
   render: BasicUsageTemplate,
   args: defaultArgs,
-  argTypes: {},
   parameters: {
     docs: {
       description: {

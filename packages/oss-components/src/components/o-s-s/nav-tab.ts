@@ -5,9 +5,18 @@ import Component from '@glimmer/component';
 
 import type { OSSTagArgs } from './tag';
 
-interface OSSNavTabArgs {
+export interface OSSNavTabArgs {
+  /** A callback triggered when the tab has been clicked. */
   onSelection(selectedTab: TabDefinition): void;
+  /**
+   * The tabs: `label` and/or `icon` (one of them is mandatory), `infoCircle`, `notificationDot`, `selected`, `disabled`
+   * and `tag` (OSS::Tag args)
+   */
   tabArray: TabDefinition[];
+}
+
+export interface OSSNavTabSignature {
+  Args: OSSNavTabArgs;
 }
 
 export interface TabDefinition {
@@ -21,7 +30,7 @@ export interface TabDefinition {
   tag?: OSSTagArgs;
 }
 
-export default class OSSNavTab extends Component<OSSNavTabArgs> {
+export default class OSSNavTab extends Component<OSSNavTabSignature> {
   constructor(owner: Owner, args: OSSNavTabArgs) {
     super(owner, args);
 

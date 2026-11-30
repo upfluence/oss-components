@@ -4,18 +4,35 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-interface OSSScrollableBarComponentSignature {
+export interface OSSScrollableBarArgs {
+  /**
+   * Updates the style of scroll buttons
+   * @default 'button'
+   */
   buttonStyle?: 'button' | 'icon';
+  /**
+   * Scrolls to and focuses the elements added at the end of the bar
+   * @default true
+   */
   focusNewElementOnEntry?: boolean;
 }
 
-export default class extends Component<OSSScrollableBarComponentSignature> {
+export interface OSSScrollableBarSignature {
+  Args: OSSScrollableBarArgs;
+  Blocks: {
+    /** The bar's items: call `setupFn` and `teardownFn` when each item is inserted and removed */
+    content: [{ setupFn: (element: HTMLElement) => void; teardownFn: (element: HTMLElement) => void }];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSScrollableBar extends Component<OSSScrollableBarSignature> {
   @tracked filterEntries: IntersectionObserverEntry[] = [];
 
   scrollableBarId: string = guidFor(this);
   declare intersectionObserver: IntersectionObserver;
 
-  constructor(owner: Owner, args: OSSScrollableBarComponentSignature) {
+  constructor(owner: Owner, args: OSSScrollableBarArgs) {
     super(owner, args);
 
     this.intersectionObserver = new IntersectionObserver(this.intersectionObserverCallback.bind(this), {

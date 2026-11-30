@@ -1,6 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
 import { fn } from 'storybook/test';
 
+import OSSSidePanelHeader from './header.ts';
+
 const BasicUsageTemplate = (args) => ({
   template: hbs`
     <div class="fx-row fx-xalign-center background-color-white" style={{"width: 480px; padding: 18px 24px;"}}>
@@ -18,39 +20,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::SidePanel::Header',
-  component: 'header',
+  component: OSSSidePanelHeader,
   render: BasicUsageTemplate,
   args: defaultArgs,
-  argTypes: {
-    title: {
-      description: 'The side panel header title',
-      table: {
-        type: {
-          summary: 'string'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'text' }
-    },
-    onClose: {
-      description: 'The callback called when the cross button is pressed.',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onClose(): void'
-        }
-      }
-    },
-    onReturn: {
-      description: 'The callback triggered when the return button is pressed.',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onReturn(): void'
-        }
-      }
-    }
-  },
   parameters: {
     docs: {
       description: {

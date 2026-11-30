@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSForm from './form.ts';
+
 const Template = (args) => ({
   template: hbs`
     <OSS::Form @onSetup={{this.onSetup}} @onSubmit={{this.onSubmit}}>
@@ -22,31 +24,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Form',
-  component: 'form',
+  component: OSSForm,
   render: Template,
   args: defaultArgs,
-  argTypes: {
-    onSetup: {
-      description: 'Callback function called during component initialization with the form instance',
-      table: {
-        type: {
-          summary: '(instance: FormInstance) => void'
-        }
-      },
-      control: { type: 'function' },
-      type: { required: true }
-    },
-    onSubmit: {
-      description: 'Callback function called when the form is submitted with the validation result',
-      table: {
-        type: {
-          summary: '(isValid: boolean) => void'
-        }
-      },
-      control: { type: 'function' },
-      type: { required: true }
-    }
-  },
   parameters: {
     docs: {
       description: {

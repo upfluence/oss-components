@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSInformationSection from './information-section.ts';
+
 const Template = (args) => ({
   template: hbs`
     <OSS::InformationSection
@@ -23,62 +25,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::InformationSection',
+  component: OSSInformationSection,
   render: Template,
   args: defaultArgs,
-  argTypes: {
-    title: {
-      description: 'The title of the section',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: {
-        type: 'text'
-      },
-      type: { required: true }
-    },
-    subtitle: {
-      description: 'The subtitle of the section (optional)',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: {
-        type: 'text'
-      }
-    },
-    badgeIcon: {
-      description: 'The icon for the badge (SVG or FontAwesome class)',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: {
-        type: 'text'
-      }
-    },
-
-    imageUrl: {
-      description: 'The image url for the badge',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: {
-        type: 'text'
-      }
-    },
-    plain: {
-      description: 'Sets the header background to plain gray or white based on context',
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: {
-        type: 'boolean'
-      }
-    }
-  },
   parameters: {
     docs: {
       description: {

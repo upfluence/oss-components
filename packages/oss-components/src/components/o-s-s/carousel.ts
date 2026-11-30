@@ -8,23 +8,66 @@ const DEFAULT_CONTROL_NAME_PREFIX: string = 'oss-carousel';
 const SWIPE_THRESHOLD: number = 50;
 const ANIMATION_TIME: number = isTesting() ? 5 : 500;
 
-interface OSSCarouselArgs {
+export interface OSSCarouselArgs {
+  /**
+   * Allows setting a custom icon for the button. The icon should be a FontAwesome icon, e.g. "fas fa-robot".
+   * @default 'fas fa-circle'
+   */
   buttonIcon?: string;
+  /**
+   * The style of the animation. Can be either shift or slide.
+   * @default 'shift'
+   */
   animationStyle?: 'shift' | 'slide';
+  /**
+   * Whether to show the indicators or not. The "indicators" are the bullet points above the carousel.
+   * @default true
+   */
   showIndicators?: boolean;
+  /**
+   * Whether to show the page indicators at the top or the bottom of the carousel.
+   * @default 'top'
+   */
   indicatorsPosition?: 'top' | 'bottom';
+  /**
+   * Whether to show the controls or not. The "controls" are the arrows/chevrons on the sides of the carousel. Overlay
+   * displays within the carousel, outside displays outside the carousel by adding padding around the pages.
+   */
   showControls?: 'overlay' | 'outside';
+  /**
+   * Allows the carousel to automatically play through the slides. The parameter is the time in milliseconds between
+   * slides.
+   */
   autoPlay?: number;
+  /**
+   * Allows the carousel to render the arrow to go from the last slide to the first and vice versa.
+   * @default true
+   */
   loop?: boolean;
+  /** Action triggered when the page changes */
   onPageChange?(page: number): void;
+  /**
+   * Action triggered when a valid swipe is performed, with the direction of the swipe. Providing it enables swiping to
+   * change pages. A swipe is ignored if it is shorter than 50px or mostly vertical. When `loop` is false, swiping past
+   * the first or last page does not change the page.
+   */
   onSwipe?(direction: 'left' | 'right'): void;
+}
+
+export interface OSSCarouselSignature {
+  Args: OSSCarouselArgs;
+  Blocks: {
+    /** The carousel's pages */
+    pages: [];
+  };
+  Element: HTMLElement;
 }
 
 interface AnimationHandler {
   (page: HTMLElement, executeAfterAnimation: (...args: any) => any): void;
 }
 
-export default class OSSCarousel extends Component<OSSCarouselArgs> {
+export default class OSSCarousel extends Component<OSSCarouselSignature> {
   @tracked declare element: HTMLElement;
   @tracked declare pages: HTMLElement[];
   @tracked declare currentPageIndex: number;

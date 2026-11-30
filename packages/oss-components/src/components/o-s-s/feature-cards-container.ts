@@ -4,11 +4,20 @@ import Component from '@glimmer/component';
 
 import type { OSSFeatureCardArgs, OSSFeatureCardColorVariant, OSSFeatureCardShadowVariant } from './feature-card';
 
-type OSSFeatureCardsContainerArgs = {
+export type OSSFeatureCardsContainerArgs = {
+  /**
+   * 1 to 3 feature cards. Uses the same argument shape as OSS::FeatureCard; overlap and rotation are handled by the
+   * container. If colorVariant or shadowVariant are omitted, container defaults are applied.
+   */
   cards: OSSFeatureCardArgs[];
 };
 
-export default class OSSFeatureCardsContainer extends Component<OSSFeatureCardsContainerArgs> {
+export interface OSSFeatureCardsContainerSignature {
+  Args: OSSFeatureCardsContainerArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSFeatureCardsContainer extends Component<OSSFeatureCardsContainerSignature> {
   constructor(owner: Owner, args: OSSFeatureCardsContainerArgs) {
     super(owner, args);
 

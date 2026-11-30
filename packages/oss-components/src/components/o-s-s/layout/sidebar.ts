@@ -14,15 +14,39 @@ export type HomeParameters = {
 
 const SIDEBAR_EXPANDED_STATE = 'oss-layout-sidebar-expanded';
 
-interface OSSLayoutSidebarArgs {
+export interface OSSLayoutSidebarArgs {
+  /** Options to configure the header of the sidebar */
   homeParameters?: HomeParameters;
+  /** URL of the logo displayed at the top of the sidebar, linking to `@homeURL`. `@homeParameters` takes precedence. */
   logo?: string;
+  /** URL the logo links to */
   homeURL?: string;
+  /**
+   * Whether the user has the ability to expand/collapse the sidebar
+   * @default false
+   */
   expandable?: boolean;
+  /**
+   * Whether the sidebar is always expanded and cannot be collapsed
+   * @default false
+   */
   alwaysExpanded?: boolean;
 }
 
-export default class OSSLayoutSidebar extends Component<OSSLayoutSidebarArgs> {
+export interface OSSLayoutSidebarSignature {
+  Args: OSSLayoutSidebarArgs;
+  Blocks: {
+    /** Content rendered at the top of the sidebar */
+    header: [{ expanded: boolean }];
+    /** Content rendered in the middle of the sidebar */
+    content: [{ expanded: boolean }];
+    /** Content rendered at the bottom of the sidebar */
+    footer: [{ expanded: boolean }];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSLayoutSidebar extends Component<OSSLayoutSidebarSignature> {
   @tracked expanded: boolean = true;
 
   upfLocalStorage = new UPFLocalStorage();

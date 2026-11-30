@@ -1,6 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
 import { fn } from 'storybook/test';
 
+import OSSAccessPanel from './access-panel.ts';
+
 const DefaultUsageTemplate = (args) => ({
   template: hbs`
     <div style="width: 350px; background-color: var(--color-gray-50); padding: var(--spacing-px-24);">
@@ -29,82 +31,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::AccessPanel',
-  component: 'access-panel',
+  component: OSSAccessPanel,
   render: DefaultUsageTemplate,
   args: defaultArgs,
-  argTypes: {
-    records: {
-      description: 'The list of elements displayed inside the panel',
-      table: {
-        type: {
-          summary: 'array'
-        }
-      },
-      control: { type: 'array' },
-      type: { required: true }
-    },
-    initialLoad: {
-      description:
-        'Distinguish the initial data loading from subsequent data loads, showing a loading state during the first loading',
-      table: {
-        type: {
-          summary: 'boolean'
-        }
-      },
-      control: { type: 'boolean' },
-      type: { required: true }
-    },
-    loading: {
-      description: 'Displays a loading state when true',
-      table: {
-        type: {
-          summary: 'boolean'
-        },
-        defaultValue: { summary: false }
-      },
-      control: { type: 'boolean' }
-    },
-    filtered: {
-      description: 'Whether the records displayed are filtered by the parent or not',
-      table: {
-        type: {
-          summary: 'boolean'
-        },
-        defaultValue: { summary: undefined }
-      },
-      control: { type: 'boolean' }
-    },
-    onBottomReached: {
-      description: 'Function triggered when the user scrolls to the bottom of the panel.',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onBottomReached(): void'
-        }
-      },
-      type: { required: true }
-    },
-    onClose: {
-      description: 'Function triggered when the user closes the panel',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onClose(): void'
-        }
-      },
-      type: { required: true }
-    },
-    onSearch: {
-      description:
-        'Function triggered whenever the user types in the search field. If undefined, the searchbar will not be displayed',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onSearch?(keyword: string): void'
-        }
-      }
-    }
-  },
   parameters: {
     docs: {
       description: {

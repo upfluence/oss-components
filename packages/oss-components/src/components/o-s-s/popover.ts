@@ -3,15 +3,38 @@ import Component from '@glimmer/component';
 type Placement = 'top' | 'left' | 'right' | 'bottom';
 type Size = 'sm' | 'md';
 
-interface OSSPopoverArgs {
+export interface OSSPopoverArgs {
+  /** The arrow placement definition */
   arrowPlacement: Placement;
+  /** Title of the popover */
   title: string;
+  /** Subtitle of the popover, displayed below the title */
   subtitle?: string;
+  /** Adjust size */
   size?: Size;
-  enableArrow: false;
+  /**
+   * Displays an arrow pointing to the anchor
+   * @default false
+   */
+  enableArrow?: boolean;
 }
 
-export default class extends Component<OSSPopoverArgs> {
+export interface OSSPopoverSignature {
+  Args: OSSPopoverArgs;
+  Blocks: {
+    /** Illustration displayed next to the body */
+    illustration: [];
+    /** Replaces the title */
+    title: [];
+    /** Actions rendered next to the title */
+    'contextual-actions': [];
+    /** Content rendered below the title */
+    content: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSPopover extends Component<OSSPopoverSignature> {
   portalTarget: HTMLElement = document.body;
 
   get size(): Size {

@@ -1,6 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
 import { fn } from 'storybook/test';
 
+import OSSLayoutSidebarGroup from './group.ts';
+
 const Template = (args) => ({
   template: hbs`
     <div style="background: var(--sidebar-bg-color)">
@@ -41,70 +43,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Layout::Sidebar::Group',
-  component: 'group',
+  component: OSSLayoutSidebarGroup,
   render: Template,
   args: defaultArgs,
-  argTypes: {
-    icon: {
-      description: 'Font Awesome class, for example: far fa-envelope-open',
-      table: {
-        type: {
-          summary: 'string'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'text' }
-    },
-    label: {
-      description: 'A label for the item to display when expanded',
-      table: {
-        type: {
-          summary: 'string'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'text' }
-    },
-    expanded: {
-      description: 'Display in expanded state',
-      table: {
-        type: {
-          summary: 'boolean'
-        },
-        defaultValue: { summary: 'false' }
-      },
-      control: { type: 'boolean' }
-    },
-    collapsible: {
-      description: 'Allow the group to be collapsed',
-      table: {
-        type: {
-          summary: 'boolean'
-        },
-        defaultValue: { summary: 'false' }
-      },
-      control: { type: 'boolean' }
-    },
-    tag: {
-      description: 'An optional tag beside the expanded group label or over the collapsed group icon',
-      table: {
-        type: {
-          summary: 'SidebarItemTag'
-        },
-        defaultValue: { summary: 'undefined' }
-      }
-    },
-    items: {
-      description: 'An array of items to display as children of the group using OSS::Layout::Sidebar::Item',
-      table: {
-        type: {
-          summary: 'GroupItem[]'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'array' }
-    }
-  },
   parameters: {
     docs: {
       description: {

@@ -1,6 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
 import { fn } from 'storybook/test';
 
+import OSSModalDialog from './modal-dialog.ts';
+
 const SizeTypes = ['sm', 'md'];
 
 const BasicUsageTemplate = (args) => ({
@@ -30,7 +32,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::ModalDialog',
-  component: 'modal-dialog',
+  component: OSSModalDialog,
   render: BasicUsageTemplate,
   args: defaultArgs,
   argTypes: {

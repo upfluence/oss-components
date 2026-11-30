@@ -1,7 +1,6 @@
 import { hbs } from 'ember-cli-htmlbars';
 
-const Placements = ['top', 'right', 'bottom', 'left'];
-const Sizes = [null, 'sm', 'md'];
+import OSSPopover from './popover.ts';
 
 const Template = (args) => ({
   template: hbs`
@@ -23,50 +22,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Popover',
+  component: OSSPopover,
   render: Template,
   args: defaultArgs,
-  argTypes: {
-    arrowPlacement: {
-      description: 'The arrow placement definition',
-      table: {
-        type: {
-          summary: Placements.join(' | ')
-        },
-        defaultValue: { summary: null }
-      },
-      options: Placements,
-      control: { type: 'select' }
-    },
-    size: {
-      description: 'Adjust size',
-      table: {
-        type: {
-          summary: Sizes.join('|')
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      options: Sizes,
-      control: { type: 'select' }
-    },
-    title: {
-      description: 'Title of the popover',
-      table: {
-        type: { summary: 'string' }
-      },
-      control: {
-        type: 'text'
-      }
-    },
-    subtitle: {
-      table: {
-        description: 'Subtitle of the popover (optional)',
-        type: { summary: 'string' }
-      },
-      control: {
-        type: 'text'
-      }
-    }
-  },
   parameters: {
     docs: {
       description: {

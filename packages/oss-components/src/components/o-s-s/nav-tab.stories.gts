@@ -1,6 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
 import { fn } from 'storybook/test';
 
+import OSSNavTab from './nav-tab.ts';
+
 const Template = (args) => ({
   template: hbs`
   <div class="background-color-white padding-px-6">
@@ -44,33 +46,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::NavTab',
-  component: 'NavTab',
+  component: OSSNavTab,
   render: Template,
   args: defaultArgs,
-  argTypes: {
-    onSelection: {
-      type: { required: true },
-      description: 'A callback triggered when the tab has been clicked.',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onSelection(selectedTab: TabDefinition): void'
-        }
-      }
-    },
-
-    tabArray: {
-      type: { required: true },
-      description:
-        'Array of TabDefinition which has the following parameters: <br/> -icon?: string; <br/> -label?: string; <br/> -infoCircle?: boolean; <br/> -notificationDot?: boolean; <br/> -selected: boolean; <br/> -disabled: boolean; <br/> -tag: OSS::Tag arg; <br/> @label or @icon is mandatory for each element of tabArray',
-      table: {
-        type: {
-          summary: 'TabDefinition[]'
-        },
-        control: { type: 'array' }
-      }
-    }
-  },
   parameters: {
     docs: {
       description: {

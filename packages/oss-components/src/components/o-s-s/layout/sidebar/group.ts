@@ -21,19 +21,40 @@ export type GroupItem = {
   action?(): void;
 };
 
-interface OSSLayoutSidebarGroupComponentSignature {
+export interface OSSLayoutSidebarGroupArgs {
+  /** A label for the item to display when expanded */
   label: string;
+  /**
+   * Display in expanded state
+   * @default false
+   */
   expanded: boolean;
+  /** An array of items to display as children of the group using OSS::Layout::Sidebar::Item */
   items?: GroupItem[];
+  /** Font Awesome class, for example: far fa-envelope-open */
   icon?: string;
+  /**
+   * Allow the group to be collapsed
+   * @default false
+   */
   collapsible?: boolean;
+  /** An optional tag beside the expanded group label or over the collapsed group icon */
   tag?: SidebarItemTag;
+}
+
+export interface OSSLayoutSidebarGroupSignature {
+  Args: OSSLayoutSidebarGroupArgs;
+  Blocks: {
+    /** Replaces the icon */
+    icon: [{ expanded: boolean }];
+  };
+  Element: HTMLElement;
 }
 
 const GROUP_LIST_HIDE_DELAY = 450;
 const ITEM_LEAVE_DELAY = 50;
 
-export default class OSSLayoutSidebarGroupComponent extends Component<OSSLayoutSidebarGroupComponentSignature> {
+export default class OSSLayoutSidebarGroupComponent extends Component<OSSLayoutSidebarGroupSignature> {
   @tracked displayGroupList: boolean = false;
   @tracked triggerHovered: boolean = false;
   @tracked groupListHovered: boolean = false;
@@ -43,7 +64,7 @@ export default class OSSLayoutSidebarGroupComponent extends Component<OSSLayoutS
 
   declare triggerElement: HTMLElement;
 
-  constructor(owner: Owner, args: OSSLayoutSidebarGroupComponentSignature) {
+  constructor(owner: Owner, args: OSSLayoutSidebarGroupArgs) {
     super(owner, args);
 
     if (this.collapsible) this.collapsed = false;

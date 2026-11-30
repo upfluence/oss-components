@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSFeatureCardsContainer from './feature-cards-container.ts';
+
 const Template = (args) => ({
   template: hbs`
     <div style="display: flex; justify-content: center; overflow-x: auto; min-inline-size: 950px;">
@@ -11,23 +13,8 @@ const Template = (args) => ({
 
 export default {
   title: 'Components/OSS::FeatureCardsContainer',
-  component: 'feature-cards-container',
+  component: OSSFeatureCardsContainer,
   render: Template,
-  argTypes: {
-    cards: {
-      description:
-        '1 to 3 feature cards. Uses the same argument shape as OSS::FeatureCard; overlap and rotation are handled by the container. If colorVariant or shadowVariant are omitted, container defaults are applied.',
-      table: {
-        type: {
-          summary:
-            'Array<{ title: string; description: string; image: { src: string; alt?: string }; colorVariant?: "blue"|"violet"|"yellow"; shadowVariant?: "sm"|"lg" }>'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'object' },
-      type: { required: true }
-    }
-  },
   parameters: {
     docs: {
       description: {

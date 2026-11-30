@@ -1,6 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
 import { fn } from 'storybook/test';
 
+import OSSSplitModal from './split-modal.ts';
+
 const BasicUsageTemplate = (args) => ({
   template: hbs`
       <OSS::SplitModal @close={{this.close}} @disableClickOutside={{this.disableClickOutside}}>
@@ -25,7 +27,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::SplitModal',
-  component: 'split-modal',
+  component: OSSSplitModal,
   render: BasicUsageTemplate,
   args: defaultArgs,
   argTypes: {

@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSLayoutNavbarNavItem from './nav-item.ts';
+
 const Template = (args) => ({
   template: hbs`
     <div style="height:100vh; padding:5px;">
@@ -21,7 +23,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Layout::Navbar::NavItem',
-  component: 'navbar item',
+  component: OSSLayoutNavbarNavItem,
   render: Template,
   args: defaultArgs,
   parameters: {
@@ -34,26 +36,6 @@ export default {
     design: {
       type: 'figma',
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6206&p=f&t=AsdGbaychQPIaGnK-0'
-    }
-  },
-  argTypes: {
-    icon: {
-      description: 'Font Awesome class, for example: far fa-envelope-open',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'text' }
-    },
-    label: {
-      description: 'Text content of the navbar item',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: {
-        type: 'text'
-      }
     }
   }
 };

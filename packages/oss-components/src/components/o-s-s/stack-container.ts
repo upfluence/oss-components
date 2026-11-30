@@ -2,17 +2,43 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-interface OSSStackContainerComponentSignature {
+export interface OSSStackContainerArgs {
+  /**
+   * Whether the stack is displayed in a column or row
+   * @default 'row'
+   */
   direction: 'row' | 'column';
+  /**
+   * Whether to display the next items under the previous ones or over
+   * @default 'under'
+   */
   style: 'over' | 'under';
-  pxMargin: string;
+  /**
+   * Horizontal margin between items in the stack. The passed value is always transformed to be negative.
+   * @default '-6px'
+   */
+  pxMargin?: string;
+  /**
+   * Whether to bring the hovered item to the front
+   * @default false
+   */
   bringToFrontOnHover?: boolean;
+  /** Class to be applied to each sub-element in the stack. */
   subElementClass?: string;
+}
+
+export interface OSSStackContainerSignature {
+  Args: OSSStackContainerArgs;
+  Blocks: {
+    /** The stacked items */
+    default: [];
+  };
+  Element: HTMLElement;
 }
 
 const DEFAULT_MARGIN = '-6px';
 
-export default class OSSStackContainerComponent extends Component<OSSStackContainerComponentSignature> {
+export default class OSSStackContainerComponent extends Component<OSSStackContainerSignature> {
   @tracked declare element: HTMLElement;
   @tracked declare subElements: Element[];
 

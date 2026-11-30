@@ -1,5 +1,11 @@
 import Component from '@glimmer/component';
 
-interface OSSContentPanelArgs {}
+export interface OSSContentPanelSignature {
+  Blocks: {
+    /** Content of the panel */
+    default: [];
+  };
+  Element: HTMLElement;
+}
 
-export default class OSSContentPanel extends Component<OSSContentPanelArgs> {}
+export default class OSSContentPanel extends Component<OSSContentPanelSignature> {}

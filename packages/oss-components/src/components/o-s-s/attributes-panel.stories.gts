@@ -1,7 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 import { fn } from 'storybook/test';
 
-const MODES = ['view', 'edition'];
+import OSSAttributesPanel from './attributes-panel.ts';
 
 const DefaultUsageTemplate = (args) => ({
   template: hbs`
@@ -34,91 +34,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::AttributesPanel',
-  component: 'attributes-panel',
+  component: OSSAttributesPanel,
   render: DefaultUsageTemplate,
   args: defaultArgs,
-  argTypes: {
-    title: {
-      description: 'The title of the panel',
-      table: {
-        type: {
-          summary: 'string'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'text' },
-      type: { required: true }
-    },
-    icon: {
-      description: 'The icon rendered next to the title',
-      table: {
-        type: {
-          summary: 'string'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'text' }
-    },
-    customEditIcon: {
-      description: 'The icon rendered inside the button to switch to edit mode',
-      table: {
-        type: {
-          summary: 'string'
-        },
-        defaultValue: { summary: 'fa-pen' }
-      },
-      control: { type: 'text' }
-    },
-    isSaveDisabled: {
-      description: 'If the save button is disabled or not',
-      table: {
-        type: {
-          summary: 'boolean'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'boolean' }
-    },
-    initialMode: {
-      description: 'Allows setting the initial mode of the component. Can be either "edition" or "view"',
-      table: {
-        type: {
-          summary: MODES.join('|')
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      options: MODES,
-      control: { type: 'select' }
-    },
-    onSave: {
-      description: 'A callback sent when the saved button is pressed',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onSave(): Promise<void>'
-        }
-      },
-      type: { required: true }
-    },
-    onEdit: {
-      description: 'A callback sent when the edit button is pressed',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onEdit?(): void'
-        }
-      }
-    },
-    onCancel: {
-      description: 'A callback sent when the cancel button is pressed',
-      table: {
-        category: 'Actions',
-        type: {
-          summary: 'onCancel?(): void'
-        }
-      }
-    }
-  },
   parameters: {
     docs: {
       description: {

@@ -21,13 +21,27 @@ export type ToastLink = { label: string; icon?: string; link?: LinkType; transit
 
 export interface OSSToastSignature {
   Args: {
+    /** Type of the toast, sets its general look (colors, icon) */
     type: ToastType;
+    /** The value of the title */
     title?: string | ReturnType<IntlService['t']>;
+    /** The value of the subtitle */
     subtitle?: string | ReturnType<IntlService['t']>;
+    /** Displays a badge instead of the type icon. Only one of image, icon or text is used, in that order */
     badge?: ToastBadge;
+    /**
+     * Displays an OSS::Link under the subtitle, with the same arguments. `transitionTo` goes through the router of the
+     * toast service's owner, the host app when used from an engine
+     */
     link?: ToastLink;
+    /**
+     * Duration in milliseconds before the toast clears itself, or "none" to keep it displayed
+     * @default 5000
+     */
     timeout?: number | 'none';
+    /** Function called the first time the toast is clicked */
     onClick?(event: MouseEvent): void;
+    /** Function called once the toast has been closed and its exit animation is over */
     onClear?(): void;
   };
   Element: HTMLDivElement;

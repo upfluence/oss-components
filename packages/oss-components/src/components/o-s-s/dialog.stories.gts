@@ -1,6 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
 import { fn } from 'storybook/test';
 
+import OSSDialog from './dialog.ts';
+
 const SkinTypes = ['alert', 'error', 'primary'];
 
 const BasicUsageTemplate = (args) => ({
@@ -34,7 +36,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Dialog',
-  component: 'dialog',
+  component: OSSDialog,
   render: BasicUsageTemplate,
   args: defaultArgs,
   argTypes: {

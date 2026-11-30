@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSLayoutSidebar from './sidebar.ts';
+
 const Template = (args) => ({
   template: hbs`
     <div style="height:100vh; padding:5px;">
@@ -30,41 +32,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Layout::Sidebar',
-  component: 'sidebar',
+  component: OSSLayoutSidebar,
   render: Template,
   args: defaultArgs,
-  argTypes: {
-    homeParameters: {
-      description: 'Options to configure the header of the sidebar',
-      table: {
-        type: {
-          summary: '{ logo: string; url: string; tooltip?: string; }'
-        },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: { type: 'object' }
-    },
-    expandable: {
-      description: 'Whether the user has the ability to expand/collapse the sidebar',
-      table: {
-        type: {
-          summary: 'boolean'
-        },
-        defaultValue: { summary: 'false' }
-      },
-      control: { type: 'boolean' }
-    },
-    alwaysExpanded: {
-      description: 'Whether the sidebar is always expanded and cannot be collapsed',
-      table: {
-        type: {
-          summary: 'boolean'
-        },
-        defaultValue: { summary: 'false' }
-      },
-      control: { type: 'boolean' }
-    }
-  },
   parameters: {
     docs: {
       description: {

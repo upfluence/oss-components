@@ -1,5 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
 
+import OSSScrollableBar from './scrollable-bar.ts';
+
 const Template = (args) => ({
   template: hbs`
     <div style="width: 300px; background-color: white;" >
@@ -26,21 +28,9 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::ScrollableBar',
-  component: 'scrollable-bar',
+  component: OSSScrollableBar,
   render: Template,
   args: defaultArgs,
-  argTypes: {
-    buttonStyle: {
-      description: 'Updates the style of scroll buttons. Defaults to "button"',
-      table: {
-        type: { summary: 'button | icon' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: {
-        type: 'text'
-      }
-    }
-  },
   parameters: {
     docs: {
       description: {

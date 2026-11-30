@@ -5,21 +5,53 @@ import type { OSSTagArgs } from '../../tag';
 
 export type SidebarItemTag = Pick<OSSTagArgs, 'label' | 'skin' | 'icon' | 'plain'>;
 
-interface OSSLayoutSidebarItemArgs {
+export interface OSSLayoutSidebarItemArgs {
+  /** Url or Route to redirect on click */
   link: string;
+  /** Optional route prefix (engine) name to use for routing */
   routePrefix?: string;
+  /** Font Awesome class, for example: far fa-envelope-open */
   icon?: string;
+  /**
+   * Is item locked
+   * @default false
+   */
   locked?: boolean;
+  /**
+   * Has notifications
+   * @default false
+   */
   hasNotifications?: boolean;
+  /** A tag to display next to the label, passed down to OSS::Tag (label, skin, icon, plain) */
   tag?: SidebarItemTag;
+  /**
+   * Display in expanded state
+   * @default false
+   */
   expanded?: boolean;
+  /** A label for the item to display when expanded */
   label?: string;
+  /**
+   * Whether the item is currently active
+   * @default false
+   */
   active?: boolean;
+  /** Function to be called on click when item is locked */
   lockedAction?(): void;
+  /** Function to be called on click when item is not locked */
   action?(): void;
 }
 
-export default class OSSLayoutSidebarItem extends Component<OSSLayoutSidebarItemArgs> {
+export interface OSSLayoutSidebarItemSignature {
+  Args: OSSLayoutSidebarItemArgs;
+  Blocks: {
+    /** Replaces the icon */
+    icon: [{ expanded?: boolean }];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSLayoutSidebarItem extends Component<OSSLayoutSidebarItemSignature> {
   get locked(): boolean {
     return this.args.locked || false;
   }
