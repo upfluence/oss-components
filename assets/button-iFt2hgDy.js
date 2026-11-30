@@ -1,0 +1,1 @@
+import{n as o}from"./rolldown-runtime-Db735jMf.js";import{n as r}from"./button-DfZnZJqh.js";function t(){return(t=o(()=>{r()}))()}export{t};
