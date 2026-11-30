@@ -23,7 +23,7 @@ export default class OSSSmartImmersiveCurrencyInput extends OSSCurrencyInput<OSS
 
   @tracked declare element: HTMLElement;
 
-  constructor(owner: Owner, args: OSSCurrencyInputArgs) {
+  constructor(owner: Owner, args: OSSSmartImmersiveCurrencyInputArgs) {
     super(owner, args, true);
 
     assert(

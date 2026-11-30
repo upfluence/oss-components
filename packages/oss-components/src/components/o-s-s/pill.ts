@@ -3,14 +3,29 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 
 export interface OSSPillArgs {
+  /** Content of the pill */
   label: string;
+  /**
+   * Displays the selected version of the pill
+   * @default false
+   */
   selected: boolean;
+  /** Displays a Fontawesome icon on the left using a Fontawesome class, for example: far fa-envelope-open */
   icon?: string;
+  /**
+   * Displays the disabled version of the pill
+   * @default false
+   */
   disabled?: boolean;
 }
 
-export default class OSSPill<T extends OSSPillArgs> extends Component<T> {
-  constructor(owner: Owner, args: OSSPillArgs) {
+export interface OSSPillSignature<T extends OSSPillArgs = OSSPillArgs> {
+  Args: T;
+  Element: HTMLElement;
+}
+
+export default class OSSPill<T extends OSSPillArgs = OSSPillArgs> extends Component<OSSPillSignature<T>> {
+  constructor(owner: Owner, args: T) {
     super(owner, args);
 
     this.validateArgs(args);

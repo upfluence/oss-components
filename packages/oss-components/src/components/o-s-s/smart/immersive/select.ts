@@ -14,11 +14,13 @@ export type SmartImmersiveSelectItem = {
   label: string;
 };
 
-interface OSSSmartImmersiveSelectComponentSignature extends BaseDropdownArgs {
+interface OSSSmartImmersiveSelectArgs extends BaseDropdownArgs {
   values?: SmartImmersiveSelectItem[];
   items: SmartImmersiveSelectItem[];
   placeholder?: string;
+  searchPlaceholder?: string;
   loading?: boolean;
+  loadingMore?: boolean;
   hasError?: boolean;
   displayedItems?: number;
   maxItemWidth?: number;
@@ -31,7 +33,7 @@ interface OSSSmartImmersiveSelectComponentSignature extends BaseDropdownArgs {
   onBottomReached?: () => void;
 }
 
-export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSmartImmersiveSelectComponentSignature> {
+export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSmartImmersiveSelectArgs> {
   cleanupDrodpownAutoplacement?: () => void;
 
   isSelected = helper((_, { value }: { value: any }): boolean => {

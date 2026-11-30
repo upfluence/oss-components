@@ -13,22 +13,58 @@ export type Currency = {
 };
 
 export interface OSSCurrencyInputArgs {
+  /**
+   * The currency applied to the component (EUR, USD, etc.)
+   * @default 'USD'
+   */
   currency: string;
+  /**
+   * The value applied to the input
+   * @default 0
+   */
   value: number;
+  /** A callback that sends the modifications of the value & the currency back to the parent component */
   onChange(currency: string, value: number): void;
+  /**
+   * Disabled state of the component
+   * @default false
+   */
   disabled?: boolean;
+  /**
+   * Allow to change the currency part of the input
+   * @default true
+   */
   allowCurrencyUpdate?: boolean;
+  /**
+   * Display only the currency dropdown
+   * @default false
+   */
   onlyCurrency?: boolean;
+  /** Placeholder for the number input when no value is passed */
   placeholder?: string;
+  /** Accessible name of the input, used when no visible label is associated with it */
   ariaLabel?: string;
+  /** If provided, will display a red border and the error message below the input. */
   errorMessage?: string;
+  /** A success, warning or error message that will be displayed below the input. */
   feedbackMessage?: FeedbackMessage;
+  /** Allows passing a custom set of selectable currencies to the component. */
   allowedCurrencies?: Currency[];
+  /**
+   * Allow floating point values in the input. Setting to false will prevent the user from entering decimal points
+   * (commas and dots). It will also truncate any decimal values when pasting.
+   */
   allowFloatValues?: boolean;
+  /** Configuration object for additional component options. */
   options?: {
     allowSearch?: boolean;
     allowEmpty?: boolean;
   };
+}
+
+export interface OSSCurrencyInputSignature<T extends OSSCurrencyInputArgs = OSSCurrencyInputArgs> {
+  Args: T;
+  Element: HTMLElement;
 }
 
 const NUMERIC_ONLY = /^\d$/i;
@@ -77,14 +113,16 @@ const AUTHORIZED_INPUTS = [
   'ArrowDown'
 ];
 
-export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs> extends Component<T> {
+export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurrencyInputArgs> extends Component<
+  OSSCurrencyInputSignature<T>
+> {
   private currencies = this.args.allowedCurrencies ?? PLATFORM_CURRENCIES;
 
   @tracked currencySelectorShown: boolean = false;
   @tracked filteredCurrencies: Currency[] = this.currencies;
   @tracked localValue: number;
 
-  constructor(owner: Owner, args: OSSCurrencyInputArgs, preventDefaultAssertions?: boolean) {
+  constructor(owner: Owner, args: T, preventDefaultAssertions?: boolean) {
     super(owner, args);
 
     this.localValue = this.args.value;
