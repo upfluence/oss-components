@@ -48,6 +48,30 @@ function storybookTestFromTestApp() {
   };
 }
 
+// Babel compiles the stories' `hbs` templates to Glimmer's wire format, which drops their text. Keep it, keyed by the
+// compiled template, so the preview can show each story's code.
+function storyHbsSource() {
+  return {
+    name: 'test-app:story-hbs-source',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/\.stories\.g?js$/.test(id.split('?')[0]) || !code.includes('hbs`')) return null;
+
+      const wrapped = code.replaceAll(
+        /\bhbs`([^`]*)`/g,
+        (template, text) => `__hbsSource(${template}, ${JSON.stringify(text)})`
+      );
+
+      return `${wrapped}
+function __hbsSource(template, source) {
+  (globalThis.__storyHbsSources ??= new WeakMap()).set(template, source);
+  return template;
+}
+`;
+    }
+  };
+}
+
 export default {
   framework: 'ember-storybook',
 
@@ -75,6 +99,7 @@ export default {
         ...config,
         plugins: [
           resolveStorybookTest,
+          storyHbsSource(),
           ...config.plugins.flat(Infinity).filter((p) => p?.name !== 'upfluence-asset-map')
         ]
       },
