@@ -38,16 +38,33 @@ export const SkinDefinition: SkinDefType = {
 };
 
 export interface OSSBadgeArgs {
+  /** Font Awesome class, for example: far fa-envelope-open */
   icon: string;
+  /** URL of an image */
   image: string;
+  /** Text to display inside the badge */
   text: string;
+  /** Adjust the skin of the badge */
   skin?: SkinType;
+  /**
+   * Displays the badge with a plain background
+   * @default false
+   */
   plain?: boolean;
+  /**
+   * Adjust the size of the badge
+   * @default 'md'
+   */
   size?: SizeType;
 }
 
-export default class OSSBadge<T extends OSSBadgeArgs> extends Component<T> {
-  constructor(owner: Owner, args: OSSBadgeArgs, bypassAssertions: boolean = false) {
+export interface OSSBadgeSignature<T extends OSSBadgeArgs = OSSBadgeArgs> {
+  Args: T;
+  Element: HTMLElement;
+}
+
+export default class OSSBadge<T extends OSSBadgeArgs = OSSBadgeArgs> extends Component<OSSBadgeSignature<T>> {
+  constructor(owner: Owner, args: T, bypassAssertions: boolean = false) {
     super(owner, args);
 
     if (bypassAssertions) return;

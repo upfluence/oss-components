@@ -6,17 +6,17 @@ import { tracked } from '@glimmer/tracking';
 
 import OSSBadge, { SizeDefinition, SkinDefinition, type OSSBadgeArgs, type SizeType, type SkinType } from './badge';
 
-interface OSSExpandableBadgeComponentSignature extends OSSBadgeArgs {
+interface OSSExpandableBadgeArgs extends OSSBadgeArgs {
   expandedLabel: string;
   flag?: string;
   iconColorClass?: string;
   labelColorClass?: string;
 }
 
-export default class OSSExpandableBadgeComponent extends OSSBadge<OSSExpandableBadgeComponentSignature> {
+export default class OSSExpandableBadgeComponent extends OSSBadge<OSSExpandableBadgeArgs> {
   @tracked expanded: boolean = false;
 
-  constructor(owner: Owner, args: OSSExpandableBadgeComponentSignature) {
+  constructor(owner: Owner, args: OSSExpandableBadgeArgs) {
     super(owner, args, true);
 
     const contentArguments = [args.icon, args.image, args.flag, args.text].filter((arg: string) => arg);

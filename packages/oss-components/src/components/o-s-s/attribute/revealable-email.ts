@@ -7,13 +7,24 @@ import { tracked } from '@glimmer/tracking';
 
 import type IntlService from 'ember-intl/services/intl';
 
-interface OSSAttributeRevealableEmailArgs {
+export interface OSSAttributeRevealableEmailArgs {
+  /** Any string passed in here will display an info icon next to the label with the defined contents as tooltip. */
   tooltip?: string;
+  /** Overwrites the default "Reveal email" tooltip that is visible on component hover */
   lockTooltip?: string;
+  /**
+   * The callback method triggered when a user clicks on the lock icon. It should return a promise which allows the
+   * spinner to stop being displayed when needed
+   */
   onRevealEmail(): Promise<unknown>;
 }
 
-export default class OSSAttributeRevealableEmail extends Component<OSSAttributeRevealableEmailArgs> {
+export interface OSSAttributeRevealableEmailSignature {
+  Args: OSSAttributeRevealableEmailArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSAttributeRevealableEmail extends Component<OSSAttributeRevealableEmailSignature> {
   @service declare intl: IntlService;
   @tracked loading: boolean = false;
 

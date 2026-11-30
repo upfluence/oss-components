@@ -10,18 +10,34 @@ export type ProgressBarSkin = ProgressBarSkins;
 
 type ProgressBarSizes = 'xs' | 'sm';
 
-interface OSSProgressBarArgs {
+export interface OSSProgressBarArgs {
+  /** Numbered value between 0 & 100 */
   value: number;
+  /** Displayed label */
   label?: string;
+  /** Boolean to check if `@value` should be displayed on the right side of the bar */
   displayValue?: boolean;
+  /** Adjust appearance */
   skin?: ProgressBarSkins;
+  /** Adjust size */
   size?: ProgressBarSizes;
+  /** Shows a lighter colored background matching the selected skin. */
   coloredBackground?: boolean;
+  /** Set the secondary skin to be used for the progress bar. */
   secondarySkin?: ProgressBarSkins;
+  /**
+   * Sets the multiple skins to be used for the progress bar. Sum of all values must be between 0 and 100 included. E.g
+   * { warning: 20, danger: 20, success: 40 } or { pending: 30 }
+   */
   skins?: Partial<Record<ProgressBarSkins, number>>;
 }
 
-export default class OSSProgressBar extends Component<OSSProgressBarArgs> {
+export interface OSSProgressBarSignature {
+  Args: OSSProgressBarArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSProgressBar extends Component<OSSProgressBarSignature> {
   constructor(owner: Owner, args: OSSProgressBarArgs) {
     super(owner, args);
 

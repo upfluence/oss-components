@@ -3,11 +3,17 @@ import { tracked } from '@glimmer/tracking';
 
 import { type CountryData, countries } from '../../../utils/country-codes';
 
-interface OSSAttributeCountryArgs {
+export interface OSSAttributeCountryArgs {
+  /** The country-code in alpha2 format that will be used to display the flag and country name. */
   countryCode?: string;
 }
 
-export default class OSSAttributeCountry extends Component<OSSAttributeCountryArgs> {
+export interface OSSAttributeCountrySignature {
+  Args: OSSAttributeCountryArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSAttributeCountry extends Component<OSSAttributeCountrySignature> {
   @tracked displayCopyBtn: boolean = false;
 
   private countryDictionnary: CountryData[] = countries;

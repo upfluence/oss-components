@@ -12,14 +12,31 @@ type Options = {
   illustrationAlwaysVisible?: boolean;
 };
 
-interface OSSMarketingBannerComponentSignature {
+export interface OSSMarketingBannerArgs {
+  /** The main title text displayed in the banner */
   title: string;
+  /** The subtitle text displayed below the title */
   subtitle: string;
+  /**
+   * Display options: `primaryGradiantColor` and `secondaryGradiantColor` (CSS variables, violet-100 and melon-100 by
+   * default), `backgroundGridDisplayed` (true by default) and `illustrationAlwaysVisible` (false by default)
+   */
   options?: Options;
 }
 
-export default class OSSMarketingBannerComponent extends Component<OSSMarketingBannerComponentSignature> {
-  constructor(owner: Owner, args: OSSMarketingBannerComponentSignature) {
+export interface OSSMarketingBannerSignature {
+  Args: OSSMarketingBannerArgs;
+  Blocks: {
+    /** Illustration displayed next to the content */
+    illustration: [];
+    /** Content rendered below the subtitle */
+    actions: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSMarketingBannerComponent extends Component<OSSMarketingBannerSignature> {
+  constructor(owner: Owner, args: OSSMarketingBannerArgs) {
     super(owner, args);
     assert(
       '[component][OSS::Marketing::Banner] @title is required',

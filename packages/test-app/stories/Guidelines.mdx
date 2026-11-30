@@ -74,6 +74,8 @@ export default class OSSTag extends Component<OSSTagSignature> {}
 
 - Leave out `Blocks` when the template yields nothing, and `Element` when it doesn't use `...attributes`.
 - Type args with their union (`skin?: SkinType`, not `string`), so Storybook offers a select.
+- Wrap an arg name in backticks when a description mentions it (`` `@label` ``): TypeScript reads a bare `@label` as a
+  JSDoc tag, and the description stops there.
 - A generic base component keeps its type parameter as the args type, and its constructor takes it:
   `class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends Component<OSSButtonSignature<T>>`, with
   `constructor(owner: Owner, args: T)`.

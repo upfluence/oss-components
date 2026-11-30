@@ -24,11 +24,17 @@ export const extractCSSVars = (): string[] => {
     .filter((text) => !isBlank(text));
 };
 
-interface OSSIllustrationArgs {
+export interface OSSIllustrationArgs {
+  /** Path to an SVG Illustration */
   src: string;
 }
 
-export default class OSSIllustration extends Component<OSSIllustrationArgs> {
+export interface OSSIllustrationSignature {
+  Args: OSSIllustrationArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSIllustration extends Component<OSSIllustrationSignature> {
   @tracked preloaded: boolean = false;
   @tracked svgDocument: SVGSVGElement | null = null;
 

@@ -2,12 +2,25 @@ import Component from '@glimmer/component';
 
 type Size = 'xs' | 'sm' | 'md' | 'xl';
 
-interface SmartBlobArgs {
+export interface SmartBlobArgs {
+  /**
+   * Displays the loading state when true
+   * @default false
+   */
   loading?: boolean;
+  /**
+   * Sets the blob size
+   * @default 'md'
+   */
   size?: Size;
 }
 
-export default class SmartBlob extends Component<SmartBlobArgs> {
+export interface SmartBlobSignature {
+  Args: SmartBlobArgs;
+  Element: HTMLElement;
+}
+
+export default class SmartBlob extends Component<SmartBlobSignature> {
   get size(): Size {
     return this.args.size ?? 'md';
   }

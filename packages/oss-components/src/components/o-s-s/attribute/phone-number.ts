@@ -2,13 +2,21 @@ import Component from '@glimmer/component';
 
 import { type CountryData, countries } from '../../../utils/country-codes';
 
-interface OSSAttributePhoneNumberArgs {
+export interface OSSAttributePhoneNumberArgs {
+  /** The country-code in alpha2 format that will be used to display the country flag if it matches the dictionary. */
   countryCode?: string;
+  /** The phone number prefix to be displayed with a space before the number. (e.g. "+33") */
   prefix?: string;
+  /** The phone number that will be displayed */
   number?: string;
 }
 
-export default class OSSAttributePhoneNumber extends Component<OSSAttributePhoneNumberArgs> {
+export interface OSSAttributePhoneNumberSignature {
+  Args: OSSAttributePhoneNumberArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSAttributePhoneNumber extends Component<OSSAttributePhoneNumberSignature> {
   private countryDictionnary: CountryData[] = countries;
 
   get formattedPhoneNumber(): string {
