@@ -14,6 +14,9 @@ const Template = (args) => ({
                         @borderless={{this.borderless}} @hasError={{this.hasError}} @feedbackMessage={{this.feedbackMessage}}
                         @loadingMore={{this.loadingMore}} @placeholder={{this.placeholder}} @searchPlaceholder={{this.searchPlaceholder}}
                         @onBottomReached={{this.onBottomReached}} @addressableAs={{this.addressableAs}}>
+        <:prefix>
+          <OSS::Icon @icon="fa-grid-2-plus" />
+        </:prefix>
         <:selected-item as |selectedItem|>
           {{selectedItem}}
         </:selected-item>
