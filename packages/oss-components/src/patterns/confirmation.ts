@@ -136,7 +136,12 @@ export function confirm(context: object, options: ConfirmOptions): Promise<boole
     const dismiss = (): void => {
       if (closed) return;
       close();
-      resolve(false);
+      if (!state.loading) resolve(false);
+    };
+
+    const settle = (finish: () => void): void => {
+      if (!closed) close();
+      finish();
     };
 
     const onCancel = (event?: Event): void => {
@@ -165,16 +170,8 @@ export function confirm(context: object, options: ConfirmOptions): Promise<boole
 
       state.loading = true;
       outcome.then(
-        () => {
-          if (closed) return;
-          close();
-          resolve(true);
-        },
-        (error: unknown) => {
-          if (closed) return;
-          close();
-          reject(error);
-        }
+        () => settle(() => resolve(true)),
+        (error: unknown) => settle(() => reject(error))
       );
     };
 
@@ -195,7 +192,7 @@ function resolveText<T, A extends unknown[]>(text: Text<T, A> | undefined, self:
 }
 
 export function confirmable<T extends object, A extends unknown[] = unknown[]>(options: ConfirmableOptions<T, A>) {
-  return function <M extends (this: T, ...args: A) => unknown>(
+  return function <M extends (this: T, ...args: A) => void | Promise<void>>(
     _target: T,
     key: string,
     descriptor: TypedPropertyDescriptor<M>
@@ -209,7 +206,7 @@ export function confirmable<T extends object, A extends unknown[] = unknown[]>(o
 
     const openDialogs = new WeakMap<T, Promise<boolean>>();
 
-    descriptor.value = function (this: T, ...args: A): unknown {
+    descriptor.value = function (this: T, ...args: A): void | Promise<void> {
       if (options.when && !options.when(this, ...args)) {
         return original.apply(this, args);
       }
