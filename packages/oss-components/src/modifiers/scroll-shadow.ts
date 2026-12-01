@@ -54,6 +54,8 @@ export default setModifierManager(
         state.resizeObserver.observe(element);
       },
 
+      updateModifier(): void {},
+
       destroyModifier(state: State): void {
         state.resizeObserver.unobserve(state.element);
       }
