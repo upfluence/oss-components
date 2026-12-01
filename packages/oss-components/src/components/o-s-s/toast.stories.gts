@@ -5,13 +5,10 @@ import { fn } from 'storybook/test';
 
 import OSSToast from './toast.ts';
 
-const ToastTypes = ['info', 'success', 'warning', 'error'];
-
 export default {
   title: 'Components/OSS::Toast',
   component: OSSToast,
   argTypes: {
-    type: { options: ToastTypes, control: { type: 'select' } },
     title: { control: 'text', table: { type: { summary: 'string | SafeString' } } },
     subtitle: { control: 'text', table: { type: { summary: 'string | SafeString' } } },
     timeout: { control: 'text' }

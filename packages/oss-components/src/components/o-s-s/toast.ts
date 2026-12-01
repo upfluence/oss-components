@@ -5,7 +5,7 @@ import type { IntlService } from 'ember-intl';
 
 import type { LinkType } from './link';
 
-export const TOAST_TYPES: string[] = ['info', 'warning', 'error', 'success'];
+export const TOAST_TYPES = ['info', 'warning', 'error', 'success'] as const;
 const DEFAULT_TIMEOUT: number = 5000;
 const CLEAR_ANIMATION_DURATION: number = 300;
 const ICON_CLASSES: Record<ToastType, string> = {
