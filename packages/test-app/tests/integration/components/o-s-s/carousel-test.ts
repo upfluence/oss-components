@@ -235,7 +235,18 @@ module('Integration | Component | o-s-s/carousel', function (hooks) {
     });
   });
 
-  module('Animation style', () => {
+  module('Animation style', (hooks) => {
+    let clock: sinon.SinonFakeTimers;
+
+    // The animation classes are removed by a timeout that `click()` doesn't wait for: keep it from firing.
+    hooks.beforeEach(function () {
+      clock = sinon.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    });
+
+    hooks.afterEach(function () {
+      clock.restore();
+    });
+
     test('By default, it uses the shift animation style', async function (assert) {
       await renderCarousel();
       await click('.oss-carousel .page-btn:nth-child(2)');
