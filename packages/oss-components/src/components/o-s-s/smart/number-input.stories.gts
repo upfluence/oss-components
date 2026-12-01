@@ -25,6 +25,7 @@ export default {
   title: 'Components/OSS::Smart::NumberInput',
   component: OSSSmartNumberInput,
   render: DefaultTemplate,
+  // Docgen doesn't read components that extend another OSS component yet, so the args are documented here.
   argTypes: {
     value: {
       description: '[OPTIONAL] The current value of the input',

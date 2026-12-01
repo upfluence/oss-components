@@ -51,9 +51,12 @@ export default {
   render: BasicUsageTemplate,
   args: defaultArgs,
   argTypes: {
+    // Built from the `@options` story args below.
+    options: { control: false },
     primaryGradiantColor: {
       description: 'CSS variable for the primary gradient color',
       table: {
+        category: '@options',
         type: {
           summary: 'string'
         },
@@ -65,6 +68,7 @@ export default {
     secondaryGradiantColor: {
       description: 'CSS variable for the secondary gradient color',
       table: {
+        category: '@options',
         type: {
           summary: 'string'
         },
@@ -76,6 +80,7 @@ export default {
     backgroundGridDisplayed: {
       description: 'Display the background grid pattern',
       table: {
+        category: '@options',
         type: {
           summary: 'boolean'
         },
@@ -86,6 +91,7 @@ export default {
     illustrationAlwaysVisible: {
       description: 'Makes the illustration always visible (not hidden on mobile)',
       table: {
+        category: '@options',
         type: {
           summary: 'boolean'
         },

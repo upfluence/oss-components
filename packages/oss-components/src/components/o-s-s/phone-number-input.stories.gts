@@ -24,6 +24,7 @@ export default {
   component: OSSPhoneNumberInput,
   render: DefaultUsageTemplate,
   args: defaultArgs,
+  // Docgen doesn't read components that extend another OSS component yet, so the args are documented here.
   argTypes: {
     prefix: {
       description: 'Country code phone number prefix',

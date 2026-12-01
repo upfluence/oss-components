@@ -39,6 +39,7 @@ export default {
   title: 'Components/OSS::Carousel',
   component: OSSCarousel,
   argTypes: {
+    // Unset means no controls, an option the select built from the type doesn't offer.
     showControls: { options: [undefined, 'overlay', 'outside'], control: { type: 'select' } }
   },
   render: Template,

@@ -57,6 +57,7 @@ export default {
   render: Template,
   args: defaultArgs,
   argTypes: {
+    // Story helper anchoring the panel, not an arg.
     postRender: {
       table: {
         disable: true

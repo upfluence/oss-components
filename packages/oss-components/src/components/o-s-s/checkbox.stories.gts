@@ -32,6 +32,7 @@ export default {
   render: Template,
   args: defaultArgs,
   argTypes: {
+    // Docgen gives a text control for a single-value type: keep the select, with an unset option.
     size: { options: [undefined, 'sm'], control: { type: 'select' } }
   },
   parameters: {

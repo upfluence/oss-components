@@ -30,6 +30,7 @@ export default {
   render: DefaultUsageTemplate,
   args: defaultArgs,
   argTypes: {
+    // A RegExp, which the object control can't edit.
     validationRegex: { control: false }
   },
   parameters: {

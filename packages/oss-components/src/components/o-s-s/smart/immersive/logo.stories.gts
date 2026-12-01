@@ -44,13 +44,16 @@ export default {
   render: Template,
   args: defaultArgs,
   argTypes: {
+    // Built from `iconName` and `iconColor` below.
+    icon: { control: false },
     iconName: {
       name: 'Icon Name',
       description: 'Name of the icon to display, concatenated with iconColor to form "iconName:iconColor"',
       control: {
         type: 'select',
         options: LOGO_ICONS
-      }
+      },
+      table: { category: '@icon' }
     },
     iconColor: {
       name: 'Icon Color',
@@ -58,7 +61,8 @@ export default {
       control: {
         type: 'select',
         options: LOGO_COLORS
-      }
+      },
+      table: { category: '@icon' }
     }
   },
   parameters: {

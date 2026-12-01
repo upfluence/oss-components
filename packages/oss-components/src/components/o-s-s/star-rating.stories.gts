@@ -40,6 +40,7 @@ export default {
   render: BasicUsageTemplate,
   args: defaultArgs,
   argTypes: {
+    // `StarColor` is a numeric enum, so docgen can't list the color names.
     activeColor: { options: STAR_COLORS, control: { type: 'select' } },
     passiveColor: { options: STAR_COLORS, control: { type: 'select' } }
   },

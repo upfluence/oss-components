@@ -39,6 +39,7 @@ export default {
   render: DefaultUsageTemplate,
   args: defaultArgs,
   argTypes: {
+    // An uploader instance, which the object control can't edit.
     uploader: { control: false }
   },
   parameters: {

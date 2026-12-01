@@ -25,6 +25,7 @@ export default {
   title: 'Components/OSS::Skeleton',
   component: OSSSkeleton,
   argTypes: {
+    // `number | string` gets an object control.
     width: { control: 'number' },
     height: { control: 'number' }
   },

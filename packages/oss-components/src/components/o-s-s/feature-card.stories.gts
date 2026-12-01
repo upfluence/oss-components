@@ -30,6 +30,7 @@ export default {
   title: 'Components/OSS::FeatureCard',
   component: OSSFeatureCard,
   argTypes: {
+    // Docgen reads intl and SafeString args as `any`, which gets an object control.
     title: { control: 'text', table: { type: { summary: 'string | SafeString' } } },
     description: { control: 'text', table: { type: { summary: 'string | SafeString' } } }
   },

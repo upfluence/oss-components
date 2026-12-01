@@ -30,6 +30,7 @@ export default {
   render: DefaultUsageTemplate,
   args: defaultArgs,
   argTypes: {
+    // The type can't say it's a positive integer.
     maxLength: { control: { type: 'number', min: 0, step: 1 } }
   },
   parameters: {

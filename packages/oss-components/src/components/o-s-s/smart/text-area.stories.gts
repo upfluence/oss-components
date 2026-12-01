@@ -30,6 +30,7 @@ export default {
   component: OSSSmartTextArea,
   render: DefaultUsageTemplate,
   args: defaultArgs,
+  // Docgen doesn't read components that extend another OSS component yet, so the args are documented here.
   argTypes: {
     value: {
       description: 'Value of the textarea',

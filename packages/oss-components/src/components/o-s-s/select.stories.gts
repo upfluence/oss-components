@@ -62,6 +62,7 @@ export default {
   component: OSSSelect,
   render: Template,
   args: defaultArgs,
+  // Docgen doesn't read components that extend another OSS component yet, so the args are documented here.
   argTypes: {
     items: {
       description: 'Items to display',

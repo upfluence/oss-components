@@ -40,6 +40,7 @@ export default {
   title: 'Components/OSS::Smart::Immersive::Select',
   component: OSSSmartImmersiveSelect,
   render: TemplateSingle,
+  // Docgen doesn't read components that extend another OSS component yet, so the args are documented here.
   argTypes: {
     placeholder: {
       name: 'Placeholder',

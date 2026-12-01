@@ -13,6 +13,7 @@ export default {
   component: OSSModeSwitch,
   render: Template,
   argTypes: {
+    // Docgen gives a text control for a single-value type: keep the select, with an unset option.
     size: { options: ['xs', null], control: { type: 'select' } }
   },
   parameters: {

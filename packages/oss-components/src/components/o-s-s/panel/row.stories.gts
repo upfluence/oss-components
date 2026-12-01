@@ -24,6 +24,7 @@ export default {
   component: OSSPanelRow,
   render: Template,
   args: defaultArgs,
+  // A template-only component: there's no signature for docgen to read.
   argTypes: {
     icon: {
       description: 'The icon displayed left to the button label. Font Awesome class, for example: far fa-user',

@@ -18,6 +18,7 @@ export default {
   title: 'Components/OSS::EmptyState',
   component: OSSEmptyState,
   argTypes: {
+    // Docgen reads intl and SafeString args as `any`, which gets an object control.
     title: { control: 'text', table: { type: { summary: 'string | SafeString' } } },
     subtitle: { control: 'text', table: { type: { summary: 'string | SafeString' } } }
   },

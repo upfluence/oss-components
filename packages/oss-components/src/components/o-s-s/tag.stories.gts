@@ -25,6 +25,7 @@ export default {
   title: 'Components/OSS::Tag',
   component: OSSTag,
   argTypes: {
+    // Docgen gives a text control for a single-value type: keep the select, with an unset option.
     size: { options: [null, 'xs'], control: { type: 'select' } }
   },
   render: Template,

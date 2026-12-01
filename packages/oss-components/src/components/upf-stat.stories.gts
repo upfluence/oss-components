@@ -18,6 +18,7 @@ export default {
   component: UpfStat,
   render: Template,
   args: defaultArgs,
+  // A classic component: there's no signature for docgen to read.
   argTypes: {
     name: {
       description: "Insight's name",

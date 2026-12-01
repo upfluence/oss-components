@@ -30,6 +30,7 @@ export default {
   component: OSSSplitModal,
   render: BasicUsageTemplate,
   args: defaultArgs,
+  // Docgen doesn't read components that extend another OSS component yet, so the args are documented here.
   argTypes: {
     close: {
       description: 'The callback that closes the split-modal',

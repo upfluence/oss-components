@@ -9,8 +9,10 @@ export default {
   title: 'Components/OSS::Toast',
   component: OSSToast,
   argTypes: {
+    // Docgen reads intl and SafeString args as `any`, which gets an object control.
     title: { control: 'text', table: { type: { summary: 'string | SafeString' } } },
     subtitle: { control: 'text', table: { type: { summary: 'string | SafeString' } } },
+    // `number | 'none'` gets an object control.
     timeout: { control: 'text' }
   },
   parameters: {
