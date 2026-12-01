@@ -26,6 +26,8 @@ export default setModifierManager(
         }
       },
 
+      updateModifier(): void {},
+
       destroyModifier(): void {} // keep even if empty
     }) as unknown as ModifierManager<unknown>,
   class EnableInputAutofocusModifierManager {}

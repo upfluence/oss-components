@@ -85,4 +85,28 @@ module('Integration | Component | modifiers/on-top-reached', function (hooks) {
     await scrollTo('.scrollable', 0, 50);
     assert.ok(this.topReached.called, 'Entered the top reached callback at custom threshold');
   });
+
+  test('it uses the latest callback and offset when they change', async function (assert) {
+    this.firstCallback = sinon.stub();
+    this.secondCallback = sinon.stub();
+    this.callback = this.firstCallback;
+    this.offset = 20;
+
+    await render(hbs`
+      <div class="scrollable" style="height: 100px; overflow: scroll"
+           {{on-top-reached this.callback offset=this.offset}}>
+        <div style="height: 250px">hello</div>
+      </div>
+    `);
+
+    this.set('callback', this.secondCallback);
+    this.set('offset', 50);
+
+    const scrollableElement = document.querySelector('.scrollable') as HTMLElement;
+    await scrollTo('.scrollable', 0, scrollableElement.scrollHeight - scrollableElement.clientHeight);
+    await scrollTo('.scrollable', 0, 50);
+
+    assert.true(this.firstCallback.notCalled);
+    assert.true(this.secondCallback.called);
+  });
 });
