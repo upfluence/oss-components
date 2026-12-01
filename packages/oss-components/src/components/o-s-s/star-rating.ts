@@ -7,13 +7,33 @@ import { tracked } from '@glimmer/tracking';
 type StarType = 'solid' | 'regular';
 type Star = { type: StarType };
 
-interface OSSStarRatingArgs {
+export interface OSSStarRatingArgs {
+  /** Number of active stars to display */
   rating: number;
+  /** Total Amount of stars to display */
   totalStars: number;
-  activeColor: StarColor;
-  passiveColor: StarColor;
+  /**
+   * The color of the active stars
+   * @default 'yellow'
+   */
+  activeColor?: StarColor;
+  /**
+   * The color of the inactive stars
+   * @default 'grey'
+   */
+  passiveColor?: StarColor;
   passiveStyle?: StarType;
+  /**
+   * Removes the pointer cursor from the stars
+   * @default false
+   */
+  disablePointerCursor?: boolean;
+  /** Called with the new rating when a star is clicked. The stars only highlight on hover when it's set. */
   onChange?(rating: number): void | Promise<void>;
+}
+
+export interface OSSStarRatingSignature {
+  Args: OSSStarRatingArgs;
 }
 
 export enum StarColor {
@@ -31,7 +51,7 @@ export enum StarColor {
   'red'
 }
 
-export default class OSSStarRating extends Component<OSSStarRatingArgs> {
+export default class OSSStarRating extends Component<OSSStarRatingSignature> {
   @tracked private optimisticRating: number | null = null;
   @tracked private hoverIndex: number | null = null;
   @tracked private isSubmitting = false;

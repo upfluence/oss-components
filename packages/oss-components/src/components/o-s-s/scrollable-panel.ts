@@ -2,16 +2,46 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-interface OSSScrollablePanelComponentSignature {
+export interface OSSScrollablePanelArgs {
+  /**
+   * When plain is true, the top and bottom shadows are displayed in white, otherwise in grey
+   * @default false
+   */
   plain?: boolean;
+  /**
+   * When disableShadows is true, the top and bottom shadows are not displayed
+   * @default false
+   */
   disableShadows?: boolean;
+  /**
+   * When horizontal is true, left & rights shadows are displayed instead of top & bottom
+   * @default false
+   */
   horizontal?: boolean;
+  /**
+   * When disableShadows is true, the content remains scrollable but it hides the scrollbar
+   * @default false
+   */
   hideScrollbar?: boolean;
+  /**
+   * Offset in pixels from which the scrollable panel will be considered as scrolled
+   * @default 0
+   */
   offset?: number;
+  /** Function to be called when the scroll hits the bottom */
   onBottomReached?: () => void;
 }
 
-export default class OSSScrollablePanelComponent extends Component<OSSScrollablePanelComponentSignature> {
+export interface OSSScrollablePanelSignature {
+  Args: OSSScrollablePanelArgs;
+  Blocks: {
+    /** Content of the panel */
+    default: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSScrollablePanelComponent extends Component<OSSScrollablePanelSignature> {
   @tracked declare parentElement: HTMLElement;
   @tracked shadowTopVisible: boolean = false;
   @tracked shadowBottomVisible: boolean = false;

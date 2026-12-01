@@ -3,14 +3,36 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
 export interface OSSNumberInputArgs {
+  /**
+   * The starting value the input will take.
+   * @default 0
+   */
   value?: number;
+  /** The minimum value the number can be. */
   min?: number;
+  /** The maximum value the number can be. */
   max?: number;
+  /**
+   * The increase & decrease value of each button press.
+   * @default 1
+   */
   step?: number;
+  /** The tooltip to render when the minimum is reached */
   minReachedTooltip?: string;
+  /** The tooltip to render when the maximum is reached */
   maxReachedTooltip?: string;
+  /**
+   * Disables all the buttons and the input field.
+   * @default false
+   */
   disabled?: boolean;
+  /** A callback that sends back the new value of the input */
   onChange?(value: number): void;
+}
+
+export interface OSSNumberInputSignature<T extends OSSNumberInputArgs = OSSNumberInputArgs> {
+  Args: T;
+  Element: HTMLElement;
 }
 
 const NUMERIC_ONLY = /^[0-9]$/i;
@@ -21,7 +43,9 @@ const DECREASE_VALUE_KEYS = ['ArrowDown', 'ArrowLeft'];
 const BASE_INPUT_PIXEL_WIDTH = 40;
 const CHAR_PIXEL_WIDTH = 7;
 
-export default class OSSNumberInput<T extends OSSNumberInputArgs> extends Component<T> {
+export default class OSSNumberInput<T extends OSSNumberInputArgs = OSSNumberInputArgs> extends Component<
+  OSSNumberInputSignature<T>
+> {
   @tracked localValue: number = this.args.value || DEFAULT_VALUE;
   @tracked reachedTooltip: string | null = null;
   @tracked inputElement: HTMLElement | null = null;

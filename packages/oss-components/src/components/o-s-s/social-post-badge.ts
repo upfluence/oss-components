@@ -32,14 +32,29 @@ export const skinMatching: skinDefinitionType = {
   twitch_stream: 'fab fa-twitch'
 };
 
-interface OSSSocialPostBadgeArgs {
+export interface OSSSocialPostBadgeArgs {
+  /** Type of the media used to load icon & style */
   postType: SocialPostType;
+  /**
+   * Displays a checkbox
+   * @default false
+   */
   selected?: boolean;
+  /**
+   * Displays the badge with a plain background
+   * @default false
+   */
   plain?: boolean;
+  /** Action triggered when clicking on the badge */
   onToggle?(postType: string): void;
 }
 
-export default class OSSSocialPostBadge extends Component<OSSSocialPostBadgeArgs> {
+export interface OSSSocialPostBadgeSignature {
+  Args: OSSSocialPostBadgeArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSSocialPostBadge extends Component<OSSSocialPostBadgeSignature> {
   constructor(owner: Owner, args: OSSSocialPostBadgeArgs) {
     super(owner, args);
     assert(

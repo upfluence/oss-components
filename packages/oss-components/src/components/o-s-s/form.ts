@@ -7,18 +7,29 @@ import { tracked } from '@glimmer/tracking';
 
 import type { default as FormManager, FormInstance } from '../../services/form-manager';
 
-interface OSSFormComponentSignature {
+export interface OSSFormArgs {
+  /** Callback function called during component initialization with the form instance */
   onSetup(instance: FormInstance): void;
+  /** Callback function called when the form is submitted with the validation result */
   onSubmit(isValid: boolean): void;
 }
 
-export default class OSSFormComponent extends Component<OSSFormComponentSignature> {
+export interface OSSFormSignature {
+  Args: OSSFormArgs;
+  Blocks: {
+    /** The form's content */
+    content: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSFormComponent extends Component<OSSFormSignature> {
   @service declare formManager: FormManager;
 
   @tracked declare id: string;
   @tracked declare formInstance: FormInstance;
 
-  constructor(owner: Owner, args: OSSFormComponentSignature) {
+  constructor(owner: Owner, args: OSSFormArgs) {
     super(owner, args);
 
     this.id = this.formManager.generateId();

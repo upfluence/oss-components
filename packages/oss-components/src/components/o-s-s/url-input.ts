@@ -5,18 +5,34 @@ import { tracked } from '@glimmer/tracking';
 
 import type IntlService from 'ember-intl/services/intl';
 
-interface OSSUrlInputArgs {
+export interface OSSUrlInputArgs {
+  /** Value of the input */
   value?: string;
+  /**
+   * Disable the default input (when not passing an input named block)
+   * @default false
+   */
   disabled?: boolean;
+  /** An error message that will be displayed below the input-group. */
   errorMessage?: string;
+  /** Placeholder of the input */
   placeholder?: string;
+  /** The prefix label added to the input-group */
   prefix?: string;
+  /** The suffix label added to the input-group */
   suffix?: string;
+  /** A regex that will be used to validate the input */
   validationRegex?: RegExp;
+  /** Method called every time the input is updated */
   onChange?(value: string, isValid: boolean): void;
 }
 
-export default class OSSUrlInput extends Component<OSSUrlInputArgs> {
+export interface OSSUrlInputSignature {
+  Args: OSSUrlInputArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSUrlInput extends Component<OSSUrlInputSignature> {
   @service declare intl: IntlService;
   @tracked validInput: boolean = true;
 

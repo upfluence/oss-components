@@ -6,15 +6,38 @@ import { tracked } from '@glimmer/tracking';
 
 import ToastService from '../../services/toast';
 
-interface OSSCodeBlockArgs {
+export interface OSSCodeBlockArgs {
+  /** Parameter to pass a code snippet */
   content: string;
+  /**
+   * Enable the Copy button. Will copy the code snippet to the clipboard
+   * @default false
+   */
   copyable?: boolean;
+  /**
+   * If enabled, the user will be able to scroll the code snippet. If disabled, the code snippet will be fixed to the
+   * top and the inner shadow will be displayed.
+   * @default false
+   */
   scrollable?: boolean;
+  /**
+   * Takes a number as parameter. The component height will be set to this value. The collapse & uncollapse buttons will
+   * be available. Uncollapsing will double the value passed in parameter.
+   */
   collapseHeight?: number;
+  /**
+   * Message to display in the toast when the code snippet is copied to the clipboard. If not specified, no toast will
+   * be displayed.
+   */
   onCopyMessage?: string;
 }
 
-export default class OSSCodeBlock extends Component<OSSCodeBlockArgs> {
+export interface OSSCodeBlockSignature {
+  Args: OSSCodeBlockArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSCodeBlock extends Component<OSSCodeBlockSignature> {
   @tracked collapsable: boolean = false;
   @tracked collapsed: boolean = true;
   @tracked componentHeight: number = 0;

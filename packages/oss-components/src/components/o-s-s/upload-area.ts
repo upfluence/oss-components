@@ -20,24 +20,70 @@ import {
 import { ALLOWED_FEEDBACK_MESSAGE_TYPES } from '../../utils';
 import type { FeedbackMessage } from './input-container';
 
-interface OSSUploadAreaArgs {
+export interface OSSUploadAreaArgs {
+  /** The uploader instance. The uploader can extend BaseUploader class in service/base-uploader.ts */
   uploader: Uploader;
+  /** The subtitle value */
   subtitle?: string;
+  /**
+   * If disabled, it will be impossible to upload file
+   * @default false
+   */
   disabled?: boolean;
+  /**
+   * The privacy value of uploaded file. If the value is public, it will be visible by everyone, otherwise it will only
+   * be visible by logged-in users
+   * @default 'private'
+   */
   privacy?: FilePrivacy;
+  /** The scope value */
   scope?: string;
+  /** The rules to upload a file. There are two rules types: filesize and filetype */
   rules?: FileValidator[];
+  /** The definition of uploaded artifact */
   artifact?: FileArtifact;
+  /**
+   * The size of the component
+   * @default 'md'
+   */
   size?: 'lg' | 'md';
+  /**
+   * If true, can support multiple uploads
+   * @default false
+   */
   multiple?: boolean;
+  /**
+   * Whether or not the image should be displayed in the badge after a successful upload.
+   * @default false
+   */
   displayPreview?: boolean;
+  /**
+   * A feedback message to display below the upload area. The message object contains a type and value. Allowed types
+   * are: `error`, `warning`, `success`. The type determines the color of the message and applies a CSS class to the
+   * upload area.
+   */
   feedbackMessage?: FeedbackMessage;
 
+  /**
+   * Action called when the file is uploaded successfully: `onUploadSuccess(artifact)` in single mode,
+   * `onUploadSuccess(index, artifact)` in multiple mode
+   */
   onUploadSuccess(artifact: FileArtifact): void;
+  /**
+   * Action called when the file fails to be uploaded: `onUploadFailure(error)` in single mode,
+   * `onUploadFailure(index, error)` in multiple mode
+   */
   onUploadFailure?(error: FailedUploadResponse): void;
+  /** Action triggered when the upload verification fails */
   onVerificationFailure?(): void;
+  /** Action triggered when the file is selected */
   onHandleFileUpload?(): void;
+  /**
+   * Action called when the artifact is deleted: `onFileDeletion()` in single mode, `onFileDeletion(index)` in multiple
+   * mode
+   */
   onFileDeletion?(): void;
+  /** Action allowing the user to stop just before the actual upload and get the file directly. */
   onDryRun?(file: File): void;
 
   // In multiple mode
@@ -46,7 +92,12 @@ interface OSSUploadAreaArgs {
   onFileDeletion?(index: number): void;
 }
 
-export default class OSSUploadArea extends Component<OSSUploadAreaArgs> {
+export interface OSSUploadAreaSignature {
+  Args: OSSUploadAreaArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
   @service declare intl: IntlService;
   @service declare toast: ToastService;
 

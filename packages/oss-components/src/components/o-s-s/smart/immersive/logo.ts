@@ -10,19 +10,43 @@ import { runSmartGradientAnimation } from '../../../../utils/run-smart-gradient-
 const FALLBACK_SVG_URL = '/@upfluence/oss-components/assets/images/picture-frame.svg';
 type size = 'sm' | 'md' | 'lg';
 
-interface OSSSmartImmersiveLogoArgs {
+export interface OSSSmartImmersiveLogoArgs {
+  /** Icon name and color for icon mode (e.g., "rabbit:orange") */
   icon?: string;
+  /** URL of the image for image mode */
   url?: string;
+  /**
+   * Whether the logo is editable and shows an overlay
+   * @default false
+   */
   editable: boolean;
+  /**
+   * Whether the logo is in a loading state
+   * @default false
+   */
   loading?: boolean;
+  /**
+   * Display an error border around the component.
+   * @default false
+   */
   hasError?: boolean;
+  /**
+   * Allow to define the size of the container
+   * @default 'md'
+   */
   size?: size;
+  /** Action triggered when clicking the edit overlay */
   onEdit(): void;
+}
+
+export interface OSSSmartImmersiveLogoSignature {
+  Args: OSSSmartImmersiveLogoArgs;
+  Element: HTMLElement;
 }
 
 const BASE_COMPONENT_CLASS = 'oss-smart__immersive-icon-container';
 
-export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartImmersiveLogoArgs> {
+export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartImmersiveLogoSignature> {
   @tracked declare element: HTMLElement;
   fallbackSvgUrl = FALLBACK_SVG_URL;
 

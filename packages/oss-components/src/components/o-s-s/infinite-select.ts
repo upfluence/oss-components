@@ -16,23 +16,80 @@ export type InfiniteSelectAction = {
   closeOnClick: boolean;
 };
 
-interface InfiniteSelectArgs {
+export interface InfiniteSelectArgs {
+  /**
+   * Enable the search feature
+   * @default true
+   */
   searchEnabled: boolean;
+  /**
+   * Whether or not the initial content is loading
+   * @default false
+   */
   loading: boolean;
+  /**
+   * Whether or not more content is loading
+   * @default false
+   */
   loadingMore: boolean;
+  /**
+   * Attribute of the item to be used for display
+   * @default 'name'
+   */
   itemLabel: string;
+  /**
+   * Placeholder for the search input when present
+   * @default 'Search...'
+   */
   searchPlaceholder: string;
+  /**
+   * Items to display
+   * @default []
+   */
   items: InfinityItem[];
+  /**
+   * Active or not absolute position (floating menu mode)
+   * @default false
+   */
   inline: boolean;
+  /**
+   * Enable or not keyboard navigation inside infinite select
+   * @default true
+   */
   enableKeyboard?: boolean;
+  /**
+   * Adjust the skin of the badge
+   * @default 'default'
+   */
   skin?: 'default' | 'smart';
+  /**
+   * An optional action button to display in the footer of the select dropdown. The action object accepts the following
+   * properties: `skin` (string, default: "primary"), `label` (string, optional), `icon` (string, optional), `onClick`
+   * (function, required), `closeOnClick` (boolean, default: true).
+   */
   action?: InfiniteSelectAction;
 
+  /** Function to be called with the clicked item */
   onSelect: (item: InfinityItem) => void;
+  /** Function to be called every time the user searches */
   onSearch?: (keyword: string) => void;
+  /** Function to be called when the scroll hits the bottom */
   onBottomReached?: () => void;
+  /** Called when the user leaves the list with Escape or Tab while navigating it with the keyboard */
   onClose?: () => void;
+  /** Function to be called every time the component is rendered */
   didRender?: () => void;
+}
+
+export interface InfiniteSelectSignature {
+  Args: InfiniteSelectArgs;
+  Blocks: {
+    /** Renders each item instead of its `itemLabel` */
+    option: [item: InfinityItem, index: number];
+    /** Rendered instead of the default illustration when there are no items */
+    'empty-state': [];
+  };
+  Element: HTMLElement;
 }
 
 type InfinityItem = {
@@ -44,7 +101,7 @@ type InfinityItemByGroup = Record<string, InfinityItem[]>;
 
 const DEFAULT_ITEM_LABEL = 'name';
 
-export default class OSSInfiniteSelect extends Component<InfiniteSelectArgs> {
+export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature> {
   @tracked _searchKeyword: string = '';
   @tracked _focusElement: number = 0;
   @tracked focusStylesDisabled: boolean = true;

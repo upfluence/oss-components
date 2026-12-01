@@ -8,14 +8,26 @@ import { tracked } from '@glimmer/tracking';
 
 import type IntlService from 'ember-intl/services/intl';
 
-interface OSSAttributeRemovableTextArgs {
+export interface OSSAttributeRemovableTextArgs {
+  /** The label of the component. */
   label: string;
+  /** The value that should be displayed. Will default to a dash if non is filled. */
   value?: string;
+  /** Overwrites the default "Remove" tooltip that is visible on component hover */
   removeTooltip?: string;
+  /**
+   * The callback method triggered when a user clicks on the trash icon. It should return a promise which allows the
+   * spinner to stop being displayed when needed
+   */
   onRemove(): Promise<unknown>;
 }
 
-export default class OSSAttributeRemovableText extends Component<OSSAttributeRemovableTextArgs> {
+export interface OSSAttributeRemovableTextSignature {
+  Args: OSSAttributeRemovableTextArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSAttributeRemovableText extends Component<OSSAttributeRemovableTextSignature> {
   @service declare intl: IntlService;
   @tracked loading: boolean = false;
 

@@ -17,20 +17,37 @@ export type ModeSwitchOption = {
   icon?: string;
 };
 
-interface ModeSwitchComponentArgs {
+export interface ModeSwitchComponentArgs {
+  /** The options of the switch */
   options: ModeSwitchOption[];
+  /** The selected option */
   selected?: string;
+  /** A callback triggered when an option is clicked */
   onSelect(key: string): void;
+  /**
+   * Display the switch with a grey background
+   * @default false
+   */
   plain?: boolean;
+  /** Changes the size of the switch */
   size?: 'xs';
+  /**
+   * Whether the switch is disabled
+   * @default false
+   */
   disabled?: boolean;
+}
+
+export interface ModeSwitchComponentSignature {
+  Args: ModeSwitchComponentArgs;
+  Element: HTMLElement;
 }
 
 const DEFAULT_SKIN = 'primary';
 const FOCUSABLE_INDEX = '0';
 const NON_FOCUSABLE_INDEX = '-1';
 
-export default class ModeSwitchComponent extends Component<ModeSwitchComponentArgs> {
+export default class ModeSwitchComponent extends Component<ModeSwitchComponentSignature> {
   containerDiv: HTMLElement = document.createElement('div');
   containerStyles: CSSStyleDeclaration = getComputedStyle(this.containerDiv);
   backgroundElement: HTMLElement = document.createElement('div');

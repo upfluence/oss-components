@@ -4,18 +4,49 @@ import { htmlSafe } from '@ember/template';
 import Component from '@glimmer/component';
 
 export interface OSSSkeletonArgs {
+  /**
+   * Box width in px
+   * @default 36
+   */
   width?: number | string;
+  /**
+   * Box height in px
+   * @default 36
+   */
   height?: number | string;
+  /**
+   * How many skeleton effects should be displayed
+   * @default 1
+   */
   multiple?: number;
+  /**
+   * Direction of the skeleton
+   * @default 'row'
+   */
   direction?: 'row' | 'column' | 'col';
+  /**
+   * Gap between multiple rows in px
+   * @default 9
+   */
   gap?: number;
+  /**
+   * Randomize skeleton effect width within a 15% range
+   * @default false
+   */
   randomize?: boolean;
+}
+
+export interface OSSSkeletonSignature<T extends OSSSkeletonArgs = OSSSkeletonArgs> {
+  Args: T;
+  Element: HTMLElement;
 }
 
 const RANGE_PERCENTAGE: number = 15;
 
-export default class OSSSkeleton<T extends OSSSkeletonArgs> extends Component<T> {
-  constructor(owner: Owner, args: OSSSkeletonArgs, preventDefaultAssertions?: boolean) {
+export default class OSSSkeleton<T extends OSSSkeletonArgs = OSSSkeletonArgs> extends Component<
+  OSSSkeletonSignature<T>
+> {
+  constructor(owner: Owner, args: T, preventDefaultAssertions?: boolean) {
     super(owner, args);
 
     if (preventDefaultAssertions) return;

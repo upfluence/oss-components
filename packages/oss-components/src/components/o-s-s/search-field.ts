@@ -6,14 +6,26 @@ import type IntlService from 'ember-intl/services/intl';
 
 import { onlyNumeric } from '../../utils/keyboard';
 
-interface OSSSearchFieldArgs {
+export interface OSSSearchFieldArgs {
+  /** Value of the input */
   value: string;
+  /** Placeholder of the input */
   placeholder?: string;
+  /**
+   * Input type
+   * @default 'text'
+   */
   type?: string;
+  /** Method called every time the input is updated */
   onChange(value: string): void;
 }
 
-export default class OSSSearchFieldComponent extends Component<OSSSearchFieldArgs> {
+export interface OSSSearchFieldSignature {
+  Args: OSSSearchFieldArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSSearchFieldComponent extends Component<OSSSearchFieldSignature> {
   @service declare intl: IntlService;
 
   get placeholder(): string {

@@ -24,14 +24,16 @@ export function start() {
   // Fails any test that leaks a broken renderer (emberjs/ember.js#21767), see the helper.
   setupLeakedRendererGuard();
 
-  QUnit.done(async () => {
-    if (import.meta.env.COVERAGE) {
-      // Also report the addon modules no test imports, as the classic build did.
-      const modules = import.meta.glob(['../../oss-components/dist/**/*.js', '!../../oss-components/dist/_app_/**']);
-      await Promise.allSettled(Object.values(modules).map((load) => load()));
-    }
-    await sendCoverage();
-  });
+  if (import.meta.env.COVERAGE) {
+    // Also report the addon modules no test imports, as the classic build did.
+    const modules = import.meta.glob(['../../oss-components/dist/**/*.js', '!../../oss-components/dist/_app_/**']);
+    // testem closes the browser right after its own `QUnit.done` hook, unless an `afterTests` callback is pending.
+    Testem.afterTests((_config, _data, done) => {
+      Promise.allSettled(Object.values(modules).map((load) => load()))
+        .then(() => sendCoverage())
+        .finally(done);
+    });
+  }
 
   setApplication(Application.create(config.APP));
 

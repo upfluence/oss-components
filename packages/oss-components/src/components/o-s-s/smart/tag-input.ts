@@ -13,16 +13,33 @@ export type Keyword = {
   type: TagType;
 };
 
-interface OSSSmartTagInputArgs {
+export interface OSSSmartTagInputArgs {
+  /** The current value of the input field. */
   value: string;
+  /** Callback triggered when a key is pressed. Called with a `{ value, type }` object when Enter is pressed. */
   onKeydown(keyword: Keyword): void;
+  /**
+   * Whether the input is in a loading state (shows animated overlay).
+   * @default false
+   */
   loading?: boolean;
+  /**
+   * If true, applies error styling to the input.
+   * @default false
+   */
   hasError?: boolean;
+  /** The placeholder to show when the input is empty */
   placeholder?: string;
+  /** Accessible name of the input, used when no visible label is associated with it */
   ariaLabel?: string;
 }
 
-export default class OSSSmartTagInput extends Component<OSSSmartTagInputArgs> {
+export interface OSSSmartTagInputSignature {
+  Args: OSSSmartTagInputArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSSmartTagInput extends Component<OSSSmartTagInputSignature> {
   @service declare intl: IntlService;
 
   @tracked inputValue: string = this.args.value || '';

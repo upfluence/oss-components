@@ -55,7 +55,7 @@ function storyHbsSource() {
     name: 'test-app:story-hbs-source',
     enforce: 'pre',
     transform(code, id) {
-      if (!/\.stories\.g?js$/.test(id.split('?')[0]) || !code.includes('hbs`')) return null;
+      if (!/\.stories\.(?:g?js|gts)$/.test(id.split('?')[0]) || !code.includes('hbs`')) return null;
 
       const wrapped = code.replaceAll(
         /\bhbs`([^`]*)`/g,

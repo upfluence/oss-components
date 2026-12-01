@@ -1,19 +1,39 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 
-type skinType = 'success' | 'error' | 'warning';
+type skinType = 'info' | 'success' | 'error' | 'warning';
 
 const DEFAULT_SKIN = 'info';
 
-interface OSSAlertArgs {
+export interface OSSAlertArgs {
+  /**
+   * Skin of the alert
+   * @default 'info'
+   */
   skin?: skinType;
+  /** The value of the title */
   title?: string;
+  /** The value of the subtitle */
   subtitle?: string;
+  /**
+   * When enabled, the alert can be closed by clicking on the cross icon
+   * @default false
+   */
   closable?: boolean;
+  /** Function to be called with the alert is closed */
   onClose?(): void;
 }
 
-export default class OSSAlert extends Component<OSSAlertArgs> {
+export interface OSSAlertSignature {
+  Args: OSSAlertArgs;
+  Blocks: {
+    /** Content rendered below the title and subtitle */
+    'extra-content': [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSAlert extends Component<OSSAlertSignature> {
   declare private _DOMElement: HTMLElement;
 
   get skinClass(): string {

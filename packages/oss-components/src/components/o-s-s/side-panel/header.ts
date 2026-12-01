@@ -1,9 +1,17 @@
 import Component from '@glimmer/component';
 
-interface OssSidePanelHeaderArgs {
+export interface OssSidePanelHeaderArgs {
+  /** The callback called when the cross button is pressed. */
   onClose(): void;
+  /** The callback triggered when the return button is pressed. */
   onReturn?(): void;
+  /** The side panel header title */
   title: string;
 }
 
-export default class OssSidePanelHeader extends Component<OssSidePanelHeaderArgs> {}
+export interface OssSidePanelHeaderSignature {
+  Args: OssSidePanelHeaderArgs;
+  Element: HTMLElement;
+}
+
+export default class OssSidePanelHeader extends Component<OssSidePanelHeaderSignature> {}

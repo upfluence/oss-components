@@ -20,14 +20,30 @@ export type OSSFeatureCardImage = {
 };
 
 export type OSSFeatureCardArgs = {
+  /** Card title */
   title: string | ReturnType<IntlService['t']>;
+  /** Card description */
   description: string | ReturnType<IntlService['t']>;
+  /** Image object including src and optional alt */
   image: OSSFeatureCardImage;
+  /**
+   * Card background color variant
+   * @default 'violet'
+   */
   colorVariant?: OSSFeatureCardColorVariant;
+  /**
+   * Card shadow variant
+   * @default 'sm'
+   */
   shadowVariant?: OSSFeatureCardShadowVariant;
 };
 
-export default class OSSFeatureCard extends Component<OSSFeatureCardArgs> {
+export interface OSSFeatureCardSignature {
+  Args: OSSFeatureCardArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSFeatureCard extends Component<OSSFeatureCardSignature> {
   constructor(owner: Owner, args: OSSFeatureCardArgs) {
     super(owner, args);
 

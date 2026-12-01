@@ -26,16 +26,32 @@ export const AvatarSkins = [
 export type SkinType = (typeof AvatarSkins)[number];
 
 export interface OSSAvatarArgs {
+  /** URL of an image */
   image?: string;
+  /** Initials to display inside the avatar component */
   initials?: string;
+  /**
+   * Adjust the size of the avatar component
+   * @default 'md'
+   */
   size?: SizeType;
+  /**
+   * Display loading state
+   * @default false
+   */
   loading?: boolean;
+  /** Adjust the skin of the avatar component */
   skin?: SkinType;
+}
+
+export interface OSSAvatarSignature {
+  Args: OSSAvatarArgs;
+  Element: HTMLElement;
 }
 
 export const DEFAULT_IMAGE_URL: string = '/@upfluence/oss-components/assets/images/avatar-placeholder.svg';
 
-export default class OSSAvatar extends Component<OSSAvatarArgs> {
+export default class OSSAvatar extends Component<OSSAvatarSignature> {
   @tracked hasError: boolean = false;
 
   get displayInitials(): boolean {

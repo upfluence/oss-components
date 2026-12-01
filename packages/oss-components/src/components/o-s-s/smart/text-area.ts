@@ -6,13 +6,13 @@ import { runSmartGradientAnimation } from '../../../utils/run-smart-gradient-ani
 import type { OSSTextAreaArgs, textAreaResizeOptions } from '../text-area';
 import OSSTextArea from '../text-area';
 
-interface OSSSmartImmersiveInputComponentSignature extends OSSTextAreaArgs {
+interface OSSSmartTextAreaArgs extends OSSTextAreaArgs {
   value: string;
   loading: boolean;
   hasError?: boolean;
 }
 
-export default class OSSSmartTextareaComponent extends OSSTextArea<OSSSmartImmersiveInputComponentSignature> {
+export default class OSSSmartTextareaComponent extends OSSTextArea<OSSSmartTextAreaArgs> {
   @tracked declare element: HTMLElement;
   @tracked declare textAreaElement: HTMLTextAreaElement;
 
