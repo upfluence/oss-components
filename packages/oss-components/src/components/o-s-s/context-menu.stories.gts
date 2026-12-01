@@ -61,15 +61,9 @@ export default {
   args: defaultArgs,
   argTypes: {
     disabled: {
-      description:
-        'This is a non-ember parameter, it is passed to the HTML input tag using the splattributes. (It should not be passed with `@` prefix)',
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'undefined' }
-      },
-      control: {
-        type: 'boolean'
-      }
+      description: 'Set on the `<button>` through `...attributes`, without `@`',
+      control: 'boolean',
+      table: { category: 'HTML attributes', type: { summary: 'boolean' } }
     }
   },
   parameters: {

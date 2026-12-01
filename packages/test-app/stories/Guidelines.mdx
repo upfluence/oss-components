@@ -101,6 +101,9 @@ export const Default = {};
 ```
 
 - Only add `argTypes` for what the signature can't say: a story-only arg, a `control: false`, a renamed control.
+- Put args that aren't component args under a category, so they show apart in Controls and the docs: `HTML attributes`
+  for attributes forwarded through `...attributes` (passed without `@`), `Story controls` for helpers that only exist in
+  the story. For example `table: { category: 'HTML attributes' }`.
 - Storybook reads nothing, without any error, from a `.stories.js` file, a `component` given as a string, an import
   without its extension, or a component that extends another OSS component. Check the Controls panel after writing a
   story.
