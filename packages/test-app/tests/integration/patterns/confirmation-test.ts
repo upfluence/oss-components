@@ -292,6 +292,75 @@ module('Integration | Pattern | confirmation', function (hooks) {
       assert.dom(DIALOG).doesNotExist();
       assert.true(subject.removeStub.notCalled);
     });
+
+    test('A route change while the method runs closes the dialog, and the call waits for the method', async function (assert) {
+      const subject = buildSubject(this.owner, TEXTS);
+      let resolveRemoval!: () => void;
+      subject.removeStub.returns(new Promise<void>((resolve) => (resolveRemoval = resolve)));
+      let callSettled = false;
+
+      const result = subject.remove('team').then(() => (callSettled = true));
+      await settled();
+      await click(CONFIRM);
+      (this.owner.lookup('service:router') as RouterService).trigger('routeWillChange');
+      await settled();
+
+      assert.dom(DIALOG).doesNotExist();
+      assert.false(callSettled);
+
+      resolveRemoval();
+      await result;
+
+      assert.true(callSettled);
+    });
+
+    test('An error after a route change still rejects the call', async function (assert) {
+      const subject = buildSubject(this.owner, TEXTS);
+      let rejectRemoval!: (error: Error) => void;
+      subject.removeStub.returns(new Promise<void>((_resolve, reject) => (rejectRemoval = reject)));
+
+      const result = subject.remove('team');
+      const rejection = assert.rejects(result, /Removal failed/);
+      await settled();
+      await click(CONFIRM);
+      (this.owner.lookup('service:router') as RouterService).trigger('routeWillChange');
+      await settled();
+
+      rejectRemoval(new Error('Removal failed'));
+      await rejection;
+    });
+
+    test('confirm() resolves true when its context is destroyed while onConfirm runs', async function (assert) {
+      const context = {};
+      setOwner(context, this.owner);
+      let resolveAction!: () => void;
+
+      const result = confirm(context, {
+        ...TEXTS,
+        onConfirm: () => new Promise<void>((resolve) => (resolveAction = resolve))
+      });
+      await settled();
+      await click(CONFIRM);
+      destroy(context);
+      await settled();
+
+      assert.dom(DIALOG).doesNotExist();
+
+      resolveAction();
+      assert.true(await result);
+    });
+  });
+
+  test('It only decorates methods that return void or a Promise<void>', function (assert) {
+    class Typed {
+      // @ts-expect-error the result would be dropped once a dialog shows
+      @confirmable<Typed>(TEXTS)
+      count(): Promise<number> {
+        return Promise.resolve(1);
+      }
+    }
+
+    assert.ok(Typed);
   });
 
   test('It asserts when placed above @action', function (assert) {
