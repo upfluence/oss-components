@@ -14,7 +14,8 @@ const defaultArgs = {
   image: undefined,
   initials: undefined,
   loading: false,
-  skin: undefined
+  skin: undefined,
+  badge: undefined
 };
 
 export default {
@@ -45,6 +46,13 @@ export const WithImage = {
 export const WithInitials = {
   args: {
     initials: 'TS'
+  }
+};
+
+export const WithBadge = {
+  args: {
+    image: 'https://images.frandroid.com/wp-content/uploads/2019/11/jony-ive-apple.jpg',
+    badge: { icon: 'fab fa-instagram', skin: 'xtd-violet', plain: true }
   }
 };
 

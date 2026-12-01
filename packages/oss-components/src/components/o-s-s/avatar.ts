@@ -3,6 +3,8 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
+import type { OSSBadgeArgs } from './badge';
+
 type SizeDefType = { [key in SizeType]: string };
 export type SizeType = 'xs' | 'sm' | 'md' | 'lg';
 export const SizeDefinition: SizeDefType = {
@@ -24,6 +26,7 @@ export const AvatarSkins = [
 ] as const;
 
 export type SkinType = (typeof AvatarSkins)[number];
+export type AvatarBadgeType = Partial<Omit<OSSBadgeArgs, 'size'>> & { tooltip?: string };
 
 export interface OSSAvatarArgs {
   /** URL of an image */
@@ -42,6 +45,8 @@ export interface OSSAvatarArgs {
   loading?: boolean;
   /** Adjust the skin of the avatar component */
   skin?: SkinType;
+  /** Arguments of an OSS::Badge (icon, image, text, skin, plain) and an optional tooltip, displayed on the bottom-right corner of the avatar */
+  badge?: AvatarBadgeType;
 }
 
 export interface OSSAvatarSignature {
