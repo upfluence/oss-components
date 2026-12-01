@@ -8,6 +8,10 @@
   justify-content: center;
   position: relative;
 
+  > span {
+    font-size: var(--avatar-font-size);
+  }
+
   > img {
     .border-radius-round;
     width: 100%;
@@ -20,7 +24,6 @@
     right: 0;
     bottom: 0;
     transform: translate(25%, 25%);
-    font-size: var(--font-size-sm);
 
     img {
       max-height: 12px;
@@ -29,12 +32,12 @@
   }
 
   &--xs {
-    font-size: 8px;
+    --avatar-font-size: 8px;
     height: var(--spacing-px-18);
     width: var(--spacing-px-18);
     min-height: var(--spacing-px-18);
     min-width: var(--spacing-px-18);
-    .default-img-placeholder {
+    > .default-img-placeholder {
       height: var(--spacing-px-12);
       width: var(--spacing-px-12);
       object-fit: contain;
@@ -42,12 +45,12 @@
   }
 
   &--sm {
-    font-size: var(--font-size-xs);
+    --avatar-font-size: var(--font-size-xs);
     height: var(--spacing-px-24);
     width: var(--spacing-px-24);
     min-height: var(--spacing-px-24);
     min-width: var(--spacing-px-24);
-    .default-img-placeholder {
+    > .default-img-placeholder {
       height: var(--spacing-px-12);
       width: var(--spacing-px-12);
       object-fit: contain;
@@ -55,12 +58,12 @@
   }
 
   &--md {
-    font-size: var(--font-size-md);
+    --avatar-font-size: var(--font-size-md);
     height: var(--spacing-px-36);
     width: var(--spacing-px-36);
     min-height: var(--spacing-px-36);
     min-width: var(--spacing-px-36);
-    .default-img-placeholder {
+    > .default-img-placeholder {
       height: var(--spacing-px-18);
       width: var(--spacing-px-18);
       object-fit: contain;
@@ -68,12 +71,12 @@
   }
 
   &--lg {
-    font-size: var(--font-size-lg);
+    --avatar-font-size: var(--font-size-lg);
     height: var(--spacing-px-48);
     width: var(--spacing-px-48);
     min-height: var(--spacing-px-48);
     min-width: var(--spacing-px-48);
-    .default-img-placeholder {
+    > .default-img-placeholder {
       height: var(--spacing-px-24);
       width: var(--spacing-px-24);
       object-fit: contain;
