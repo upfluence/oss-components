@@ -50,6 +50,7 @@ lists:
 | `when`                                             | `(self, ...args) => boolean`. When it returns `false`, the method runs right away, without a dialog.                                                                                                                               |
 | `skin`                                             | Passed to `OSS::Dialog`: `alert` (default), `primary` or `error`.                                                                                                                                                                  |
 | `icon`                                             | Passed to `OSS::Dialog`. Defaults to `fa-warning`.                                                                                                                                                                                 |
+| `dataControlName`                                  | The `data-control-name` of the dialog. Defaults to `confirmable-dialog`. Pass the screen's existing name when migrating a hand-written dialog, so QA and test selectors keep working.                                              |
 
 `self` is the decorated instance and `args` the method's arguments, both typed through the generics. A text that needs a value or markup comes from a function, here with an `htmlSafe` translation (OSS sanitizes those):
 
@@ -91,7 +92,7 @@ async archiveSelection(): Promise<void> {
 
 ## Testing
 
-In tests, the dialog renders inside `#ember-testing`, so the usual test helpers find it:
+In tests, the dialog renders inside `#ember-testing`, so the usual test helpers find it. Its `data-control-name` is `confirmable-dialog`, or the `dataControlName` you passed:
 
 ```ts
 await click('[data-control-name="delete-list"]');
