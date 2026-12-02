@@ -23,7 +23,7 @@
       class="upf-infinite-select__items-container
         {{if (eq this.items.length 0) 'upf-infinite-select__items-container--empty'}}"
       {{on-bottom-reached this.onBottomReached}}
-      {{scroll-shadow}}
+      {{scroll-shadow followScroll=true}}
       {{on "keydown" this.handleKeyEvent}}
     >
       {{#if (and @loading (not @loadingMore))}}

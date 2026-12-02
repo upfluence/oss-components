@@ -1,4 +1,4 @@
-import { render, waitFor } from '@ember/test-helpers';
+import { render, scrollTo, waitFor, waitUntil, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
@@ -90,9 +90,78 @@ module('Integration | Component | modifiers/scroll-shadow', function (hooks) {
     });
   });
 
+  module('when followScroll is true', (hooks) => {
+    hooks.beforeEach(function (this: TestContext) {
+      this.itemNumbers = itemNumbers;
+    });
+
+    test('it shows only the bottom shadow when the content is scrolled to the top', async function (this: TestContext, assert) {
+      await renderFollowScrollContainer();
+
+      await waitFor('.items-container.scroll-shadow--bottom', { timeout: 2000 });
+
+      assert.dom('.items-container').hasClass('scroll-shadow--bottom');
+      assert.dom('.items-container').doesNotHaveClass('scroll-shadow--top');
+      assert.dom('.items-container').doesNotHaveClass('scroll-shadow');
+    });
+
+    test('it shows only the top shadow when the content is scrolled to the bottom', async function (this: TestContext, assert) {
+      await renderFollowScrollContainer();
+
+      await waitFor('.items-container.scroll-shadow--bottom', { timeout: 2000 });
+      await scrollTo('.items-container', 0, 1000);
+      await waitFor('.items-container.scroll-shadow--top:not(.scroll-shadow--bottom)', { timeout: 2000 });
+
+      assert.dom('.items-container').hasClass('scroll-shadow--top');
+      assert.dom('.items-container').doesNotHaveClass('scroll-shadow--bottom');
+    });
+
+    test('it shows both shadows when the content is scrolled to the middle', async function (this: TestContext, assert) {
+      await renderFollowScrollContainer();
+
+      await waitFor('.items-container.scroll-shadow--bottom', { timeout: 2000 });
+      await scrollTo('.items-container', 0, 20);
+      await waitFor('.items-container.scroll-shadow--top', { timeout: 2000 });
+
+      assert.dom('.items-container').hasClass('scroll-shadow--top');
+      assert.dom('.items-container').hasClass('scroll-shadow--bottom');
+    });
+
+    test('it removes the shadows when the content stops overflowing', async function (this: TestContext, assert) {
+      await renderFollowScrollContainer();
+
+      await waitFor('.items-container.scroll-shadow--bottom', { timeout: 2000 });
+      (document.querySelector('.items-container') as HTMLElement).style.maxHeight = 'none';
+      await waitUntil(() => !document.querySelector('.items-container.scroll-shadow--bottom'), { timeout: 2000 });
+
+      assert.dom('.items-container').doesNotHaveClass('scroll-shadow--bottom');
+      assert.dom('.items-container').doesNotHaveClass('scroll-shadow--top');
+    });
+
+    test('it applies the color class', async function (this: TestContext, assert) {
+      await render(hbs`
+        <div style="position: relative">
+          <div class="items-container" style="max-height: 80px;overflow: auto;" {{scroll-shadow followScroll=true color="field"}}>
+            {{#each this.itemNumbers as |itemNumber|}}
+              <div>Item {{itemNumber}}</div>
+            {{/each}}
+          </div>
+        </div>
+      `);
+
+      assert.dom('.items-container').hasClass('scroll-shadow--field');
+    });
+  });
+
   module('when container change scrollbar dynamically', function (hooks) {
+    const originalResizeObserver = window.ResizeObserver;
+
     hooks.beforeEach(function () {
       this.itemNumbers = itemNumbers;
+    });
+
+    hooks.afterEach(function () {
+      window.ResizeObserver = originalResizeObserver;
     });
 
     test('it should call ResizeObserver', async function (assert) {
@@ -116,4 +185,16 @@ module('Integration | Component | modifiers/scroll-shadow', function (hooks) {
       assert.ok(resizeObserverStub.calledOnce);
     });
   });
+
+  async function renderFollowScrollContainer(): Promise<void> {
+    await render(hbs`
+      <div style="position: relative">
+        <div class="items-container" style="max-height: 80px;overflow: auto;" {{scroll-shadow followScroll=true}}>
+          {{#each this.itemNumbers as |itemNumber|}}
+            <div>Item {{itemNumber}}</div>
+          {{/each}}
+        </div>
+      </div>
+    `);
+  }
 });
