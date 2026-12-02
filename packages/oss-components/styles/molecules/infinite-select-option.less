@@ -75,10 +75,38 @@
     }
   }
 
+  &--danger {
+    .oss-infinite-select-option__title,
+    .oss-infinite-select-option__prefix-icon {
+      color: var(--color-error-500);
+    }
+
+    &:not(.oss-infinite-select-option--disabled) {
+      &:hover,
+      &:active,
+      .upf-infinite-select__item:focus:not(.upf-infinite-select__item--disabled-focus) > & {
+        background-color: var(--color-error-50);
+
+        .oss-infinite-select-option__title,
+        .oss-infinite-select-option__prefix-icon {
+          color: var(--color-error-600);
+        }
+      }
+
+      &:active {
+        background-color: var(--color-error-100);
+      }
+    }
+  }
+
   &--disabled {
     cursor: not-allowed;
 
     .oss-infinite-select-option__title {
+      color: var(--color-gray-400);
+    }
+
+    &.oss-infinite-select-option--danger .oss-infinite-select-option__prefix-icon {
       color: var(--color-gray-400);
     }
   }
