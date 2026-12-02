@@ -46,7 +46,8 @@
 
   &:not(&--disabled) {
     &:hover,
-    &:active {
+    &:active,
+    .upf-infinite-select__item:focus:not(.upf-infinite-select__item--disabled-focus) > & {
       background-color: var(--color-primary-50);
 
       .upf-checkbox {
