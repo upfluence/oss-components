@@ -127,3 +127,15 @@
     }
   }
 }
+
+.upf-infinite-select
+  .upf-infinite-select__item:has(> .oss-infinite-select-option--single, > .oss-infinite-select-option--multiple) {
+  padding: 0;
+  min-height: 0;
+  max-height: none;
+
+  &:hover,
+  &:focus {
+    background-color: transparent;
+  }
+}

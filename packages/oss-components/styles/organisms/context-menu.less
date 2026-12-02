@@ -16,22 +16,23 @@
     max-height: fit-content;
     border-radius: 0;
 
-    .upf-infinite-select__item {
+    .upf-infinite-select__item:not(
+      :has(> .oss-infinite-select-option--single, > .oss-infinite-select-option--multiple)
+    ) {
       padding: var(--spacing-px-3) var(--spacing-px-12);
 
-      &:hover {
+      &:hover,
+      &:focus:not(.upf-infinite-select__item--disabled-focus) {
         background-color: var(--color-primary-50);
       }
 
-      &:active,
-      &:has(.infinit-select-option-panel-container.active) {
+      &:active {
         background-color: var(--color-primary-100);
       }
     }
 
-    .infinit-select-option-panel-container {
-      padding: 0;
-      background-color: transparent;
+    .infinit-select-option-panel-container.active {
+      background-color: var(--color-primary-100);
     }
   }
 }
