@@ -30,7 +30,7 @@ oss-components:
   country-selector:
     search: Search...
     placeholder:
-      country: Select your country
+      country: Select country
       province: Select your province/state
   select:
     search: Search
