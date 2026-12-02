@@ -2,6 +2,7 @@
   {{#if this.isInitialized}}
     {{#in-element this.portalTarget insertBefore=null}}
       <OSS::ScrollablePanel
+        @plain={{true}}
         id={{this.portalId}}
         class="context-menu-panel__scrollable-container"
         {{did-insert this.registerPanel}}
@@ -12,9 +13,8 @@
         <OSS::InfiniteSelect
           @items={{@items}}
           @searchEnabled={{false}}
-          @onSelect={{this.noop}}
+          @onSelect={{this.selectItem}}
           @onClose={{this.closeDropdown}}
-          @enableKeyboard={{false}}
           class="margin-top-px-0 context-menu-panel__dropdown"
           {{on-click-outside this.onClickOutside}}
         >
@@ -34,6 +34,8 @@
                 @selectionType={{item.selectionType}}
                 @selected={{item.selected}}
                 @disabled={{item.disabled}}
+                @tooltip={{item.tooltip}}
+                @skin={{item.skin}}
                 @onSelect={{item.action}}
                 {{did-insert this.registerMouseEnterOnParent (fn this.openSubMenu item.items index)}}
                 {{on "click" (fn this.openSubMenu item.items index)}}
@@ -41,11 +43,7 @@
                 data-control-name={{item.dataControlName}}
               />
             {{else if item.rowRenderer}}
-              <item.rowRenderer
-                @item={{item}}
-                {{did-insert this.registerMouseEnterOnParent this.closeSubMenu}}
-                {{on "click" (fn this.callAction item.action)}}
-              />
+              <item.rowRenderer @item={{item}} {{did-insert this.registerMouseEnterOnParent this.closeSubMenu}} />
             {{else}}
               <OSS::InfiniteSelect::Option
                 @prefixAvatar={{item.prefixAvatar}}
@@ -61,6 +59,8 @@
                 @selectionType={{item.selectionType}}
                 @selected={{item.selected}}
                 @disabled={{item.disabled}}
+                @tooltip={{item.tooltip}}
+                @skin={{item.skin}}
                 @onSelect={{fn this.callAction item.action}}
                 {{did-insert this.registerMouseEnterOnParent this.closeSubMenu}}
                 class="infinit-select-option-panel-container"

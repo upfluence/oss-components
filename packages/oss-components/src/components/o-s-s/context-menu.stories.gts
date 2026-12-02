@@ -15,6 +15,7 @@ const Template = (args) => ({
                                   @loadingOptions={{this.loadingOptions}}
                                   @iconUrl={{this.iconUrl}}
                                   @size={{this.size}}
+                                  @hideArrow={{this.hideArrow}}
                                   disabled={{this.disabled}}
                                   @closeOnMouseLeave={{this.closeOnMouseLeave}}
                                   @onMenuOpened={{this.onMenuOpened}}
@@ -33,6 +34,19 @@ const items = [
   {
     title: 'Item 3',
     action: () => console.log('Item 3 selected')
+  },
+  {
+    title: 'Disabled item',
+    disabled: true,
+    tooltip: { title: 'This action is not available yet', placement: 'right' },
+    action: () => console.log('Disabled item selected')
+  },
+  {
+    title: 'Delete',
+    groupKey: 'danger',
+    skin: 'danger',
+    prefixIcon: { icon: 'fa-trash' },
+    action: () => console.log('Delete selected')
   }
 ];
 
@@ -44,6 +58,7 @@ const defaultArgs = {
   icon: 'far fa-envelope-open',
   theme: 'light',
   size: 'md',
+  hideArrow: false,
   square: false,
   countDown: undefined,
   loadingOptions: undefined,
@@ -81,3 +96,12 @@ export default {
 };
 
 export const BasicUsage = {};
+
+export const IconTriggerWithoutArrow = {
+  args: {
+    label: undefined,
+    icon: 'far fa-ellipsis-h',
+    square: true,
+    hideArrow: true
+  }
+};

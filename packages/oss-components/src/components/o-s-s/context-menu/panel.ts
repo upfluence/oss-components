@@ -105,7 +105,15 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
   }
 
   @action
-  noop(): void {}
+  selectItem(item?: ContextMenuItem): void {
+    if (!item || item.disabled || item.items) return;
+    this.callAction(item.action);
+  }
+
+  @action
+  closeDropdown(): void {
+    this.args.onClose?.();
+  }
 
   @action
   onClickOutside(_: HTMLElement, event: MouseEvent): void {
