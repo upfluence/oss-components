@@ -26,8 +26,8 @@ export default class ListActions extends Component<ListActionsSignature> {
     baseTranslationKey: 'lists.delete_confirmation',
     when: (self) => self.args.list.itemsCount > 0
   })
-  deleteList(): Promise<void> {
-    return this.args.list.destroyRecord().then(() => {});
+  deleteList(): Promise<unknown> {
+    return this.args.list.destroyRecord();
   }
 }
 ```
@@ -60,8 +60,8 @@ lists:
   baseTranslationKey: 'lists.delete_confirmation',
   title: (self, list) => self.intl.t('lists.delete_named', { htmlSafe: true, name: list.name })
 })
-deleteList(list: List): Promise<void> {
-  return list.destroyRecord().then(() => {});
+deleteList(list: List): Promise<unknown> {
+  return list.destroyRecord();
 }
 ```
 
@@ -70,7 +70,7 @@ deleteList(list: List): Promise<void> {
 - Put `@action` above `@confirmable`. The other way around fails an assertion.
 - Return the method's promise so the dialog waits for it, showing the primary
   action in loading state in the meantime. Cancel is ignored while it runs. An error closes the dialog and is rethrown to the caller.
-- The method returns `void` or `Promise<void>`. Its result is dropped once a dialog shows, so the types reject a method that returns a value: end a model promise with `.then(() => {})`.
+- The method can return anything. Once a dialog shows, the call resolves when the dialog closes, without the method's result, so don't read it.
 - A route change or the destruction of the component or controller that opened the dialog closes it. Once the method has started, the call still waits for it and rethrows its error.
 
 ## Imperative form

@@ -376,16 +376,22 @@ module('Integration | Pattern | confirmation', function (hooks) {
     });
   });
 
-  test('It only decorates methods that return void or a Promise<void>', function (assert) {
-    class Typed {
-      // @ts-expect-error the result would be dropped once a dialog shows
-      @confirmable<Typed>(TEXTS)
+  test('A confirmed call resolves without the method result', async function (assert) {
+    class Counter {
+      @confirmable<Counter>(TEXTS)
       count(): Promise<number> {
         return Promise.resolve(1);
       }
     }
 
-    assert.ok(Typed);
+    const counter = new Counter();
+    setOwner(counter, this.owner);
+
+    const result = counter.count();
+    await settled();
+    await click(CONFIRM);
+
+    assert.strictEqual(await result, undefined);
   });
 
   test('It asserts when placed above @action', function (assert) {
