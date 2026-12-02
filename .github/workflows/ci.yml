@@ -43,6 +43,21 @@ jobs:
         run: pnpm build
       - name: Lint
         run: pnpm lint
+  storybook:
+    name: Storybook
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'pull_request'
+    timeout-minutes: 10
+    steps:
+      - uses: upfluence/actions/setup-js@master
+        with:
+          github-token: ${{ secrets.PAT_TOKEN }}
+          node-version: ${{ vars.NODE_VERSION }}
+          pnpm-version: ${{ vars.PNPM_VERSION }}
+      - name: Ember Build
+        run: pnpm build:test-app
+      - name: Storybook Build
+        run: pnpm build-storybook
   tests:
     name: Tests
     needs: [typecheck]

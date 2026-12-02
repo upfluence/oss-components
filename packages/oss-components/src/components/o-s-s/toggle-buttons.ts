@@ -11,14 +11,25 @@ export type Toggle = {
 };
 
 export interface OSSToggleButtonsArgs {
+  /** An array of toggles passed to the component */
   toggles: Toggle[];
+  /** Value selected */
   selectedToggle: string | null;
+  /** Disabled state */
   disabled?: boolean;
+  /** Action triggered when selecting a new toggle */
   onSelection(selectedToggle: string): void;
 }
 
-export default class OSSToggleButtons<T extends OSSToggleButtonsArgs> extends Component<T> {
-  constructor(owner: Owner, args: OSSToggleButtonsArgs, preventDefaultAssertions?: boolean) {
+export interface OSSToggleButtonsSignature<T extends OSSToggleButtonsArgs = OSSToggleButtonsArgs> {
+  Args: T;
+  Element: HTMLElement;
+}
+
+export default class OSSToggleButtons<T extends OSSToggleButtonsArgs = OSSToggleButtonsArgs> extends Component<
+  OSSToggleButtonsSignature<T>
+> {
+  constructor(owner: Owner, args: T, preventDefaultAssertions?: boolean) {
     super(owner, args);
 
     if (preventDefaultAssertions) return;

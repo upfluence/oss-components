@@ -3,13 +3,27 @@ import { action } from '@ember/object';
 import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 
-interface ToggleSwitchArgs {
+export interface ToggleSwitchArgs {
+  /**
+   * The value applied to the input/switch
+   * @default false
+   */
   value: boolean;
+  /**
+   * Disables the toggle switch
+   * @default false
+   */
   disabled?: boolean;
+  /** A callback that sends the new value back to the parent component */
   onChange: (value: boolean, event: Event) => void;
 }
 
-export default class OSSToggleSwitchComponent extends Component<ToggleSwitchArgs> {
+export interface ToggleSwitchSignature {
+  Args: ToggleSwitchArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSToggleSwitchComponent extends Component<ToggleSwitchSignature> {
   constructor(owner: Owner, args: ToggleSwitchArgs) {
     super(owner, args);
 

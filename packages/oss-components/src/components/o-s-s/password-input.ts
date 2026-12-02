@@ -16,16 +16,42 @@ export const INPUT_VALIDATORS: ValidatorSet = {
   length: { labelKey: 'oss-components.password-input.validators.length', regex: /.{8,}/ }
 };
 
-interface OSSPasswordInputArgs {
+export interface OSSPasswordInputArgs {
+  /** Value of the password input */
   value: string | null;
+  /**
+   * Value of the placeholder
+   * @default '••••••••••••'
+   */
   placeholder?: string;
+  /** Accessible name of the input, used when no visible label is associated with it */
   ariaLabel?: string;
+  /** Error message that is displayed when the password pattern is invalid */
   errorMessage?: string;
+  /** A success, warning or error message that will be displayed below the input-group. */
   feedbackMessage?: FeedbackMessage;
+  /** Whether or not the input is disabled */
   disabled?: boolean;
+  /**
+   * Whether or not the input should have autocomplete enabled. If set to "off", it will use "new-password" to prevent
+   * browsers from filling in the password. It can be set to any custom value if needed.
+   * @default 'current-password'
+   */
   autocomplete?: 'on' | 'off' | string;
+  /**
+   * A callback that indicates whether or not the current input matches the regex. It also enables the input validation.
+   */
   validates?(isPassing: boolean): void;
+  /**
+   * An optional parameter that allows to overwrite the Validator set that is used by the component. The original set is
+   * exported and is available for external usage.
+   */
   validatorSet?: ValidatorSet;
+}
+
+export interface OSSPasswordInputSignature {
+  Args: OSSPasswordInputArgs;
+  Element: HTMLElement;
 }
 
 type InputValidator = 'uppercase' | 'number' | 'length';
@@ -55,7 +81,7 @@ const STATE_ICON_MAPPING: Record<ValidationState, ValidationStateIcon> = {
   error: 'fa-times'
 };
 
-export default class OSSPasswordInput extends Component<OSSPasswordInputArgs> {
+export default class OSSPasswordInput extends Component<OSSPasswordInputSignature> {
   @service intl: any;
   @tracked regexError: string | null = null;
   @tracked visibility: 'text' | 'password' = 'password';

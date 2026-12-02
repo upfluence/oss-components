@@ -28,7 +28,7 @@ type SkinDefType = {
   [key in SkinType]: string;
 };
 
-type SizeType = 'xs' | 'sm' | 'md' | 'lg';
+export type SizeType = 'xs' | 'sm' | 'md' | 'lg';
 type SizeDefType = {
   [key in SizeType]: string;
 };
@@ -76,16 +76,43 @@ const DEFAULT_COUNTER_TIME = 5000;
 const DEFAULT_STEP_COUNTER_TIME = 1000;
 
 export interface OSSButtonArgs {
-  skin?: string;
-  size?: string;
+  /**
+   * Adjust appearance
+   * @default 'default'
+   */
+  skin?: SkinType;
+  /** Adjust size */
+  size?: SizeType;
+  /**
+   * Display loading state
+   * @default false
+   */
   loading?: boolean;
+  /** Options to configure the loading state */
   loadingOptions?: LoadingOptions;
+  /** Font Awesome class, for example: far fa-envelope-open */
   icon?: string;
+  /** Url of an icon that will be shown within the button */
   iconUrl?: string;
+  /** Font Awesome class for an icon displayed after the label (e.g. fas fa-chevron-down) */
   suffixIcon?: string;
+  /** Text content of the button */
   label?: string;
+  /**
+   * Whether the button is being on a dark background or not
+   * @default 'light'
+   */
   theme?: ThemeType;
+  /**
+   * Displays the button as a square. Useful for icon buttons.
+   * @default false
+   */
   square?: boolean;
+  /**
+   * Starts a count down on click, then calls `callback`; clicking again during the count down cancels it. `time` is
+   * its duration in milliseconds (5000 by default), and `step` the interval between two updates of the counter (1000
+   * by default).
+   */
   countDown?: {
     callback: () => void;
     time?: number;
@@ -93,13 +120,18 @@ export interface OSSButtonArgs {
   };
 }
 
-export default class OSSButton<T extends OSSButtonArgs> extends Component<T> {
+export interface OSSButtonSignature<T extends OSSButtonArgs = OSSButtonArgs> {
+  Args: T;
+  Element: HTMLElement;
+}
+
+export default class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends Component<OSSButtonSignature<T>> {
   @tracked DOMElement: HTMLElement | undefined;
   @tracked intervalID: ReturnType<typeof setInterval> | undefined;
   @tracked intervalState: boolean = false;
   @tracked counterTimeLeft: number = 0;
 
-  constructor(owner: Owner, args: OSSButtonArgs, preventDefaultAssertions?: boolean) {
+  constructor(owner: Owner, args: T, preventDefaultAssertions?: boolean) {
     super(owner, args);
 
     if (preventDefaultAssertions) return;

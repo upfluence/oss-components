@@ -13,15 +13,15 @@ export const PROGRESS_COLOR = '--color-primary-500';
 export const BACKGROUND_COLOR = '--color-gray-200';
 export const ANIMATION_DURATION = isTesting() ? 25 : 1200;
 
-interface OSSCompletionBadgeComponentSignature extends OSSBadgeArgs {
+interface OSSCompletionBadgeArgs extends OSSBadgeArgs {
   progress: number;
 }
 
-export default class OSSCompletionBadgeComponent extends OSSBadge<OSSCompletionBadgeComponentSignature> {
+export default class OSSCompletionBadgeComponent extends OSSBadge<OSSCompletionBadgeArgs> {
   @tracked animatedProgress: number = 0;
   animationFrameId?: number;
 
-  constructor(owner: Owner, args: OSSCompletionBadgeComponentSignature) {
+  constructor(owner: Owner, args: OSSCompletionBadgeArgs) {
     super(owner, args, true);
 
     const contentArguments = [args.icon, args.image, args.text].filter((arg: string) => arg);

@@ -1,5 +1,36 @@
+import ember from 'eslint-plugin-ember/recommended';
 import { defineConfig } from 'eslint/config';
-import { buildConfiguration, DEFAULT_NODE_FILES } from '@upfluence/w-conf/eslint';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+import {
+  buildConfiguration,
+  DEFAULT_NODE_FILES,
+  emberCompatibilityDisables,
+  typescript
+} from '@upfluence/w-conf/eslint';
+
+// w-conf doesn't handle `.gts` yet: lint them like `.ts`, through ember-eslint-parser, with the same compatibility
+// disables (this block comes after w-conf's). Move to w-conf with the 0.5 migration.
+const gts = {
+  name: 'oss-components/gts',
+  files: ['**/*.gts'],
+  extends: [
+    ...tseslint.configs.recommended,
+    { ...tseslint.configs.eslintRecommended, files: undefined },
+    ember.configs.gts
+  ],
+  languageOptions: {
+    parser: ember.parser,
+    parserOptions: { ecmaVersion: 'latest', sourceType: 'module', extraFileExtensions: ['.gts'] },
+    globals: globals.browser
+  },
+  rules: {
+    ...typescript[0].rules,
+    ...emberCompatibilityDisables,
+    'ember/no-empty-glimmer-component-classes': 'off'
+  }
+};
 
 export default defineConfig(
   ...buildConfiguration(
@@ -26,6 +57,10 @@ export default defineConfig(
       ]
     },
     { files: ['**/*.mjs'], languageOptions: { sourceType: 'module' } },
-    { files: ['packages/oss-components/src/**/*.stories.js'], rules: { 'ember/no-test-support-import': 'off' } }
+    gts,
+    {
+      files: ['packages/oss-components/src/**/*.stories.{js,gts}'],
+      rules: { 'ember/no-test-support-import': 'off' }
+    }
   )
 );

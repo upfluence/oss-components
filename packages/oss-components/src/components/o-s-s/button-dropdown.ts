@@ -4,16 +4,40 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-interface OSSButtonDropdownArgs {
+export interface OSSButtonDropdownArgs {
+  /** The icon displayed left to the button label. Font Awesome class, for example: far fa-user */
   icon?: string;
+  /**
+   * Makes the button shape squared
+   * @default false
+   */
   square?: boolean;
+  /**
+   * Hides the dropdown arrow icon
+   * @default false
+   */
   hideArrow?: boolean;
+  /** The label of the button */
   label?: string;
+  /**
+   * Adjust the size of the button
+   * @default 'md'
+   */
   size?: 'sm' | 'md';
+  /** An action that is triggered on click in the left part of the button. */
   mainAction?(): void;
 }
 
-export default class extends Component<OSSButtonDropdownArgs> {
+export interface OSSButtonDropdownSignature {
+  Args: OSSButtonDropdownArgs;
+  Blocks: {
+    /** The dropdown's items. Elements with the `oss-button-dropdown__item` class close the dropdown on click. */
+    items: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSButtonDropdown extends Component<OSSButtonDropdownSignature> {
   @tracked displayDropdown: boolean = false;
 
   constructor(owner: Owner, args: OSSButtonDropdownArgs) {

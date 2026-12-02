@@ -2,15 +2,38 @@ import type RouterService from '@ember/routing/router-service';
 import { service } from '@ember/service';
 import Component from '@glimmer/component';
 
-interface OSSAnchorArgs {
+export interface OSSAnchorArgs {
+  /** Url or Route to redirect on click */
   link: string;
+  /** Optional route prefix (engine) name to use for routing */
   routePrefix?: string;
+  /**
+   * Enables the noopener rel attribute
+   * @default true
+   */
   noopener?: boolean;
+  /**
+   * Enables the noreferrer rel attribute
+   * @default true
+   */
   noreferrer?: boolean;
+  /**
+   * Disables automatic active state based on current route
+   * @default false
+   */
   disableAutoActive?: boolean;
 }
 
-export default class OSSAnchor extends Component<OSSAnchorArgs> {
+export interface OSSAnchorSignature {
+  Args: OSSAnchorArgs;
+  Blocks: {
+    /** Content of the link */
+    default: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSAnchor extends Component<OSSAnchorSignature> {
   @service declare router: RouterService;
 
   get noopener(): boolean {

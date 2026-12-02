@@ -14,14 +14,32 @@ export type SmartFeedbackError = {
   onRetry?(): void;
 };
 
-interface OSSSmartFeedbackArgs {
+export interface OSSSmartFeedbackArgs {
+  /**
+   * Whether the feedback component is in a loading state
+   * @default false
+   */
   loading: boolean;
+  /**
+   * Whether the feedback collapses when its content is taller than 120px. Automatically disabled when `@error` is set.
+   * @default true
+   */
   collapsible?: boolean;
+  /**
+   * Array of sections (title, text, bullets) to display when not loading and no error
+   * @default []
+   */
   content?: SmartFeedbackSection[];
+  /** Error to display instead of `@content`, with an optional retry button */
   error?: SmartFeedbackError | null;
 }
 
-export default class OSSSmartFeedback extends Component<OSSSmartFeedbackArgs> {
+export interface OSSSmartFeedbackSignature {
+  Args: OSSSmartFeedbackArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSSmartFeedback extends Component<OSSSmartFeedbackSignature> {
   @tracked expanded: boolean = false;
   @tracked truncated: boolean = false;
 

@@ -40,17 +40,45 @@ export const SkinDefinition: SkinDefType = {
 };
 
 export interface OSSTagArgs {
+  /** Text content of the tag */
   label?: string;
-  skin?: string;
+  /**
+   * Adjust appearance
+   * @default 'primary'
+   */
+  skin?: SkinType;
+  /**
+   * Icon placed before the label if any. Font Awesome class, for example: far fa-envelope-open. For a flag, use the
+   * format flag-XX where XX is the country code (e.g., flag-US)
+   */
   icon?: string;
+  /** Icon placed after the label if any. Font Awesome class, for example: far fa-envelope-open */
   suffixIcon?: string;
+  /**
+   * Text wrapping when width > 80px
+   * @default false
+   */
   hasEllipsis?: boolean;
+  /**
+   * Whether to use the plain style or not
+   * @default false
+   */
   plain?: boolean;
+  /**
+   * Allows html code to be passed in the `@label` argument. Bypasses the tag's default styling.
+   * @default false
+   */
   htmlSafe?: boolean;
+  /** Adjust size */
   size?: 'xs';
 }
 
-export default class OSSTag extends Component<OSSTagArgs> {
+export interface OSSTagSignature {
+  Args: OSSTagArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSTag extends Component<OSSTagSignature> {
   constructor(owner: Owner, args: OSSTagArgs) {
     super(owner, args);
 

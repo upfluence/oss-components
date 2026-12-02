@@ -13,15 +13,34 @@ const TypeDefinition: Record<TagType, TagTypeDefinition> = {
   keyword: { icon: 'x', color: 'yellow' }
 };
 
-interface OSSSmartTagArgs {
+export interface OSSSmartTagArgs {
+  /** The text content of the tag. */
   label: string;
+  /**
+   * The type of tag, which determines color and icon.
+   * @default 'keyword'
+   */
   type?: TagType;
+  /**
+   * The size of the tag. "md" (default) or "lg".
+   * @default 'md'
+   */
   size?: 'md' | 'lg';
+  /**
+   * If true, plays a success animation when the tag is inserted.
+   * @default false
+   */
   successAnimationOnInsertion?: boolean;
+  /** Callback triggered when the close icon is clicked. If set, the tag is closable. */
   onRemove?(): void;
 }
 
-export default class OSSSmartTag extends Component<OSSSmartTagArgs> {
+export interface OSSSmartTagSignature {
+  Args: OSSSmartTagArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSSmartTag extends Component<OSSSmartTagSignature> {
   @tracked declare element: HTMLElement;
 
   get closable(): boolean {

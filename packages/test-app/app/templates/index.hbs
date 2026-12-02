@@ -64,6 +64,15 @@
       <OSS::Button @label="Success" @skin="success" @size="md" {{on "click" (fn this.triggerToast "success")}} />
       <OSS::Button @label="Warning" @skin="alert" @size="md" {{on "click" (fn this.triggerToast "warning")}} />
       <OSS::Button @label="Error" @skin="destructive" @size="md" {{on "click" (fn this.triggerToast "error")}} />
+      <OSS::Button
+        @label="Error with link"
+        @skin="primary"
+        @size="md"
+        {{on
+          "click"
+          (fn this.triggerToast "info" (hash label="Open Google" link=(hash href="https://google.com" target="_blank")))
+        }}
+      />
     </div>
   </div>
 
@@ -529,6 +538,14 @@
           <OSS::Button @label="Button" />
           <OSS::Button @skin="primary" @label="Button" />
         </:actions>
+      </OSS::EmptyState>
+      <OSS::EmptyState @subtitle="Subtitle" @badgeIcon="fa-thumbs-up">
+        <:title>
+          <div class="fx-row fx-gap-px-3">
+            <span>Title in named-block</span>
+            <OSS::Tag @label="New" @plain={{true}} />
+          </div>
+        </:title>
       </OSS::EmptyState>
     </div>
   </div>

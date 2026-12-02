@@ -6,25 +6,66 @@ import { tracked } from '@glimmer/tracking';
 
 import { AutocompleteValues } from './input-container';
 
-interface SliderComponentArgs {
+export interface SliderComponentArgs {
+  /**
+   * The value of the slider
+   * @default 30
+   */
   value: string;
+  /**
+   * The autocomplete attribute of the input
+   * @default 'on'
+   */
   autocomplete?: 'on' | 'off';
+  /**
+   * The default value when no value is provided
+   * @default '50'
+   */
   defaultValue?: string;
+  /**
+   * Flag to display input value
+   * @default false
+   */
   displayInputValue?: boolean;
+  /** The unit of the slider value: `percentage` shows a `%` next to the value */
   unit?: 'percentage' | 'number';
+  /**
+   * Disables the slider
+   * @default false
+   */
   disabled?: boolean;
+  /**
+   * The minimal value of the slider. If inputOptions is defined, this value is ignored
+   * @default 0
+   */
   min?: number;
+  /**
+   * The maximum value of the slider. If inputOptions is defined, this value is ignored
+   * @default 100
+   */
   max?: number;
+  /**
+   * The used increment value for the slider
+   * @default 1
+   */
   step?: number;
+  /** Specific tooltip label for the slider handle */
   tooltipLabel?: string;
+  /** Options min and max for the input field and slider */
   inputOptions?: { max?: number; min?: number };
+  /** Method called every time the input / range is updated */
   onChange(value: number | null): void;
+}
+
+export interface SliderComponentSignature {
+  Args: SliderComponentArgs;
+  Element: HTMLElement;
 }
 
 const HANDLE_WIDTH: number = 12;
 const DEFAULT_VALUE: string = '50';
 
-export default class SliderComponent extends Component<SliderComponentArgs> {
+export default class SliderComponent extends Component<SliderComponentSignature> {
   sliderOptions = {
     min: this.args.min ?? 0,
     max: this.args.max ?? 100,

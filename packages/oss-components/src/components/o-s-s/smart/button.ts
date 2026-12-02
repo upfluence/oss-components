@@ -18,6 +18,7 @@ const SMART_BASE_CLASS = 'upf-smart-btn';
 const SMART_SQUARE_CLASS = 'upf-smart-square-btn';
 
 interface OSSSmartButtonArgs extends OSSButtonArgs {
+  skin?: SmartSkinType;
   disabled?: boolean;
   circle?: boolean;
 }

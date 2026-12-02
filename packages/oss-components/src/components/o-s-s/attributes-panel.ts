@@ -6,18 +6,42 @@ import { tracked } from '@glimmer/tracking';
 
 export type Mode = 'view' | 'edition';
 
-interface OSSAttributesPanelArgs {
+export interface OSSAttributesPanelArgs {
+  /** The title of the panel */
   title: string;
+  /** The icon rendered next to the title */
   icon?: string;
+  /** If the save button is disabled or not */
   isSaveDisabled?: boolean;
+  /**
+   * The icon rendered inside the button to switch to edit mode
+   * @default 'fa-pen'
+   */
   customEditIcon?: string;
+  /** Allows setting the initial mode of the component. Can be either "edition" or "view" */
   initialMode?: Mode;
+  /** A callback sent when the saved button is pressed */
   onSave(): Promise<void>;
+  /** A callback sent when the edit button is pressed */
   onEdit?(): void;
+  /** A callback sent when the cancel button is pressed */
   onCancel?(): void;
 }
 
-export default class OSSAttributesPanel extends Component<OSSAttributesPanelArgs> {
+export interface OSSAttributesPanelSignature {
+  Args: OSSAttributesPanelArgs;
+  Blocks: {
+    /** Content rendered in the header, next to the edit button */
+    'contextual-action': [];
+    /** Content displayed in view mode */
+    'view-mode': [];
+    /** Content displayed in edition mode */
+    'edition-mode': [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSAttributesPanel extends Component<OSSAttributesPanelSignature> {
   @tracked modeSelected: Mode = this.args.initialMode ?? 'view';
   @tracked isLoading: boolean = false;
 

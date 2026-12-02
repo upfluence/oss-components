@@ -10,14 +10,26 @@ export type LinkType = {
   target: '_self' | '_blank' | '_parent' | '_top';
 };
 
-interface OSSLinkArgs {
+export interface OSSLinkArgs {
+  /** Icon set on the left position. Font Awesome class, for example: far fa-link */
   icon: string;
+  /** Label of the link. */
   label: string;
+  /**
+   * Object composed of 'href' and 'target' which allows to define the redirection. These are the same attributes as for
+   * the HTML element `<a>`
+   */
   link?: LinkType;
+  /** Redirect to the route name of the Ember router */
   transitionTo?: string;
 }
 
-export default class OSSLink extends Component<OSSLinkArgs> {
+export interface OSSLinkSignature {
+  Args: OSSLinkArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSLink extends Component<OSSLinkSignature> {
   @service declare router: RouterService;
 
   constructor(owner: Owner, args: OSSLinkArgs) {

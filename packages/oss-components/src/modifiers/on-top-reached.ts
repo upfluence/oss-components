@@ -1,7 +1,10 @@
 import { setModifierManager, capabilities, type ModifierManager } from '@ember/modifier';
-import { run } from '@ember/runloop';
 
-import { installScrollReachedModifier, type State } from './install-scroll-reached-modifier';
+import {
+  installScrollReachedModifier,
+  updateScrollReachedModifier,
+  type State
+} from './install-scroll-reached-modifier';
 
 /**
  * Used to trigger an action a user reaches the top of the modified element.
@@ -25,10 +28,12 @@ export default setModifierManager(
         });
       },
 
-      destroyModifier(state: any) {
-        run(() => {
-          state.element.removeEventListener('scroll', state.handler, false);
-        });
+      updateModifier(state: State, { positional, named }: any) {
+        updateScrollReachedModifier(state, positional, named);
+      },
+
+      destroyModifier(state: State) {
+        state.element.removeEventListener('scroll', state.handler, false);
       }
     }) as unknown as ModifierManager<unknown>,
   class OnTopReachedModifierManager {}

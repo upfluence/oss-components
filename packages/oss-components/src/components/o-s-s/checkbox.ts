@@ -13,17 +13,41 @@ const SizeDefinition: SizeDefType = {
   sm: 'upf-checkbox--sm'
 };
 
-interface OSSCheckboxArgs {
+export interface OSSCheckboxArgs {
+  /**
+   * State of the checkbox
+   * @default false
+   */
   checked: boolean;
+  /**
+   * Partial state of the checkbox
+   * @default false
+   */
   partial?: boolean;
+  /**
+   * Whether the checkbox is disabled or not
+   * @default false
+   */
   disabled?: boolean;
+  /** Adjust the size of the checkbox */
   size?: SizeType;
+  /**
+   * Displays an error border around the checkbox. Note: disabled, checked and partial states prevail over this state.
+   * @default false
+   */
   hasError?: boolean;
+  /** Displays an error, warning, or success border around the checkbox. */
   feedbackMessage?: FeedbackMessage;
+  /** The action triggered when the checkbox status is changed */
   onChange(value: boolean): void;
 }
 
-export default class OSSCheckbox extends Component<OSSCheckboxArgs> {
+export interface OSSCheckboxSignature {
+  Args: OSSCheckboxArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSCheckbox extends Component<OSSCheckboxSignature> {
   constructor(owner: Owner, args: OSSCheckboxArgs) {
     super(owner, args);
 

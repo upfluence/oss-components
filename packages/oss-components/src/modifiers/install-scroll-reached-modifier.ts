@@ -1,7 +1,7 @@
-import { run } from '@ember/runloop';
-
 export type State = {
   element: Element;
+  callback: Callback;
+  offset: number;
   handler: (event: Event) => unknown;
 };
 
@@ -17,17 +17,22 @@ export function installScrollReachedModifier(
   named: { offset?: number },
   shouldTrigger: ShouldTrigger
 ): void {
-  const [callback] = positional;
-  const { offset = TRIGGER_OFFSET } = named;
-
   state.element = element;
+  updateScrollReachedModifier(state, positional, named);
+
   state.handler = (event: Event): void => {
-    if (shouldTrigger(state.element, offset)) {
-      callback(state.element, event);
+    if (shouldTrigger(state.element, state.offset)) {
+      state.callback(state.element, event);
     }
   };
 
-  run(() => {
-    state.element.addEventListener('scroll', state.handler, false);
-  });
+  state.element.addEventListener('scroll', state.handler, false);
+}
+
+export function updateScrollReachedModifier(state: State, positional: [Callback], named: { offset?: number }): void {
+  const [callback] = positional;
+  const { offset = TRIGGER_OFFSET } = named;
+
+  state.callback = callback;
+  state.offset = offset;
 }

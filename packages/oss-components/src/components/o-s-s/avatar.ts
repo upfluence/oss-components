@@ -3,6 +3,8 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
+import type { OSSBadgeArgs } from './badge';
+
 type SizeDefType = { [key in SizeType]: string };
 export type SizeType = 'xs' | 'sm' | 'md' | 'lg';
 export const SizeDefinition: SizeDefType = {
@@ -24,18 +26,37 @@ export const AvatarSkins = [
 ] as const;
 
 export type SkinType = (typeof AvatarSkins)[number];
+export type AvatarBadgeType = Partial<Omit<OSSBadgeArgs, 'size'>> & { tooltip?: string };
 
 export interface OSSAvatarArgs {
+  /** URL of an image */
   image?: string;
+  /** Initials to display inside the avatar component */
   initials?: string;
+  /**
+   * Adjust the size of the avatar component
+   * @default 'md'
+   */
   size?: SizeType;
+  /**
+   * Display loading state
+   * @default false
+   */
   loading?: boolean;
+  /** Adjust the skin of the avatar component */
   skin?: SkinType;
+  /** Arguments of an OSS::Badge (icon, image, text, skin, plain) and an optional tooltip, displayed on the bottom-right corner of the avatar */
+  badge?: AvatarBadgeType;
+}
+
+export interface OSSAvatarSignature {
+  Args: OSSAvatarArgs;
+  Element: HTMLElement;
 }
 
 export const DEFAULT_IMAGE_URL: string = '/@upfluence/oss-components/assets/images/avatar-placeholder.svg';
 
-export default class OSSAvatar extends Component<OSSAvatarArgs> {
+export default class OSSAvatar extends Component<OSSAvatarSignature> {
   @tracked hasError: boolean = false;
 
   get displayInitials(): boolean {

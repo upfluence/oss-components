@@ -5,8 +5,18 @@ import Component from '@glimmer/component';
 export type IconStyle = 'solid' | 'regular' | 'light' | 'duotone' | 'brand' | 'flag' | 'duotone-regular';
 
 export interface OSSIconArgs {
+  /** The fontawesome icon value */
   icon: string;
+  /**
+   * The style of the fontawesome icon
+   * @default 'regular'
+   */
   style?: IconStyle;
+}
+
+export interface OSSIconSignature {
+  Args: OSSIconArgs;
+  Element: HTMLElement;
 }
 
 export const STYLE_CLASSES: Record<IconStyle, string> = {
@@ -19,7 +29,7 @@ export const STYLE_CLASSES: Record<IconStyle, string> = {
   flag: 'fflag'
 };
 
-export default class OSSIcon extends Component<OSSIconArgs> {
+export default class OSSIcon extends Component<OSSIconSignature> {
   constructor(owner: Owner, args: OSSIconArgs) {
     super(owner, args);
     assert('[component][OSS::Icon] The @icon parameter is mandatory', typeof args.icon !== 'undefined');

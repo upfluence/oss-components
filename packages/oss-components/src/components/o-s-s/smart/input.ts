@@ -3,14 +3,10 @@ import { isEmpty } from '@ember/utils';
 import { tracked } from '@glimmer/tracking';
 
 import { runSmartGradientAnimation } from '../../../utils/run-smart-gradient-animation';
-import OSSInputContainer from '../input-container';
+import OSSInputContainer, { type OSSInputContainerArgs } from '../input-container';
 
-interface SmartInputArgs {
-  value?: string;
-  placeholder?: string;
-  ariaLabel?: string;
+interface SmartInputArgs extends Omit<OSSInputContainerArgs, 'autocomplete'> {
   loading: boolean;
-  onChange?: (value: string) => void;
 }
 
 export default class OSSSmartInput extends OSSInputContainer<SmartInputArgs> {

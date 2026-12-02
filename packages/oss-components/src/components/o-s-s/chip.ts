@@ -18,15 +18,38 @@ export const SkinDefinition: SkinDefType = {
 };
 
 const BASE_CLASS_CHIP: string = 'upf-chip';
-interface OSSChipArgs {
-  skin?: string;
+export interface OSSChipArgs {
+  /**
+   * Adjust appearance
+   * @default 'default'
+   */
+  skin?: SkinType;
+  /** Text content of the chip */
   label: string;
+  /**
+   * Disabled state of the component
+   * @default false
+   */
   disabled?: boolean;
+  /**
+   * Sets the max width of the component. If the label is too long to fit inside, an ellipsis will be shown and a
+   * tooltip with the full contents will be available.
+   */
   maxDisplayWidth?: number;
+  /** A callback triggered when the cross icon has been clicked. */
   onRemove(): void;
 }
 
-export default class OSSChip extends Component<OSSChipArgs> {
+export interface OSSChipSignature {
+  Args: OSSChipArgs;
+  Blocks: {
+    /** Content rendered before the label */
+    prefix: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSChip extends Component<OSSChipSignature> {
   constructor(owner: Owner, args: OSSChipArgs) {
     super(owner, args);
 

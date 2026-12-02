@@ -6,20 +6,46 @@ import Component from '@glimmer/component';
 export type textAreaResizeOptions = 'vertical' | 'horizontal' | 'none';
 
 export interface OSSTextAreaArgs {
+  /**
+   * Number of rows displayed in the textarea
+   * @default 2
+   */
   rows?: number;
+  /** Maximum number of characters allowed in the textarea. Unlimited when omitted. */
   maxLength?: number;
+  /** Direction in which the textarea can be resized. When unset, it can be resized in both directions. */
   resize?: textAreaResizeOptions;
+  /** Value of the textarea */
   value?: string;
+  /**
+   * Disable the default textarea
+   * @default false
+   */
   disabled?: boolean;
+  /** An error message that will be displayed below the textarea-group. */
   errorMessage?: string;
+  /**
+   * Indicates if the textarea has an error state (adds danger-500 border)
+   * @default false
+   */
   hasError?: boolean;
+  /** Placeholder of the textarea */
   placeholder?: string;
+  /** Accessible name of the input, used when no visible label is associated with it */
   ariaLabel?: string;
+  /** Method called every time the textarea is updated */
   onChange?(value: string): void;
 }
 
-export default class OSSTextArea<T extends OSSTextAreaArgs> extends Component<T> {
-  constructor(owner: Owner, args: OSSTextAreaArgs) {
+export interface OSSTextAreaSignature<T extends OSSTextAreaArgs = OSSTextAreaArgs> {
+  Args: T;
+  Element: HTMLElement;
+}
+
+export default class OSSTextArea<T extends OSSTextAreaArgs = OSSTextAreaArgs> extends Component<
+  OSSTextAreaSignature<T>
+> {
+  constructor(owner: Owner, args: T) {
     super(owner, args);
 
     if (this.args.resize) {
