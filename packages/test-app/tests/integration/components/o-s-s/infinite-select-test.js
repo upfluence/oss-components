@@ -360,6 +360,19 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           assert.ok(_isFocused(document.querySelectorAll('.upf-infinite-select__item')[0]));
         });
 
+        test('On keydown ArrowDown the focused element shows its focus state', async function (assert) {
+          await render(
+            hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{true}} @onSelect={{this.onSelect}}
+                                     @enableKeyboard={{this.enableKeyboard}} @onSearch={{this.onSearch}}/>`
+          );
+
+          await triggerKeyEvent('.upf-input', 'keydown', 'ArrowDown');
+
+          assert
+            .dom(document.querySelectorAll('.upf-infinite-select__item')[0])
+            .doesNotHaveClass('upf-infinite-select__item--disabled-focus');
+        });
+
         test('On keydown Enter it should call the onClose action', async function (assert) {
           this.onClose = sinon.stub();
 
@@ -420,6 +433,21 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
         await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
 
         assert.ok(this.onSelect.calledOnceWith(FAKE_DATA[0]));
+      });
+
+      test('On keydown Enter it should select the focused element in display order when items are grouped', async function (assert) {
+        this.items = FAKE_DATA_GROUPED;
+        this.onSelect = sinon.stub();
+
+        await render(
+          hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{false}} @onSelect={{this.onSelect}}
+                                   @enableKeyboard={{this.enableKeyboard}}/>`
+        );
+
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+        assert.true(this.onSelect.calledOnceWithExactly(FAKE_DATA_GROUPED[2]));
       });
 
       test('On keydown Tab/Escape it should call the onClose action', async function (assert) {

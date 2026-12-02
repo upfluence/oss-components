@@ -121,10 +121,12 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   }
 
   findItemIndex = helper((_, { item }: { item: InfinityItem }): number =>
-    Object.values(this.groups)
-      .flat()
-      .findIndex((element) => element === item)
+    this.itemsInDisplayOrder.findIndex((element) => element === item)
   );
+
+  get itemsInDisplayOrder(): InfinityItem[] {
+    return Object.values(this.groups).flat();
+  }
 
   get groups(): InfinityItemByGroup {
     return (this.args.items ?? []).reduce<InfinityItemByGroup>((groups, item) => {
@@ -221,7 +223,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
   @action
   handleKeyEvent(event: KeyboardEvent): void {
-    if (!this.searchEnabled && this.enableKeyboard) this.focusStylesDisabled = false;
+    if (this.enableKeyboard) this.focusStylesDisabled = false;
 
     const actionsForKeys: Record<string, (self: any, event: KeyboardEvent) => void> = {
       ArrowDown: this.handleArrowDown,
@@ -290,7 +292,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   }
 
   private handleEnter(self: any, event: KeyboardEvent): void {
-    self.didSelectItem(self.items[self._focusElement]);
+    self.didSelectItem(self.itemsInDisplayOrder[self._focusElement]);
     event.preventDefault();
   }
 
@@ -303,6 +305,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   }
 
   private focusFirstItem(self: any, event: KeyboardEvent): void {
+    self.focusStylesDisabled = false;
     self._focusElementAt(self._focusElement);
     event.preventDefault();
   }
