@@ -27,6 +27,7 @@ type ConfirmOptions = Texts & {
   baseTranslationKey?: string;
   skin?: DialogSkin;
   icon?: string;
+  dataControlName?: string;
   onConfirm?: () => unknown;
 };
 
@@ -38,8 +39,11 @@ export type ConfirmableOptions<T, A extends unknown[]> = {
   cancelLabel?: Text<T, A>;
   skin?: DialogSkin;
   icon?: string;
+  dataControlName?: string;
   when?: (self: T, ...args: A) => boolean;
 };
+
+const DEFAULT_DATA_CONTROL_NAME = 'confirmable-dialog';
 
 class ConfirmationState {
   @tracked loading: boolean = false;
@@ -47,7 +51,8 @@ class ConfirmationState {
   constructor(
     readonly texts: Texts,
     readonly skin: DialogSkin | undefined,
-    readonly icon: string | undefined
+    readonly icon: string | undefined,
+    readonly dataControlName: string
   ) {}
 }
 
@@ -61,7 +66,7 @@ const ConfirmationDialog = setComponentTemplate(
         @icon={{@state.icon}}
         @mainAction={{hash label=@state.texts.confirmLabel action=@onConfirm loading=@state.loading}}
         @secondaryAction={{hash label=@state.texts.cancelLabel action=@onCancel}}
-        data-control-name="confirmable-dialog"
+        data-control-name={{@state.dataControlName}}
       />
     </div>`,
     { strictMode: true, scope: () => ({ OSSDialog, hash }) }
@@ -120,7 +125,12 @@ export function confirm(context: object, options: ConfirmOptions): Promise<boole
   activeDialog?.dismiss();
 
   const router = owner.lookup('service:router') as RouterService;
-  const state = new ConfirmationState(texts, options.skin, options.icon);
+  const state = new ConfirmationState(
+    texts,
+    options.skin,
+    options.icon,
+    options.dataControlName ?? DEFAULT_DATA_CONTROL_NAME
+  );
 
   return new Promise<boolean>((resolve, reject) => {
     let closed = false;
@@ -222,6 +232,7 @@ export function confirmable<T extends object, A extends unknown[] = unknown[]>(o
           cancelLabel: resolveText(options.cancelLabel, this, args),
           skin: options.skin,
           icon: options.icon,
+          dataControlName: options.dataControlName,
           onConfirm: () => original.apply(this, args)
         }).finally(() => openDialogs.delete(this));
 

@@ -140,6 +140,31 @@ module('Integration | Pattern | confirmation', function (hooks) {
 
       assert.throws(() => subject.remove('team'), /A title, a confirmLabel and a cancelLabel are mandatory/);
     });
+
+    test('A dataControlName replaces the default data-control-name', async function (assert) {
+      const subject = buildSubject(this.owner, { ...TEXTS, dataControlName: 'member-removal-dialog' });
+
+      subject.remove('team');
+      await settled();
+
+      assert.dom('[data-control-name="member-removal-dialog"]').exists();
+      assert.dom(DIALOG).doesNotExist();
+
+      await click(CANCEL);
+    });
+
+    test('confirm() accepts a dataControlName', async function (assert) {
+      const context = {};
+      setOwner(context, this.owner);
+
+      const result = confirm(context, { ...TEXTS, dataControlName: 'member-removal-dialog' });
+      await settled();
+
+      assert.dom('[data-control-name="member-removal-dialog"]').exists();
+
+      await click(CANCEL);
+      assert.false(await result);
+    });
   });
 
   module('Flow', () => {
