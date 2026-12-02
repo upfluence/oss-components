@@ -202,7 +202,7 @@ function resolveText<T, A extends unknown[]>(text: Text<T, A> | undefined, self:
 }
 
 export function confirmable<T extends object, A extends unknown[] = unknown[]>(options: ConfirmableOptions<T, A>) {
-  return function <M extends (this: T, ...args: A) => void | Promise<void>>(
+  return function <M extends (this: T, ...args: A) => unknown>(
     _target: T,
     key: string,
     descriptor: TypedPropertyDescriptor<M>
@@ -216,7 +216,7 @@ export function confirmable<T extends object, A extends unknown[] = unknown[]>(o
 
     const openDialogs = new WeakMap<T, Promise<boolean>>();
 
-    descriptor.value = function (this: T, ...args: A): void | Promise<void> {
+    descriptor.value = function (this: T, ...args: A): unknown {
       if (options.when && !options.when(this, ...args)) {
         return original.apply(this, args);
       }
