@@ -201,7 +201,8 @@
       "default": "./dist/utils/index.js"
     },
     "./components/o-s-s/private/base-modal": null,
-    "./modifiers/install-scroll-reached-modifier": null
+    "./modifiers/install-scroll-reached-modifier": null,
+    "./patterns/private/*": null
   },
   "typesVersions": {
     "*": {
