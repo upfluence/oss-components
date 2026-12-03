@@ -272,10 +272,17 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   }
 
   private _focusElementAt(index: number): void {
-    const el = document.querySelectorAll(
+    this._itemElementAt(index)?.focus();
+  }
+
+  private _itemElementAt(index: number): HTMLElement | undefined {
+    return document.querySelectorAll<HTMLElement>(
       `[data-internal-id="${this.elementId}"] .upf-infinite-select__items-container li`
-    )[index] as HTMLElement;
-    el?.focus();
+    )[index];
+  }
+
+  private _isItemDisabledAt(index: number): boolean {
+    return Boolean(this._itemElementAt(index)?.querySelector(':scope > .oss-infinite-select-option--disabled'));
   }
 
   private _focusInput(): void {
@@ -310,8 +317,11 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   }
 
   private handleEnter(self: any, e: KeyboardEvent): void {
-    self.didSelectItem(self.itemsInDisplayOrder[self._focusElement]);
     e.preventDefault();
+
+    if (self._isItemDisabledAt(self._focusElement)) return;
+
+    self.didSelectItem(self.itemsInDisplayOrder[self._focusElement]);
   }
 
   private handleTab(self: any): void {
