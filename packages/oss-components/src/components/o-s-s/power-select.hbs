@@ -1,14 +1,22 @@
 <div
-  class="upf-power-select fx-1 fx-col {{if @borderless 'upf-power-select--borderless'}}"
+  class="upf-power-select fx-1 fx-col
+    {{if @borderless 'upf-power-select--borderless'}}
+    {{if @disabled 'upf-power-select--disabled'}}"
   data-toggle="oss-dropdown"
   {{did-insert this.registerContainer}}
-  {{did-insert (fn this.ensureBlockPresence (has-block "selected-item") (has-block "option-item"))}}
+  {{did-insert (fn this.ensureBlockPresence (has-block "selected-item") (has-block "option-item") (has-block "row"))}}
   {{did-update this.resetSearch this.isOpen}}
   {{will-destroy this.disconnectObserver}}
   ...attributes
 >
   <div class="upf-power-select__array-container" role="button" {{on "click" this.toggleDropdown}}>
-    <div class="array-input-container {{this.inputBorderStateClass}} fx-row padding-px-6 {{if this.isOpen 'active'}}">
+    <div
+      class="array-input-container
+        {{this.inputBorderStateClass}}
+        fx-row padding-px-6
+        {{if this.isOpen 'active'}}
+        {{if @disabled 'array-input-container--disabled'}}"
+    >
       <div class="fx-row fx-xalign-center fx-1 padding-left-px-6 padding-right-px-24 fx-gap-px-6 fx-wrap">
         {{#each @selectedItems as |selectedItem index|}}
           {{yield selectedItem index to="selected-item"}}
@@ -48,7 +56,21 @@
           {{on-click-outside this.onClickOutside useCapture=@captureClickOutside}}
         >
           <:option as |item index|>
-            {{yield item index to="option-item"}}
+            {{#if (has-block "row")}}
+              {{yield
+                item
+                (component
+                  "o-s-s/infinite-select/option"
+                  selectionType="multiple"
+                  selected=(this.isSelected item=item)
+                  onSelect=(fn this.onSelect item)
+                )
+                index
+                to="row"
+              }}
+            {{else}}
+              {{yield item index to="option-item"}}
+            {{/if}}
           </:option>
 
           <:empty-state>
@@ -71,7 +93,21 @@
           {{on-click-outside this.onClickOutside useCapture=@captureClickOutside}}
         >
           <:option as |item index|>
-            {{yield item index to="option-item"}}
+            {{#if (has-block "row")}}
+              {{yield
+                item
+                (component
+                  "o-s-s/infinite-select/option"
+                  selectionType="multiple"
+                  selected=(this.isSelected item=item)
+                  onSelect=(fn this.onSelect item)
+                )
+                index
+                to="row"
+              }}
+            {{else}}
+              {{yield item index to="option-item"}}
+            {{/if}}
           </:option>
         </OSS::InfiniteSelect>
       {{/if}}

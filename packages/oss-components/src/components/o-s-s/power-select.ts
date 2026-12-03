@@ -1,3 +1,4 @@
+import { helper } from '@ember/component/helper';
 import { assert } from '@ember/debug';
 import { action } from '@ember/object';
 import { scheduleOnce } from '@ember/runloop';
@@ -19,12 +20,17 @@ interface OSSPowerSelectArgs extends BaseDropdownArgs {
   onSearch?: (keyword: string) => void;
   onBottomReached?: () => void;
   borderless?: boolean;
+  disabled?: boolean;
 }
 
 const DEFAULT_PLACEHOLDER = 'Select an item';
 
 export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
   cleanupDrodpownAutoplacement?: () => void;
+
+  isSelected = helper((_, { item }: { item: any }): boolean => {
+    return (this.args.selectedItems ?? []).includes(item);
+  });
 
   get placeholder(): string {
     return this.args.placeholder ?? DEFAULT_PLACEHOLDER;
@@ -41,9 +47,9 @@ export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
   }
 
   @action
-  ensureBlockPresence(hasSelectedItem: boolean, hasOptionItem: boolean): void | never {
+  ensureBlockPresence(hasSelectedItem: boolean, hasOptionItem: boolean, hasRow: boolean): void | never {
     assert(`[component][OSS::PowerSelect] You must pass selected-item named block`, hasSelectedItem);
-    assert(`[component][OSS::PowerSelect] You must pass option-item named block`, hasOptionItem);
+    assert(`[component][OSS::PowerSelect] You must pass option-item or row named block`, hasOptionItem || hasRow);
   }
 
   @action
@@ -62,6 +68,8 @@ export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
 
   @action
   toggleDropdown(event: MouseEvent): void {
+    if (this.args.disabled) return;
+
     super.toggleDropdown(event);
 
     if (!this.isOpen) {

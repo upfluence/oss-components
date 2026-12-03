@@ -1,4 +1,4 @@
-import { click, render, setupOnerror, typeIn } from '@ember/test-helpers';
+import { click, render, setupOnerror, triggerKeyEvent, typeIn, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupIntl } from 'ember-intl/test-support';
@@ -569,6 +569,173 @@ module('Integration | Component | o-s-s/select', function (hooks) {
     });
   });
 
+  module('with the row named block', () => {
+    test('it renders each item as a single selection Option row', async function (this: TestContext, assert) {
+      await renderSelectWithRow();
+
+      await click('.upf-input div');
+
+      assert.infiniteSelectOption('.upf-infinite-select__item:first-child .oss-infinite-select-option').hasTitle('foo');
+      assert
+        .infiniteSelectOption('.upf-infinite-select__item:first-child .oss-infinite-select-option')
+        .hasSelectionType('single');
+    });
+
+    test('it checks the row of the current value', async function (this: TestContext, assert) {
+      this.value = this.items[1];
+      await renderSelectWithRow();
+
+      await click('.upf-input div');
+
+      assert.infiniteSelectOption('.upf-infinite-select__item:first-child .oss-infinite-select-option').isNotSelected();
+      assert.infiniteSelectOption('.upf-infinite-select__item:last-child .oss-infinite-select-option').isSelected();
+    });
+
+    test('a click on a row calls onChange with the item', async function (this: TestContext, assert) {
+      await renderSelectWithRow();
+
+      await click('.upf-input div');
+      await click('.upf-infinite-select__item:last-child .oss-infinite-select-option');
+
+      assert.true(this.onChange.calledOnceWithExactly(this.items[1]));
+    });
+
+    test('a click on a row closes the dropdown', async function (this: TestContext, assert) {
+      await renderSelectWithRow();
+
+      await click('.upf-input div');
+      await click('.upf-infinite-select__item:last-child .oss-infinite-select-option');
+
+      assert.dom('.upf-infinite-select').doesNotExist();
+    });
+
+    test('Enter on the focused row calls onChange with the item', async function (this: TestContext, assert) {
+      await renderSelectWithRow();
+
+      await click('.upf-input div');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.true(this.onChange.calledOnceWithExactly(this.items[1]));
+    });
+
+    test('Enter on the focused row closes the dropdown', async function (this: TestContext, assert) {
+      await renderSelectWithRow();
+
+      await click('.upf-input div');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.dom('.upf-infinite-select').doesNotExist();
+    });
+
+    test('Enter on a disabled row does not call onChange', async function (this: TestContext, assert) {
+      await render(
+        hbs`
+          <OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}}>
+            <:row as |item Option|>
+              <Option @title={{item.name}} @disabled={{eq item.name "bar"}} />
+            </:row>
+          </OSS::Select>
+        `
+      );
+
+      await click('.upf-input div');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.true(this.onChange.notCalled);
+    });
+  });
+
+  module('without option named block', () => {
+    test('it renders the label of each item in an Option row', async function (this: TestContext, assert) {
+      await render(hbs`<OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}} />`);
+
+      await click('.upf-input div');
+
+      assert
+        .infiniteSelectOption('.upf-infinite-select__item:first-child .oss-infinite-select-option')
+        .hasTitle('First item');
+      assert
+        .infiniteSelectOption('.upf-infinite-select__item:last-child .oss-infinite-select-option')
+        .hasTitle('Second item');
+    });
+
+    test('it renders a label that is not a string as text', async function (this: TestContext, assert) {
+      this.items = [{ label: 2024 }, { label: 2025 }];
+      await render(hbs`<OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}} />`);
+
+      await click('.upf-input div');
+
+      assert
+        .infiniteSelectOption('.upf-infinite-select__item:first-child .oss-infinite-select-option')
+        .hasTitle('2024');
+    });
+
+    test('a click on a row calls onChange with the item', async function (this: TestContext, assert) {
+      await render(hbs`<OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}} />`);
+
+      await click('.upf-input div');
+      await click('.upf-infinite-select__item:first-child .oss-infinite-select-option');
+
+      assert.true(this.onChange.calledOnceWithExactly(this.items[0]));
+    });
+  });
+
+  module('@valueKey argument', (hooks) => {
+    hooks.beforeEach(function (this: TestContext) {
+      this.value = { ...this.items[1] };
+    });
+
+    test('with @valueKey, the current value is checked when it is another object with the same key', async function (this: TestContext, assert) {
+      await render(
+        hbs`<OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}} @valueKey="name" />`
+      );
+
+      await click('.upf-input div');
+
+      assert.infiniteSelectOption('.upf-infinite-select__item:last-child .oss-infinite-select-option').isSelected();
+    });
+
+    test('with @valueKey, no row is checked when the current value does not have the key', async function (this: TestContext, assert) {
+      this.value = { label: 'Other item' };
+      await render(
+        hbs`<OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}} @valueKey="name" />`
+      );
+
+      await click('.upf-input div');
+
+      assert.infiniteSelectOption('.upf-infinite-select__item:first-child .oss-infinite-select-option').isNotSelected();
+      assert.infiniteSelectOption('.upf-infinite-select__item:last-child .oss-infinite-select-option').isNotSelected();
+    });
+
+    test('without @valueKey, the current value is compared by reference', async function (this: TestContext, assert) {
+      await render(hbs`<OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}} />`);
+
+      await click('.upf-input div');
+
+      assert.infiniteSelectOption('.upf-infinite-select__item:last-child .oss-infinite-select-option').isNotSelected();
+    });
+
+    test('with @valueKey, the option named block shows the check icon on the current value', async function (this: TestContext, assert) {
+      await render(
+        hbs`
+          <OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}} @valueKey="name">
+            <:option as |item|>
+              {{item.name}}
+            </:option>
+          </OSS::Select>
+        `
+      );
+
+      await click('.upf-input div');
+
+      assert.dom('.upf-infinite-select__item:first-child .fa-check').doesNotExist();
+      assert.dom('.upf-infinite-select__item:last-child .fa-check').exists();
+    });
+  });
+
   module('Error management', function () {
     test('it throws an error if no @onChange arg is passed', async function (assert) {
       assert.expect(1);
@@ -580,15 +747,6 @@ module('Integration | Component | o-s-s/select', function (hooks) {
       });
 
       await renderExpectingError(this, hbs`{{#if this.show}}<OSS::Select />{{/if}}`);
-    });
-
-    test('it throws an error if the component is invoked with no option named blocked', async function (assert) {
-      assert.expect(1);
-      setupOnerror((err: Error) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [component][OSS::Select] You must pass option named block');
-      });
-
-      await render(hbs`<OSS::Select @onChange={{this.onChange}} />`);
     });
   });
 
@@ -647,4 +805,16 @@ module('Integration | Component | o-s-s/select', function (hooks) {
       assert.dom('.upf-infinite-select .foobar').doesNotExist();
     });
   });
+
+  async function renderSelectWithRow(): Promise<void> {
+    await render(
+      hbs`
+        <OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}}>
+          <:row as |item Option|>
+            <Option @title={{item.name}} />
+          </:row>
+        </OSS::Select>
+      `
+    );
+  }
 });

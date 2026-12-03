@@ -13,7 +13,8 @@ const Template = (args) => ({
                         @onSearch={{this.onSearch}} @onChange={{this.onChange}} @loading={{this.loading}} 
                         @borderless={{this.borderless}} @hasError={{this.hasError}} @feedbackMessage={{this.feedbackMessage}}
                         @loadingMore={{this.loadingMore}} @placeholder={{this.placeholder}} @searchPlaceholder={{this.searchPlaceholder}}
-                        @onBottomReached={{this.onBottomReached}} @addressableAs={{this.addressableAs}}>
+                        @onBottomReached={{this.onBottomReached}} @addressableAs={{this.addressableAs}}
+                        @disabled={{this.disabled}}>
         <:selected-item as |selectedItem|>
           {{selectedItem}}
         </:selected-item>
@@ -32,6 +33,7 @@ const defaultArgs = {
   loading: false,
   loadingMore: false,
   borderless: false,
+  disabled: false,
   placeholder: 'My placeholder',
   searchPlaceholder: 'My search placeholder',
   addressableAs: undefined,
@@ -83,6 +85,16 @@ export default {
     },
     borderless: {
       description: 'Hide the border around the dropdown component',
+      table: {
+        type: {
+          summary: 'boolean'
+        },
+        defaultValue: { summary: 'false' }
+      },
+      control: { type: 'boolean' }
+    },
+    disabled: {
+      description: 'Disable the component: the dropdown cannot be opened',
       table: {
         type: {
           summary: 'boolean'
@@ -194,10 +206,41 @@ export default {
   }
 };
 
+const WithRowNamedBlockTemplate = (args) => ({
+  template: hbs`
+    <div style="display: flex; justify-content: center; background-color: white; border-radius: 4px">
+      <OSS::PowerSelect class='padding-sm' @selectedItems={{this.selectedItems}} @items={{this.items}}
+                        @onSearch={{this.onSearch}} @onChange={{this.onChange}} @placeholder={{this.placeholder}}
+                        @searchPlaceholder={{this.searchPlaceholder}}>
+        <:selected-item as |selectedItem|>
+          {{selectedItem}}
+        </:selected-item>
+        <:row as |item Option|>
+          <Option @title={{item}} />
+        </:row>
+      </OSS::PowerSelect>
+    </div>
+  `,
+  context: args
+});
+
 export const Default = {};
 
 export const WithoutSelectedItem = {
   args: {
     selectedItems: []
+  }
+};
+
+export const WithRowNamedBlock = {
+  render: WithRowNamedBlockTemplate,
+  args: {
+    items: [...FAKE_ITEMS, ...FAKE_SELECTED_ITEMS]
+  }
+};
+
+export const Disabled = {
+  args: {
+    disabled: true
   }
 };
