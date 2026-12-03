@@ -41,7 +41,9 @@
     "decorator-transforms": "^2.3.0",
     "dompurify": "^3.3.0",
     "ember-modifier": "^3.2.7",
-    "ember-truth-helpers": "^4.0.3"
+    "ember-truth-helpers": "^4.0.3",
+    "jspdf": "^4.2.1",
+    "modern-screenshot": "^4.7.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
@@ -283,6 +285,7 @@
       "./components/o-s-s/panel.js": "./dist/_app_/components/o-s-s/panel.js",
       "./components/o-s-s/panel/row.js": "./dist/_app_/components/o-s-s/panel/row.js",
       "./components/o-s-s/password-input.js": "./dist/_app_/components/o-s-s/password-input.js",
+      "./components/o-s-s/pdf-export.js": "./dist/_app_/components/o-s-s/pdf-export.js",
       "./components/o-s-s/phone-number-input.js": "./dist/_app_/components/o-s-s/phone-number-input.js",
       "./components/o-s-s/pill.js": "./dist/_app_/components/o-s-s/pill.js",
       "./components/o-s-s/popover.js": "./dist/_app_/components/o-s-s/popover.js",
@@ -358,6 +361,7 @@
       "./services/asset-map.js": "./dist/_app_/services/asset-map.js",
       "./services/base-uploader.js": "./dist/_app_/services/base-uploader.js",
       "./services/form-manager.js": "./dist/_app_/services/form-manager.js",
+      "./services/pdf-export.js": "./dist/_app_/services/pdf-export.js",
       "./services/toast.js": "./dist/_app_/services/toast.js",
       "./services/wizard-manager.js": "./dist/_app_/services/wizard-manager.js"
     },
