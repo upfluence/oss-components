@@ -1,6 +1,15 @@
 import { setComponentTemplate } from '@ember/component';
-import { click, render, settled, triggerEvent, waitUntil } from '@ember/test-helpers';
+import {
+  click,
+  render,
+  settled,
+  triggerEvent,
+  triggerKeyEvent,
+  waitUntil,
+  type TestContext
+} from '@ember/test-helpers';
 import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupIntl } from 'ember-intl/test-support';
@@ -9,6 +18,14 @@ import { module, test } from 'qunit';
 import sinon from 'sinon';
 
 import { SUBPANEL_OFFSET } from '@upfluence/oss-components/components/o-s-s/context-menu/panel';
+
+class MenuItemsState {
+  @tracked items: unknown[];
+
+  constructor(items: unknown[]) {
+    this.items = items;
+  }
+}
 
 module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
   setupRenderingTest(hooks);
@@ -223,6 +240,111 @@ module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
 
       assert.dom('.context-menu-panel__dropdown li [data-control-name="custom-row"]').exists();
     });
+
+    test('Clicking on a custom row triggers its action once', async function (this: TestContext, assert) {
+      class TestComponent extends Component {}
+      setComponentTemplate(hbs`<div data-control-name="custom-row">{{@item.title}}</div>` as any, TestComponent);
+      this.customAction = sinon.stub();
+      this.items = [{ title: 'custom', action: this.customAction, rowRenderer: TestComponent }];
+      await render(hbs`<OSS::ContextMenu::Panel @items={{this.items}} @onClose={{this.onCloseStub}} />`);
+
+      await click('.context-menu-panel__dropdown li [data-control-name="custom-row"]');
+
+      assert.true(this.customAction.calledOnceWithExactly(undefined));
+      assert.true(this.onCloseStub.calledOnceWithExactly());
+    });
+
+    module('if an item has a tooltip', () => {
+      test('it renders the tooltip on the disabled option', async function (this: TestContext, assert) {
+        this.items = [
+          { title: 'Item 1', action: sinon.stub() },
+          { title: 'Item 2', disabled: true, tooltip: { title: 'Not available' }, action: sinon.stub() }
+        ];
+        await render(hbs`<OSS::ContextMenu::Panel @items={{this.items}} />`);
+
+        await assert
+          .tooltip('.context-menu-panel__dropdown li:nth-of-type(2) .oss-infinite-select-option')
+          .hasTitle('Not available');
+      });
+    });
+
+    module('if an item has the danger skin', () => {
+      test('it renders the option with the danger variant', async function (this: TestContext, assert) {
+        this.items = [
+          { title: 'Item 1', action: sinon.stub() },
+          { title: 'Delete', skin: 'danger', action: sinon.stub() }
+        ];
+        await render(hbs`<OSS::ContextMenu::Panel @items={{this.items}} />`);
+
+        assert
+          .dom('.context-menu-panel__dropdown li:nth-of-type(1) .oss-infinite-select-option')
+          .doesNotHaveClass('oss-infinite-select-option--danger');
+        assert
+          .dom('.context-menu-panel__dropdown li:nth-of-type(2) .oss-infinite-select-option')
+          .hasClass('oss-infinite-select-option--danger');
+      });
+    });
+  });
+
+  module('When using the keyboard', (hooks) => {
+    hooks.beforeEach(function (this: TestContext) {
+      this.items = [
+        { title: 'Item 1', action: sinon.stub(), items: this.subItems },
+        { title: 'Item 2', action: sinon.stub() },
+        { title: 'Item 3', disabled: true, action: sinon.stub() }
+      ];
+    });
+
+    test('On Enter, it triggers the action of the focused item and closes the menu', async function (this: TestContext, assert) {
+      await renderPanel();
+
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.true(this.items[1].action.calledOnceWithExactly(undefined));
+      assert.true(this.onCloseStub.calledOnceWithExactly());
+    });
+
+    test('On Enter on a disabled item, it does not trigger its action', async function (this: TestContext, assert) {
+      await renderPanel();
+
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.true(this.items[2].action.notCalled);
+      assert.true(this.onCloseStub.notCalled);
+    });
+
+    test('On Enter on an item with sub items, it does not trigger its action', async function (this: TestContext, assert) {
+      await renderPanel();
+
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.true(this.items[0].action.notCalled);
+      assert.true(this.onCloseStub.notCalled);
+    });
+
+    test('On Escape, it closes the menu', async function (this: TestContext, assert) {
+      await renderPanel();
+
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Escape');
+
+      assert.true(this.onCloseStub.calledOnceWithExactly());
+    });
+
+    test('On Enter after the focused item was removed, it does nothing', async function (this: TestContext, assert) {
+      this.menu = new MenuItemsState(this.items);
+      await render(hbs`<OSS::ContextMenu::Panel @items={{this.menu.items}} @onClose={{this.onCloseStub}} />`);
+
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      this.menu.items = this.items.slice(0, 2);
+      await settled();
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.true(this.onCloseStub.notCalled);
+    });
   });
 
   test('When no items are passed, it displays the empty state', async function (assert) {
@@ -265,4 +387,8 @@ module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
       assert.ok(this.onCloseStub.calledOnce);
     });
   });
+
+  async function renderPanel(): Promise<void> {
+    await render(hbs`<OSS::ContextMenu::Panel @items={{this.items}} @onClose={{this.onCloseStub}} />`);
+  }
 });

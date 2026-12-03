@@ -1,4 +1,4 @@
-import { click, render, triggerEvent } from '@ember/test-helpers';
+import { click, render, triggerEvent, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupIntl } from 'ember-intl/test-support';
@@ -143,6 +143,25 @@ module('Integration | Component | o-s-s/context-menu', function (hooks) {
       await click('button');
       assert.dom('button i.fa-chevron-up').exists();
       assert.dom('button i.fa-chevron-down').doesNotExist();
+    });
+
+    module('when @hideArrow is true', () => {
+      test('it does not show the chevron when the panel is closed', async function (this: TestContext, assert) {
+        this.items = [{ title: 'Item', action: () => {} }];
+        await render(hbs`<OSS::ContextMenu @icon="far fa-ellipsis-h" @items={{this.items}} @hideArrow={{true}} />`);
+
+        assert.dom('button i.fa-chevron-down').doesNotExist();
+      });
+
+      test('it does not show the chevron when the panel is open', async function (this: TestContext, assert) {
+        this.items = [{ title: 'Item', action: () => {} }];
+        await render(hbs`<OSS::ContextMenu @icon="far fa-ellipsis-h" @items={{this.items}} @hideArrow={{true}} />`);
+
+        await click('button');
+
+        assert.dom('.context-menu-panel__scrollable-container').exists();
+        assert.dom('button i.fa-chevron-up').doesNotExist();
+      });
     });
 
     test('it opens the panel', async function (assert) {
