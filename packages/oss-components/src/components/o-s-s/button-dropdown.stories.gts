@@ -5,7 +5,7 @@ import OSSButtonDropdown from './button-dropdown.ts';
 
 const Template = (args) => ({
   template: hbs`
-    <OSS::ButtonDropdown @icon={{this.icon}} @label={{this.label}} @mainAction={{this.mainAction}} @square={{this.square}} @hideArrow={{this.hideArrow}} @size={{this.size}}>
+    <OSS::ButtonDropdown @icon={{this.icon}} @label={{this.label}} @mainAction={{this.mainAction}} @square={{this.square}} @hideArrow={{this.hideArrow}} @size={{this.size}} @loading={{this.loading}}>
       <:items>
         <div class="oss-button-dropdown__item font-color-gray-900">
           <OSS::Icon @style="solid" @icon="fa-share" /> Share
@@ -21,6 +21,7 @@ const defaultArgs = {
   label: 'Actions',
   square: false,
   hideArrow: false,
+  loading: false,
   mainAction: fn()
 };
 
