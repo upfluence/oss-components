@@ -16,7 +16,8 @@ export default {
         '**/*.stories.*',
         'components/o-s-s/private/base-modal.*',
         'modifiers/install-scroll-reached-modifier.*',
-        'patterns/private/**'
+        'patterns/private/**',
+        'utils/pdf-export/render.*'
       ]
     }),
     addon.appReexports(
