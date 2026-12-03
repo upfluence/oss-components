@@ -1,0 +1,12 @@
+{{#in-element this.portalTarget insertBefore=null}}
+  <div class="oss-pdf-export" aria-hidden="true" inert ...attributes>
+    <div class="oss-pdf-export__page" style={{this.pageStyle}} {{did-insert this.registerPage}}>
+      {{yield (hash ready=this.ready) to="content"}}
+    </div>
+    {{#if (has-block "footer")}}
+      <div class="oss-pdf-export__footer" style={{this.pageStyle}} {{did-insert this.registerFooter}}>
+        {{yield to="footer"}}
+      </div>
+    {{/if}}
+  </div>
+{{/in-element}}
