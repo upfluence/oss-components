@@ -435,6 +435,25 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
         assert.ok(this.onSelect.calledOnceWith(FAKE_DATA[0]));
       });
 
+      test('On keydown Enter it should not select a disabled Option row', async function (assert) {
+        this.onSelect = sinon.stub();
+        this.noop = () => {};
+
+        await render(
+          hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{false}} @onSelect={{this.onSelect}}
+                                   @enableKeyboard={{this.enableKeyboard}}>
+                <:option as |item index|>
+                  <OSS::InfiniteSelect::Option @title={{item.name}} @disabled={{eq index 1}} @onSelect={{this.noop}} />
+                </:option>
+              </OSS::InfiniteSelect>`
+        );
+
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+        assert.true(this.onSelect.notCalled);
+      });
+
       test('On keydown Enter it should select the focused element in display order when items are grouped', async function (assert) {
         this.items = FAKE_DATA_GROUPED;
         this.onSelect = sinon.stub();
