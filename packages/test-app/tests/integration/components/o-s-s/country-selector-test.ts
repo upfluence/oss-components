@@ -150,7 +150,7 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
 
   test('If @sourceList contains ids, then the country placeholder is displayed', async function (assert) {
     await render(hbs`<OSS::CountrySelector @onChange={{this.onchange}} @sourceList={{this.countries}} />`);
-    assert.dom('[data-control-name="country-selector-input"]').hasText('Select your country');
+    assert.dom('[data-control-name="country-selector-input"]').hasText('Select country');
   });
 
   test('if sourceList does not contain ids, then the placeholder is for provinces', async function (assert) {

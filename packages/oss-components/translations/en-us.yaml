@@ -28,9 +28,9 @@ oss-components:
   currency-input:
     search: Search
   country-selector:
-    search: Search
+    search: Search...
     placeholder:
-      country: Select your country
+      country: Select country
       province: Select your province/state
   select:
     search: Search
