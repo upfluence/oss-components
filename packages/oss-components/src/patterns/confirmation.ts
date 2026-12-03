@@ -1,8 +1,7 @@
 import { setComponentTemplate } from '@ember/component';
 import templateOnly from '@ember/component/template-only';
 import { assert } from '@ember/debug';
-import { isDestroying, registerDestructor, unregisterDestructor } from '@ember/destroyable';
-import { hash } from '@ember/helper';
+import { fn, hash } from '@ember/helper';
 import { getOwner } from '@ember/owner';
 import type Owner from '@ember/owner';
 import { renderComponent } from '@ember/renderer';
@@ -14,6 +13,14 @@ import { tracked } from '@glimmer/tracking';
 import type { IntlService } from 'ember-intl';
 
 import OSSDialog, { type Skin as DialogSkin } from '../components/o-s-s/dialog';
+import {
+  cancelDialog,
+  confirmDialog,
+  createDialog,
+  dismissActiveDialog,
+  hasLoadingDialog,
+  openDialog
+} from './private/confirmation-utils';
 
 type Content = ReturnType<IntlService['t']>;
 type Texts = {
@@ -64,19 +71,21 @@ const ConfirmationDialog = setComponentTemplate(
         @subtitle={{@state.texts.subtitle}}
         @skin={{@state.skin}}
         @icon={{@state.icon}}
-        @mainAction={{hash label=@state.texts.confirmLabel action=@onConfirm loading=@state.loading}}
-        @secondaryAction={{hash label=@state.texts.cancelLabel action=@onCancel}}
+        @mainAction={{hash
+          label=@state.texts.confirmLabel
+          action=(fn confirmDialog @dialog)
+          loading=@state.loading
+        }}
+        @secondaryAction={{hash label=@state.texts.cancelLabel action=(fn cancelDialog @dialog)}}
         data-control-name={{@state.dataControlName}}
       />
     </div>`,
-    { strictMode: true, scope: () => ({ OSSDialog, hash }) }
+    { strictMode: true, scope: () => ({ OSSDialog, hash, fn, confirmDialog, cancelDialog }) }
   ),
   templateOnly()
 );
 
 const HOST_ID = 'confirmable-dialog-host';
-
-let activeDialog: { state: ConfirmationState; dismiss: () => void } | undefined;
 
 function hostElement(): HTMLElement {
   let host = document.getElementById(HOST_ID);
@@ -101,10 +110,6 @@ function translate(owner: Owner, baseTranslationKey: string | undefined, suffix:
   return intl.t(key);
 }
 
-function isThenable(value: unknown): value is PromiseLike<unknown> {
-  return typeof (value as PromiseLike<unknown> | undefined)?.then === 'function';
-}
-
 export function confirm(context: object, options: ConfirmOptions): Promise<boolean> {
   const owner = getOwner(context);
 
@@ -121,8 +126,8 @@ export function confirm(context: object, options: ConfirmOptions): Promise<boole
     texts.title && texts.confirmLabel && texts.cancelLabel
   );
 
-  if (activeDialog?.state.loading) return Promise.resolve(false);
-  activeDialog?.dismiss();
+  if (hasLoadingDialog()) return Promise.resolve(false);
+  dismissActiveDialog();
 
   const router = owner.lookup('service:router') as RouterService;
   const state = new ConfirmationState(
@@ -133,67 +138,9 @@ export function confirm(context: object, options: ConfirmOptions): Promise<boole
   );
 
   return new Promise<boolean>((resolve, reject) => {
-    let closed = false;
+    const dialog = createDialog({ context, router, state, action: options.onConfirm, resolve, reject });
 
-    const close = (): void => {
-      closed = true;
-      router.off('routeWillChange', dismiss);
-      if (!isDestroying(context)) unregisterDestructor(context, dismiss);
-      if (activeDialog?.dismiss === dismiss) activeDialog = undefined;
-      rendered.destroy();
-    };
-
-    const dismiss = (): void => {
-      if (closed) return;
-      close();
-      if (!state.loading) resolve(false);
-    };
-
-    const settle = (finish: () => void): void => {
-      if (!closed) close();
-      finish();
-    };
-
-    const onCancel = (event?: Event): void => {
-      event?.stopPropagation();
-      if (!state.loading) dismiss();
-    };
-
-    const onConfirm = (event?: Event): void => {
-      event?.stopPropagation();
-      if (closed || state.loading) return;
-
-      let outcome: unknown;
-      try {
-        outcome = options.onConfirm?.();
-      } catch (error) {
-        close();
-        reject(error);
-        return;
-      }
-
-      if (!isThenable(outcome)) {
-        close();
-        resolve(true);
-        return;
-      }
-
-      state.loading = true;
-      outcome.then(
-        () => settle(() => resolve(true)),
-        (error: unknown) => settle(() => reject(error))
-      );
-    };
-
-    const rendered = renderComponent(ConfirmationDialog, {
-      into: hostElement(),
-      owner,
-      args: { state, onConfirm, onCancel }
-    });
-
-    router.on('routeWillChange', dismiss);
-    registerDestructor(context, dismiss);
-    activeDialog = { state, dismiss };
+    openDialog(dialog, renderComponent(ConfirmationDialog, { into: hostElement(), owner, args: { state, dialog } }));
   });
 }
 

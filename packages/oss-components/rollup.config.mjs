@@ -15,7 +15,8 @@ export default {
       exclude: [
         '**/*.stories.*',
         'components/o-s-s/private/base-modal.*',
-        'modifiers/install-scroll-reached-modifier.*'
+        'modifiers/install-scroll-reached-modifier.*',
+        'patterns/private/**'
       ]
     }),
     addon.appReexports(
