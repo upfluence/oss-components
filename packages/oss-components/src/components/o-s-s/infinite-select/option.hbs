@@ -8,7 +8,7 @@
 >
   <div class="oss-infinite-select-option__container">
     {{#if this.isSelectionMultiple}}
-      <OSS::Checkbox @checked={{this.selected}} @disabled={{@disabled}} @onChange={{this.onSelect}} />
+      <OSS::Checkbox @checked={{this.selected}} @size="sm" @disabled={{@disabled}} @onChange={{this.onSelect}} />
     {{/if}}
     {{#if @prefixAvatar}}
       <OSS::Avatar
