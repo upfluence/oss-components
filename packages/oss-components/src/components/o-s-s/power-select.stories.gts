@@ -9,8 +9,28 @@ const FAKE_SELECTED_ITEMS = ['The Mandalorian'];
 const Template = (args) => ({
   template: hbs`
     <div style="display: flex; justify-content: center; background-color: white; border-radius: 4px">
-      <OSS::PowerSelect class='padding-sm' @selectedItems={{this.selectedItems}} @items={{this.items}}
+      <OSS::PowerSelect class='padding-sm' @selectedItems={{this.selectedItems}} @items={{this.items}} @searchEnabled={{this.searchEnabled}}
                         @onSearch={{this.onSearch}} @onChange={{this.onChange}} @loading={{this.loading}} 
+                        @borderless={{this.borderless}} @hasError={{this.hasError}} @feedbackMessage={{this.feedbackMessage}}
+                        @loadingMore={{this.loadingMore}} @placeholder={{this.placeholder}} @searchPlaceholder={{this.searchPlaceholder}}
+                        @onBottomReached={{this.onBottomReached}} @addressableAs={{this.addressableAs}}>
+        <:selected-item as |selectedItem|>
+          {{selectedItem}}
+        </:selected-item>
+        <:option-item as |item|>
+          {{item}}
+        </:option-item>
+      </OSS::PowerSelect>
+    </div>
+  `,
+  context: args
+});
+
+const PrefixTemplate = (args) => ({
+  template: hbs`
+    <div style="display: flex; justify-content: center; background-color: white; border-radius: 4px">
+      <OSS::PowerSelect class='padding-sm' @selectedItems={{this.selectedItems}} @items={{this.items}}
+                        @onSearch={{this.onSearch}} @onChange={{this.onChange}} @loading={{this.loading}}
                         @borderless={{this.borderless}} @hasError={{this.hasError}} @feedbackMessage={{this.feedbackMessage}}
                         @loadingMore={{this.loadingMore}} @placeholder={{this.placeholder}} @searchPlaceholder={{this.searchPlaceholder}}
                         @onBottomReached={{this.onBottomReached}} @addressableAs={{this.addressableAs}}>
@@ -215,8 +235,12 @@ export const WithoutSelectedItem = {
   }
 };
 
-export const WithoutSearch = Template.bind({});
-WithoutSearch.args = {
-  ...defaultArgs,
-  ...{ searchEnabled: false }
+export const WithoutSearch = {
+  args: {
+    searchEnabled: false
+  }
+};
+
+export const WithPrefix = {
+  render: PrefixTemplate
 };

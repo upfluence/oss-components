@@ -340,6 +340,24 @@ module('Integration | Component | o-s-s/power-select', function (hooks) {
 
       assert.dom('.upf-infinite-select input').exists();
     });
+
+    test('renders the search field by default', async function (assert) {
+      await render(hbs`
+        <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
+                          @onSearch={{this.onSearch}}>
+          <:selected-item as |selectedItem|>
+            {{selectedItem}}
+          </:selected-item>
+          <:option-item as |item|>
+            {{item}}
+          </:option-item>
+        </OSS::PowerSelect>
+      `);
+
+      await click('.upf-power-select__array-container');
+
+      assert.dom('.upf-infinite-select input').exists();
+    });
   });
 
   module('with @onBottomReached', (hooks) => {
