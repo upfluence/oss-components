@@ -47,7 +47,6 @@ function buildSubject(owner: Owner, options: ConfirmableOptions<Subject, [string
   return subject;
 }
 
-// Not interactive: the test's own instance already holds the event dispatcher on #ember-testing.
 function bootOtherInstance(): Promise<Owner> {
   return (getApplication() as Application).buildInstance().boot({ isInteractive: false });
 }
@@ -324,8 +323,6 @@ module('Integration | Pattern | confirmation', function (hooks) {
     });
   });
 
-  // Each test runs on its own app instance, destroyed at teardown. The contexts below are plain objects, which that
-  // teardown never destroys: only the owner's destruction can clean their dialog up.
   module('Between tests', () => {
     test('A dialog left open closes with its app instance and resolves false', async function (assert) {
       const previousOwner = await bootOtherInstance();
