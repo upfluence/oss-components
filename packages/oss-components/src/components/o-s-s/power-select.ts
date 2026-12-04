@@ -14,6 +14,7 @@ interface OSSPowerSelectArgs extends BaseDropdownArgs {
   loadingMore?: boolean;
   placeholder?: string;
   searchPlaceholder?: string;
+  searchEnabled?: boolean;
   addressableAs?: string;
   onChange: (item: any, operation: OperationType) => void;
   onSearch?: (keyword: string) => void;
