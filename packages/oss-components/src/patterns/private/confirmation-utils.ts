@@ -21,7 +21,6 @@ export function createDialog(fields: Omit<Dialog, 'dismiss' | 'closed' | 'render
   const dialog: Dialog = {
     ...fields,
     closed: false,
-    // Bound once: router.off and unregisterDestructor need the reference that was registered.
     dismiss: () => dismissDialog(dialog)
   };
 
@@ -32,7 +31,6 @@ export function openDialog(dialog: Dialog, rendered: { destroy(): void }): void 
   dialog.rendered = rendered;
   dialog.router.on('routeWillChange', dialog.dismiss);
   registerDestructor(dialog.context, dialog.dismiss);
-  // A context that its owner never destroys (a plain object, a handler) must not keep the dialog past the owner.
   registerDestructor(dialog.owner, dialog.dismiss);
   activeDialog = dialog;
 }
