@@ -1,8 +1,10 @@
 import { isDestroying, registerDestructor, unregisterDestructor } from '@ember/destroyable';
+import type Owner from '@ember/owner';
 import type RouterService from '@ember/routing/router-service';
 
 export type Dialog = {
   readonly context: object;
+  readonly owner: Owner;
   readonly router: RouterService;
   readonly state: { loading: boolean };
   readonly action: (() => unknown) | undefined;
@@ -30,6 +32,8 @@ export function openDialog(dialog: Dialog, rendered: { destroy(): void }): void 
   dialog.rendered = rendered;
   dialog.router.on('routeWillChange', dialog.dismiss);
   registerDestructor(dialog.context, dialog.dismiss);
+  // A context that its owner never destroys (a plain object, a handler) must not keep the dialog past the owner.
+  registerDestructor(dialog.owner, dialog.dismiss);
   activeDialog = dialog;
 }
 
@@ -82,6 +86,7 @@ function closeDialog(dialog: Dialog): void {
   dialog.closed = true;
   dialog.router.off('routeWillChange', dialog.dismiss);
   if (!isDestroying(dialog.context)) unregisterDestructor(dialog.context, dialog.dismiss);
+  if (!isDestroying(dialog.owner)) unregisterDestructor(dialog.owner, dialog.dismiss);
   if (activeDialog === dialog) activeDialog = undefined;
   dialog.rendered?.destroy();
 }
