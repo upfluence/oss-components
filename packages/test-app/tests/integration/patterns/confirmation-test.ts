@@ -1,9 +1,10 @@
+import type Application from '@ember/application';
 import { associateDestroyableChild, destroy } from '@ember/destroyable';
 import { action } from '@ember/object';
 import { setOwner } from '@ember/owner';
 import type Owner from '@ember/owner';
 import type RouterService from '@ember/routing/router-service';
-import { click, settled } from '@ember/test-helpers';
+import { click, getApplication, settled } from '@ember/test-helpers';
 
 import type { IntlService } from 'ember-intl';
 import { setupIntl } from 'ember-intl/test-support';
@@ -44,6 +45,18 @@ function buildSubject(owner: Owner, options: ConfirmableOptions<Subject, [string
   associateDestroyableChild(owner, subject);
 
   return subject;
+}
+
+// Not interactive: the test's own instance already holds the event dispatcher on #ember-testing.
+function bootOtherInstance(): Promise<Owner> {
+  return (getApplication() as Application).buildInstance().boot({ isInteractive: false });
+}
+
+function contextOf(owner: Owner): object {
+  const context = {};
+  setOwner(context, owner);
+
+  return context;
 }
 
 module('Integration | Pattern | confirmation', function (hooks) {
@@ -288,6 +301,62 @@ module('Integration | Pattern | confirmation', function (hooks) {
 
       resolveRemoval();
       await result;
+    });
+
+    test('A confirmation from another context closes the open one and resolves it false', async function (assert) {
+      const firstAction = sinon.spy();
+      const secondAction = sinon.spy();
+
+      const first = confirm(contextOf(this.owner), { ...TEXTS, onConfirm: firstAction });
+      await settled();
+      const second = confirm(contextOf(this.owner), { ...TEXTS, title: 'Remove Robin?', onConfirm: secondAction });
+      await settled();
+
+      assert.false(await first);
+      assert.dom(DIALOG).exists({ count: 1 });
+      assert.dom(`${DIALOG} .font-weight-semibold`).hasText('Remove Robin?');
+
+      await click(CONFIRM);
+
+      assert.true(await second);
+      assert.true(firstAction.notCalled);
+      assert.true(secondAction.calledOnce);
+    });
+  });
+
+  // Each test runs on its own app instance, destroyed at teardown. The contexts below are plain objects, which that
+  // teardown never destroys: only the owner's destruction can clean their dialog up.
+  module('Between tests', () => {
+    test('A dialog left open closes with its app instance and resolves false', async function (assert) {
+      const previousOwner = await bootOtherInstance();
+      const leaked = confirm(contextOf(previousOwner), TEXTS);
+      await settled();
+
+      destroy(previousOwner);
+      await settled();
+
+      assert.dom(DIALOG).doesNotExist();
+      assert.false(await leaked);
+    });
+
+    test('A dialog left loading does not block the next app instance', async function (assert) {
+      const previousOwner = await bootOtherInstance();
+      confirm(contextOf(previousOwner), { ...TEXTS, onConfirm: () => new Promise(() => {}) });
+      await settled();
+      await click(CONFIRM);
+      assert.dom(`${CONFIRM} .fa-circle-notch`).exists();
+
+      destroy(previousOwner);
+      await settled();
+      assert.dom(DIALOG).doesNotExist();
+
+      const result = confirm(contextOf(this.owner), TEXTS);
+      await settled();
+
+      assert.dom(DIALOG).exists({ count: 1 });
+
+      await click(CANCEL);
+      assert.false(await result);
     });
   });
 

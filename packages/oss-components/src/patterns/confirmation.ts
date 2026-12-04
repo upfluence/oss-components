@@ -138,7 +138,7 @@ export function confirm(context: object, options: ConfirmOptions): Promise<boole
   );
 
   return new Promise<boolean>((resolve, reject) => {
-    const dialog = createDialog({ context, router, state, action: options.onConfirm, resolve, reject });
+    const dialog = createDialog({ context, owner, router, state, action: options.onConfirm, resolve, reject });
 
     openDialog(dialog, renderComponent(ConfirmationDialog, { into: hostElement(), owner, args: { state, dialog } }));
   });
