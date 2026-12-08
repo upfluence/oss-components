@@ -53,6 +53,8 @@ export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
 
   @action
   onSelect(item: any): void {
+    if (this.args.disabled) return;
+
     this.args.onChange(item, 'selection');
   }
 
@@ -67,8 +69,6 @@ export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
 
   @action
   toggleDropdown(event: MouseEvent): void {
-    if (this.args.disabled) return;
-
     super.toggleDropdown(event);
 
     if (!this.isOpen) return;
