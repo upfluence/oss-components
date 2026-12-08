@@ -42,6 +42,7 @@
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@tsconfig/ember": "^3.0.3",
     "@types/qunit": "^2.19.14",
+    "@types/react": "^18.2.54",
     "@types/rsvp": "^4.0.8",
     "@types/sinon": "^22.0.2",
     "@upfluence/oss-components": "workspace:*",

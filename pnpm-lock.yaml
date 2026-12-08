@@ -303,6 +303,9 @@ importers:
       '@types/qunit':
         specifier: ^2.19.14
         version: 2.19.14
+      '@types/react':
+        specifier: ^18.2.54
+        version: 18.2.54
       '@types/rsvp':
         specifier: ^4.0.8
         version: 4.0.9
