@@ -40,6 +40,25 @@ module('Integration | Component | o-s-s/power-select', function (hooks) {
       assert.dom('.upf-power-select').hasAttribute('open');
     });
 
+    test('with a prefix named block', async function (assert) {
+      await render(hbs`
+        <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
+                          @onSearch={{this.onSearch}}>
+          <:prefix>
+            <span class="power-select-prefix">prefix</span>
+          </:prefix>
+          <:selected-item as |selectedItem|>
+            {{selectedItem}}
+          </:selected-item>
+          <:option-item as |item|>
+            {{item}}
+          </:option-item>
+        </OSS::PowerSelect>
+      `);
+
+      assert.dom('.power-select-prefix').hasText('prefix');
+    });
+
     test('without a border when @borderless is true', async function (assert) {
       await render(hbs`
         <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
@@ -282,6 +301,62 @@ module('Integration | Component | o-s-s/power-select', function (hooks) {
       await click('.upf-power-select__array-container');
 
       assert.ok(this.onSearch.calledWith(''));
+    });
+  });
+
+  module('with @searchEnabled', () => {
+    test('does not render the search field when disabled', async function (assert) {
+      await render(hbs`
+        <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
+                          @searchEnabled={{false}}>
+          <:selected-item as |selectedItem|>
+            {{selectedItem}}
+          </:selected-item>
+          <:option-item as |item|>
+            {{item}}
+          </:option-item>
+        </OSS::PowerSelect>
+      `);
+
+      await click('.upf-power-select__array-container');
+
+      assert.dom('.upf-infinite-select input').doesNotExist();
+    });
+
+    test('renders the search field when enabled', async function (assert) {
+      await render(hbs`
+        <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
+                          @onSearch={{this.onSearch}} @searchEnabled={{true}}>
+          <:selected-item as |selectedItem|>
+            {{selectedItem}}
+          </:selected-item>
+          <:option-item as |item|>
+            {{item}}
+          </:option-item>
+        </OSS::PowerSelect>
+      `);
+
+      await click('.upf-power-select__array-container');
+
+      assert.dom('.upf-infinite-select input').exists();
+    });
+
+    test('renders the search field by default', async function (assert) {
+      await render(hbs`
+        <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
+                          @onSearch={{this.onSearch}}>
+          <:selected-item as |selectedItem|>
+            {{selectedItem}}
+          </:selected-item>
+          <:option-item as |item|>
+            {{item}}
+          </:option-item>
+        </OSS::PowerSelect>
+      `);
+
+      await click('.upf-power-select__array-container');
+
+      assert.dom('.upf-infinite-select input').exists();
     });
   });
 

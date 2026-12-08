@@ -9,6 +9,9 @@
 >
   <div class="upf-power-select__array-container" role="button" {{on "click" this.toggleDropdown}}>
     <div class="array-input-container {{this.inputBorderStateClass}} fx-row padding-px-6 {{if this.isOpen 'active'}}">
+      {{#if (has-block "prefix")}}
+        {{yield to="prefix"}}
+      {{/if}}
       <div class="fx-row fx-xalign-center fx-1 padding-left-px-6 padding-right-px-24 fx-gap-px-6 fx-wrap">
         {{#each @selectedItems as |selectedItem index|}}
           {{yield selectedItem index to="selected-item"}}
@@ -36,6 +39,7 @@
         <OSS::InfiniteSelect
           @items={{@items}}
           @onSearch={{@onSearch}}
+          @searchEnabled={{@searchEnabled}}
           @inline={{false}}
           @onSelect={{this.onSelect}}
           @searchPlaceholder={{@searchPlaceholder}}
@@ -59,6 +63,7 @@
         <OSS::InfiniteSelect
           @items={{@items}}
           @onSearch={{@onSearch}}
+          @searchEnabled={{@searchEnabled}}
           @inline={{false}}
           @onSelect={{this.onSelect}}
           @searchPlaceholder={{@searchPlaceholder}}
