@@ -1,10 +1,9 @@
 {
   "name": "@upfluence/oss-components",
-  "version": "5.1.6",
+  "version": "5.2.0-beta.0",
   "repository": "https://github.com/upfluence/oss-components",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "tag": "beta"
+    "registry": "https://npm.pkg.github.com"
   },
   "license": "MIT",
   "keywords": [
@@ -69,7 +68,7 @@
     "ember-cli-babel": "^8.2.0",
     "ember-cli-code-coverage": "^3.1.0",
     "ember-cli-htmlbars": "^7.0.1",
-    "ember-intl": "^6.4.0",
+    "ember-intl": "^6.5.6",
     "ember-source": "~6.12.1",
     "ember-template-lint": "^3.15.0",
     "eslint": "^10.5.0",
@@ -176,6 +175,10 @@
       "types": "./declarations/types.d.ts",
       "default": "./dist/types.js"
     },
+    "./patterns/*": {
+      "types": "./declarations/patterns/*.d.ts",
+      "default": "./dist/patterns/*.js"
+    },
     "./utils/*": {
       "types": "./declarations/utils/*.d.ts",
       "default": "./dist/utils/*.js"
@@ -197,7 +200,8 @@
       "default": "./dist/utils/index.js"
     },
     "./components/o-s-s/private/base-modal": null,
-    "./modifiers/install-scroll-reached-modifier": null
+    "./modifiers/install-scroll-reached-modifier": null,
+    "./patterns/private/*": null
   },
   "typesVersions": {
     "*": {
