@@ -117,7 +117,8 @@ export default {
       control: { type: 'boolean' }
     },
     disabled: {
-      description: 'Disable the component: the dropdown cannot be opened',
+      description:
+        'Make the component read-only: the dropdown still opens to show the selection, but nothing can be selected',
       table: {
         type: {
           summary: 'boolean'
