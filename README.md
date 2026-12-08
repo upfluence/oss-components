@@ -12,7 +12,8 @@
 [Compatibility](#compatibility) •
 [Installation and styles](#installation-and-styles) •
 [Development](#development) •
-[Packaging and release](#packaging-and-release)
+[Packaging and release](#packaging-and-release) •
+[Storybook docs](#storybook-docs)
 
 </div>
 
@@ -152,3 +153,13 @@ Rollup discovers the generated modules. Wildcard exports provide the compiled Ja
 Release versioning uses root `pnpm exec release-it major`; tagged CI publishes from the addon package to GitHub Packages after checks and both Ember scenarios pass. Use `pnpm exec release-it major --dry-run --ci` to inspect the release workflow. The migration itself does not publish or change versions.
 
 Use a packed package or verified local links for consumer validation. Do not commit machine-local links or restore old stylesheet paths as compatibility shims.
+
+## Storybook docs
+
+[storybook.upfluence.co](https://storybook.upfluence.co) serves one folder per minor, starting with 5.x, and keeps the last 10. A stable tag deploys its Storybook to `v<major>.<minor>/` when it is the newest patch of its minor (`scripts/storybook-deploy-target.mjs`); prereleases don't deploy. The same run rebuilds the root (`scripts/storybook-site-root.mjs`): `/` redirects to the latest version and `/v<major>/` to the newest one of that major, keeping the story, and `/versions.json` feeds the version switcher in the toolbar. A link to a version that left the site lands on the newest one of its major.
+
+PR previews follow the apps' convention: add the `actions/fe-deploy-preview` label to a PR from this repository, and its Storybook is deployed to `/pr-preview/pr-<number>/` and the label is removed. Its status and link show in the PR description's "🚀 Preview deployments" block, like the apps' out-of-tree previews. Re-add the label to refresh the preview after new pushes. Closing the PR removes the preview.
+
+The same build is served from every folder: Storybook builds with a relative base, and `assetMap({ relativeBase: true })` rewrites the stable `/@upfluence/…` and `/assets/…` URLs in Less, components and stories to document-relative hashed copies. A URL assembled at runtime still goes through the `asset-map` helper or service.
+
+The docs, preview and rotation workflows push to `gh-pages` with `PAT_TOKEN`, the `upfluence-bot` account's token. A ruleset restricts updates and deletions of `gh-pages` to that account and repository admins: a push with `GITHUB_TOKEN` is refused, so a tag cut from a commit older than this setup, whose CI replaced the whole branch, fails instead of wiping the site.
