@@ -15,6 +15,11 @@ export interface OSSScrollableBarArgs {
    * @default true
    */
   focusNewElementOnEntry?: boolean;
+  /**
+   * When plain is true, the edge fading gradients are displayed in white, otherwise in grey
+   * @default false
+   */
+  plain?: boolean;
 }
 
 export interface OSSScrollableBarSignature {

@@ -86,6 +86,24 @@ module('Integration | Component | o-s-s/scrollable-bar', function (hooks) {
     assert.dom('div').hasText('All Replies Applications Emails Payment Drafts');
   });
 
+  module('Plain mode', function () {
+    test('it applies the plain modifier class only when @plain is true', async function (this: TestContext, assert) {
+      await render(hbs`
+        <OSS::ScrollableBar @plain={{true}} style="max-width:250px;">
+          <:content as |callbacks|>
+            <div {{did-insert callbacks.setupFn}} {{will-destroy callbacks.teardownFn}}>All</div>
+          </:content>
+        </OSS::ScrollableBar>
+      `);
+      assert.dom('.scrollable-bar-container').hasClass('scrollable-bar-container--plain');
+    });
+
+    test('it does not apply the plain modifier class by default', async function (this: TestContext, assert) {
+      await renderComponentDefaultButton();
+      assert.dom('.scrollable-bar-container').doesNotHaveClass('scrollable-bar-container--plain');
+    });
+  });
+
   async function renderComponentDefaultButton() {
     await render(hbs`
       <OSS::ScrollableBar style="max-width:250px;">

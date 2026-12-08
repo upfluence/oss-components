@@ -1,4 +1,8 @@
-<div class="scrollable-bar-container" id={{this.scrollableBarId}} ...attributes>
+<div
+  class="scrollable-bar-container {{if @plain 'scrollable-bar-container--plain'}}"
+  id={{this.scrollableBarId}}
+  ...attributes
+>
   {{#if this.isLeftScrollable}}
     {{#if (eq this.buttonStyle "icon")}}
       <button
