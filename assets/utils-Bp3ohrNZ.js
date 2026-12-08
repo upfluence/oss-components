@@ -1,0 +1,1 @@
+import{n as r}from"./rolldown-runtime-Db735jMf.js";import{t}from"./template-D4qOdsZr.js";var n;function o(){return(o=r(()=>{t(),n=["error","warning","success"]}))()}export{o as n,n as t};
