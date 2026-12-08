@@ -3,8 +3,7 @@
   "version": "5.2.0-beta.0",
   "repository": "https://github.com/upfluence/oss-components",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "tag": "beta"
+    "registry": "https://npm.pkg.github.com"
   },
   "license": "MIT",
   "keywords": [
