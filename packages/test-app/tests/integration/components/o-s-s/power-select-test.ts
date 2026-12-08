@@ -531,20 +531,69 @@ module('Integration | Component | o-s-s/power-select', function (hooks) {
     });
   });
 
-  module('with @disabled', () => {
+  module('with @disabled', (hooks) => {
+    hooks.beforeEach(function (this: TestContext) {
+      this.items = ['first', 'second'];
+      this.selectedItems = ['second'];
+      this.onChangeStub = sinon.stub();
+    });
+
     test('it renders the disabled state', async function (this: TestContext, assert) {
       await renderDisabledPowerSelect();
 
       assert.dom('.upf-power-select .array-input-container').hasClass('array-input-container--disabled');
     });
 
-    test('the dropdown cannot be opened', async function (this: TestContext, assert) {
+    test('the dropdown can still be opened to see the selection', async function (this: TestContext, assert) {
       await renderDisabledPowerSelect();
 
       await click('.upf-power-select__array-container');
 
-      assert.dom('.upf-power-select').hasNoAttribute('open');
-      assert.dom('.upf-power-select__dropdown').doesNotExist();
+      assert.dom('.upf-power-select__dropdown').exists();
+    });
+
+    test('the rows of the row named block are disabled', async function (this: TestContext, assert) {
+      await renderDisabledPowerSelectWithRow();
+
+      await click('.upf-power-select__array-container');
+
+      assert.infiniteSelectOption('.upf-infinite-select__item:first-child .oss-infinite-select-option').isDisabled();
+    });
+
+    test('the rows of the row named block keep their selected state', async function (this: TestContext, assert) {
+      await renderDisabledPowerSelectWithRow();
+
+      await click('.upf-power-select__array-container');
+
+      assert.infiniteSelectOption('.upf-infinite-select__item:last-child .oss-infinite-select-option').isSelected();
+    });
+
+    test('a click on a row of the row named block does not call onChange', async function (this: TestContext, assert) {
+      await renderDisabledPowerSelectWithRow();
+
+      await click('.upf-power-select__array-container');
+      await click('.upf-infinite-select__item:first-child .oss-infinite-select-option');
+
+      assert.true(this.onChangeStub.notCalled);
+    });
+
+    test('a click on an option-item row does not call onChange', async function (this: TestContext, assert) {
+      await renderDisabledPowerSelect();
+
+      await click('.upf-power-select__array-container');
+      await click('.upf-infinite-select__item:first-child');
+
+      assert.true(this.onChangeStub.notCalled);
+    });
+
+    test('Enter on an option-item row does not call onChange', async function (this: TestContext, assert) {
+      await renderDisabledPowerSelect();
+
+      await click('.upf-power-select__array-container');
+      await triggerKeyEvent('.upf-power-select__dropdown .upf-input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.true(this.onChangeStub.notCalled);
     });
   });
 
@@ -599,13 +648,27 @@ module('Integration | Component | o-s-s/power-select', function (hooks) {
   async function renderDisabledPowerSelect(): Promise<void> {
     await render(hbs`
       <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
-                        @onSearch={{this.onSearch}} @disabled={{true}}>
+                        @onSearch={{this.onSearch}} @onChange={{this.onChangeStub}} @disabled={{true}}>
         <:selected-item as |selectedItem|>
           {{selectedItem}}
         </:selected-item>
         <:option-item as |item|>
           {{item}}
         </:option-item>
+      </OSS::PowerSelect>
+    `);
+  }
+
+  async function renderDisabledPowerSelectWithRow(): Promise<void> {
+    await render(hbs`
+      <OSS::PowerSelect @selectedItems={{this.selectedItems}} @items={{this.items}}
+                        @onSearch={{this.onSearch}} @onChange={{this.onChangeStub}} @disabled={{true}}>
+        <:selected-item as |selectedItem|>
+          {{selectedItem}}
+        </:selected-item>
+        <:row as |item Option|>
+          <Option @title={{item}} />
+        </:row>
       </OSS::PowerSelect>
     `);
   }

@@ -1,7 +1,5 @@
 <div
-  class="upf-power-select fx-1 fx-col
-    {{if @borderless 'upf-power-select--borderless'}}
-    {{if @disabled 'upf-power-select--disabled'}}"
+  class="upf-power-select fx-1 fx-col {{if @borderless 'upf-power-select--borderless'}}"
   data-toggle="oss-dropdown"
   {{did-insert this.registerContainer}}
   {{did-insert (fn this.ensureBlockPresence (has-block "selected-item") (has-block "option-item") (has-block "row"))}}
@@ -63,6 +61,7 @@
                   "o-s-s/infinite-select/option"
                   selectionType="multiple"
                   selected=(this.isSelected item=item)
+                  disabled=@disabled
                   onSelect=(fn this.onSelect item)
                 )
                 index
@@ -100,6 +99,7 @@
                   "o-s-s/infinite-select/option"
                   selectionType="multiple"
                   selected=(this.isSelected item=item)
+                  disabled=@disabled
                   onSelect=(fn this.onSelect item)
                 )
                 index
