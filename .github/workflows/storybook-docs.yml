@@ -1,0 +1,124 @@
+name: Storybook docs
+# Deploys a release's Storybook to storybook.upfluence.co/v<major>.<minor>/ (if it's the newest release of its minor),
+# then rebuilds the root on the last versions. CI calls it for stable tags; a manual run deploys to a sandbox branch.
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to label the build with (the code is the selected branch)
+        required: true
+      pages-branch:
+        description: Branch to deploy to
+        default: gh-pages-sandbox
+
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
+  TAG: ${{ inputs.tag || github.ref_name }}
+  PAGES_BRANCH: ${{ inputs.pages-branch || 'gh-pages' }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      folder: ${{ steps.target.outputs.folder }}
+      title: ${{ steps.target.outputs.title }}
+    steps:
+      - uses: upfluence/actions/setup-js@master
+        with:
+          github-token: ${{ secrets.PAT_TOKEN }}
+          node-version: ${{ vars.NODE_VERSION }}
+          pnpm-version: ${{ vars.PNPM_VERSION }}
+      - name: Pick the docs folder
+        id: target
+        run: node scripts/storybook-deploy-target.mjs "$TAG"
+      - name: Ember Build
+        if: steps.target.outputs.folder
+        run: pnpm build:test-app
+      - name: Storybook Build
+        if: steps.target.outputs.folder
+        run: pnpm build-storybook
+        env:
+          STORYBOOK_DOCS_VERSION: ${{ steps.target.outputs.title }}
+      - name: Record the version
+        if: steps.target.outputs.folder
+        run: |
+          jq -n --arg title "$TITLE" '{ title: $title }' > packages/test-app/storybook-static/docs-version.json
+        env:
+          TITLE: ${{ steps.target.outputs.title }}
+      - uses: actions/upload-artifact@v7
+        if: steps.target.outputs.folder
+        with:
+          name: storybook-docs
+          path: packages/test-app/storybook-static
+          retention-days: 1
+
+  # A separate job, so that only the push waits in the gh-pages queue.
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-24.04
+    needs: build
+    if: needs.build.outputs.folder
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    concurrency:
+      group: ${{ inputs.pages-branch || 'gh-pages' }}
+      queue: max
+    env:
+      FOLDER: ${{ needs.build.outputs.folder }}
+      TITLE: ${{ needs.build.outputs.title }}
+    steps:
+      # Not a sparse checkout: JamesIves adds a git worktree here, and it would inherit the sparse-checkout patterns.
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ vars.NODE_VERSION }}
+      # Again in the gh-pages queue: a newer release may have been tagged since the build, or this job re-run later.
+      - name: Check the release is still the newest of its minor
+        id: target
+        run: node scripts/storybook-deploy-target.mjs "$TAG"
+      - uses: actions/download-artifact@v8
+        if: steps.target.outputs.folder
+        with:
+          name: storybook-docs
+          path: storybook-docs
+      - name: Deploy to the version folder
+        if: steps.target.outputs.folder
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+          branch: ${{ env.PAGES_BRANCH }}
+          folder: storybook-docs
+          target-folder: ${{ env.FOLDER }}
+          clean: true
+          force: false
+          commit-message: Deploy Storybook ${{ env.TITLE }} to ${{ env.FOLDER }}/
+      - uses: actions/checkout@v6
+        if: steps.target.outputs.folder
+        with:
+          ref: ${{ env.PAGES_BRANCH }}
+          path: pages
+          persist-credentials: false
+      - name: Prepare the site root
+        if: steps.target.outputs.folder
+        run: node scripts/storybook-site-root.mjs pages storybook-site
+      # The rotation keeps one commit per release: the one carrying its Docs-Version.
+      - name: Point the root at the latest version
+        if: steps.target.outputs.folder
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+          branch: ${{ env.PAGES_BRANCH }}
+          folder: storybook-site
+          clean: true
+          force: false
+          commit-message: |-
+            Point the Storybook root at the latest version
+
+            Docs-Version: ${{ env.TAG }}

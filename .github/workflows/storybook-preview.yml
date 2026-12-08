@@ -1,0 +1,162 @@
+name: Storybook preview
+# Same convention as the apps: adding the `actions/fe-deploy-preview` label deploys the PR's Storybook once, then the
+# label is removed. Re-add it to refresh the preview. Closing the PR removes the preview. Its status and link go in the
+# PR description's "🚀 Preview deployments" block, like the apps' out-of-tree previews.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, closed]
+
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
+  PR: ${{ github.event.pull_request.number }}
+  SHA: ${{ github.event.pull_request.head.sha }}
+  PREVIEW_FOLDER: pr-preview/pr-${{ github.event.pull_request.number }}
+
+jobs:
+  build:
+    name: Build the preview
+    runs-on: ubuntu-24.04
+    # Fork PRs get no secrets, so no preview.
+    if: >-
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'actions/fe-deploy-preview')
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: upfluence/actions/setup-js@master
+        with:
+          github-token: ${{ secrets.PAT_TOKEN }}
+          node-version: ${{ vars.NODE_VERSION }}
+          pnpm-version: ${{ vars.PNPM_VERSION }}
+      - name: Show the preview as pending
+        run: node scripts/storybook-preview-section.mjs pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Ember Build
+        run: pnpm build:test-app
+      - name: Storybook Build
+        run: pnpm build-storybook
+        env:
+          STORYBOOK_DOCS_VERSION: 'PR #${{ github.event.pull_request.number }}'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-preview
+          path: packages/test-app/storybook-static
+          retention-days: 1
+
+  # A separate job, so that only the push waits in the gh-pages queue.
+  deploy:
+    name: Deploy the preview
+    runs-on: ubuntu-24.04
+    needs: build
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    concurrency:
+      group: gh-pages
+      queue: max
+    steps:
+      # In the gh-pages queue, so the PR can't be closed and cleaned up between this check and the push.
+      - name: Check the PR is still open
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .state)" = open ]; then
+            echo "open=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Not a sparse checkout: JamesIves adds a git worktree here, and it would inherit the sparse-checkout patterns.
+      - uses: actions/checkout@v6
+        if: steps.pr.outputs.open
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        if: steps.pr.outputs.open
+        with:
+          name: storybook-preview
+          path: storybook-preview
+      - name: Deploy to the preview folder
+        if: steps.pr.outputs.open
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+          branch: gh-pages
+          folder: storybook-preview
+          target-folder: ${{ env.PREVIEW_FOLDER }}
+          clean: true
+          force: false
+          commit-message: 'Deploy the Storybook preview of #${{ github.event.pull_request.number }}'
+      - name: Show the preview as ready
+        if: steps.pr.outputs.open
+        run: node scripts/storybook-preview-section.mjs ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Remove the label
+        if: steps.pr.outputs.open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/actions%2Ffe-deploy-preview" > /dev/null ||
+            echo "::warning::The actions/fe-deploy-preview label could not be removed."
+
+  failed:
+    name: Report a failed preview
+    runs-on: ubuntu-24.04
+    needs: [build, deploy]
+    if: failure()
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - name: Show the preview as failed
+        run: node scripts/storybook-preview-section.mjs failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  cleanup:
+    name: Remove the preview
+    runs-on: ubuntu-24.04
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    concurrency:
+      group: gh-pages
+      queue: max
+    steps:
+      - name: Look for a preview
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/contents/$PREVIEW_FOLDER?ref=gh-pages" --silent 2> /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v6
+        if: steps.preview.outputs.exists
+        with:
+          persist-credentials: false
+      # Deploying an empty folder with `clean` empties the preview folder, and git drops it.
+      - name: Remove the preview folder
+        if: steps.preview.outputs.exists
+        run: mkdir empty
+      - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        if: steps.preview.outputs.exists
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+          branch: gh-pages
+          folder: empty
+          target-folder: ${{ env.PREVIEW_FOLDER }}
+          clean: true
+          force: false
+          commit-message: 'Remove the Storybook preview of #${{ github.event.pull_request.number }}'

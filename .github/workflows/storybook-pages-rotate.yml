@@ -1,0 +1,63 @@
+name: Storybook pages rotation
+# Every deploy commit keeps a whole Storybook build reachable in the gh-pages history. This keeps the last releases
+# (`scripts/storybook-pages-rotate.mjs`) and removes previews whose PR is closed, in case their cleanup failed.
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: Releases to keep in the gh-pages history
+        default: '10'
+      pages-branch:
+        description: Branch to rotate
+        default: gh-pages
+      push:
+        description: Push the rotated branch (otherwise, a dry run)
+        type: boolean
+        default: false
+
+env:
+  PAGES_BRANCH: ${{ inputs.pages-branch || 'gh-pages' }}
+
+concurrency:
+  group: ${{ inputs.pages-branch || 'gh-pages' }}
+  queue: max
+
+jobs:
+  rotate:
+    name: Rotate gh-pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.PAGES_BRANCH }}
+          path: pages
+          fetch-depth: 0
+          token: ${{ secrets.PAT_TOKEN }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ vars.NODE_VERSION }}
+      - name: Rotate
+        working-directory: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP: ${{ inputs.keep || '10' }}
+          PUSH: ${{ github.event_name == 'schedule' || inputs.push }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          open_prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 --json number --jq 'map(.number) | join(",")')
+          if [ "$PUSH" = true ]; then
+            node ../scripts/storybook-pages-rotate.mjs --branch "$PAGES_BRANCH" --keep "$KEEP" --open-prs "$open_prs" --push
+          else
+            node ../scripts/storybook-pages-rotate.mjs --branch "$PAGES_BRANCH" --keep "$KEEP" --open-prs "$open_prs"
+          fi
