@@ -18,8 +18,8 @@ module('Integration | Component | o-s-s/smart/blob', function (hooks) {
     await render(hbs`<OSS::Smart::Blob @loading={{this.loading}} />`);
 
     const images = this.element.querySelectorAll('img');
-    const inactiveImg = Array.from(images).find((img: Element) =>
-      img.getAttribute('src')?.includes('smart-blob-inactive.gif')
+    const inactiveImg = Array.from(images).find(
+      (img: Element) => img.getAttribute('src') === '/@upfluence/oss-components/assets/images/smart-blob-inactive.gif'
     ) as HTMLImageElement;
 
     assert.ok(inactiveImg, 'Found the inactive GIF');
@@ -31,8 +31,8 @@ module('Integration | Component | o-s-s/smart/blob', function (hooks) {
     await render(hbs`<OSS::Smart::Blob @loading={{this.loading}} />`);
 
     const images = this.element.querySelectorAll('img');
-    const active = Array.from(images).find((img: Element) =>
-      img.getAttribute('src')?.includes('smart-blob-loading.gif')
+    const active = Array.from(images).find(
+      (img: Element) => img.getAttribute('src') === '/@upfluence/oss-components/assets/images/smart-blob-loading.gif'
     ) as HTMLImageElement;
 
     assert.ok(active, 'Found the active GIF');

@@ -95,6 +95,9 @@ importers:
       ember-truth-helpers:
         specifier: ^4.0.3
         version: 4.0.3(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
+      magic-string:
+        specifier: ^0.30.21
+        version: 0.30.21
     devDependencies:
       '@babel/core':
         specifier: ^7.25.2
@@ -1928,9 +1931,6 @@ packages:
   '@jridgewell/source-map@0.3.5':
     resolution: {integrity: sha512-UTYAUj/wviwdsMfzoSJspJxbkH5o1snzwX0//0ENX1u/55kkZZkcTZP6u9bwKGkv+dkk9at4m1Cpt0uY80kcpQ==}
 
-  '@jridgewell/sourcemap-codec@1.5.5':
-    resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
-
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
 
@@ -3312,7 +3312,7 @@ packages:
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@upfluence/ember-blueprints@https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc':
-    resolution: {gitHosted: true, integrity: sha512-BV+zzJCuO5aoMVvNDFS37GkI1O14Chrm2O/vgad4vzulDrPRoWZQapXm1h+2yna8zvZlLTFtzYrHBzHWKuXZ4g==, tarball: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc}
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc}
     version: 0.1.0
     engines: {node: ^22.13.0 || >=24}
     hasBin: true
@@ -12123,7 +12123,7 @@ snapshots:
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
       '@jridgewell/trace-mapping': 0.3.31
 
   '@jridgewell/remapping@2.3.5':
@@ -12138,14 +12138,12 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@jridgewell/sourcemap-codec@1.5.5': {}
-
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@jridgewell/trace-mapping@0.3.31':
     dependencies:
       '@jridgewell/resolve-uri': 3.1.1
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   '@json-render/core@0.23.2(zod@4.6.7)':
     dependencies:
@@ -12983,8 +12981,8 @@ snapshots:
       '@types/ember__array': 4.0.10(@babel/core@7.29.13)
       '@types/ember__component': 4.0.22(@babel/core@7.29.13)
       '@types/ember__controller': 4.0.12(@babel/core@7.29.13)
-      '@types/ember__debug': 4.0.8
-      '@types/ember__engine': 4.0.11
+      '@types/ember__debug': 4.0.8(@babel/core@7.29.13)
+      '@types/ember__engine': 4.0.11(@babel/core@7.29.13)
       '@types/ember__error': 4.0.6
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__polyfills': 4.0.6
@@ -12994,7 +12992,7 @@ snapshots:
       '@types/ember__string': 3.0.15
       '@types/ember__template': 4.0.7
       '@types/ember__test': 4.0.6(@babel/core@7.29.13)
-      '@types/ember__utils': 4.0.7
+      '@types/ember__utils': 4.0.7(@babel/core@7.29.13)
       '@types/rsvp': 4.0.9
     optional: true
 
@@ -13004,8 +13002,8 @@ snapshots:
       '@types/ember__array': 4.0.10(@babel/core@7.29.13)
       '@types/ember__component': 4.0.22(@babel/core@7.29.13)
       '@types/ember__controller': 4.0.12(@babel/core@7.29.13)
-      '@types/ember__debug': 4.0.8
-      '@types/ember__engine': 4.0.11
+      '@types/ember__debug': 4.0.8(@babel/core@7.29.13)
+      '@types/ember__engine': 4.0.11(@babel/core@7.29.13)
       '@types/ember__error': 4.0.6
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__polyfills': 4.0.6
@@ -13026,7 +13024,7 @@ snapshots:
     dependencies:
       '@glimmer/component': 1.1.2(@babel/core@7.29.13)
       '@types/ember': 4.0.11
-      '@types/ember__engine': 4.0.11
+      '@types/ember__engine': 4.0.11(@babel/core@7.29.13)
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__owner': 4.0.9
       '@types/ember__routing': 4.0.21(@babel/core@7.29.13)
@@ -13061,16 +13059,22 @@ snapshots:
       - supports-color
     optional: true
 
-  '@types/ember__debug@4.0.8':
+  '@types/ember__debug@4.0.8(@babel/core@7.29.13)':
     dependencies:
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__owner': 4.0.9
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
     optional: true
 
-  '@types/ember__engine@4.0.11':
+  '@types/ember__engine@4.0.11(@babel/core@7.29.13)':
     dependencies:
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__owner': 4.0.9
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
     optional: true
 
   '@types/ember__error@4.0.6':
@@ -13135,11 +13139,6 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
-    optional: true
-
-  '@types/ember__utils@4.0.7':
-    dependencies:
-      '@types/ember': 4.0.11
     optional: true
 
   '@types/ember__utils@4.0.7(@babel/core@7.29.13)':
