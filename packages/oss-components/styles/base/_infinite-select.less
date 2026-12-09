@@ -48,24 +48,14 @@
 .upf-infinite-select__item {
   .upf-floating-menu__item;
 
-  &:hover {
-    background-color: var(--color-gray-100);
-  }
-
-  &:focus,
+  &:hover,
+  &:focus-visible:not(&--disabled-focus),
   &--active {
     background-color: var(--color-gray-100);
   }
 
   &:focus-visible {
     outline: none;
-  }
-}
-
-.upf-infinite-select__item--disabled-focus {
-  &:focus {
-    outline: none;
-    background-color: var(--color-white);
   }
 }
 
