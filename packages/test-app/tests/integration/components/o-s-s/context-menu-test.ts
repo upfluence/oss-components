@@ -1,4 +1,4 @@
-import { click, render, triggerEvent, type TestContext } from '@ember/test-helpers';
+import { click, render, triggerEvent, triggerKeyEvent, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupIntl } from 'ember-intl/test-support';
@@ -220,6 +220,60 @@ module('Integration | Component | o-s-s/context-menu', function (hooks) {
       assert.ok(this.onCloseStub.calledOnce);
     });
 
+    module('When closing it', (hooks) => {
+      hooks.beforeEach(function (this: TestContext) {
+        this.items = [
+          { title: 'Item 1', action: sinon.stub(), items: [{ title: 'Sub Item 1.1', action: sinon.stub() }] },
+          { title: 'Item 2', action: sinon.stub() }
+        ];
+      });
+
+      test('On Escape, it closes the panel and focuses the button', async function (this: TestContext, assert) {
+        await renderContextMenuWithItems();
+        await click('[data-control-name="context-menu"]');
+
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Escape');
+
+        assert.dom('.context-menu-panel__scrollable-container').doesNotExist();
+        assert.dom('[data-control-name="context-menu"]').isFocused();
+      });
+
+      test('On Tab, it closes the panel and focuses the button', async function (this: TestContext, assert) {
+        await renderContextMenuWithItems();
+        await click('[data-control-name="context-menu"]');
+
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Tab');
+
+        assert.dom('.context-menu-panel__scrollable-container').doesNotExist();
+        assert.dom('[data-control-name="context-menu"]').isFocused();
+      });
+
+      test('On Escape in a sub menu, it closes the panel and focuses the button', async function (this: TestContext, assert) {
+        await renderContextMenuWithItems();
+        await click('[data-control-name="context-menu"]');
+        await click('.context-menu-panel__dropdown li:nth-of-type(1) .oss-infinite-select-option');
+        const subMenuList = document.querySelectorAll('.upf-infinite-select__items-container')[1] as HTMLElement;
+
+        await triggerKeyEvent(subMenuList, 'keydown', 'ArrowDown');
+        await triggerKeyEvent(subMenuList, 'keydown', 'Escape');
+
+        assert.dom('.context-menu-panel__scrollable-container').doesNotExist();
+        assert.dom('[data-control-name="context-menu"]').isFocused();
+      });
+
+      test('When an item action closes the panel, it does not focus the button', async function (this: TestContext, assert) {
+        await renderContextMenuWithItems();
+        await click('[data-control-name="context-menu"]');
+
+        await click('.context-menu-panel__dropdown li:nth-of-type(2) .oss-infinite-select-option');
+
+        assert.dom('.context-menu-panel__scrollable-container').doesNotExist();
+        assert.dom('[data-control-name="context-menu"]').isNotFocused();
+      });
+    });
+
     module('CloseOnMouseLeave', () => {
       test('When closeOnMouseLeave is true, on mouse leave it closes the panel', async function (assert) {
         await render(hbs`<OSS::ContextMenu @label={{this.label}}
@@ -257,4 +311,10 @@ module('Integration | Component | o-s-s/context-menu', function (hooks) {
     await click('button');
     assert.ok(this.onOpenStub.notCalled);
   });
+
+  async function renderContextMenuWithItems(): Promise<void> {
+    await render(
+      hbs`<OSS::ContextMenu @label={{this.label}} @items={{this.items}} data-control-name="context-menu" />`
+    );
+  }
 });
