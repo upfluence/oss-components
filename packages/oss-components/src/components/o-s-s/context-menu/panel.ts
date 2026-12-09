@@ -157,6 +157,11 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
   }
 
   @action
+  callOptionAction(action: ContextMenuItem['action'], _selected: boolean, event?: MouseEvent): void {
+    this.callAction(action, event);
+  }
+
+  @action
   callAction(action: ContextMenuItem['action'], event?: MouseEvent): void {
     const returnValue = action?.(event);
     if (returnValue !== false) {
