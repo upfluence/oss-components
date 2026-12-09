@@ -224,3 +224,19 @@ for (const [description, html, error] of invalidEntries) {
 test('build rejects a relative base', async (t) => {
   await assert.rejects(viteBuild(fixture(t), { base: './' }), /relative base/);
 });
+
+test('relativeBase rewrites stable URLs and Less url()s relative to the document', async (t) => {
+  const root = fixture(t, {
+    'main.js': `import "./styles.less";\ndocument.body.dataset.app = "/${appAsset}";\n`,
+    'styles.less': `.app { background: url('/${appAsset}'); }\n`
+  });
+  const outDir = await viteBuild(root, { base: './', plugin: assetMap({ relativeBase: true }) });
+  const manifest = manifestAt(outDir);
+  assert.equal(manifest.prepend, '');
+  assert.equal(manifest.rootURL, './');
+  assert.ok(builtCode(outDir, '.js').includes(`./${manifest.assets[appAsset]}`));
+
+  const url = builtCode(outDir, '.css').match(/url\(["']?([^"')]*consumer[^"')]*)["']?\)/)[1];
+  assert.doesNotMatch(url, /^\//);
+  assert.ok(fs.existsSync(path.join(outDir, 'assets', url)));
+});

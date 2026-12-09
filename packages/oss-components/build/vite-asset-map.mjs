@@ -16,9 +16,10 @@ function isAbsoluteURL(url) {
   return /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(url);
 }
 
-function prefixFor(base) {
+function prefixFor(base, relativeBase) {
   if (isAbsoluteURL(base)) return { prepend: base, rootURL: '/' };
   if (base.startsWith('/')) return { prepend: '', rootURL: base };
+  if (relativeBase) return { prepend: '', rootURL: './' };
   throw new Error(
     `${PREFIX} Set Vite's base to an absolute path or URL; a relative base ("${base}") breaks nested routes.`
   );
@@ -99,11 +100,12 @@ function lessPublicURLs(lookup) {
  *   (CDN) becomes the manifest's `prepend`. Stable root-relative URLs to those files in JS and templates are
  *   rewritten to the hashed copies, and `url()`s in Less to any public file are handed to Vite, which hashes them
  *   and serves them from `base`, as broccoli-asset-rev does in classic builds.
+ * - `relativeBase: true` accepts a relative `base` (Storybook) and resolves everything relative to the document.
  *
- * @param {{ extensions?: string[] }} [options]
+ * @param {{ extensions?: string[], relativeBase?: boolean }} [options]
  * @returns {import('vite').Plugin}
  */
-export function assetMap({ extensions = DEFAULT_EXTENSIONS } = {}) {
+export function assetMap({ extensions = DEFAULT_EXTENSIONS, relativeBase = false } = {}) {
   const fingerprinted = new Set(extensions.map((extension) => extension.replace(/^\./, '').toLowerCase()));
   const matches = (file) => fingerprinted.has(path.posix.extname(file).slice(1).toLowerCase());
   let config;
@@ -120,7 +122,7 @@ export function assetMap({ extensions = DEFAULT_EXTENSIONS } = {}) {
   }
 
   function builtURL(logical) {
-    const { prepend, rootURL } = prefixFor(config.base);
+    const { prepend, rootURL } = prefixFor(config.base, relativeBase);
     return `${(prepend || rootURL).replace(/\/+$/, '')}/${hashedName(logical)}`;
   }
 
@@ -154,7 +156,7 @@ export function assetMap({ extensions = DEFAULT_EXTENSIONS } = {}) {
 
     configResolved(resolved) {
       config = resolved;
-      if (config.command === 'build') prefixFor(config.base);
+      if (config.command === 'build') prefixFor(config.base, relativeBase);
     },
 
     buildStart() {
@@ -203,7 +205,7 @@ export function assetMap({ extensions = DEFAULT_EXTENSIONS } = {}) {
           config.command === 'build'
             ? {
                 assets: Object.fromEntries(hashedAssets(bundle).map(({ logical, fileName }) => [logical, fileName])),
-                ...prefixFor(config.base),
+                ...prefixFor(config.base, relativeBase),
                 enabled: true
               }
             : { assets: {}, prepend: '', rootURL: config.base, enabled: false };
