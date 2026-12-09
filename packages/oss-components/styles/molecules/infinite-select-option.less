@@ -51,7 +51,7 @@
   &:not(&--disabled) {
     &:hover,
     &:active,
-    .upf-infinite-select__item:focus:not(.upf-infinite-select__item--disabled-focus) > &,
+    .upf-infinite-select__item:focus-visible:not(.upf-infinite-select__item--disabled-focus) > &,
     .upf-infinite-select__item:not(.upf-infinite-select__item--disabled-focus) > &:focus-visible,
     .upf-infinite-select__item--active > & {
       background-color: var(--color-primary-50);
@@ -90,7 +90,7 @@
     &:not(.oss-infinite-select-option--disabled) {
       &:hover,
       &:active,
-      .upf-infinite-select__item:focus:not(.upf-infinite-select__item--disabled-focus) > &,
+      .upf-infinite-select__item:focus-visible:not(.upf-infinite-select__item--disabled-focus) > &,
       .upf-infinite-select__item:not(.upf-infinite-select__item--disabled-focus) > &:focus-visible,
       .upf-infinite-select__item--active > & {
         background-color: var(--color-error-50);
