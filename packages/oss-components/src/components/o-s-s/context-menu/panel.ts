@@ -30,8 +30,11 @@ export interface OSSContextMenuPanelArgs {
   offset?: number | { mainAxis: number; crossAxis: number };
   /** Callback function called when the mouse leaves the context menu panel */
   onMouseLeave?: (event: MouseEvent) => void;
-  /** Callback function called when the context menu panel should be closed */
-  onClose?: () => void;
+  /**
+   * Callback function called when the context menu panel should be closed. `restoreFocus` is true when the user
+   * left the panel with Escape or Tab
+   */
+  onClose?: (options?: { restoreFocus: boolean }) => void;
   /** Callback function called on render, to register the current element */
   registerPanel?: (element: HTMLElement) => void;
   /** Callback function called on destroy, to notify the current element does not exist anymore */
@@ -112,7 +115,7 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
 
   @action
   closeDropdown(): void {
-    this.args.onClose?.();
+    this.args.onClose?.({ restoreFocus: true });
   }
 
   @action

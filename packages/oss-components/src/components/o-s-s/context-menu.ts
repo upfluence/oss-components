@@ -89,8 +89,10 @@ export default class OSSContextMenuComponent extends Component<OSSContextMenuSig
   }
 
   @action
-  closeContextMenuPanel(): void {
+  closeContextMenuPanel(options?: { restoreFocus: boolean }): void {
     this.hideContextMenuPanel();
+
+    if (options?.restoreFocus) this.referenceTarget.focus();
   }
 
   private hideContextMenuPanel(): void {
