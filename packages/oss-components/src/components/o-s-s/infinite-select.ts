@@ -117,7 +117,6 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   @tracked focusStylesDisabled: boolean = true;
   @tracked elementId: string = guidFor(this);
 
-  searchInput: HTMLInputElement | null = null;
   private registeredTriggerElement: HTMLElement | null = null;
 
   constructor(owner: Owner, args: InfiniteSelectArgs) {
@@ -303,29 +302,14 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
     e.preventDefault();
     e.stopPropagation();
+    this.focusStylesDisabled = false;
     keyAction(this, e);
-  }
-
-  @action
-  initSearchInput(element: HTMLElement): void {
-    this.searchInput = element.querySelector('input');
   }
 
   @action
   handleItemHover(index: number): void {
     this._focusElement = index;
-
-    if (document.activeElement === this.searchInput || document.activeElement === this.triggerElement) {
-      return;
-    }
-
-    this._focusElementAt(index);
-    this.focusStylesDisabled = false;
-  }
-
-  @action
-  clearHoverState(): void {
-    this.focusStylesDisabled = false;
+    this.focusStylesDisabled = true;
   }
 
   private _focusElementAt(index: number): void {

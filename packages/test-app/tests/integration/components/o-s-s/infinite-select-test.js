@@ -541,6 +541,42 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
         }
       });
 
+      module('with the mouse', function () {
+        test('On mouseenter it should not move the focus to the hovered row', async function (assert) {
+          await renderList();
+
+          await triggerEvent('.upf-infinite-select__item:nth-of-type(3)', 'mouseenter');
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(3)').isNotFocused();
+          assert.dom('.upf-infinite-select__item:nth-of-type(1)').isFocused();
+        });
+
+        test('On mouseenter it should disable the keyboard focus style on every row', async function (assert) {
+          await renderList();
+
+          await triggerEvent('.upf-infinite-select__item:nth-of-type(3)', 'mouseenter');
+
+          assert.dom('.upf-infinite-select__item--disabled-focus').exists({ count: FAKE_DATA.length });
+        });
+
+        test('On keydown ArrowDown after a mouseenter it should focus the row after the hovered one', async function (assert) {
+          await renderList();
+
+          await triggerEvent('.upf-infinite-select__item:nth-of-type(3)', 'mouseenter');
+          await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(4)').isFocused();
+          assert.dom('.upf-infinite-select__item--disabled-focus').doesNotExist();
+        });
+
+        async function renderList() {
+          await render(
+            hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{false}} @onSelect={{this.onSelect}}
+                                     @enableKeyboard={{this.enableKeyboard}} />`
+          );
+        }
+      });
+
       module('with @autoFocus set to false', function () {
         test('On render it should not focus any row', async function (assert) {
           await render(
@@ -653,13 +689,23 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           assert.true(this.onParentKeydown.notCalled);
         });
 
-        test('On mouseenter it should activate the hovered row and keep the focus on the trigger', async function (assert) {
+        test('On mouseenter it should keep the focus on the trigger without active row style', async function (assert) {
           await renderWithTrigger(this.trigger);
 
           await triggerEvent('.upf-infinite-select__item:nth-of-type(3)', 'mouseenter');
 
-          assert.dom('.upf-infinite-select__item:nth-of-type(3)').hasClass('upf-infinite-select__item--active');
           assert.dom('#infinite-select-trigger').isFocused();
+          assert.dom('.upf-infinite-select__item--active').doesNotExist();
+        });
+
+        test('On keydown ArrowDown after a mouseenter it should activate the row after the hovered one', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerEvent('.upf-infinite-select__item:nth-of-type(3)', 'mouseenter');
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowDown');
+
+          assert.dom('.upf-infinite-select__item--active').exists({ count: 1 });
+          assert.dom('.upf-infinite-select__item:nth-of-type(4)').hasClass('upf-infinite-select__item--active');
         });
 
         test('On keydown Enter after a mouseenter it should select the hovered row', async function (assert) {
