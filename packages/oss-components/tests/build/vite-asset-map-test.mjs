@@ -92,6 +92,15 @@ function manifestAt(outDir, file = 'index.html') {
   return manifestIn(fs.readFileSync(path.join(outDir, file), 'utf8'));
 }
 
+function builtCode(outDir, extension) {
+  const assets = path.join(outDir, 'assets');
+  return fs
+    .readdirSync(assets)
+    .filter((file) => file.endsWith(extension))
+    .map((file) => fs.readFileSync(path.join(assets, file), 'utf8'))
+    .join('\n');
+}
+
 test('dev server injects an empty, disabled map rooted at the base', async (t) => {
   const transform = await devServer(t, fixture(t));
   for (const file of ['index.html', 'tests/index.html']) {
@@ -138,6 +147,44 @@ test('an absolute base becomes the CDN prepend', async (t) => {
   for (const hashed of Object.values(manifest.assets)) {
     assert.ok(fs.existsSync(path.join(outDir, hashed)), `${hashed} is an output-relative path`);
   }
+});
+
+test('build rewrites stable URLs of public files in modules to their hashed copies', async (t) => {
+  const root = fixture(t, {
+    'main.js': [
+      `document.body.dataset.app = "/${appAsset}";`,
+      `document.body.dataset.key = "${appAsset}";`,
+      'document.body.dataset.unknown = "/assets/images/unknown.svg";'
+    ].join('\n')
+  });
+  const outDir = await viteBuild(root, { base: 'https://cdn.example.com/amb/' });
+  const js = builtCode(outDir, '.js');
+  const hashed = manifestAt(outDir).assets[appAsset];
+
+  assert.ok(js.includes(`https://cdn.example.com/amb/${hashed}`), 'points at the hashed copy on the base');
+  assert.ok(fs.existsSync(path.join(outDir, hashed)));
+  assert.match(js, new RegExp(`["'\`]${appAsset}["'\`]`), 'bare logical names stay for the asset-map helper');
+  assert.ok(js.includes('/assets/images/unknown.svg'), 'unknown URLs stay as written');
+});
+
+test('build hands Less url()s of public files to Vite, which hashes them', async (t) => {
+  const root = fixture(t, {
+    'main.js': 'import "./styles.less";\n',
+    'styles.less': [
+      `.app { background: url('/${appAsset}'); }`,
+      '@font-face { font-family: Body; src: url(/assets/fonts/body.woff2); }',
+      ".unknown { background: url('/assets/images/unknown.svg'); }"
+    ].join('\n')
+  });
+  const outDir = await viteBuild(root, { base: 'https://cdn.example.com/amb/' });
+  const urls = [...builtCode(outDir, '.css').matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(([, url]) => url);
+
+  for (const name of ['consumer', 'body']) {
+    const url = urls.find((candidate) => candidate.includes(name));
+    assert.match(url, new RegExp(`^https://cdn\\.example\\.com/amb/assets/${name}-[\\w-]+\\.(svg|woff2)$`));
+    assert.ok(fs.existsSync(path.join(outDir, url.replace('https://cdn.example.com/amb/', ''))));
+  }
+  assert.ok(urls.includes('/assets/images/unknown.svg'), 'unknown URLs stay as written');
 });
 
 test('extensions narrows the fingerprinted files', async (t) => {

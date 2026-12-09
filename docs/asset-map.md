@@ -76,9 +76,13 @@ A relative base would produce document-relative URLs, which break on nested rout
 
 - picks app `public/` files and addon public assets whose extension is in `extensions` (default `png`, `jpg`, `jpeg`, `gif`, `svg`, `webp`, `avif`, `ico`; override with `assetMap({ extensions: [...] })`);
 - emits a content-hashed copy next to each one, keeping the directory layout (`assets/images/logo.svg` → `assets/images/logo-<16 hex>.svg`);
-- maps each logical name to its hashed copy (`enabled: true`).
+- maps each logical name to its hashed copy (`enabled: true`);
+- rewrites stable root-relative URLs to those files in JS and templates (`"/assets/images/logo.svg"`, `"/@upfluence/oss-components/assets/images/…"`) to the hashed copy, with the map's prefix;
+- hands `url()`s to any public file in Less (images and fonts alike) to Vite, which hashes them and serves them from `base`.
 
-This applies to every `vite build`, test builds (`vite build --mode development`) included, so tests should get expected asset URLs from the `asset-map` service rather than hardcode stable paths. The stable copies stay in the output, so CSS `url()`s, favicons and other direct references keep working. Assets Vite already fingerprints from module imports (`import url from './logo.svg'`) are not in the map; the importing module already has their URL. A public file whose extension isn't listed resolves to its stable path and warns as a missing entry in development-mode builds.
+So code keeps the stable URLs it uses on classic builds, where broccoli-asset-rev does the same job, and the `asset-map` helper or service is only needed for paths built at runtime. Bare logical names (`"assets/images/logo.svg"`, the helper's input) are left alone. Plain `.css` files are not rewritten: there, Vite only prefixes `url()`s to the app's own `public/` files with `base`, without a hash, and leaves addon URLs as written. Addon public assets come from Embroider's resolver, the same list `@embroider/vite` copies to the output.
+
+This applies to every `vite build`, test builds (`vite build --mode development`) included: a test that compares a rendered URL with a stable path written in the same module still passes, since both strings are rewritten. The stable copies stay in the output for references the plugin doesn't see, like favicons in HTML. Assets Vite already fingerprints from module imports (`import url from './logo.svg'`) are not in the map; the importing module already has their URL. A public file whose extension isn't listed resolves to its stable path and warns as a missing entry in development-mode builds.
 
 **Failures.** The Vite plugin shares the classic wrapper's HTML checks, in the dev server and in `vite build`: an `ember-cli-ifa:assetMap` meta (including one injected through `content-for`) fails, and every HTML entry must contain the placeholder exactly once.
 
@@ -111,7 +115,7 @@ pnpm typecheck
 pnpm build && pnpm --filter test-app test:ember --filter='asset-map' --launch=Chrome
 ```
 
-Build tests exercise real broccoli-asset-rev output with app-owned and namespaced addon-owned assets, CDN prepend, hashed/default/custom manifests, disabled fingerprinting, repeated builds, and error paths. Vite tests run real Vite 8 builds and dev servers: app `public/` and addon public assets (emitted the way `@embroider/vite` does), Vite-imported assets left out, CDN `base`, the `extensions` option, rebuilds, and the same error paths plus relative bases. Ember tests cover the service, independent instances, helper output, and reactive configuration.
+Build tests exercise real broccoli-asset-rev output with app-owned and namespaced addon-owned assets, CDN prepend, hashed/default/custom manifests, disabled fingerprinting, repeated builds, and error paths. Vite tests run real Vite 8 builds and dev servers: app `public/` and addon public assets (emitted the way `@embroider/vite` does), Vite-imported assets left out, CDN `base`, the `extensions` option, stable URLs rewritten in modules and Less, rebuilds, and the same error paths plus relative bases. Ember tests cover the service, independent instances, helper output, and reactive configuration.
 
 Before accepting the plugin-web pilot, run its development and production builds with the local/new OSS package, then check dynamically selected login images, branding logos, locked-state illustrations, profile empty-state images, and OSS upload/social badges. Verify CDN URLs point to actual emitted files.
 
