@@ -64,7 +64,7 @@ function installScrollPositionShadows(state: State, element: Element, named: Scr
   state.resizeObserver.observe(element);
 
   state.mutationObserver = new MutationObserver(updateShadows);
-  state.mutationObserver.observe(element, { childList: true, subtree: true });
+  state.mutationObserver.observe(element, { childList: true, subtree: true, characterData: true });
 }
 
 export default setModifierManager(
