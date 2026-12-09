@@ -82,7 +82,7 @@ function lessPublicURLs(lookup) {
         },
         visitUrl(node) {
           const file = typeof node.value?.value === 'string' && lookup(node.value.value);
-          if (file) node.value.value = file;
+          if (file) node.value.value = file + (node.value.value.match(/[?#].*$/)?.[0] ?? '');
           return node;
         }
       });
