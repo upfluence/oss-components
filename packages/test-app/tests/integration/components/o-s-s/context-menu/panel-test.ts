@@ -301,7 +301,7 @@ module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
       await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
       await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
 
-      assert.true(this.items[1].action.calledOnceWithExactly(undefined));
+      assert.true(this.items[1].action.calledOnceWithExactly(sinon.match.instanceOf(MouseEvent)));
       assert.true(this.onCloseStub.calledOnceWithExactly());
     });
 
@@ -316,12 +316,19 @@ module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
       assert.true(this.onCloseStub.notCalled);
     });
 
-    test('On Enter on an item with sub items, it does not trigger its action', async function (this: TestContext, assert) {
+    test('On Enter on an item with sub items, it opens its sub menu', async function (this: TestContext, assert) {
       await renderPanel();
 
       await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
 
-      assert.true(this.items[0].action.notCalled);
+      assert.dom('div.context-menu-panel__dropdown').exists({ count: 2 });
+    });
+
+    test('On Enter on an item with sub items, it does not close the menu', async function (this: TestContext, assert) {
+      await renderPanel();
+
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
       assert.true(this.onCloseStub.notCalled);
     });
 
