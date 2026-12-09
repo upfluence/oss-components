@@ -1,4 +1,16 @@
-import { click, typeIn, render, scrollTo, setupOnerror, triggerKeyEvent, waitFor } from '@ember/test-helpers';
+import {
+  click,
+  focus,
+  typeIn,
+  render,
+  scrollTo,
+  settled,
+  setupOnerror,
+  triggerEvent,
+  triggerKeyEvent,
+  waitFor
+} from '@ember/test-helpers';
+import { tracked } from '@glimmer/tracking';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupIntl } from 'ember-intl/test-support';
@@ -35,6 +47,15 @@ const FAKE_DATA_GROUPED = [
   { name: 'spinach', label: 'spinach', groupKey: 'vegetable' },
   { name: 'other', label: 'other' }
 ];
+
+class TriggerState {
+  @tracked element = null;
+  @tracked opened = false;
+
+  register = (element) => {
+    this.element = element;
+  };
+}
 
 module('Integration | Component | o-s-s/infinite-select', function (hooks) {
   setupRenderingTest(hooks);
@@ -517,6 +538,181 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
                   </:option>
                 </OSS::InfiniteSelect>`
           );
+        }
+      });
+
+      module('with @autoFocus set to false', function () {
+        test('On render it should not focus any row', async function (assert) {
+          await render(
+            hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{false}} @onSelect={{this.onSelect}}
+                                     @enableKeyboard={{this.enableKeyboard}} @autoFocus={{false}} />`
+          );
+
+          assert.dom('.upf-infinite-select__item:focus').doesNotExist();
+        });
+
+        test('On render it should not focus the search field', async function (assert) {
+          await render(
+            hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{true}} @onSelect={{this.onSelect}}
+                                     @onSearch={{this.onSearch}} @enableKeyboard={{this.enableKeyboard}} @autoFocus={{false}} />`
+          );
+
+          assert.dom('.upf-infinite-select input').isNotFocused();
+        });
+
+        test('On keydown ArrowDown in the search field it should focus the first row', async function (assert) {
+          await render(
+            hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{true}} @onSelect={{this.onSelect}}
+                                     @onSearch={{this.onSearch}} @enableKeyboard={{this.enableKeyboard}} @autoFocus={{false}} />`
+          );
+
+          await focus('.upf-infinite-select input');
+          await triggerKeyEvent('.upf-input', 'keydown', 'ArrowDown');
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(1)').isFocused();
+        });
+      });
+
+      module('with a @triggerElement', function (hooks) {
+        hooks.beforeEach(function () {
+          this.trigger = new TriggerState();
+          this.onSelect = sinon.stub();
+          this.onClose = sinon.stub();
+          this.onParentKeydown = sinon.stub();
+        });
+
+        test('On render it should keep the focus on the trigger without active row', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          assert.dom('#infinite-select-trigger').isFocused();
+          assert.dom('.upf-infinite-select__item--active').doesNotExist();
+        });
+
+        test('On keydown ArrowDown it should activate the first row and keep the focus on the trigger', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowDown');
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(1)').hasClass('upf-infinite-select__item--active');
+          assert.dom('#infinite-select-trigger').isFocused();
+        });
+
+        test('On a second keydown ArrowDown it should activate the next row', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowDown');
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowDown');
+
+          assert.dom('.upf-infinite-select__item--active').exists({ count: 1 });
+          assert.dom('.upf-infinite-select__item:nth-of-type(2)').hasClass('upf-infinite-select__item--active');
+        });
+
+        test('On keydown ArrowUp without active row it should activate the last row', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowUp');
+
+          assert.dom('.upf-infinite-select__item--active').exists({ count: 1 });
+          assert.dom('.upf-infinite-select__item:last-of-type').hasClass('upf-infinite-select__item--active');
+        });
+
+        test('On keydown Enter it should select the active row', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowDown');
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'Enter');
+
+          assert.true(this.onSelect.calledOnceWithExactly(FAKE_DATA[0]));
+        });
+
+        test('On keydown Enter without active row it should not select anything and let the event through', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'Enter');
+
+          assert.true(this.onSelect.notCalled);
+          assert.true(this.onParentKeydown.calledOnceWithExactly(sinon.match.instanceOf(KeyboardEvent)));
+        });
+
+        test('On keydown Escape it should call onClose', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'Escape');
+
+          assert.true(this.onClose.calledOnceWithExactly());
+        });
+
+        test('The handled keys should not reach the parent elements', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowDown');
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowUp');
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'Enter');
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'Escape');
+
+          assert.true(this.onParentKeydown.notCalled);
+        });
+
+        test('On mouseenter it should activate the hovered row and keep the focus on the trigger', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerEvent('.upf-infinite-select__item:nth-of-type(3)', 'mouseenter');
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(3)').hasClass('upf-infinite-select__item--active');
+          assert.dom('#infinite-select-trigger').isFocused();
+        });
+
+        test('On keydown Enter after a mouseenter it should select the hovered row', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          await triggerEvent('.upf-infinite-select__item:nth-of-type(3)', 'mouseenter');
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'Enter');
+
+          assert.true(this.onSelect.calledOnceWithExactly(FAKE_DATA[2]));
+        });
+
+        test('When the trigger is passed after the render, it should listen to its keys', async function (assert) {
+          this.trigger.opened = true;
+          await render(
+            hbs`<input id="infinite-select-trigger" />
+                {{#if this.trigger.opened}}
+                  <OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{false}} @autoFocus={{false}}
+                                       @triggerElement={{this.trigger.element}} @onSelect={{this.onSelect}} />
+                {{/if}}`
+          );
+
+          this.trigger.element = document.querySelector('#infinite-select-trigger');
+          await settled();
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'ArrowDown');
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(1)').hasClass('upf-infinite-select__item--active');
+        });
+
+        test('When the list is destroyed, it should stop listening to the trigger keys', async function (assert) {
+          await renderWithTrigger(this.trigger);
+
+          this.trigger.opened = false;
+          await settled();
+          await triggerKeyEvent('#infinite-select-trigger', 'keydown', 'Escape');
+
+          assert.true(this.onClose.notCalled);
+        });
+
+        async function renderWithTrigger(trigger) {
+          await render(
+            hbs`<div {{on "keydown" this.onParentKeydown}}>
+                  <input id="infinite-select-trigger" {{did-insert this.trigger.register}} />
+                  {{#if this.trigger.opened}}
+                    <OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{false}} @autoFocus={{false}}
+                                         @triggerElement={{this.trigger.element}} @onSelect={{this.onSelect}}
+                                         @onClose={{this.onClose}} />
+                  {{/if}}
+                </div>`
+          );
+
+          await focus('#infinite-select-trigger');
+          trigger.opened = true;
+          await settled();
         }
       });
 
