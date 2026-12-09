@@ -330,7 +330,15 @@ module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
 
       await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Escape');
 
-      assert.true(this.onCloseStub.calledOnceWithExactly());
+      assert.true(this.onCloseStub.calledOnceWithExactly({ restoreFocus: true }));
+    });
+
+    test('On Tab, it closes the menu', async function (this: TestContext, assert) {
+      await renderPanel();
+
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Tab');
+
+      assert.true(this.onCloseStub.calledOnceWithExactly({ restoreFocus: true }));
     });
 
     test('On Enter after the focused item was removed, it does nothing', async function (this: TestContext, assert) {
