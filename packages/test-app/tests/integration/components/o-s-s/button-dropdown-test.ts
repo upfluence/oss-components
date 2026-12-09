@@ -1,4 +1,4 @@
-import { click, render, setupOnerror } from '@ember/test-helpers';
+import { click, render, setupOnerror, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
@@ -113,6 +113,52 @@ module('Integration | Component | o-s-s/button-dropdown', function (hooks) {
       assert
         .dom('.oss-button-dropdown__trigger .fx-row:last-child')
         .doesNotHaveStyle({ 'border-left': '1px solid rgb(229, 231, 235)' });
+    });
+  });
+
+  module('When @loading is true', function (hooks) {
+    hooks.beforeEach(function (this: TestContext) {
+      this.mainAction = sinon.stub();
+    });
+
+    test('a spinner replaces the icon', async function (this: TestContext, assert) {
+      await render(
+        hbs`<OSS::ButtonDropdown @icon="far fa-users" @label="label" @loading={{true}}><:items><div class="oss-button-dropdown__item">foo</div></:items></OSS::ButtonDropdown>`
+      );
+
+      assert.dom('.oss-button-dropdown__trigger .fx-row:first-child i').exists({ count: 1 });
+      assert.dom('.oss-button-dropdown__trigger .fx-row:first-child i').hasClass('fa-circle-notch');
+      assert.dom('.oss-button-dropdown__trigger .fx-row:first-child i').hasClass('fa-spin');
+      assert.dom('.oss-button-dropdown__trigger .fx-row:first-child span').hasText('label');
+    });
+
+    test('the button is marked as busy', async function (this: TestContext, assert) {
+      await render(
+        hbs`<OSS::ButtonDropdown @icon="far fa-users" @label="label" @loading={{true}}><:items><div class="oss-button-dropdown__item">foo</div></:items></OSS::ButtonDropdown>`
+      );
+
+      assert.dom('.oss-button-dropdown').hasClass('oss-button-dropdown--loading');
+      assert.dom('.oss-button-dropdown__trigger').hasAttribute('aria-busy', 'true');
+    });
+
+    test('Clicking on the button does not open the dropdown', async function (this: TestContext, assert) {
+      await render(
+        hbs`<OSS::ButtonDropdown @icon="far fa-users" @label="label" @loading={{true}}><:items><div class="oss-button-dropdown__item">foo</div></:items></OSS::ButtonDropdown>`
+      );
+
+      await click('.oss-button-dropdown__trigger');
+
+      assert.dom('.oss-button-dropdown__items').doesNotExist();
+    });
+
+    test('Clicking on the left part does not trigger mainAction', async function (this: TestContext, assert) {
+      await render(
+        hbs`<OSS::ButtonDropdown @icon="far fa-users" @label="label" @loading={{true}} @mainAction={{this.mainAction}}><:items><div class="oss-button-dropdown__item">foo</div></:items></OSS::ButtonDropdown>`
+      );
+
+      await click('.oss-button-dropdown__trigger .fx-row:first-child');
+
+      assert.false(this.mainAction.called);
     });
   });
 
