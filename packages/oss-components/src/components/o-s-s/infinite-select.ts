@@ -58,6 +58,16 @@ export interface InfiniteSelectArgs {
    */
   enableKeyboard?: boolean;
   /**
+   * Focus the search field, or the first item when the search is disabled, on render
+   * @default true
+   */
+  autoFocus?: boolean;
+  /**
+   * External element, such as an input, that keeps the focus while ArrowDown, ArrowUp, Enter and Escape navigate
+   * the list
+   */
+  triggerElement?: HTMLElement | null;
+  /**
    * Adjust the skin of the badge
    * @default 'default'
    */
@@ -108,9 +118,12 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   @tracked elementId: string = guidFor(this);
 
   searchInput: HTMLInputElement | null = null;
+  private registeredTriggerElement: HTMLElement | null = null;
 
   constructor(owner: Owner, args: InfiniteSelectArgs) {
     super(owner, args);
+
+    this._focusElement = this.shouldAutoFocus ? 0 : -1;
 
     assert(
       '[component][OSS::InfiniteSelect] Search is enabled without an `onSearch` action being passed',
@@ -149,6 +162,14 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     return this.args.enableKeyboard ?? true;
   }
 
+  get shouldAutoFocus(): boolean {
+    return this.args.autoFocus ?? true;
+  }
+
+  get triggerElement(): HTMLElement | null {
+    return this.args.triggerElement ?? null;
+  }
+
   get searchEnabled(): boolean {
     return this.args.searchEnabled ?? true;
   }
@@ -176,10 +197,23 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   @action
   onRender(): void {
     this.args.didRender?.();
+    this.registerTriggerElement();
 
-    if (this.enableKeyboard) {
+    if (this.enableKeyboard && this.shouldAutoFocus) {
       this.autoFocus();
     }
+  }
+
+  @action
+  registerTriggerElement(): void {
+    this.registeredTriggerElement?.removeEventListener('keydown', this.handleKeyEventTrigger);
+    this.registeredTriggerElement = this.triggerElement;
+    this.registeredTriggerElement?.addEventListener('keydown', this.handleKeyEventTrigger);
+  }
+
+  willDestroy(): void {
+    super.willDestroy();
+    this.registeredTriggerElement?.removeEventListener('keydown', this.handleKeyEventTrigger);
   }
 
   @action
@@ -252,18 +286,41 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   }
 
   @action
+  handleKeyEventTrigger(e: KeyboardEvent): void {
+    const actionsForKeys: Record<string, (self: any, e: KeyboardEvent) => void> = {
+      ArrowDown: this.activateNextItem,
+      ArrowUp: this.activatePreviousItem,
+      Escape: this.handleEscape
+    };
+
+    if (this._focusElement >= 0) {
+      actionsForKeys.Enter = this.handleEnter;
+    }
+
+    const keyAction = actionsForKeys[e.key];
+
+    if (!this.enableKeyboard || !keyAction) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    keyAction(this, e);
+  }
+
+  @action
   initSearchInput(element: HTMLElement): void {
     this.searchInput = element.querySelector('input');
   }
 
   @action
   handleItemHover(index: number): void {
-    if (document.activeElement === this.searchInput) {
+    this._focusElement = index;
+
+    if (document.activeElement === this.searchInput || document.activeElement === this.triggerElement) {
       return;
     }
+
     this._focusElementAt(index);
-    this._focusElement = index;
-    this.focusStylesDisabled = this._focusElement === index ? false : true;
+    this.focusStylesDisabled = false;
   }
 
   @action
@@ -289,6 +346,11 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     return this._itemElementAt(index)?.querySelector<HTMLElement>(
       ':scope > .oss-infinite-select-option--single, :scope > .oss-infinite-select-option--multiple'
     );
+  }
+
+  private _activateItemAt(index: number): void {
+    this._focusElement = index;
+    this._itemElementAt(index)?.scrollIntoView({ block: 'nearest' });
   }
 
   private _focusInput(): void {
@@ -325,6 +387,8 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   private handleEnter(self: any, e: KeyboardEvent): void {
     e.preventDefault();
 
+    if (self._focusElement < 0) return;
+
     const option = self._optionElementAt(self._focusElement);
 
     if (option) {
@@ -343,8 +407,18 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     self.args.onClose?.();
   }
 
+  private activateNextItem(self: any): void {
+    self._activateItemAt(Math.min(self._focusElement + 1, self.itemsInDisplayOrder.length - 1));
+  }
+
+  private activatePreviousItem(self: any): void {
+    const lastIndex = self.itemsInDisplayOrder.length - 1;
+    self._activateItemAt(self._focusElement < 0 ? lastIndex : Math.max(self._focusElement - 1, 0));
+  }
+
   private focusFirstItem(self: any, e: KeyboardEvent): void {
     self.focusStylesDisabled = false;
+    self._focusElement = Math.max(self._focusElement, 0);
     self._focusOptionAt(self._focusElement);
     e.preventDefault();
   }
