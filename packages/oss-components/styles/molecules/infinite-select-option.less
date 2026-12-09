@@ -11,6 +11,10 @@
   cursor: pointer;
   min-width: 0;
 
+  &:focus-visible {
+    outline: none;
+  }
+
   &__container {
     display: flex;
     align-items: center;
@@ -47,7 +51,8 @@
   &:not(&--disabled) {
     &:hover,
     &:active,
-    .upf-infinite-select__item:focus:not(.upf-infinite-select__item--disabled-focus) > & {
+    .upf-infinite-select__item:focus:not(.upf-infinite-select__item--disabled-focus) > &,
+    .upf-infinite-select__item:not(.upf-infinite-select__item--disabled-focus) > &:focus-visible {
       background-color: var(--color-primary-50);
 
       .upf-checkbox {
@@ -84,7 +89,8 @@
     &:not(.oss-infinite-select-option--disabled) {
       &:hover,
       &:active,
-      .upf-infinite-select__item:focus:not(.upf-infinite-select__item--disabled-focus) > & {
+      .upf-infinite-select__item:focus:not(.upf-infinite-select__item--disabled-focus) > &,
+      .upf-infinite-select__item:not(.upf-infinite-select__item--disabled-focus) > &:focus-visible {
         background-color: var(--color-error-50);
 
         .oss-infinite-select-option__title,
