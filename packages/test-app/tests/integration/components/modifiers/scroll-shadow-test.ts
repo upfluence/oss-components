@@ -138,6 +138,24 @@ module('Integration | Component | modifiers/scroll-shadow', function (hooks) {
       assert.dom('.items-container').doesNotHaveClass('scroll-shadow--top');
     });
 
+    test('it removes the shadows when a text change stops the overflow of a fixed-height container', async function (this: TestContext, assert) {
+      this.text = 'Item '.repeat(100);
+      await render(hbs`
+        <div style="position: relative">
+          <div class="items-container" style="height: 80px;width: 100px;overflow-y: scroll;" {{scroll-shadow followScroll=true}}>
+            <div class="item-text">{{this.text}}</div>
+          </div>
+        </div>
+      `);
+
+      await waitFor('.items-container.scroll-shadow--bottom', { timeout: 2000 });
+      (document.querySelector('.item-text')?.firstChild as Text).data = 'Item';
+      await waitUntil(() => !document.querySelector('.items-container.scroll-shadow--bottom'), { timeout: 2000 });
+
+      assert.dom('.items-container').doesNotHaveClass('scroll-shadow--bottom');
+      assert.dom('.items-container').doesNotHaveClass('scroll-shadow--top');
+    });
+
     test('it applies the color class', async function (this: TestContext, assert) {
       await render(hbs`
         <div style="position: relative">
