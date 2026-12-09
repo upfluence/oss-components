@@ -454,6 +454,26 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
         assert.true(this.onSelect.notCalled);
       });
 
+      test('On keydown Enter it should call the onSelect of the focused Option row', async function (assert) {
+        this.onSelect = sinon.stub();
+        this.onOptionSelect = sinon.stub();
+
+        await render(
+          hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{false}} @onSelect={{this.onSelect}}
+                                   @enableKeyboard={{this.enableKeyboard}}>
+                <:option as |item|>
+                  <OSS::InfiniteSelect::Option @title={{item.name}} @onSelect={{this.onOptionSelect}} />
+                </:option>
+              </OSS::InfiniteSelect>`
+        );
+
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+        assert.true(this.onOptionSelect.calledOnceWithExactly(true, sinon.match.instanceOf(MouseEvent)));
+        assert.true(this.onSelect.notCalled);
+      });
+
       test('On keydown Enter it should select the focused element in display order when items are grouped', async function (assert) {
         this.items = FAKE_DATA_GROUPED;
         this.onSelect = sinon.stub();

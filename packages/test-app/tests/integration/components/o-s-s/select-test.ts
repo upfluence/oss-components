@@ -629,6 +629,26 @@ module('Integration | Component | o-s-s/select', function (hooks) {
       assert.dom('.upf-infinite-select').doesNotExist();
     });
 
+    test('Enter on a row with its own @onSelect calls it instead of onChange', async function (this: TestContext, assert) {
+      this.onRowSelect = sinon.stub();
+      await render(
+        hbs`
+          <OSS::Select @onChange={{this.onChange}} @items={{this.items}} @value={{this.value}}>
+            <:row as |item Option|>
+              <Option @title={{item.name}} @onSelect={{this.onRowSelect}} />
+            </:row>
+          </OSS::Select>
+        `
+      );
+
+      await click('.upf-input div');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+      assert.true(this.onRowSelect.calledOnceWithExactly(true, sinon.match.instanceOf(MouseEvent)));
+      assert.true(this.onChange.notCalled);
+    });
+
     test('Enter on a disabled row does not call onChange', async function (this: TestContext, assert) {
       await render(
         hbs`

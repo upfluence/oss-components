@@ -61,7 +61,7 @@
                 @disabled={{item.disabled}}
                 @tooltip={{item.tooltip}}
                 @skin={{item.skin}}
-                @onSelect={{fn this.callAction item.action}}
+                @onSelect={{fn this.callOptionAction item.action}}
                 {{did-insert this.registerMouseEnterOnParent this.closeSubMenu}}
                 class="infinit-select-option-panel-container"
                 data-control-name={{item.dataControlName}}
