@@ -1,4 +1,4 @@
-import { click, typeIn, render, scrollTo, setupOnerror, triggerKeyEvent } from '@ember/test-helpers';
+import { click, typeIn, render, scrollTo, setupOnerror, triggerKeyEvent, waitFor } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupIntl } from 'ember-intl/test-support';
@@ -472,6 +472,52 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
 
         assert.true(this.onOptionSelect.calledOnceWithExactly(true, sinon.match.instanceOf(MouseEvent)));
         assert.true(this.onSelect.notCalled);
+      });
+
+      module('with Option rows', function () {
+        test('On render it should focus the first row', async function (assert) {
+          await renderWithOptionRows();
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(1)').isFocused();
+        });
+
+        test('On keydown ArrowDown it should focus the Option of the next row', async function (assert) {
+          await renderWithOptionRows();
+
+          await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(2) > .oss-infinite-select-option').isFocused();
+        });
+
+        test('On keydown ArrowUp it should focus the Option of the previous row', async function (assert) {
+          await renderWithOptionRows();
+
+          await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+          await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+          await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowUp');
+
+          assert.dom('.upf-infinite-select__item:nth-of-type(2) > .oss-infinite-select-option').isFocused();
+        });
+
+        test('On keydown ArrowDown it should show the tooltip of the focused Option', async function (assert) {
+          await renderWithOptionRows();
+
+          await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+          await waitFor('.upf-tooltip');
+
+          assert.dom('.upf-tooltip .title-container .title').hasText('Superman');
+        });
+
+        async function renderWithOptionRows() {
+          await render(
+            hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{false}} @onSelect={{this.onSelect}}
+                                     @enableKeyboard={{this.enableKeyboard}}>
+                  <:option as |item|>
+                    <OSS::InfiniteSelect::Option @title={{item.name}} @tooltip={{hash title=item.name}} @onSelect={{this.onSelect}} />
+                  </:option>
+                </OSS::InfiniteSelect>`
+          );
+        }
       });
 
       test('On keydown Enter it should select the focused element in display order when items are grouped', async function (assert) {

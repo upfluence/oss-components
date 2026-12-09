@@ -275,6 +275,10 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     this._itemElementAt(index)?.focus();
   }
 
+  private _focusOptionAt(index: number): void {
+    (this._optionElementAt(index) ?? this._itemElementAt(index))?.focus();
+  }
+
   private _itemElementAt(index: number): HTMLElement | undefined {
     return document.querySelectorAll<HTMLElement>(
       `[data-internal-id="${this.elementId}"] .upf-infinite-select__items-container li`
@@ -295,7 +299,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   private handleArrowDown(self: any, e: KeyboardEvent): void {
     if (self.args.items.length - 1 > self._focusElement) {
       self._focusElement++;
-      self._focusElementAt(self._focusElement);
+      self._focusOptionAt(self._focusElement);
     }
 
     e.preventDefault();
@@ -314,7 +318,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
     if (self._focusElement > 0) {
       self._focusElement--;
-      self._focusElementAt(self._focusElement);
+      self._focusOptionAt(self._focusElement);
     }
   }
 
@@ -341,7 +345,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
   private focusFirstItem(self: any, e: KeyboardEvent): void {
     self.focusStylesDisabled = false;
-    self._focusElementAt(self._focusElement);
+    self._focusOptionAt(self._focusElement);
     e.preventDefault();
   }
 }
