@@ -24,7 +24,7 @@ const Template = (args) => ({
 
 const defaultArgs = {
   buttonStyle: undefined,
-  plain: false
+  plain: undefined
 };
 
 export default {
