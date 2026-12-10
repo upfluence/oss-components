@@ -10,11 +10,12 @@ import type { Placement } from '@floating-ui/dom';
 import attachDropdown from '../../../utils/attach-dropdown';
 import type { ContextMenuItem } from '../context-menu';
 
-export type PanelPlacement = 'bottom-start' | 'right-start';
+export type PanelPlacement = 'bottom-start' | 'bottom-end' | 'right-start';
 
 export const DEFAULT_PLACEMENT: PanelPlacement = 'bottom-start';
 export const FALLBACK_PLACEMENTS: Record<PanelPlacement, Placement[]> = {
   'bottom-start': ['bottom-end', 'top-start', 'top-end'],
+  'bottom-end': ['bottom-start', 'top-end', 'top-start'],
   'right-start': ['left-start', 'right-end', 'left-end']
 };
 export const DEFAULT_OFFSET = { mainAxis: 0, crossAxis: 0 };
