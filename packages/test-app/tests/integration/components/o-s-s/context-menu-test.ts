@@ -274,6 +274,34 @@ module('Integration | Component | o-s-s/context-menu', function (hooks) {
       });
     });
 
+    module('Placement', (hooks) => {
+      hooks.beforeEach(function (this: TestContext) {
+        this.items = [{ title: 'Item 1', action: sinon.stub() }];
+      });
+
+      test('When there is room, the panel is aligned on the left of the button', async function (this: TestContext, assert) {
+        await render(
+          hbs`<OSS::ContextMenu @label={{this.label}} @items={{this.items}} data-control-name="context-menu" />`
+        );
+
+        await click('[data-control-name="context-menu"]');
+
+        assert.strictEqual(panelRect().left, buttonRect().left);
+      });
+
+      test('When the button is at the right edge, the panel is aligned on its right', async function (this: TestContext, assert) {
+        await render(
+          hbs`<div style="display: flex; justify-content: flex-end; align-items: flex-start; width: 500px; height: 300px; overflow: hidden;">
+                <OSS::ContextMenu @label={{this.label}} @items={{this.items}} data-control-name="context-menu" />
+              </div>`
+        );
+
+        await click('[data-control-name="context-menu"]');
+
+        assert.strictEqual(panelRect().right, buttonRect().right);
+      });
+    });
+
     module('CloseOnMouseLeave', () => {
       test('When closeOnMouseLeave is true, on mouse leave it closes the panel', async function (assert) {
         await render(hbs`<OSS::ContextMenu @label={{this.label}}
@@ -311,6 +339,20 @@ module('Integration | Component | o-s-s/context-menu', function (hooks) {
     await click('button');
     assert.ok(this.onOpenStub.notCalled);
   });
+
+  function buttonRect(): { left: number; right: number } {
+    return roundedHorizontalRect('[data-control-name="context-menu"]');
+  }
+
+  function panelRect(): { left: number; right: number } {
+    return roundedHorizontalRect('.context-menu-panel__scrollable-container');
+  }
+
+  function roundedHorizontalRect(selector: string): { left: number; right: number } {
+    const rect = (document.querySelector(selector) as HTMLElement).getBoundingClientRect();
+
+    return { left: Math.round(rect.left), right: Math.round(rect.right) };
+  }
 
   async function renderContextMenuWithItems(): Promise<void> {
     await render(
