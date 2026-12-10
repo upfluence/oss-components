@@ -1,1 +1,0 @@
-import{t as m}from"./iframe-Ck4tPl0w.js";m();
