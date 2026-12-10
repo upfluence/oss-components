@@ -4,11 +4,15 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
 import type { OSSButtonArgs } from './button';
+import type { OSSInfiniteSelectOptionSkin, OSSInfiniteSelectOptionTooltip } from './infinite-select/option';
 
 export type ContextMenuItem = {
   items?: ContextMenuItem[];
   groupKey?: string;
   rowRenderer?: ReturnType<typeof ensureSafeComponent>;
+  disabled?: boolean;
+  tooltip?: OSSInfiniteSelectOptionTooltip;
+  skin?: OSSInfiniteSelectOptionSkin;
   action: (event?: MouseEvent) => void | boolean;
   [key: string]: unknown;
 };
@@ -16,6 +20,11 @@ export type ContextMenuItem = {
 export interface OSSContextMenuArgs extends Omit<OSSButtonArgs, 'suffixIcon'> {
   /** An array of context menu items to be displayed in the panel */
   items: ContextMenuItem[];
+  /**
+   * Hides the chevron of the button, for example for a "…" icon trigger
+   * @default false
+   */
+  hideArrow?: boolean;
   /**
    * If true, the menu will close when the mouse leaves the panel
    * @default false
@@ -83,8 +92,12 @@ export default class OSSContextMenuComponent extends Component<OSSContextMenuSig
   }
 
   @action
-  closeContextMenuPanel(): void {
+  closeContextMenuPanel(options?: { restoreFocus: boolean }): void {
     this.hideContextMenuPanel();
+
+    if (options?.restoreFocus) {
+      this.referenceTarget.focus();
+    }
   }
 
   private hideContextMenuPanel(): void {

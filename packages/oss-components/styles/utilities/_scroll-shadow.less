@@ -11,10 +11,37 @@
   bottom: 0;
 }
 
+.scroll-shadow--top::before,
+.scroll-shadow--bottom::after {
+  position: absolute;
+  z-index: 1;
+  content: '';
+  height: var(--spacing-px-18);
+  left: 0;
+  right: 17px;
+  pointer-events: none;
+}
+
+.scroll-shadow--top::before {
+  top: 0;
+}
+
+.scroll-shadow--bottom::after {
+  bottom: 0;
+}
+
 .scroll-shadow--default::after {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--color-white) 100%);
 }
 
+.scroll-shadow--default::before {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, var(--color-white) 100%);
+}
+
 .scroll-shadow--field::after {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, @field-background-color 100%);
+}
+
+.scroll-shadow--field::before {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, @field-background-color 100%);
 }
