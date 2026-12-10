@@ -97,7 +97,8 @@ export const PLATFORM_CURRENCIES: Currency[] = [
   { code: 'PLN', symbol: 'zł' },
   { code: 'CZK', symbol: 'Kč' },
   { code: 'RON', symbol: 'lei' },
-  { code: 'AED', symbol: 'د.إ' }
+  { code: 'AED', symbol: 'د.إ' },
+  { code: 'CLP', symbol: 'CLP$' }
 ];
 const AUTHORIZED_INPUTS = [
   'Backspace',
