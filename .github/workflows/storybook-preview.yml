@@ -4,7 +4,7 @@ name: Storybook preview
 # PR description's "🚀 Preview deployments" block, like the apps' out-of-tree previews.
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled, closed]
+    types: [synchronize, reopened, labeled, closed]
 
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -17,11 +17,13 @@ jobs:
   build:
     name: Build the preview
     runs-on: ubuntu-24.04
-    # Fork PRs get no secrets, so no preview.
+    # Fork PRs get no secrets, so no preview. A PR opened with several labels gets one `labeled` event per label: only
+    # ours builds. A push keeps rebuilding while the label stays, i.e. after a failed build.
     if: >-
-      github.event.action != 'closed' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(github.event.pull_request.labels.*.name, 'actions/fe-deploy-preview')
+      ((github.event.action == 'labeled' && github.event.label.name == 'actions/fe-deploy-preview') ||
+      (contains(fromJSON('["synchronize", "reopened"]'), github.event.action) &&
+      contains(github.event.pull_request.labels.*.name, 'actions/fe-deploy-preview')))
     timeout-minutes: 10
     permissions:
       contents: read
