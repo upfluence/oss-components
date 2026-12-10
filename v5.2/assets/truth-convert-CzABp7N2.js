@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Db735jMf.js";import{An as o,Fr as r,Ha as t,kn as s,za as a}from"./index-Cn-XMJI4-D3gXRbkD.js";function e(n){const r=n&&a(n,"isTruthy");return"boolean"==typeof r?r:o(n)?0!==a(n,"length"):!!n}function i(){return(i=n(()=>{s(),r()}))()}export{e as n,i as t};
