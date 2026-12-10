@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Upfluence OSS components</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      const folders = ["v5.2"];
+      const match = /^\/(v(\d+)[^/]*)\/(.*)$/.exec(location.pathname);
+      if (match && !folders.includes(match[1])) {
+        const target = folders.find((folder) => folder.startsWith('v' + match[2] + '.')) || folders[0];
+        location.replace('/' + target + '/' + match[3] + location.search + location.hash);
+      }
+    </script>
+  </head>
+  <body>
+    <p>This page doesn't exist. <a href="/">Open the latest Storybook</a>.</p>
+  </body>
+</html>
