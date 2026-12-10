@@ -4,13 +4,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import remarkGfm from 'remark-gfm';
 
+import { assetMap } from '@upfluence/oss-components/build/vite-asset-map.mjs';
+
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// Storybook builds with a relative base, which the `assetMap` plugin rejects, so the preview gets a disabled map.
-const disabledAssetMap = encodeURIComponent(JSON.stringify({ assets: {}, prepend: '', rootURL: '/', enabled: false }));
-
 const appHeadContent = [
-  `<meta name="upfluence:asset-map" content="${disabledAssetMap}" />`,
+  '<meta name="upfluence:asset-map" content="__UPFLUENCE_ASSET_MAP__" />',
   '<link rel="stylesheet" href="/@embroider/virtual/vendor.css" />',
   '<link rel="stylesheet" href="https://uweb.s3.us-east-1.amazonaws.com/fa-current/css/all.min.css" />',
   '<link rel="stylesheet" href="/app/styles/app.less" />',
@@ -100,7 +99,10 @@ export default {
         plugins: [
           resolveStorybookTest,
           storyHbsSource(),
-          ...config.plugins.flat(Infinity).filter((p) => p?.name !== 'upfluence-asset-map')
+          // Storybook builds with a relative base, so the same build works from any folder (`/v5.2/`, PR previews).
+          ...config.plugins
+            .flat(Infinity)
+            .map((p) => (p?.name === 'upfluence-asset-map' ? assetMap({ relativeBase: true }) : p))
         ]
       },
       { optimizeDeps: { rolldownOptions: { plugins: [resolveStorybookTest] } }, plugins: [appHead()] }

@@ -58,7 +58,7 @@ export default defineConfig({
 });
 ```
 
-Keep `ember-cli-build.js` returning `compatBuild(app, buildOnce)` without `injectAssetMap`. The EmberApp `fingerprint` options and `autoImport.publicAssetURL` no longer apply under Vite. Keep the same `<meta name="upfluence:asset-map" content="__UPFLUENCE_ASSET_MAP__" />` marker in the root `index.html` and in `tests/index.html`. Tested with Vite 8. The workspace test app uses this setup (`packages/test-app/vite.config.mjs`). Its Storybook drops the plugin and injects a disabled map, because Storybook builds with a relative base.
+Keep `ember-cli-build.js` returning `compatBuild(app, buildOnce)` without `injectAssetMap`. The EmberApp `fingerprint` options and `autoImport.publicAssetURL` no longer apply under Vite. Keep the same `<meta name="upfluence:asset-map" content="__UPFLUENCE_ASSET_MAP__" />` marker in the root `index.html` and in `tests/index.html`. Tested with Vite 8. The workspace test app uses this setup (`packages/test-app/vite.config.mjs`). Its Storybook swaps in `assetMap({ relativeBase: true })`, because Storybook builds with a relative base so one build can be served from any folder.
 
 **Prefix.** Vite's `base` is the single source for the asset-map prefix, so asset-map URLs stay in step with the JS/CSS URLs Vite writes:
 
@@ -67,8 +67,9 @@ Keep `ember-cli-build.js` returning `compatBuild(app, buildOnce)` without `injec
 | Absolute URL (`https://cdn.example.com/app/`) | `base`    | `/`       |
 | Path (`/`, `/plugin/`)                        | `''`      | `base`    |
 | Relative (`''`, `./`)                         | rejected  | rejected  |
+| Relative, with `relativeBase: true`           | `''`      | `./`      |
 
-A relative base would produce document-relative URLs, which break on nested routes, so `vite build` fails on it.
+A relative base produces document-relative URLs, which break on nested routes, so `vite build` fails on it. `relativeBase: true` accepts it for hosts that never change the document path, such as Storybook's preview iframe.
 
 **Dev server (`vite`).** Every HTML page gets an empty, disabled map (`{ assets: {}, prepend: '', rootURL: base, enabled: false }`): Vite serves `public/` and `@embroider/vite` serves addon public assets at stable paths under `base`, so every name resolves to `base` + logical path without warnings.
 
