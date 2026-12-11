@@ -70,7 +70,9 @@ export default defineConfig(
         // TODO(eslint-wave-2): re-enable, 1 report left (no autofix)
         eqeqeq: 'off',
         // TODO(eslint-wave-2): re-enable, 2 reports left (suggestions only, no autofix)
-        'unicorn/prefer-array-flat-map': 'off'
+        'unicorn/prefer-array-flat-map': 'off',
+        // TODO(eslint-wave-2): re-enable, 2 reports left (test-app has no engines, so Node 16 is assumed)
+        'n/no-unsupported-features/node-builtins': 'off'
       }
     }
   )
