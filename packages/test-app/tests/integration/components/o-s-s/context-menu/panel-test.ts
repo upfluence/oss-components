@@ -84,9 +84,8 @@ module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
       const qunitTestContainer = buttonRef.offsetParent as HTMLElement;
       const leftPosition = buttonRef.getBoundingClientRect().left - qunitTestContainer.getBoundingClientRect().left;
       await settled();
-      const expectedLeftPosition =
-        Number(((leftPosition + buttonRef.getBoundingClientRect().width) * 2).toFixed(4)) + 'px';
-      const expectedTopPosition = 0 + 'px';
+      const expectedLeftPosition = `${Number(((leftPosition + buttonRef.getBoundingClientRect().width) * 2).toFixed(4))}px`;
+      const expectedTopPosition = `${0}px`;
       assert.strictEqual(expectedLeftPosition, panelRef.style.left);
       assert.strictEqual(expectedTopPosition, panelRef.style.top);
     });
@@ -109,9 +108,8 @@ module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
       const qunitTestContainer = buttonRef.offsetParent as HTMLElement;
       const topPosition = buttonRef.getBoundingClientRect().top - qunitTestContainer.getBoundingClientRect().top;
       await settled();
-      const expectedLeftPosition = 0 + 'px';
-      const expectedTopPosition =
-        Number(((topPosition + buttonRef.getBoundingClientRect().height) * 2).toFixed(4)) + 'px';
+      const expectedLeftPosition = `${0}px`;
+      const expectedTopPosition = `${Number(((topPosition + buttonRef.getBoundingClientRect().height) * 2).toFixed(4))}px`;
       assert.strictEqual(expectedLeftPosition, panelRef.style.left);
       assert.strictEqual(expectedTopPosition, panelRef.style.top);
     });

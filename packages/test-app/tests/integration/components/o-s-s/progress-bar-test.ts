@@ -99,7 +99,7 @@ module('Integration | Component | o-s-s/progress-bar', function (hooks) {
       await render(hbs`<OSS::ProgressBar @value={{this.checkedValue}} @label="Hello" @displayValue={{true}}/>`);
 
       assert.dom('.oss-progress-bar__value').exists();
-      assert.dom('.oss-progress-bar__value').hasText(this.checkedValue + '%');
+      assert.dom('.oss-progress-bar__value').hasText(`${this.checkedValue}%`);
     });
 
     test('if the value is false, the value is not displayed', async function (assert) {

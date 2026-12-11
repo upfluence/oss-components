@@ -83,7 +83,7 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
       AUTHORIZED_COMBO_KEYS.includes(event.key);
 
     if (event instanceof FocusEvent || /^[0-9]$/i.test(event.key) || isSupportedCombo || isAuthorizedKey)
-      this.args.onChange('+' + this.selectedCountry.countryCallingCodes[0], this.args.number);
+      this.args.onChange(`+${this.selectedCountry.countryCallingCodes[0]}`, this.args.number);
     else event.preventDefault();
 
     this.validateInput();
@@ -101,7 +101,7 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
     target.setRangeText(paste, initialSelectionStart, target.selectionEnd ?? initialSelectionStart);
     target.setSelectionRange(finalSelectionPosition, finalSelectionPosition);
 
-    this.args.onChange('+' + this.selectedCountry.countryCallingCodes[0], target.value);
+    this.args.onChange(`+${this.selectedCountry.countryCallingCodes[0]}`, target.value);
   }
 
   @action
@@ -116,7 +116,7 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   @action
   onSelect(value: CountryData): void {
     this.selectedCountry = value;
-    this.args.onChange('+' + this.selectedCountry.countryCallingCodes[0], this.args.number);
+    this.args.onChange(`+${this.selectedCountry.countryCallingCodes[0]}`, this.args.number);
     this.hideCountrySelector();
   }
 

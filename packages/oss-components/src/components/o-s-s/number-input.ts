@@ -55,7 +55,7 @@ export default class OSSNumberInput<T extends OSSNumberInputArgs = OSSNumberInpu
   }
 
   get dynamicWidth(): any {
-    return `width: ${BASE_INPUT_PIXEL_WIDTH + ('' + this.localValue).length * CHAR_PIXEL_WIDTH}px`;
+    return `width: ${BASE_INPUT_PIXEL_WIDTH + `${this.localValue}`.length * CHAR_PIXEL_WIDTH}px`;
   }
 
   get isMinDisabled(): boolean {

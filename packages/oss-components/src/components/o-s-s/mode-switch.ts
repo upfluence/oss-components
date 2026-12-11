@@ -120,9 +120,8 @@ export default class ModeSwitchComponent extends Component<ModeSwitchComponentSi
       .querySelector(`label[for='${this.guid}-${this.selectedOptionKey}']`)
       ?.getBoundingClientRect();
     if (!this.backgroundElement || !destinationLabelDivRect) return;
-    this.backgroundElement.style.width = destinationLabelDivRect.width + 'px';
-    this.backgroundElement.style.left =
-      destinationLabelDivRect.left - this.containerDiv.getBoundingClientRect().left + 'px';
+    this.backgroundElement.style.width = `${destinationLabelDivRect.width}px`;
+    this.backgroundElement.style.left = `${destinationLabelDivRect.left - this.containerDiv.getBoundingClientRect().left}px`;
   }
 
   private getColorPath(): string | undefined {

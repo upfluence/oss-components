@@ -41,7 +41,7 @@ export default function parseFilesize(filesize: string) {
 export function humanizeFilesize(bytes: number): string {
   const threshold = 1000;
 
-  if (Math.abs(bytes) < threshold) return bytes + ' B';
+  if (Math.abs(bytes) < threshold) return `${bytes} B`;
 
   const units = ['KB', 'MB', 'GB'];
   let unitIndex = -1;

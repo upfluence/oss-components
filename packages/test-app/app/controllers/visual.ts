@@ -240,7 +240,7 @@ export default class Visual extends Controller {
 
   @action
   onRatingClick(rating: number): void {
-    console.log('You have rated with: ' + rating);
+    console.log(`You have rated with: ${rating}`);
     this.rating = rating;
   }
 

@@ -182,7 +182,7 @@ export default class Input extends Controller {
 
   @action
   handleTextAreaInput(newValue: string): void {
-    console.log('new value = ' + newValue);
+    console.log(`new value = ${newValue}`);
     this.textAreaValue = newValue;
   }
 
@@ -229,8 +229,8 @@ export default class Input extends Controller {
 
   @action
   onUrlInputChange(newValue: string, isValid: boolean): void {
-    console.log('newValue : ' + newValue);
-    console.log('Value test against regexp valid ? ' + isValid);
+    console.log(`newValue : ${newValue}`);
+    console.log(`Value test against regexp valid ? ${isValid}`);
     if (isValid) this.shopUrl = newValue.replace('https://', '').replace('http://', '');
   }
 
