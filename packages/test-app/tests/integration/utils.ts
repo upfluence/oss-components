@@ -25,7 +25,6 @@ export function CSSVariableToRGB(variable: string): string {
     return colorValue.replace('rgba', 'rgb').replace(', 1)', ')');
   } else if (colorValue.startsWith('#')) {
     return hexToRGB(colorValue);
-  } else {
-    throw new Error(`Unsupported color format: ${colorValue}`);
   }
+  throw new Error(`Unsupported color format: ${colorValue}`);
 }
