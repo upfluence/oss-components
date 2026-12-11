@@ -53,9 +53,7 @@ export class FileTypeValidator implements Validator {
     return this.rule.value.reduce((acc: string[], filetype: string) => {
       let filetypes = [filetype];
 
-      if (Object.keys(this.filetypeTemplates).includes(filetype)) {
-        filetypes = this.filetypeTemplates[filetype]!;
-      }
+      if (Object.keys(this.filetypeTemplates).includes(filetype)) filetypes = this.filetypeTemplates[filetype]!;
 
       acc = acc.concat(filetypes);
       return acc;

@@ -129,9 +129,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   get groups(): InfinityItemByGroup {
     return (this.args.items ?? []).reduce<InfinityItemByGroup>((groups, item) => {
       const groupKey = item.groupKey ?? '_ungrouped_';
-      if (!groups[groupKey]) {
-        groups[groupKey] = [];
-      }
+      if (!groups[groupKey]) groups[groupKey] = [];
 
       groups[groupKey]!.push(item);
 
@@ -175,9 +173,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   onRender(): void {
     this.args.didRender?.();
 
-    if (this.enableKeyboard) {
-      this.autoFocus();
-    }
+    if (this.enableKeyboard) this.autoFocus();
   }
 
   @action
@@ -188,9 +184,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
   @action
   onBottomReached(): void {
-    if (!this.args.loadingMore) {
-      this.args.onBottomReached?.();
-    }
+    if (!this.args.loadingMore) this.args.onBottomReached?.();
   }
 
   @action
@@ -201,11 +195,8 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
   @action
   autoFocus(): void {
-    if (this.searchEnabled) {
-      this._focusInput();
-    } else {
-      this._focusElementAt(0);
-    }
+    if (this.searchEnabled) this._focusInput();
+    else this._focusElementAt(0);
   }
 
   @action
@@ -225,16 +216,12 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
       Escape: this.handleEscape
     };
 
-    if (this.enableKeyboard) {
-      actionsForKeys[e.key]?.(this, e);
-    }
+    if (this.enableKeyboard) actionsForKeys[e.key]?.(this, e);
   }
 
   @action
   handleKeyEvent(e: KeyboardEvent): void {
-    if (!this.searchEnabled && this.enableKeyboard) {
-      this.focusStylesDisabled = false;
-    }
+    if (!this.searchEnabled && this.enableKeyboard) this.focusStylesDisabled = false;
 
     const actionsForKeys: Record<string, (self: any, e: KeyboardEvent) => void> = {
       ArrowDown: this.handleArrowDown,
@@ -244,9 +231,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
       Escape: this.handleEscape
     };
 
-    if (this.enableKeyboard) {
-      actionsForKeys[e.key]?.(this, e);
-    }
+    if (this.enableKeyboard) actionsForKeys[e.key]?.(this, e);
   }
 
   @action
@@ -256,9 +241,8 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
   @action
   handleItemHover(index: number): void {
-    if (document.activeElement === this.searchInput) {
-      return;
-    }
+    if (document.activeElement === this.searchInput) return;
+
     this._focusElementAt(index);
     this._focusElement = index;
     this.focusStylesDisabled = this._focusElement !== index;
@@ -294,16 +278,12 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     e.preventDefault();
 
     if (self._focusElement == 0) {
-      if (self.searchEnabled) {
-        self._focusInput();
-      }
+      if (self.searchEnabled) self._focusInput();
 
       return;
     }
 
-    if (!(self._focusElement > 0)) {
-      return;
-    }
+    if (!(self._focusElement > 0)) return;
 
     self._focusElement--;
     self._focusElementAt(self._focusElement);

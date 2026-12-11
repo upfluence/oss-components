@@ -60,9 +60,7 @@ export default class OSSLayoutSidebar extends Component<OSSLayoutSidebarSignatur
   get computedClasses(): string {
     const classes = ['oss-sidebar-container'];
 
-    if (this.expanded) {
-      classes.push('oss-sidebar-container--expanded');
-    }
+    if (this.expanded) classes.push('oss-sidebar-container--expanded');
 
     return classes.join(' ');
   }

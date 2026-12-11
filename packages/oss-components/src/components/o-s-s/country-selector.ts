@@ -49,17 +49,14 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
       typeof this.args.onChange === 'function'
     );
 
-    if (!isEmpty(this.args.value)) {
-      scheduleOnce('afterRender', this, this.matchValueWithSourceList);
-    }
+    if (!isEmpty(this.args.value)) scheduleOnce('afterRender', this, this.matchValueWithSourceList);
   }
 
   get computedClasses(): string {
     const classes = ['country-selector-container', 'fx-1'];
 
-    if (this.feedbackMessage?.type && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.feedbackMessage.type)) {
+    if (this.feedbackMessage?.type && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.feedbackMessage.type))
       classes.push(`country-selector-container--${this.feedbackMessage?.type}`);
-    }
 
     return classes.join(' ');
   }
@@ -87,9 +84,7 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
 
   @action
   handleKeyEvent(e: KeyboardEvent): void {
-    if (e.key === 'Enter') {
-      this.toggleDropdown(e);
-    }
+    if (e.key === 'Enter') this.toggleDropdown(e);
   }
 
   @action
@@ -98,9 +93,7 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
 
     this.filteredItems = this.args.sourceList;
 
-    if (this.isOpen) {
-      scheduleOnce('afterRender', this, this.attachDropdownToInput);
-    }
+    if (this.isOpen) scheduleOnce('afterRender', this, this.attachDropdownToInput);
   }
 
   @action
@@ -130,13 +123,12 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
     const referenceTarget = this.container.querySelector('.upf-input') as HTMLElement;
     const floatingTarget = document.querySelector(`#${this.portalId}`);
 
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDrodpownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         { placementStrategy: 'auto' }
       );
-    }
   }
 
   private matchValueWithSourceList(): void {

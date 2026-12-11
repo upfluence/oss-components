@@ -72,26 +72,23 @@ export default function attachDropdown(
     hide()
   ];
 
-  if (options.placementStrategy === 'auto') {
+  if (options.placementStrategy === 'auto')
     middlewares.push(
       autoPlacement({
         allowedPlacements: ['top', 'bottom']
       })
     );
-  } else {
+  else
     middlewares.push(
       flip({
         fallbackPlacements: mergedOptions.fallbackPlacements ?? ['top', 'bottom']
       })
     );
-  }
 
   const arrowElement = floatingTarget.querySelector('[data-floating-arrow]');
 
   if (mergedOptions.enableArrow) {
-    if (!arrowElement) {
-      throw new Error('Arrow support is enabled but no [data-floating-arrow] element was found.');
-    }
+    if (!arrowElement) throw new Error('Arrow support is enabled but no [data-floating-arrow] element was found.');
 
     middlewares.push(arrow({ element: arrowElement }));
   }
@@ -106,11 +103,10 @@ export default function attachDropdown(
         top: `${y}px`
       });
 
-      if (middlewareData.hide) {
+      if (middlewareData.hide)
         Object.assign(floatingTarget.style, {
           visibility: middlewareData.hide.referenceHidden ? 'hidden' : 'visible'
         });
-      }
 
       if (middlewareData.arrow) {
         const { x: arrowX, y: arrowY } = middlewareData.arrow;

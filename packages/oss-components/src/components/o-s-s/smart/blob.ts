@@ -36,9 +36,7 @@ export default class SmartBlob extends Component<SmartBlobSignature> {
   get computedClass(): string {
     const classes = ['smart-blob-container'];
 
-    if (this.args.loading) {
-      classes.push('smart-blob-container--active');
-    }
+    if (this.args.loading) classes.push('smart-blob-container--active');
 
     classes.push(`smart-blob-container--${this.size}`);
 

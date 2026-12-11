@@ -20,9 +20,7 @@ export function onlyDecimal(this: HTMLInputElement, event: KeyboardEvent): void 
 }
 
 function _ensureValueFormat(event: KeyboardEvent, regexp: RegExp, allowDecimal: boolean): void {
-  if (['c', 'v', 'a'].includes(event.key) && (event.metaKey || event.ctrlKey)) {
-    return;
-  }
+  if (['c', 'v', 'a'].includes(event.key) && (event.metaKey || event.ctrlKey)) return;
 
   const checks = [];
 
@@ -30,7 +28,5 @@ function _ensureValueFormat(event: KeyboardEvent, regexp: RegExp, allowDecimal: 
     event.key === '.' ? allowDecimal && (<HTMLInputElement>event.target).value.indexOf('.') < 0 : regexp.test(event.key)
   );
 
-  if (!checks.every((c) => c) && !AUTHORIZED_INPUTS.find((key: string) => key === event.key)) {
-    event.preventDefault();
-  }
+  if (!checks.every((c) => c) && !AUTHORIZED_INPUTS.find((key: string) => key === event.key)) event.preventDefault();
 }

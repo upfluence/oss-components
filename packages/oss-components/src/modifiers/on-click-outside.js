@@ -24,9 +24,7 @@ export default setModifierManager(
       state.useCapture = useCapture ?? false;
 
       state.handler = (event) => {
-        if (!element.contains(event.target)) {
-          state.callback(state.element, event);
-        }
+        if (!element.contains(event.target)) state.callback(state.element, event);
       };
 
       document.addEventListener('click', state.handler, state.useCapture);

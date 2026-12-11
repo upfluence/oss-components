@@ -21,9 +21,7 @@ export function installScrollReachedModifier(
   updateScrollReachedModifier(state, positional, named);
 
   state.handler = (event: Event): void => {
-    if (shouldTrigger(state.element, state.offset)) {
-      state.callback(state.element, event);
-    }
+    if (shouldTrigger(state.element, state.offset)) state.callback(state.element, event);
   };
 
   state.element.addEventListener('scroll', state.handler, false);

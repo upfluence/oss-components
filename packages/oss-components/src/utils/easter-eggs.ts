@@ -24,8 +24,6 @@ export const registerEasterEgg = (callback: EasterEggCallback) => {
         callback();
         konamiCodePosition = 0;
       }
-    } else {
-      konamiCodePosition = 0;
-    }
+    } else konamiCodePosition = 0;
   });
 };

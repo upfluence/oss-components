@@ -43,9 +43,7 @@ export default class Data extends Controller {
   onUrlInputChange(newValue: string, isValid: boolean): void {
     console.log('newValue : ' + newValue);
     console.log('Value test against regext valid ? ' + isValid);
-    if (isValid) {
-      this.shopUrl = newValue.replace('https://', '').replace('http://', '');
-    }
+    if (isValid) this.shopUrl = newValue.replace('https://', '').replace('http://', '');
   }
 
   @action

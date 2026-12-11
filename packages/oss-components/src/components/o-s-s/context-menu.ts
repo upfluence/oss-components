@@ -48,11 +48,8 @@ export default class OSSContextMenuComponent extends Component<OSSContextMenuSig
     if (this.args.loading) return;
     this.displayContextMenuPanel = !this.displayContextMenuPanel;
 
-    if (this.displayContextMenuPanel) {
-      this.args.onMenuOpened?.();
-    } else {
-      this.args.onMenuClosed?.();
-    }
+    if (this.displayContextMenuPanel) this.args.onMenuOpened?.();
+    else this.args.onMenuClosed?.();
   }
 
   @action

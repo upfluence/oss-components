@@ -231,9 +231,7 @@ export default class Input extends Controller {
   onUrlInputChange(newValue: string, isValid: boolean): void {
     console.log('newValue : ' + newValue);
     console.log('Value test against regexp valid ? ' + isValid);
-    if (isValid) {
-      this.shopUrl = newValue.replace('https://', '').replace('http://', '');
-    }
+    if (isValid) this.shopUrl = newValue.replace('https://', '').replace('http://', '');
   }
 
   @action
@@ -300,9 +298,8 @@ export default class Input extends Controller {
 
   @action
   validateFormField(): Feedback | undefined {
-    if (isBlank(this.formFieldValue)) {
+    if (isBlank(this.formFieldValue))
       return { kind: 'blank', message: { type: 'error', value: 'This field is required' } };
-    }
   }
 
   @action

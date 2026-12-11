@@ -14,9 +14,7 @@ export default class OSSSmartInput extends OSSInputContainer<SmartInputArgs> {
 
   @action
   handleUpdate(): void {
-    if (!this.args.loading && !isEmpty(this.args.value)) {
-      runSmartGradientAnimation(this.element);
-    }
+    if (!this.args.loading && !isEmpty(this.args.value)) runSmartGradientAnimation(this.element);
   }
 
   @action

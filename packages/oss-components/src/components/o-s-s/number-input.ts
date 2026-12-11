@@ -90,30 +90,24 @@ export default class OSSNumberInput<T extends OSSNumberInputArgs = OSSNumberInpu
       event.preventDefault();
       return;
     }
-    if (!NUMERIC_ONLY.test(event.key) && !AUTHORIZED_KEYS.find((key: string) => key === event.key)) {
+    if (!NUMERIC_ONLY.test(event.key) && !AUTHORIZED_KEYS.find((key: string) => key === event.key))
       event.preventDefault();
-    } else {
-      this.notifyChanges();
-    }
+    else this.notifyChanges();
   }
 
   @action
   checkUserInput(): void {
-    if (this.args.min !== undefined && Number(this.localValue) < this.args.min) {
-      this.localValue = this.args.min;
-    }
-    if (this.args.max !== undefined && Number(this.localValue) > this.args.max) {
-      this.localValue = this.args.max;
-    }
+    if (this.args.min !== undefined && Number(this.localValue) < this.args.min) this.localValue = this.args.min;
+
+    if (this.args.max !== undefined && Number(this.localValue) > this.args.max) this.localValue = this.args.max;
+
     this.notifyChanges();
   }
 
   @action
   increaseValue(event: PointerEvent | KeyboardEvent): void {
     if (this.inputElement) this.inputElement.focus();
-    if (!(this.args.max === undefined || Number(this.localValue) + this.step <= this.args.max)) {
-      return;
-    }
+    if (!(this.args.max === undefined || Number(this.localValue) + this.step <= this.args.max)) return;
 
     this.localValue = Number(this.localValue) + (event.shiftKey ? this.step * 2 : this.step);
     this.checkUserInput();
@@ -122,9 +116,7 @@ export default class OSSNumberInput<T extends OSSNumberInputArgs = OSSNumberInpu
   @action
   decreaseValue(event: PointerEvent | KeyboardEvent): void {
     if (this.inputElement) this.inputElement.focus();
-    if (!(this.args.min === undefined || Number(this.localValue) - this.step >= this.args.min)) {
-      return;
-    }
+    if (!(this.args.min === undefined || Number(this.localValue) - this.step >= this.args.min)) return;
 
     this.localValue = Number(this.localValue) - (event.shiftKey ? this.step * 2 : this.step);
     this.checkUserInput();

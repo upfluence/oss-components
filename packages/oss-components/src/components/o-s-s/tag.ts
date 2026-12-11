@@ -96,17 +96,11 @@ export default class OSSTag extends Component<OSSTagSignature> {
   get computedClass(): string {
     const classes = [BASE_CLASS];
 
-    if (this.skin) {
-      classes.push(`upf-tag--${this.skin}`);
-    }
+    if (this.skin) classes.push(`upf-tag--${this.skin}`);
 
-    if (this.args.plain) {
-      classes.push('upf-tag--plain');
-    }
+    if (this.args.plain) classes.push('upf-tag--plain');
 
-    if (this.args.size === 'xs') {
-      classes.push('upf-tag--xs');
-    }
+    if (this.args.size === 'xs') classes.push('upf-tag--xs');
 
     return classes.join(' ');
   }

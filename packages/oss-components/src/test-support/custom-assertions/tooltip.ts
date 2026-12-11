@@ -12,9 +12,7 @@ type FakeClock = ReturnType<typeof sinon.useFakeTimers>;
 
 async function withFakeClock(fn: (clock: FakeClock) => Promise<void>): Promise<void> {
   const installedClock = (globalThis.setTimeout as typeof setTimeout & { clock?: FakeClock }).clock;
-  if (installedClock) {
-    return fn(installedClock);
-  }
+  if (installedClock) return fn(installedClock);
 
   // ember-sinon-qunit throws when the shared sinon.useFakeTimers is called twice in a test.
   const sandbox = sinon.createSandbox();
@@ -29,11 +27,8 @@ async function triggerEventOnElement(selector: string, trigger: string = 'mouseo
   const element = document.querySelector(selector) as HTMLElement;
 
   await withFakeClock(async (clock) => {
-    if (element?.hasAttribute('disabled')) {
-      element.dispatchEvent(new MouseEvent(trigger, { bubbles: true }));
-    } else {
-      await triggerEvent(selector, trigger);
-    }
+    if (element?.hasAttribute('disabled')) element.dispatchEvent(new MouseEvent(trigger, { bubbles: true }));
+    else await triggerEvent(selector, trigger);
 
     clock.tick(RENDERING_DELAY + ANIMATION_DURATION);
   });
@@ -78,9 +73,7 @@ const assertion = (selector: string): TooltipAssertions => ({
     });
     await waitFor('.upf-tooltip', { timeout: 50 })
       .catch((err) => {
-        if (err.message === 'waitFor timed out waiting for selector ".upf-tooltip"') {
-          result = true;
-        }
+        if (err.message === 'waitFor timed out waiting for selector ".upf-tooltip"') result = true;
       })
       .finally(() => {
         actual = document.querySelector('.upf-tooltip');

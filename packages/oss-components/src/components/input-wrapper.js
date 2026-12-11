@@ -9,12 +9,9 @@ export default class InputWrapper extends Component {
 
   get computedClasses() {
     const classes = ['upf-input-container', 'form-group'];
-    if (this.error !== null) {
-      classes.push('upf-input-container--errorful');
-    }
-    if (this.help !== null) {
-      classes.push('upf-input-container--has-help');
-    }
+    if (this.error !== null) classes.push('upf-input-container--errorful');
+
+    if (this.help !== null) classes.push('upf-input-container--has-help');
 
     return classes.join(' ');
   }

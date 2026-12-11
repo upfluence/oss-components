@@ -4,21 +4,15 @@ class NoBareHTMLButton extends Rule {
   visitor() {
     return {
       ElementNode(node) {
-        if (this._hasUnrecommendedNode(node)) {
-          this._logError(node);
-        }
+        if (this._hasUnrecommendedNode(node)) this._logError(node);
       },
 
       MustacheStatement(node) {
-        if (this._hasUnrecommendedNode(node)) {
-          this._logError(node);
-        }
+        if (this._hasUnrecommendedNode(node)) this._logError(node);
       },
 
       BlockStatement(node) {
-        if (this._hasUnrecommendedNode(node)) {
-          this._logError(node);
-        }
+        if (this._hasUnrecommendedNode(node)) this._logError(node);
       }
     };
   }

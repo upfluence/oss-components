@@ -38,13 +38,9 @@ export default class OSSPill<T extends OSSPillArgs = OSSPillArgs> extends Compon
   get computedClasses(): string {
     const computedClasses = ['oss-pill'];
 
-    if (this.args.selected) {
-      computedClasses.push('oss-pill--selected');
-    }
+    if (this.args.selected) computedClasses.push('oss-pill--selected');
 
-    if (this.args.disabled) {
-      computedClasses.push('oss-pill--disabled');
-    }
+    if (this.args.disabled) computedClasses.push('oss-pill--disabled');
 
     return computedClasses.join(' ');
   }

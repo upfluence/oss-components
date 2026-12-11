@@ -21,9 +21,7 @@ export default setModifierManager(
         if (!localElement.disabled) {
           localElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
           localElement.focus({ preventScroll: true });
-        } else {
-          return;
-        }
+        } else return;
       },
 
       updateModifier(): void {},

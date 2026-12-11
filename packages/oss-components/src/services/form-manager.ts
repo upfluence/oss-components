@@ -72,9 +72,7 @@ export default class FormManager extends Service {
   unregisterForm(id: string): void {
     delete this.formValidators[id];
 
-    if (!this.formFeedbacks[id]) {
-      return;
-    }
+    if (!this.formFeedbacks[id]) return;
 
     delete this.formFeedbacks[id];
     this.refreshFormFeedbacks();
@@ -128,9 +126,7 @@ export default class FormManager extends Service {
     const formFeedbacks = this.formFeedbacks[id] ?? {};
 
     return Object.keys(formFeedbacks).reduce((acc: ValidationFeedbacks, v: string) => {
-      if (formFeedbacks[v] && formFeedbacks[v]!.message?.type === 'error') {
-        acc[v] = formFeedbacks[v]!;
-      }
+      if (formFeedbacks[v] && formFeedbacks[v]!.message?.type === 'error') acc[v] = formFeedbacks[v]!;
 
       return acc;
     }, {});

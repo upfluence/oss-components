@@ -37,9 +37,7 @@ export default class DynamicObjectPlacement {
     this.computeElementPosition(element, target);
     this.verticalAdjustmentRelativeToViewPort(element);
     this.horizontalAdjustmentRelativeToViewPort(element);
-    if (this.arrowOptions) {
-      this.computeArrowPositionAndRotation(element, target);
-    }
+    if (this.arrowOptions) this.computeArrowPositionAndRotation(element, target);
   }
 
   private computeElementPosition(element: HTMLElement, target: HTMLElement) {
@@ -79,21 +77,20 @@ export default class DynamicObjectPlacement {
       this.elementHeight + this.elementOptions.viewportOffset + this.elementOptions.targetOffset;
     const elementTotalWidth = this.elementWidth + this.elementOptions.viewportOffset + this.elementOptions.targetOffset;
 
-    if (this.elementOptions.placement === 'top' && target.getBoundingClientRect().top < elementTotalHeight) {
+    if (this.elementOptions.placement === 'top' && target.getBoundingClientRect().top < elementTotalHeight)
       this.elementOptions.placement = 'bottom';
-    } else if (
+    else if (
       this.elementOptions.placement === 'bottom' &&
       window.innerHeight - target.getBoundingClientRect().bottom < elementTotalHeight
-    ) {
+    )
       this.elementOptions.placement = 'top';
-    } else if (
+    else if (
       this.elementOptions.placement === 'right' &&
       window.innerWidth - target.getBoundingClientRect().right < elementTotalWidth
-    ) {
+    )
       this.elementOptions.placement = 'left';
-    } else if (this.elementOptions.placement === 'left' && target.getBoundingClientRect().left < elementTotalWidth) {
+    else if (this.elementOptions.placement === 'left' && target.getBoundingClientRect().left < elementTotalWidth)
       this.elementOptions.placement = 'right';
-    }
   }
 
   private computedElementLeftPosition(target: HTMLElement): number {

@@ -49,11 +49,8 @@ export default class OSSSmartFeedback extends Component<OSSSmartFeedbackSignatur
   get currentStateClass(): string {
     const classes: string[] = [];
 
-    if (this.args.loading) {
-      classes.push('oss-smart__feedback__loading');
-    } else if (!this.args.error && this.args.content) {
-      classes.push('oss-smart__generated');
-    }
+    if (this.args.loading) classes.push('oss-smart__feedback__loading');
+    else if (!this.args.error && this.args.content) classes.push('oss-smart__generated');
 
     if (this.collapsed) classes.push('oss-smart__feedback--collapsed');
     if (this.showChevron) classes.push('oss-smart__feedback--truncated');
@@ -78,9 +75,7 @@ export default class OSSSmartFeedback extends Component<OSSSmartFeedbackSignatur
     if (!this.showChevron) return;
 
     this.expanded = !this.expanded;
-    if (!this.expanded) {
-      requestAnimationFrame(() => this.measureTruncation());
-    }
+    if (!this.expanded) requestAnimationFrame(() => this.measureTruncation());
   }
 
   @action

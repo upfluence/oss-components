@@ -73,11 +73,10 @@ export default class OSSScrollablePanelComponent extends Component<OSSScrollable
 
   @action
   willDestroy(): void {
-    if (this.args.horizontal) {
+    if (this.args.horizontal)
       this.parentElement.removeEventListener('scroll', this.horizontalScrollListener.bind(this));
-    } else {
-      this.parentElement.removeEventListener('scroll', this.scrollListener.bind(this));
-    }
+    else this.parentElement.removeEventListener('scroll', this.scrollListener.bind(this));
+
     this.resizeObserver.disconnect();
     super.willDestroy();
   }
@@ -89,11 +88,9 @@ export default class OSSScrollablePanelComponent extends Component<OSSScrollable
   }
 
   private scrollListener(): void {
-    if (this.parentElement.scrollTop - this.offset > 0) {
-      this.shadowTopVisible = true;
-    } else {
-      this.shadowTopVisible = false;
-    }
+    if (this.parentElement.scrollTop - this.offset > 0) this.shadowTopVisible = true;
+    else this.shadowTopVisible = false;
+
     this.displayBottomShadow();
   }
 
@@ -101,19 +98,15 @@ export default class OSSScrollablePanelComponent extends Component<OSSScrollable
     if (
       this.parentElement.scrollTop + this.parentElement.clientHeight + this.offset >=
       this.parentElement.scrollHeight - 1
-    ) {
+    )
       this.shadowBottomVisible = false;
-    } else {
-      this.shadowBottomVisible = true;
-    }
+    else this.shadowBottomVisible = true;
   }
 
   private horizontalScrollListener(): void {
-    if (this.parentElement.scrollLeft - this.offset > 0) {
-      this.shadowLeftVisible = true;
-    } else {
-      this.shadowLeftVisible = false;
-    }
+    if (this.parentElement.scrollLeft - this.offset > 0) this.shadowLeftVisible = true;
+    else this.shadowLeftVisible = false;
+
     this.displayRightShadow();
   }
 
@@ -121,18 +114,13 @@ export default class OSSScrollablePanelComponent extends Component<OSSScrollable
     if (
       this.parentElement.scrollLeft + this.parentElement.clientWidth + this.offset >=
       this.parentElement.scrollWidth - 1
-    ) {
+    )
       this.shadowRightVisible = false;
-    } else {
-      this.shadowRightVisible = true;
-    }
+    else this.shadowRightVisible = true;
   }
 
   private resizeObserverCallback(): void {
-    if (this.args.horizontal) {
-      this.horizontalScrollListener();
-    } else {
-      this.scrollListener();
-    }
+    if (this.args.horizontal) this.horizontalScrollListener();
+    else this.scrollListener();
   }
 }

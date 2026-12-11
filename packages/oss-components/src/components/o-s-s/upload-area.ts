@@ -116,9 +116,7 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
 
     assert('[OSS::UploadArea] The uploader argument is mandatory', args.uploader);
 
-    if (args.artifact) {
-      this.selectedFiles = [args.artifact];
-    }
+    if (args.artifact) this.selectedFiles = [args.artifact];
   }
 
   get computedClass(): string {
@@ -126,17 +124,12 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
 
     classes.push(`oss-upload-area--${this.size}`);
 
-    if (this.args.disabled) {
-      classes.push('oss-upload-area--disabled');
-    }
+    if (this.args.disabled) classes.push('oss-upload-area--disabled');
 
-    if (this.feedbackMessage?.type && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.feedbackMessage.type)) {
+    if (this.feedbackMessage?.type && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.feedbackMessage.type))
       classes.push(`oss-upload-area--${this.feedbackMessage?.type}`);
-    }
 
-    if (this.dragging) {
-      classes.push('oss-upload-area--dragging');
-    }
+    if (this.dragging) classes.push('oss-upload-area--dragging');
 
     return classes.join(' ');
   }
@@ -144,11 +137,8 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
   get computedClassIllustration(): string {
     const classes = ['oss-upload-area__illustration'];
 
-    if (this.dragging || this.hover) {
-      classes.push(`oss-upload-area__illustration--dragging-start`);
-    } else if (this.alreadyTriggerAnimation) {
-      classes.push(`oss-upload-area__illustration--dragging-end`);
-    }
+    if (this.dragging || this.hover) classes.push(`oss-upload-area__illustration--dragging-start`);
+    else if (this.alreadyTriggerAnimation) classes.push(`oss-upload-area__illustration--dragging-end`);
 
     return classes.join(' ');
   }
@@ -233,9 +223,8 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
     if (
       (<HTMLElement>event.target).classList.contains('oss-upload-area--dragging') &&
       !this._DOMElement.contains(<Node>event.relatedTarget)
-    ) {
+    )
       this.dragging = false;
-    }
   }
 
   @action
@@ -243,9 +232,7 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
     event.preventDefault();
     const file = event.dataTransfer?.files[0];
 
-    if (file) {
-      this._handleFileUpload(file);
-    }
+    if (file) this._handleFileUpload(file);
 
     this.dragging = false;
   }
@@ -279,11 +266,8 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
 
   @action
   onUploadSuccess(index: number, artifact: FileArtifact): void {
-    if (this.multiple) {
-      this.args.onUploadSuccess(index, artifact);
-    } else {
-      this.args.onUploadSuccess(artifact);
-    }
+    if (this.multiple) this.args.onUploadSuccess(index, artifact);
+    else this.args.onUploadSuccess(artifact);
   }
 
   @action
@@ -293,20 +277,15 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
       this.intl.t('oss-components.upload-area.errors.upload_failed.title')
     );
 
-    if (this.multiple) {
-      this.args.onUploadFailure?.(index, error);
-    } else {
-      this.args.onUploadFailure?.(error);
-    }
+    if (this.multiple) this.args.onUploadFailure?.(index, error);
+    else this.args.onUploadFailure?.(error);
   }
 
   private async _handleFileUpload(file: File): Promise<void> {
     if (this.args.disabled) return;
     this.args.onHandleFileUpload?.();
     this.localFeedbackMessage = undefined;
-    if (!(await this._validateFile(file))) {
-      return;
-    }
+    if (!(await this._validateFile(file))) return;
 
     if (this.args.onDryRun) {
       this.args.onDryRun(file);
@@ -317,9 +296,7 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
       this.selectedFiles[this.editingFileIndex] = file;
       this.selectedFiles = [...this.selectedFiles];
       this.editingFileIndex = undefined;
-    } else {
-      this.selectedFiles = [...this.selectedFiles, ...[file]];
-    }
+    } else this.selectedFiles = [...this.selectedFiles, ...[file]];
   }
 
   private async _validateFile(file: File): Promise<boolean> {
@@ -331,18 +308,14 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
 
     const validationResponse = await this.args.uploader.validate(request, this.args.rules || []);
 
-    if (validationResponse.passes) {
-      return true;
-    }
+    if (validationResponse.passes) return true;
 
     validationResponse.validations
       .filter((v) => !v.passes)
       .forEach((v) => {
         const intlArgs: { [key: string]: string } = {};
 
-        if (v.rule.type === 'filesize') {
-          intlArgs.max_filesize = v.rule.value;
-        }
+        if (v.rule.type === 'filesize') intlArgs.max_filesize = v.rule.value;
 
         this.localFeedbackMessage = {
           type: 'error',

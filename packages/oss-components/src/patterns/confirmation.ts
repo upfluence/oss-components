@@ -164,9 +164,7 @@ export function confirmable<T extends object, A extends unknown[] = unknown[]>(o
     const openDialogs = new WeakMap<T, Promise<boolean>>();
 
     descriptor.value = function (this: T, ...args: A): unknown {
-      if (options.when && !options.when(this, ...args)) {
-        return original.apply(this, args);
-      }
+      if (options.when && !options.when(this, ...args)) return original.apply(this, args);
 
       let dialog = openDialogs.get(this);
 

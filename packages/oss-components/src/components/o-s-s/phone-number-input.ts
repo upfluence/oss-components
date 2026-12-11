@@ -66,12 +66,10 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   get interactiveClasses(): string {
     const classArray: string[] = [];
 
-    if (this.isOpen) {
-      classArray.push('phone-number-input--active');
-    }
-    if (this.displayErrorBorder) {
-      classArray.push('phone-number-input--error');
-    }
+    if (this.isOpen) classArray.push('phone-number-input--active');
+
+    if (this.displayErrorBorder) classArray.push('phone-number-input--error');
+
     return classArray.join(' ');
   }
 
@@ -84,11 +82,9 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
         ((navigator as any).userAgentData?.platform === 'Windows' && event.ctrlKey)) &&
       AUTHORIZED_COMBO_KEYS.includes(event.key);
 
-    if (event instanceof FocusEvent || /^[0-9]$/i.test(event.key) || isSupportedCombo || isAuthorizedKey) {
+    if (event instanceof FocusEvent || /^[0-9]$/i.test(event.key) || isSupportedCombo || isAuthorizedKey)
       this.args.onChange('+' + this.selectedCountry.countryCallingCodes[0], this.args.number);
-    } else {
-      event.preventDefault();
-    }
+    else event.preventDefault();
 
     this.validateInput();
   }
@@ -128,9 +124,7 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   toggleDropdown(event: MouseEvent): void {
     super.toggleDropdown(event);
 
-    if (this.isOpen) {
-      scheduleOnce('afterRender', this, this.attachDropdownToContainer);
-    }
+    if (this.isOpen) scheduleOnce('afterRender', this, this.attachDropdownToContainer);
   }
 
   @action
@@ -152,13 +146,12 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
     const referenceTarget = this.container;
     const floatingTarget = document.querySelector(`#${this.portalId}`);
 
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDrodpownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         { placementStrategy: 'auto' }
       );
-    }
   }
 
   private hideCountrySelector(): void {
@@ -174,15 +167,11 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
     if (this.args.number.startsWith('+')) {
       this.invalidInputError = this.intl.t('oss-components.phone-input.invalid_input');
       this.args.validates?.(false);
-    } else {
-      this.args.validates?.(true);
-    }
+    } else this.args.validates?.(true);
   }
 
   private loadExistingNumber(): void {
-    if (!this.args.prefix) {
-      return;
-    }
+    if (!this.args.prefix) return;
 
     const purePrefix = this.args.prefix.replace(/\D/g, '');
     this.selectedCountry =

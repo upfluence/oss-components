@@ -21,23 +21,18 @@ export default class OSSSmartImmersiveInputComponent extends OSSInputContainer<O
   get computedClasses(): string {
     const classes = ['smart-immersive-input-container'];
 
-    if (this.args.value) {
-      classes.push('smart-immersive-input-container--filled');
-    }
-    if (this.args.hasError) {
-      classes.push('smart-immersive-input-container--errored');
-    }
-    if (this.feedbackMessage) {
-      classes.push(`smart-immersive-input-container--${this.feedbackMessage.type}`);
-    }
+    if (this.args.value) classes.push('smart-immersive-input-container--filled');
+
+    if (this.args.hasError) classes.push('smart-immersive-input-container--errored');
+
+    if (this.feedbackMessage) classes.push(`smart-immersive-input-container--${this.feedbackMessage.type}`);
+
     return classes.join(' ');
   }
 
   @action
   onChange(_: string, event: Event): void {
-    if (!this.args.onChange) {
-      return;
-    }
+    if (!this.args.onChange) return;
 
     const target = event.target as HTMLInputElement;
     this.args.onChange(target.value);
@@ -50,8 +45,7 @@ export default class OSSSmartImmersiveInputComponent extends OSSInputContainer<O
 
   @action
   runAnimationOnLoadEnd(): void {
-    if (this.element && this.args.loading === false && !isEmpty(this.args.value)) {
+    if (this.element && this.args.loading === false && !isEmpty(this.args.value))
       runSmartGradientAnimation(this.element);
-    }
   }
 }

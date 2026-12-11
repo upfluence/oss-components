@@ -64,11 +64,10 @@ export default class OssSidePanel extends Component<OssSidePanelSignature> {
 
   @action
   initialize(enableListeners: boolean = true): void {
-    if (enableListeners) {
+    if (enableListeners)
       run(() => {
         document.addEventListener('mousedown', this.trackInitialTarget);
       });
-    }
   }
 
   @action
@@ -76,9 +75,7 @@ export default class OssSidePanel extends Component<OssSidePanelSignature> {
     const sidePanelElement = backdrop.closest('.oss-side-panel');
     if (sidePanelElement?.contains(event.target as Node)) return;
 
-    if (event.target === this.initialTarget) {
-      this.args.onClose();
-    }
+    if (event.target === this.initialTarget) this.args.onClose();
   }
 
   @action

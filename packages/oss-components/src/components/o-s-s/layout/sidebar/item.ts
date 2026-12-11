@@ -63,24 +63,17 @@ export default class OSSLayoutSidebarItem extends Component<OSSLayoutSidebarItem
   get computedClasses(): string {
     const classes = ['oss-sidebar-item'];
 
-    if (this.args.expanded) {
-      classes.push('oss-sidebar-item--expanded');
-    }
+    if (this.args.expanded) classes.push('oss-sidebar-item--expanded');
 
-    if (this.args.active) {
-      classes.push('active');
-    }
+    if (this.args.active) classes.push('active');
 
     return classes.join(' ');
   }
 
   @action
   onClick(): void {
-    if (this.locked) {
-      this.args.lockedAction?.();
-    } else {
-      this.args.action?.();
-    }
+    if (this.locked) this.args.lockedAction?.();
+    else this.args.action?.();
   }
 
   @action

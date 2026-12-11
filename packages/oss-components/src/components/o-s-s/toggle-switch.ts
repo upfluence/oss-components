@@ -40,8 +40,6 @@ export default class OSSToggleSwitchComponent extends Component<ToggleSwitchSign
 
   @action
   switchState(event: MouseEvent): void {
-    if (!this.args.disabled) {
-      this.args.onChange(!this.args.value, event);
-    }
+    if (!this.args.disabled) this.args.onChange(!this.args.value, event);
   }
 }

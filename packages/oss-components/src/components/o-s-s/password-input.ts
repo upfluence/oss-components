@@ -122,9 +122,8 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   }
 
   get autocomplete(): string {
-    if (this.args.autocomplete === 'off') {
-      return 'new-password';
-    }
+    if (this.args.autocomplete === 'off') return 'new-password';
+
     if (this.args.autocomplete) return this.args.autocomplete;
 
     return 'current-password';
@@ -151,14 +150,11 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   validateInput(event: InputEvent): void {
     const value = (event?.target as HTMLInputElement)?.value;
     this.regexError = '';
-    if (!this.runValidation || !value) {
-      this.args.validates?.(true);
-    } else if (!this.testAllValidators(value)) {
+    if (!this.runValidation || !value) this.args.validates?.(true);
+    else if (!this.testAllValidators(value)) {
       this.regexError = this.intl.t('oss-components.password-input.regex_error');
       this.args.validates?.(false);
-    } else {
-      this.args.validates?.(true);
-    }
+    } else this.args.validates?.(true);
   }
 
   @action

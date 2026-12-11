@@ -18,12 +18,9 @@ export default class UpfStat extends Component {
 
   get computedClasses() {
     const classes = ['upf-stat'];
-    if (this.small) {
-      classes.push('upf-stat--small');
-    }
-    if (this.xsmall) {
-      classes.push('upf-stat--x-small');
-    }
+    if (this.small) classes.push('upf-stat--small');
+
+    if (this.xsmall) classes.push('upf-stat--x-small');
 
     return classes.join(' ');
   }

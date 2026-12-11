@@ -49,12 +49,10 @@ export default class OSSSmartTagInput extends Component<OSSSmartTagInputSignatur
 
   get keywordInputClasses(): string {
     const classes = ['tag-input'];
-    if (this.isInputFocused) {
-      classes.push('tag-input--focus');
-    }
-    if (isBlank(this.inputValue)) {
-      classes.push('tag-input--empty');
-    }
+    if (this.isInputFocused) classes.push('tag-input--focus');
+
+    if (isBlank(this.inputValue)) classes.push('tag-input--empty');
+
     if (this.args.hasError) {
       console.log('input has error');
       classes.push('tag-input--error');
@@ -88,16 +86,13 @@ export default class OSSSmartTagInput extends Component<OSSSmartTagInputSignatur
 
   @action
   onKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Enter' || event.key === 'Tab') {
-      this.formatAndNotify();
-    }
+    if (event.key === 'Enter' || event.key === 'Tab') this.formatAndNotify();
   }
 
   @action
   onClickOutside(_: any, event: Event): void {
-    if (Date.now() - this.lastFocusInTime < 150) {
-      return;
-    }
+    if (Date.now() - this.lastFocusInTime < 150) return;
+
     if (!this.isInputFocused) return;
     this.isInputFocused = false;
     if (isBlank(this.inputValue)) return;
@@ -106,16 +101,12 @@ export default class OSSSmartTagInput extends Component<OSSSmartTagInputSignatur
   }
 
   private formatAndNotify(): void {
-    if (!(this.inputValue.trim().length > 0)) {
-      return;
-    }
+    if (!(this.inputValue.trim().length > 0)) return;
 
     let type: TagType = 'keyword';
-    if (this.inputValue.startsWith('@')) {
-      type = 'mention';
-    } else if (this.inputValue.startsWith('#')) {
-      type = 'hashtag';
-    }
+    if (this.inputValue.startsWith('@')) type = 'mention';
+    else if (this.inputValue.startsWith('#')) type = 'hashtag';
+
     const keyword = { value: this.inputValue.trim(), type };
     this.args.onKeydown(keyword);
     this.inputValue = '';

@@ -9,9 +9,7 @@ const OVERRIDE_APPLIED_KEY = '__ossOverrideIntlApplied';
 export function initialize(appInstance: any): void {
   const intl = appInstance.lookup('service:intl');
 
-  if (intl[OVERRIDE_APPLIED_KEY]) {
-    return;
-  }
+  if (intl[OVERRIDE_APPLIED_KEY]) return;
 
   const originalT = intl.t.bind(intl);
 

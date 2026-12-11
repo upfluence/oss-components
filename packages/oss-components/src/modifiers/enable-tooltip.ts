@@ -43,9 +43,7 @@ function setElementContent(element: HTMLElement, value?: string, htmlSafe?: bool
   if (htmlSafe) {
     element.innerHTML = value || '';
     element.dataset.htmlSafe = 'true';
-  } else {
-    element.innerText = value || '';
-  }
+  } else element.innerText = value || '';
 }
 
 function generateTitle(container: HTMLElement, title?: string, html?: boolean): void {
@@ -90,20 +88,16 @@ function generateHTMLStructure(state: EnableTooltipState): void {
 
   state.tooltipElement.addEventListener('click', noopEvent);
 
-  if (isTesting()) {
-    document.querySelector('#ember-testing')?.append(state.tooltipElement);
-  } else {
-    document.body.append(state.tooltipElement);
-  }
+  if (isTesting()) document.querySelector('#ember-testing')?.append(state.tooltipElement);
+  else document.body.append(state.tooltipElement);
 }
 
 function delayedRender(state: EnableTooltipState): void {
   if (
     state.tooltipConfig.displayOnlyOnOverflow &&
     !hasOverflow(state.originElement, state.tooltipConfig.overflowDirection)
-  ) {
+  )
     return;
-  }
 
   if (isEmpty(state.tooltipConfig.title) || state.isRendered || state.setTimeoutId) return;
   state.setTimeoutId = setTimeout(() => {
@@ -190,15 +184,12 @@ export function initEventListener(state: EnableTooltipState, element: HTMLElemen
     });
   }
 
-  if (triggerEvents.length === 1 && triggerEvents[0] === 'hover') {
+  if (triggerEvents.length === 1 && triggerEvents[0] === 'hover')
     element.addEventListener('click', (event) => {
       destroyWithEvent(state, event);
     });
-  }
 
-  if (!triggerEvents.includes('focus')) {
-    return;
-  }
+  if (!triggerEvents.includes('focus')) return;
 
   element.addEventListener('focusin', () => {
     delayedRender(state);
@@ -238,17 +229,13 @@ export default setModifierManager(
         const { title, subtitle, icon, html } = state.tooltipConfig;
 
         const titleSpan = state.tooltipElement.querySelector('.title-container .title');
-        if (titleSpan) {
-          setElementContent(<HTMLElement>titleSpan, title, html);
-        }
+        if (titleSpan) setElementContent(<HTMLElement>titleSpan, title, html);
+
         const subtitleSpan = state.tooltipElement.querySelector('.subtitle');
-        if (subtitleSpan) {
-          setElementContent(<HTMLElement>subtitleSpan, subtitle, html);
-        }
+        if (subtitleSpan) setElementContent(<HTMLElement>subtitleSpan, subtitle, html);
+
         const iconI = state.tooltipElement.querySelector('.title-container i');
-        if (iconI && icon) {
-          iconI.className = icon;
-        }
+        if (iconI && icon) iconI.className = icon;
 
         computePosition(state);
       },

@@ -18,9 +18,7 @@ export default class OSSSmartTextareaComponent extends OSSTextArea<OSSSmartTextA
 
   @action
   handleUpdate(): void {
-    if (!this.args.loading && !isEmpty(this.args.value)) {
-      runSmartGradientAnimation(this.element);
-    }
+    if (!this.args.loading && !isEmpty(this.args.value)) runSmartGradientAnimation(this.element);
   }
 
   @action
@@ -35,9 +33,7 @@ export default class OSSSmartTextareaComponent extends OSSTextArea<OSSSmartTextA
   get computedClass(): string {
     let computedClass = super.computedClass;
 
-    if (this.args.loading) {
-      computedClass += ' oss-textarea--loading';
-    }
+    if (this.args.loading) computedClass += ' oss-textarea--loading';
 
     return computedClass;
   }

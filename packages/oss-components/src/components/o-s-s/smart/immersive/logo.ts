@@ -55,7 +55,7 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
 
     if (!args.url && args.icon) {
       const parts = args.icon.split(':');
-      if (parts) {
+      if (parts)
         assert(
           `Invalid icon format "${args.icon}". Expected format is "iconName:colorName".`,
           parts.length === 2 &&
@@ -64,7 +64,6 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
             parts[0].trim().length > 0 &&
             parts[1].trim().length > 0
         );
-      }
     }
   }
 
@@ -75,15 +74,11 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
   get computedClass(): string {
     const classes = [BASE_COMPONENT_CLASS];
 
-    if (this.args.loading) {
-      classes.push(`${BASE_COMPONENT_CLASS}--generating`);
-    }
-    if (this.args.hasError) {
-      classes.push(`${BASE_COMPONENT_CLASS}--errored`);
-    }
-    if (this.size) {
-      classes.push(`${BASE_COMPONENT_CLASS}--size-${this.size}`);
-    }
+    if (this.args.loading) classes.push(`${BASE_COMPONENT_CLASS}--generating`);
+
+    if (this.args.hasError) classes.push(`${BASE_COMPONENT_CLASS}--errored`);
+
+    if (this.size) classes.push(`${BASE_COMPONENT_CLASS}--size-${this.size}`);
 
     return classes.join(' ');
   }
@@ -102,9 +97,8 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
 
   @action
   handleLoadingUpdate(): void {
-    if (this.args.loading === false && !isBlank(this.args.url ?? this.args.icon)) {
+    if (this.args.loading === false && !isBlank(this.args.url ?? this.args.icon))
       runSmartGradientAnimation(this.element);
-    }
   }
 
   @action

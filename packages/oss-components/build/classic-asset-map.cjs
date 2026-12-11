@@ -13,25 +13,24 @@ function validateManifest(manifest) {
     Array.isArray(manifest.assets) ||
     Object.values(manifest.assets).some((value) => typeof value !== 'string') ||
     typeof manifest.prepend !== 'string'
-  ) {
+  )
     throw new Error(`${PREFIX} Invalid asset manifest.`);
-  }
+
   return manifest;
 }
 
 function relativePath(file) {
-  if (path.isAbsolute(file) || file.split(/[\\/]/).includes('..')) {
+  if (path.isAbsolute(file) || file.split(/[\\/]/).includes('..'))
     throw new Error(`${PREFIX} Expected an output-relative path: ${file}`);
-  }
+
   return file;
 }
 
 function readManifest(directory, fingerprint) {
-  if (fingerprint.assetMapPath) {
+  if (fingerprint.assetMapPath)
     return validateManifest(
       JSON.parse(fs.readFileSync(path.join(directory, relativePath(fingerprint.assetMapPath)), 'utf8'))
     );
-  }
 
   const assetsDirectory = path.join(directory, 'assets');
   const files = fs.existsSync(assetsDirectory)
@@ -47,11 +46,11 @@ function readManifest(directory, fingerprint) {
   const final = candidates.filter((candidate) =>
     candidates.every((other) => other === candidate || Object.values(candidate.manifest.assets).includes(other.file))
   );
-  if (final.length !== 1) {
+  if (final.length !== 1)
     throw new Error(
       `${PREFIX} Expected one final asset manifest, found ${final.length}. Set fingerprint.assetMapPath explicitly.`
     );
-  }
+
   return final[0].manifest;
 }
 
@@ -70,9 +69,9 @@ function copyTree(source, destination) {
 class AssetMapInjection extends Plugin {
   constructor(input, { fingerprint = {}, rootURL = '/', htmlPaths = ['index.html', 'tests/index.html'] } = {}) {
     super([input], { annotation: 'Inject consumer asset map', persistentOutput: false });
-    if (fingerprint.enabled !== false && !fingerprint.generateAssetMap) {
+    if (fingerprint.enabled !== false && !fingerprint.generateAssetMap)
       throw new Error(`${PREFIX} Enable fingerprint.generateAssetMap in the consuming app.`);
-    }
+
     this.fingerprint = fingerprint;
     this.rootURL = rootURL;
     this.htmlPaths = htmlPaths.map(relativePath);

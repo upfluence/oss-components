@@ -34,15 +34,11 @@ export default class WizardStepWrapperComponent extends Component<WizardStepWrap
   @computed('args.step.{displayState,hidden}', 'baseClass')
   get computedClasses(): string {
     const classArray = [this.baseClass];
-    if (this.args.step.displayState === 'previous') {
-      classArray.push(`${this.baseClass}__previous`);
-    } else if (this.args.step.displayState === 'next') {
-      classArray.push(`${this.baseClass}__next`);
-    } else if (this.args.step.displayState === 'active') {
-      classArray.push(`${this.baseClass}__active`);
-    } else if (this.args.step.hidden === true) {
-      classArray.push(`${this.baseClass}__hidden`);
-    }
+    if (this.args.step.displayState === 'previous') classArray.push(`${this.baseClass}__previous`);
+    else if (this.args.step.displayState === 'next') classArray.push(`${this.baseClass}__next`);
+    else if (this.args.step.displayState === 'active') classArray.push(`${this.baseClass}__active`);
+    else if (this.args.step.hidden === true) classArray.push(`${this.baseClass}__hidden`);
+
     return classArray.join(' ');
   }
 
@@ -74,9 +70,9 @@ export default class WizardStepWrapperComponent extends Component<WizardStepWrap
         target.classList.contains(
           this.wizardManager.configOptions.skipScrollEventsClass ?? DEFAULT_CLASS_TO_SKIP_SCROLL_LISTENER
         )
-      ) {
+      )
         return;
-      }
+
       target = target.parentElement;
     }
 
@@ -130,15 +126,12 @@ export default class WizardStepWrapperComponent extends Component<WizardStepWrap
         behavior: 'smooth'
       });
       this.wheelListenerEnabled = false;
-    } else {
-      this.wheelListenerEnabled = true;
-    }
+    } else this.wheelListenerEnabled = true;
   }
 
   private enableWheelListenerAfterDelay(delay: number): void {
-    if (this.wheelListenerTimeoutId) {
-      window.clearTimeout(this.wheelListenerTimeoutId);
-    }
+    if (this.wheelListenerTimeoutId) window.clearTimeout(this.wheelListenerTimeoutId);
+
     this.wheelListenerTimeoutId = later(() => {
       this.wheelListenerEnabled = true;
       this.wheelListenerTimeoutId = undefined;

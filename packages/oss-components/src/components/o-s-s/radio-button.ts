@@ -24,8 +24,6 @@ export interface OSSRadioButtonSignature {
 export default class OSSRadioButton extends Component<OSSRadioButtonSignature> {
   @action
   onSelection(): void {
-    if (!this.args.disabled) {
-      this.args.onChange?.(!this.args.selected);
-    }
+    if (!this.args.disabled) this.args.onChange?.(!this.args.selected);
   }
 }

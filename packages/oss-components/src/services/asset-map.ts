@@ -22,9 +22,9 @@ export function validateAssetManifest(value: unknown): AssetManifest {
     typeof manifest.prepend !== 'string' ||
     (manifest.rootURL !== undefined && typeof manifest.rootURL !== 'string') ||
     (manifest.enabled !== undefined && typeof manifest.enabled !== 'boolean')
-  ) {
+  )
     throw new Error(`${ERROR_PREFIX} Invalid consumer manifest.`);
-  }
+
   return manifest;
 }
 
@@ -53,9 +53,9 @@ export class AssetURLTable {
       this.isAbsolute(name) ||
       this.resolved.has(name) ||
       (this.prefix !== '/' && name.startsWith(this.prefix))
-    ) {
+    )
       return name;
-    }
+
     const key = name.replace(/^\/+/, '');
     const mapped = this.urls.get(key);
     if (!mapped && this.enabled && !this.warned.has(key)) {
@@ -89,9 +89,8 @@ export default class AssetMapService extends Service {
         ? null
         : document.querySelector<HTMLMetaElement>('meta[name="upfluence:asset-map"]');
 
-    if (meta?.content && meta.content !== '__UPFLUENCE_ASSET_MAP__') {
+    if (meta?.content && meta.content !== '__UPFLUENCE_ASSET_MAP__')
       this.configure(validateAssetManifest(JSON.parse(decodeURIComponent(meta.content))));
-    }
   }
 
   configure(manifest: AssetManifest): void {
@@ -99,11 +98,10 @@ export default class AssetMapService extends Service {
   }
 
   resolve(name: string): string {
-    if (!this.table) {
+    if (!this.table)
       throw new Error(
         `${ERROR_PREFIX} Missing consumer manifest. Add the assetMap Vite plugin, or wrap a classic build with injectAssetMap.`
       );
-    }
 
     return this.table.resolve(name);
   }

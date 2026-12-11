@@ -68,30 +68,22 @@ export default class OSSStackContainerComponent extends Component<OSSStackContai
     this.element = element;
 
     this.subElements = Array.from(this.element.children);
-    if (this.style === 'over') {
-      this.subElements.reverse();
-    }
+    if (this.style === 'over') this.subElements.reverse();
+
     this.applyStylesToSubElements();
-    if (this.args.bringToFrontOnHover) {
-      this.bringToFront();
-    }
+    if (this.args.bringToFrontOnHover) this.bringToFront();
   }
 
   @action
   applyStylesToSubElements(): void {
     this.subElements.forEach((child, index) => {
       (child as HTMLElement).style.zIndex = index.toString();
-      if (this.args.subElementClass) {
-        (child as HTMLElement).classList.add(this.args.subElementClass);
-      }
+      if (this.args.subElementClass) (child as HTMLElement).classList.add(this.args.subElementClass);
 
       if (this.args.style === 'under' && index === this.subElements.length - 1) return;
       if (this.args.style === 'over' && index === 0) return;
-      if (this.direction === 'row') {
-        (child as HTMLElement).style.marginRight = this.margin;
-      } else {
-        (child as HTMLElement).style.marginBottom = this.margin;
-      }
+      if (this.direction === 'row') (child as HTMLElement).style.marginRight = this.margin;
+      else (child as HTMLElement).style.marginBottom = this.margin;
     });
   }
 

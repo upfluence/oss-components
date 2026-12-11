@@ -40,13 +40,12 @@ module('Integration | Component | o-s-s/icon', function (hooks) {
     assert.dom('i').hasClass('ff-round');
   });
 
-  for (const [key, value] of Object.entries(STYLE_CLASSES)) {
+  for (const [key, value] of Object.entries(STYLE_CLASSES))
     test(`it renders the correct style ${key} class`, async function (assert) {
       this.style = key;
       await render(hbs`<OSS::Icon @icon="fa-code-merge" @style={{this.style}} />`);
       assert.dom('i').hasClass(value);
     });
-  }
 
   test('it throws an error if icon argument is missing', async function (assert) {
     assert.expect(1);

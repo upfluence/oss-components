@@ -70,20 +70,16 @@ export default class OSSScrollableBar extends Component<OSSScrollableBarSignatur
   get innerContainerStyle(): string {
     const baseStyle = this.args.buttonStyle === 'icon' ? 'inner-container-icon' : 'inner-container-btn';
     let innerContainerStyle = 'inner-container';
-    if (this.isLeftScrollable) {
-      innerContainerStyle += ` ${baseStyle}--scrollable-left`;
-    }
-    if (this.isRightScrollable) {
-      innerContainerStyle += ` ${baseStyle}--scrollable-right`;
-    }
+    if (this.isLeftScrollable) innerContainerStyle += ` ${baseStyle}--scrollable-left`;
+
+    if (this.isRightScrollable) innerContainerStyle += ` ${baseStyle}--scrollable-right`;
+
     return innerContainerStyle;
   }
 
   get computedClasses(): string {
     const classes = [];
-    if (this.args.shadowColor) {
-      classes.push(`scrollable-bar-container--${this.args.shadowColor}`);
-    }
+    if (this.args.shadowColor) classes.push(`scrollable-bar-container--${this.args.shadowColor}`);
 
     return classes.join(' ');
   }
@@ -99,9 +95,8 @@ export default class OSSScrollableBar extends Component<OSSScrollableBarSignatur
   @action
   observeIntersection(element: HTMLElement): void {
     this.intersectionObserver.observe(element);
-    if (this.focusNewElementOnEntry && this.containerElement) {
+    if (this.focusNewElementOnEntry && this.containerElement)
       this.containerElement.scrollLeft = this.containerElement.scrollWidth;
-    }
   }
 
   @action
@@ -130,11 +125,9 @@ export default class OSSScrollableBar extends Component<OSSScrollableBarSignatur
 
   private intersectionObserverCallback(entries: IntersectionObserverEntry[]): void {
     entries.forEach((entry) => {
-      if (entry.rootBounds) {
+      if (entry.rootBounds)
         this.filterEntries = [...this.filterEntries.filter((e) => e.target !== entry.target), entry];
-      } else {
-        this.filterEntries = [...this.filterEntries.filter((e) => e.target !== entry.target)];
-      }
+      else this.filterEntries = [...this.filterEntries.filter((e) => e.target !== entry.target)];
     });
   }
 }

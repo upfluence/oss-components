@@ -75,9 +75,7 @@ export default class OSSAvatar extends Component<OSSAvatarSignature> {
     const classes = ['upf-avatar'];
     const size: SizeType = this.args.size || 'md';
 
-    if (this.args.loading) {
-      classes.push('upf-avatar--loading');
-    }
+    if (this.args.loading) classes.push('upf-avatar--loading');
 
     if (this.args.skin) {
       assert(

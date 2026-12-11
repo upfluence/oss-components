@@ -73,8 +73,6 @@ export default class OSSSmartTag extends Component<OSSSmartTagSignature> {
 
   @action
   runAnimationOnLoadEnd(): void {
-    if (this.element && this.args.successAnimationOnInsertion) {
-      runSmartGradientAnimation(this.element);
-    }
+    if (this.element && this.args.successAnimationOnInsertion) runSmartGradientAnimation(this.element);
   }
 }

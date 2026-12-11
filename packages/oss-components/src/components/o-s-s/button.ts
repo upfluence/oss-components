@@ -163,28 +163,20 @@ export default class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends 
   get computedClass() {
     const classes = [this.args.square ? SQUARE_CLASS : BASE_CLASS, `upf-btn--${this.skin}`];
 
-    if (this.size) {
-      classes.push(this.args.square ? `upf-square-btn--${this.size}` : `upf-btn--${this.size}`);
-    }
+    if (this.size) classes.push(this.args.square ? `upf-square-btn--${this.size}` : `upf-btn--${this.size}`);
 
-    if (this.theme !== 'light') {
-      classes.push(`upf-btn--${ThemeDefinition[this.args.theme as ThemeType]}`);
-    }
+    if (this.theme !== 'light') classes.push(`upf-btn--${ThemeDefinition[this.args.theme as ThemeType]}`);
 
     return classes.join(' ');
   }
 
   get loadingState(): boolean {
-    if (!this.DOMElement) {
-      return false;
-    }
+    if (!this.DOMElement) return false;
 
-    if (this.args.loading && !this.args.loadingOptions?.showLabel) {
+    if (this.args.loading && !this.args.loadingOptions?.showLabel)
       // eslint-disable-next-line ember/no-side-effects
       this.DOMElement.style.width = `${this.DOMElement?.offsetWidth}px`;
-    } else {
-      this.DOMElement.style.removeProperty('width');
-    }
+    else this.DOMElement.style.removeProperty('width');
 
     return this.args.loading || false;
   }
@@ -204,13 +196,10 @@ export default class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends 
 
   @action
   onclick() {
-    if (!this.args?.countDown) {
-      return;
-    }
+    if (!this.args?.countDown) return;
 
-    if (this.intervalID) {
-      this.clearInterval(this.intervalID);
-    } else {
+    if (this.intervalID) this.clearInterval(this.intervalID);
+    else {
       this.counterTimeLeft = this.args.countDown.time || DEFAULT_COUNTER_TIME;
       this.intervalState = true;
 
@@ -219,9 +208,8 @@ export default class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends 
   }
 
   updateCounter(ctx: any): void {
-    if (ctx.counterTimeLeft > ctx.stepCounterTime) {
-      ctx.counterTimeLeft -= ctx.stepCounterTime;
-    } else {
+    if (ctx.counterTimeLeft > ctx.stepCounterTime) ctx.counterTimeLeft -= ctx.stepCounterTime;
+    else {
       ctx.clearInterval(ctx.intervalID);
       ctx.args.countDown.callback();
     }

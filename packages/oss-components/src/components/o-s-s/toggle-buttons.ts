@@ -58,8 +58,6 @@ export default class OSSToggleButtons<T extends OSSToggleButtonsArgs = OSSToggle
   @action
   onSelectToggle(selectedToggle: string): void {
     if (this.args.disabled) return;
-    if (this.args.selectedToggle !== selectedToggle) {
-      this.args.onSelection(selectedToggle);
-    }
+    if (this.args.selectedToggle !== selectedToggle) this.args.onSelection(selectedToggle);
   }
 }

@@ -21,9 +21,7 @@ export default class OSSModalDialog extends BaseModal<OSSModalDialogArgs> {
     assert('[component][OSS::ModalDialog] The close function is mandatory', args.close);
     assert('[component][OSS::ModalDialog] The title parameter is mandatory', typeof args.title === 'string');
 
-    if (!args.enqueue) {
-      return;
-    }
+    if (!args.enqueue) return;
 
     this.displayModal = false;
     this.modalQueueCheck();

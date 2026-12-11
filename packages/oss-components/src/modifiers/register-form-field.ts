@@ -24,12 +24,11 @@ function cleanup(instance: RegisterFormField): void {
 
   instance.formManager.unregisterField(instance.form, instance.field, instance.runValidator);
 
-  if (instance.innerInputs.length > 0) {
+  if (instance.innerInputs.length > 0)
     instance.innerInputs.forEach((input) => {
       input.removeEventListener('input', instance.clearErrorsOnInput);
       input.removeEventListener('blur', instance.validateField);
     });
-  }
 }
 
 export default class RegisterFormField extends Modifier<RegisterFormFieldSignature> {
@@ -76,11 +75,10 @@ export default class RegisterFormField extends Modifier<RegisterFormFieldSignatu
       input.addEventListener('input', this.clearErrorsOnInput);
     });
 
-    if (this.validateOnBlur) {
+    if (this.validateOnBlur)
       inputs.forEach((input) => {
         input.addEventListener('blur', this.validateField);
       });
-    }
   }
 
   runValidator: Validator = () => this.validator();

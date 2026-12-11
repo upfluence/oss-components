@@ -19,17 +19,11 @@ export default class OSSSmartPill extends OSSPill<OSSSmartPillArgs> {
   get computedClasses(): string {
     const computedClasses = ['oss-smart-pill'];
 
-    if (this.args.selected) {
-      computedClasses.push('oss-smart-pill--selected');
-    }
+    if (this.args.selected) computedClasses.push('oss-smart-pill--selected');
 
-    if (this.args.disabled) {
-      computedClasses.push('oss-smart-pill--disabled');
-    }
+    if (this.args.disabled) computedClasses.push('oss-smart-pill--disabled');
 
-    if (this.args.icon && !this.args.label) {
-      computedClasses.push('oss-smart-pill--icon-only');
-    }
+    if (this.args.icon && !this.args.label) computedClasses.push('oss-smart-pill--icon-only');
 
     return computedClasses.join(' ');
   }
@@ -41,8 +35,6 @@ export default class OSSSmartPill extends OSSPill<OSSSmartPillArgs> {
 
   @action
   runAnimationOnLoadEnd(): void {
-    if (this.element && this.args.loading === false && this.args.selected) {
-      runSmartGradientAnimation(this.element);
-    }
+    if (this.element && this.args.loading === false && this.args.selected) runSmartGradientAnimation(this.element);
   }
 }

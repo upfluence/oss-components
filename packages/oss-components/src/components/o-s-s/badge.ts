@@ -84,9 +84,7 @@ export default class OSSBadge<T extends OSSBadgeArgs = OSSBadgeArgs> extends Com
       classes.push(klass);
     });
 
-    if (this.args.plain) {
-      classes.push('upf-badge--plain');
-    }
+    if (this.args.plain) classes.push('upf-badge--plain');
 
     return classes.join(' ');
   }

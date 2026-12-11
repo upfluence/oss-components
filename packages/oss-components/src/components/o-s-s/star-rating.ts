@@ -80,9 +80,8 @@ export default class OSSStarRating extends Component<OSSStarRatingSignature> {
   get stars(): Star[] {
     const activeCount = this.hoverIndex !== null ? this.hoverIndex + 1 : (this.optimisticRating ?? this.args.rating);
     const result: Star[] = [];
-    for (let i = 0; i < this.args.totalStars; i++) {
-      result.push({ type: i < activeCount ? 'solid' : 'regular' });
-    }
+    for (let i = 0; i < this.args.totalStars; i++) result.push({ type: i < activeCount ? 'solid' : 'regular' });
+
     return result;
   }
 
@@ -100,16 +99,13 @@ export default class OSSStarRating extends Component<OSSStarRatingSignature> {
 
   @action
   onMouseEnter(index: number): void {
-    if (this.args.onChange && !this.isSubmitting) {
-      this.hoverIndex = index;
-    }
+    if (this.args.onChange && !this.isSubmitting) this.hoverIndex = index;
   }
 
   @action
   onMouseLeave(): void {
-    if (this.isSubmitting) {
-      return;
-    }
+    if (this.isSubmitting) return;
+
     this.hoverIndex = null;
   }
 }

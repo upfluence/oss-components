@@ -88,18 +88,14 @@ export default class OSSInfiniteSelectOptionComponent extends Component<OSSInfin
 
   get computedClasses(): string {
     const classes = ['oss-infinite-select-option'];
-    if (this.isSelectionMultiple) {
-      classes.push('oss-infinite-select-option--multiple');
-    }
-    if (this.isSelectionSingle) {
-      classes.push('oss-infinite-select-option--single');
-    }
-    if (this.args.selected) {
-      classes.push('oss-infinite-select-option--selected');
-    }
-    if (this.args.disabled) {
-      classes.push('oss-infinite-select-option--disabled');
-    }
+    if (this.isSelectionMultiple) classes.push('oss-infinite-select-option--multiple');
+
+    if (this.isSelectionSingle) classes.push('oss-infinite-select-option--single');
+
+    if (this.args.selected) classes.push('oss-infinite-select-option--selected');
+
+    if (this.args.disabled) classes.push('oss-infinite-select-option--disabled');
+
     return classes.join(' ');
   }
 

@@ -51,13 +51,9 @@ export default class OSSAnchor extends Component<OSSAnchorSignature> {
   get rel(): string {
     const relations: string[] = [];
 
-    if (this.noopener) {
-      relations.push('noopener');
-    }
+    if (this.noopener) relations.push('noopener');
 
-    if (this.noreferrer) {
-      relations.push('noreferrer');
-    }
+    if (this.noreferrer) relations.push('noreferrer');
 
     return relations.join(' ');
   }

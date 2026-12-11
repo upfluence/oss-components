@@ -1,5 +1,5 @@
 'use strict';
-if (typeof module !== 'undefined') {
+if (typeof module !== 'undefined')
   module.exports = {
     test_page: 'tests/index.html?hidepassed&dockcontainer',
     disable_watching: true,
@@ -28,4 +28,3 @@ if (typeof module !== 'undefined') {
       }
     }
   };
-}

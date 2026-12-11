@@ -14,12 +14,11 @@ export default class OSSSmartSkeleton extends OSSSkeleton<OSSSmartSkeletonArgs> 
   constructor(owner: Owner, args: OSSSmartSkeletonArgs) {
     super(owner, args, true);
 
-    if (this.args.direction) {
+    if (this.args.direction)
       assert(
         `[component][OSS::Smart::Skeleton] The @direction argument should be a value of ${['row', 'column', 'col']}`,
         ['row', 'column', 'col'].includes(this.args.direction)
       );
-    }
   }
 
   inlineStyles = helper((_, { rowStyle }: { rowStyle: string }): string => [rowStyle, this.backgroundImage].join('; '));

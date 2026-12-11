@@ -43,9 +43,7 @@ export default class OSSIllustration extends Component<OSSIllustrationSignature>
 
   private fetchAndPatchSVG(): void {
     fetch(this.args.src).then((response) => {
-      if (!response.ok) {
-        return;
-      }
+      if (!response.ok) return;
 
       if (response.headers.get('Content-Type') !== 'image/svg+xml') {
         console.error('Illustration component only supports SVG files');
@@ -55,9 +53,7 @@ export default class OSSIllustration extends Component<OSSIllustrationSignature>
       response.text().then((text) => {
         this.svgDocument = new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('svg');
 
-        if (!this.svgDocument) {
-          return;
-        }
+        if (!this.svgDocument) return;
 
         this.preloaded = true;
         this.setupCSSVars();

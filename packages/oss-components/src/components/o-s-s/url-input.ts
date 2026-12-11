@@ -44,9 +44,8 @@ export default class OSSUrlInput extends Component<OSSUrlInputSignature> {
 
   @action
   onInputChanged(newValue: string): void {
-    if (this.args.validationRegex) {
-      this.validInput = this.args.validationRegex.test(newValue);
-    }
+    if (this.args.validationRegex) this.validInput = this.args.validationRegex.test(newValue);
+
     this.args.onChange?.(newValue, this.validInput);
   }
 }

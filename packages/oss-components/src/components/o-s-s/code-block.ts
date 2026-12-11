@@ -45,9 +45,7 @@ export default class OSSCodeBlock extends Component<OSSCodeBlockSignature> {
 
   constructor(owner: Owner, args: OSSCodeBlockArgs) {
     super(owner, args);
-    if (!this.args.collapseHeight) {
-      return;
-    }
+    if (!this.args.collapseHeight) return;
 
     this.componentHeight = this.args.collapseHeight;
     this.collapsable = true;
@@ -64,9 +62,7 @@ export default class OSSCodeBlock extends Component<OSSCodeBlockSignature> {
   @action
   copyToClipboard(): void {
     navigator.clipboard.writeText(this.args.content);
-    if (this.args.onCopyMessage) {
-      this.toast.success(this.args.onCopyMessage, '');
-    }
+    if (this.args.onCopyMessage) this.toast.success(this.args.onCopyMessage, '');
   }
 
   @action

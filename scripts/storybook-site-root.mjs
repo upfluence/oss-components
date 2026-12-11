@@ -79,11 +79,9 @@ function buildSiteRoot(site, output) {
   const latest = folders[0];
 
   fs.mkdirSync(output);
-  for (const folder of [...folders, PREVIEWS]) {
-    if (fs.existsSync(path.join(site, folder))) {
+  for (const folder of [...folders, PREVIEWS])
+    if (fs.existsSync(path.join(site, folder)))
       fs.cpSync(path.join(site, folder), path.join(output, folder), { recursive: true });
-    }
-  }
 
   const files = {
     'index.html': redirect(`${latest}/`),

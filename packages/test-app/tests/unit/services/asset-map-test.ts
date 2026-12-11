@@ -43,9 +43,8 @@ module('Unit | Service | asset-map', function (hooks) {
       'data:image/svg+xml,test',
       'blob:https://example.com/test',
       ''
-    ]) {
+    ])
       assert.strictEqual(table.resolve(url), url);
-    }
   });
 
   test('URL tables do not share consumer configuration', function (assert) {
@@ -127,9 +126,8 @@ module('Unit | Service | asset-map', function (hooks) {
       { assets: [], prepend: '' },
       { assets: { logo: 42 }, prepend: '' },
       { assets: {}, prepend: '', enabled: 'true' }
-    ]) {
+    ])
       // Invalid input can arrive from the build payload or an alternative integration.
       assert.throws(() => service.configure(manifest as never), /Invalid consumer manifest/);
-    }
   });
 });

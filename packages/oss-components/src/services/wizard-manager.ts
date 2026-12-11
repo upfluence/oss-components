@@ -78,9 +78,7 @@ export default class WizardManager extends Service {
     this.applyConfigOptions();
     this.initialized = true;
     const firstFocusableStep = this.sections[0]?.steps.find((step: Step) => step.displayState !== 'empty');
-    if (!firstFocusableStep) {
-      return;
-    }
+    if (!firstFocusableStep) return;
 
     this.focusedStepId = firstFocusableStep.id;
     this.setDisplayStates();
@@ -91,9 +89,7 @@ export default class WizardManager extends Service {
 
   selectSection(sectionId: string): void {
     const firstFocusableStepOfSection = this.findFirstFocusableStepInSection(sectionId);
-    if (firstFocusableStepOfSection) {
-      this.selectStep(firstFocusableStepOfSection.id);
-    }
+    if (firstFocusableStepOfSection) this.selectStep(firstFocusableStepOfSection.id);
   }
 
   async selectStep(stepId: string, bypassValidations?: boolean): Promise<void> {
@@ -115,9 +111,7 @@ export default class WizardManager extends Service {
         currentStepIndex,
         stepId
       );
-      if (stepIdToFocus) {
-        this.focusStep(stepIdToFocus);
-      }
+      if (stepIdToFocus) this.focusStep(stepIdToFocus);
     }
   }
 
@@ -173,9 +167,7 @@ export default class WizardManager extends Service {
 
   toggleStepVisibility(stepId: string, hidden: boolean): void {
     const step = this.findStepById(stepId);
-    if (!step) {
-      return;
-    }
+    if (!step) return;
 
     set(step, 'hidden', hidden);
     this.setDisplayStates();
@@ -216,22 +208,18 @@ export default class WizardManager extends Service {
       this.findIndexOfStep(stepId) > this.findIndexOfStep(this.focusedStepId) ? 'after' : 'before';
 
     let targetStep = stepPosition === 'after' ? this.nextStep : this.previousStep;
-    if (!targetStep) {
-      targetStep = this.findStepById(stepId);
-    }
-    if (!targetStep) {
-      return;
-    }
+    if (!targetStep) targetStep = this.findStepById(stepId);
+
+    if (!targetStep) return;
 
     set(this, 'focusedStepId', targetStep.id);
     this.setDisplayStates();
     next(this, () => {
       document.getElementById(stepId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (stepId !== this.focusedStepId) {
+      if (stepId !== this.focusedStepId)
         next(this, () => {
           this.focusStep(stepId);
         });
-      }
     });
   }
 
@@ -296,9 +284,7 @@ export default class WizardManager extends Service {
   }
 
   private applyConfigOptions(): void {
-    if (!(this.configOptions?.centerStepsInContainer && this.sections?.length > 0)) {
-      return;
-    }
+    if (!(this.configOptions?.centerStepsInContainer && this.sections?.length > 0)) return;
 
     this.sections[0]!.steps.unshift({ id: guidFor('empty-step-top'), key: '', displayState: 'empty' });
     this.sections[this.sections.length - 1]!.steps.push({
@@ -310,9 +296,8 @@ export default class WizardManager extends Service {
 
   private markCompletionOnStep(stepId: string, value: boolean): void {
     const step = this.findStepById(stepId);
-    if (step) {
-      set(step, 'completed', value);
-    }
+    if (step) set(step, 'completed', value);
+
     this.notifySectionChange();
   }
 }

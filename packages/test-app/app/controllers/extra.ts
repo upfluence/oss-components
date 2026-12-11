@@ -26,11 +26,9 @@ export class MockUploader extends BaseUploader {
       request.onProgress?.(progressEvent);
       progressStep += 250;
 
-      if (!(progressStep === 1000)) {
-        return;
-      }
+      if (!(progressStep === 1000)) return;
 
-      if (this.mode === 'success') {
+      if (this.mode === 'success')
         request.onSuccess?.({
           key: 'uploader/foo.png',
           filename: 'Foo.png',
@@ -38,11 +36,10 @@ export class MockUploader extends BaseUploader {
           content_type: 'png',
           size: 1000
         });
-      } else {
+      else
         request.onFailure?.({
           payload: {}
         });
-      }
 
       clearInterval(interval);
       this.mode = 'success';

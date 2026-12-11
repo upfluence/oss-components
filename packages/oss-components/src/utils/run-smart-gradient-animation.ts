@@ -1,9 +1,7 @@
 const ANIMATION_DURATION = 1900;
 
 export function runSmartGradientAnimation(element: HTMLElement): void {
-  if (!element) {
-    return;
-  }
+  if (!element) return;
 
   element.classList.add('smart-rotating-gradient');
   setTimeout(() => {

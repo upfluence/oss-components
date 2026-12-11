@@ -103,14 +103,13 @@ function builtCode(outDir, extension) {
 
 test('dev server injects an empty, disabled map rooted at the base', async (t) => {
   const transform = await devServer(t, fixture(t));
-  for (const file of ['index.html', 'tests/index.html']) {
+  for (const file of ['index.html', 'tests/index.html'])
     assert.deepEqual(manifestIn(await transform(file)), {
       assets: {},
       prepend: '',
       rootURL: '/plugin/',
       enabled: false
     });
-  }
 });
 
 test('build maps app public and addon public assets to hashed copies', async (t) => {
@@ -144,9 +143,8 @@ test('an absolute base becomes the CDN prepend', async (t) => {
   const manifest = manifestAt(outDir);
   assert.equal(manifest.prepend, 'https://cdn.example.com/amb/');
   assert.equal(manifest.rootURL, '/');
-  for (const hashed of Object.values(manifest.assets)) {
+  for (const hashed of Object.values(manifest.assets))
     assert.ok(fs.existsSync(path.join(outDir, hashed)), `${hashed} is an output-relative path`);
-  }
 });
 
 test('build rewrites stable URLs of public files in modules to their hashed copies', async (t) => {

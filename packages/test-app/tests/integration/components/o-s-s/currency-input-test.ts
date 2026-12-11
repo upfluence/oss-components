@@ -290,11 +290,8 @@ module('Integration | Component | o-s-s/currency-input', function (hooks) {
             hbs`<OSS::CurrencyInput @onChange={{this.onChange}} @feedbackMessage={{hash type=this.type value=this.value}} />`
           );
 
-          if (icon) {
-            assert.dom('.currency-input-container > span i').hasClass(icon);
-          } else {
-            assert.dom('.currency-input-container > span i').doesNotExist();
-          }
+          if (icon) assert.dom('.currency-input-container > span i').hasClass(icon);
+          else assert.dom('.currency-input-container > span i').doesNotExist();
         });
 
         test('It displays a red border around the component', async function (assert) {

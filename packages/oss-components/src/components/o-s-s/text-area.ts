@@ -48,12 +48,11 @@ export default class OSSTextArea<T extends OSSTextAreaArgs = OSSTextAreaArgs> ex
   constructor(owner: Owner, args: T) {
     super(owner, args);
 
-    if (this.args.resize) {
+    if (this.args.resize)
       assert(
         '[component][OSS::TextArea] The @resize parameter should be a value of resize',
         ['vertical', 'horizontal', 'none'].includes(this.args.resize)
       );
-    }
   }
 
   get rows(): number {

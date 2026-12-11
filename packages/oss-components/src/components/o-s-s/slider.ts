@@ -82,18 +82,15 @@ export default class SliderComponent extends Component<SliderComponentSignature>
   }
 
   get currentRangeValue(): string {
-    if (this.args.value === undefined || this.args.value === null) {
-      return this.defaultValue;
-    }
+    if (this.args.value === undefined || this.args.value === null) return this.defaultValue;
+
     return isBlank(this.args.value) ? '0' : this.args.value;
   }
 
   get unitIcon(): ReturnType<typeof htmlSafe> | string {
-    if (this.args.unit === 'percentage') {
-      return htmlSafe('<i class="far fa-percent"></i>');
-    } else if (this.args.unit === 'number') {
-      return htmlSafe('<i class="far fa-hashtag"></i>');
-    }
+    if (this.args.unit === 'percentage') return htmlSafe('<i class="far fa-percent"></i>');
+    else if (this.args.unit === 'number') return htmlSafe('<i class="far fa-hashtag"></i>');
+
     return '';
   }
 
@@ -128,9 +125,7 @@ export default class SliderComponent extends Component<SliderComponentSignature>
     } else if (value < min) {
       (event.target as HTMLInputElement).value = String(min);
       this.args.onChange(min);
-    } else {
-      this.args.onChange(value);
-    }
+    } else this.args.onChange(value);
   }
 
   @action
@@ -163,12 +158,11 @@ export default class SliderComponent extends Component<SliderComponentSignature>
     let correction = 0;
     const convertedValue = parseFloat(isBlank(value) ? '0' : value);
 
-    if (this.args.step) {
+    if (this.args.step)
       correction =
         convertedValue % this.args.step >= this.args.step / 2
           ? this.args.step - (convertedValue % this.args.step)
           : -value % this.args.step;
-    }
 
     return Math.min(
       Math.max(convertedValue + correction - this.sliderOptions.min, 0) /
@@ -178,12 +172,10 @@ export default class SliderComponent extends Component<SliderComponentSignature>
   }
 
   private checkUserInput(value: string | null): void {
-    if (this.args.inputOptions?.min !== undefined && Number(value) < this.args.inputOptions.min) {
+    if (this.args.inputOptions?.min !== undefined && Number(value) < this.args.inputOptions.min)
       this.args.onChange(this.args.inputOptions.min);
-    } else if (this.args.inputOptions?.max !== undefined && Number(value) > this.args.inputOptions.max) {
+    else if (this.args.inputOptions?.max !== undefined && Number(value) > this.args.inputOptions.max)
       this.args.onChange(this.args.inputOptions.max);
-    } else {
-      this.args.onChange(value ? parseFloat(value) : null);
-    }
+    else this.args.onChange(value ? parseFloat(value) : null);
   }
 }
