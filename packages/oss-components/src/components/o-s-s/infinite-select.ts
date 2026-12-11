@@ -261,7 +261,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     }
     this._focusElementAt(index);
     this._focusElement = index;
-    this.focusStylesDisabled = this._focusElement === index ? false : true;
+    this.focusStylesDisabled = this._focusElement !== index;
   }
 
   @action

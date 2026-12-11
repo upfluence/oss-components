@@ -127,7 +127,7 @@ export default class Extra extends Controller {
   @action
   onSelectionNavTab(selectedTab: object): void {
     this.tabArrayNavTab.forEach((element) => {
-      set(element, 'selected', element === selectedTab ? true : false);
+      set(element, 'selected', element === selectedTab);
     });
   }
 
