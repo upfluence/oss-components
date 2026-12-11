@@ -6,11 +6,11 @@ import Component from '@glimmer/component';
 
 export type SkinType = 'default' | 'primary' | 'success' | 'danger';
 
-type SkinDefType = {
+type SkinDefinitionType = {
   [key in SkinType]: string;
 };
 
-export const SkinDefinition: SkinDefType = {
+export const SkinDefinition: SkinDefinitionType = {
   default: 'default',
   primary: 'primary',
   success: 'success',

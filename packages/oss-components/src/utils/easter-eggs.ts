@@ -13,8 +13,8 @@ type EasterEggCallback = () => void;
 export const registerEasterEgg = (callback: EasterEggCallback) => {
   let konamiCodePosition = 0;
 
-  document.addEventListener('keydown', function (e) {
-    const key = ALLOWED_KEYS[e.keyCode];
+  document.addEventListener('keydown', function (event) {
+    const key = ALLOWED_KEYS[event.keyCode];
     const requiredKey = KONAMI_CODE_SEQUENCE[konamiCodePosition];
 
     if (key === requiredKey) {

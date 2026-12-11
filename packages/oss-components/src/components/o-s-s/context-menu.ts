@@ -65,7 +65,7 @@ export default class OSSContextMenuComponent extends Component<OSSContextMenuSig
 
   @action
   unregisterContextMenuPanel(element: HTMLElement): void {
-    this.contextMenuPanels = this.contextMenuPanels.filter((el) => el !== element);
+    this.contextMenuPanels = this.contextMenuPanels.filter((panel) => panel !== element);
   }
 
   @action

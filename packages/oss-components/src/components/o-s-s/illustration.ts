@@ -3,6 +3,7 @@ import { isBlank } from '@ember/utils';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
+// eslint-disable-next-line unicorn/name-replacements -- exported util, renaming it would break consumers
 export const extractCSSVars = (): string[] =>
   Array.from(document.styleSheets)
     .filter((styleSheet) => {

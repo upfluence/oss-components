@@ -6,7 +6,7 @@ import { themes } from 'storybook/theming';
 // Storybook inlines the `STORYBOOK_*` variables into the manager bundle.
 declare const process: { env: { STORYBOOK_DOCS_VERSION?: string } };
 
-interface DocsVersion {
+interface DocumentationVersion {
   version: string;
   title: string;
   aliases: string[];
@@ -27,12 +27,12 @@ const overriddenThemes = {
 // storybook.upfluence.co serves a folder per minor (`/v5.2/`) and per labelled PR (`/pr-preview/pr-812/`), listed by
 // `/versions.json`. Without that file (`storybook dev`, a local build), the switcher stays hidden.
 function VersionSwitcher() {
-  const [versions, setVersions] = useState<DocsVersion[]>([]);
+  const [versions, setVersions] = useState<DocumentationVersion[]>([]);
 
   useEffect(() => {
     fetch('/versions.json')
       .then((response) => (response.ok ? response.json() : []))
-      .then((list: DocsVersion[]) => setVersions(Array.isArray(list) ? list : []))
+      .then((list: DocumentationVersion[]) => setVersions(Array.isArray(list) ? list : []))
       .catch(() => setVersions([]));
   }, []);
 

@@ -193,8 +193,8 @@ module('Integration | Component | o-s-s/button-dropdown', function (hooks) {
     });
 
     test('Clicking on an item with stopPropagation should keep the dropdown opened', async function (assert) {
-      this.stopPropagation = function (e: MouseEvent) {
-        e.stopImmediatePropagation();
+      this.stopPropagation = function (event: MouseEvent) {
+        event.stopImmediatePropagation();
       };
 
       await render(

@@ -24,22 +24,22 @@ export type SkinType =
   | 'xtd-blue'
   | 'xtd-violet';
 
-type SkinDefType = {
+type SkinDefinitionType = {
   [key in SkinType]: string;
 };
 
 export type SizeType = 'xs' | 'sm' | 'md' | 'lg';
-type SizeDefType = {
+type SizeDefinitionType = {
   [key in SizeType]: string;
 };
 
 type ThemeType = 'light' | 'dark';
-type ThemeDefType = {
+type ThemeDefinitionType = {
   [key in ThemeType]?: string;
 };
 type LoadingOptions = { showLabel?: boolean };
 
-const SkinDefinition: SkinDefType = {
+const SkinDefinition: SkinDefinitionType = {
   default: 'default',
   primary: 'primary',
   'primary-smart': 'primary-smart',
@@ -60,13 +60,13 @@ const SkinDefinition: SkinDefType = {
   'xtd-violet': 'extended-violet'
 };
 
-const SizeDefinition: SizeDefType = {
+const SizeDefinition: SizeDefinitionType = {
   xs: 'xs',
   sm: 'sm',
   md: 'md',
   lg: 'lg'
 };
-const ThemeDefinition: ThemeDefType = {
+const ThemeDefinition: ThemeDefinitionType = {
   dark: 'dark-bg'
 };
 

@@ -42,7 +42,7 @@ module('Integration | Component | o-s-s/form', function (hooks) {
           (object: unknown) =>
             object &&
             typeof object === 'object' &&
-            ['validateForm', 'validateField', 'getErrors', 'clearErrors'].every((func) => func in object)
+            ['validateForm', 'validateField', 'getErrors', 'clearErrors'].every((method) => method in object)
         )
       )
     );

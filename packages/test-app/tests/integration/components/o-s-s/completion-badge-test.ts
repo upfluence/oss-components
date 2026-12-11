@@ -26,7 +26,7 @@ module('Integration | Component | o-s-s/completion-badge', function (hooks) {
     assert.dom('.upf-completion-badge-wrapper').exists();
   });
 
-  function getCSSVarValuesInRGB(): {
+  function getCSSVariableValuesInRGB(): {
     backgroundColor: string;
     successColor: string;
     progressColor: string;
@@ -40,7 +40,7 @@ module('Integration | Component | o-s-s/completion-badge', function (hooks) {
 
   module('progress', function (hooks) {
     hooks.beforeEach(function () {
-      this.rgbValues = getCSSVarValuesInRGB();
+      this.rgbValues = getCSSVariableValuesInRGB();
     });
 
     test('it renders only the background border when @progress is undefined', async function (assert) {

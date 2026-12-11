@@ -83,8 +83,8 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
   }
 
   @action
-  handleKeyEvent(e: KeyboardEvent): void {
-    if (e.key === 'Enter') this.toggleDropdown(e);
+  handleKeyEvent(event: KeyboardEvent): void {
+    if (event.key === 'Enter') this.toggleDropdown(event);
   }
 
   @action

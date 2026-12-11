@@ -62,11 +62,11 @@ function addonPublicFiles(root) {
   }
   return resolver.options.engines.flatMap((engine) =>
     engine.activeAddons.flatMap((addon) => {
-      const pkg = resolver.packageCache.ownerOfFile(addon.root);
-      if (!pkg?.isV2Addon()) return [];
-      return Object.entries(pkg.meta['public-assets'] ?? {}).map(([file, url]) => [
+      const ownerPackage = resolver.packageCache.ownerOfFile(addon.root);
+      if (!ownerPackage?.isV2Addon()) return [];
+      return Object.entries(ownerPackage.meta['public-assets'] ?? {}).map(([file, url]) => [
         path.posix.resolve('/', url).slice(1),
-        path.join(pkg.root, file)
+        path.join(ownerPackage.root, file)
       ]);
     })
   );
