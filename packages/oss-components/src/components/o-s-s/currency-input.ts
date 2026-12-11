@@ -17,14 +17,14 @@ export interface OSSCurrencyInputArgs {
    * The currency applied to the component (EUR, USD, etc.)
    * @default 'USD'
    */
-  currency: string;
+  currency?: string;
   /**
    * The value applied to the input
    * @default 0
    */
-  value: number;
+  value?: number | null;
   /** A callback that sends the modifications of the value & the currency back to the parent component */
-  onChange(currency: string, value: number): void;
+  onChange(currency: string, value?: number | null): void;
   /**
    * Disabled state of the component
    * @default false
@@ -120,7 +120,7 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
 
   @tracked currencySelectorShown: boolean = false;
   @tracked filteredCurrencies: Currency[] = this.currencies;
-  @tracked localValue: number;
+  @tracked localValue?: number | null;
 
   constructor(owner: Owner, args: T, preventDefaultAssertions?: boolean) {
     super(owner, args);
