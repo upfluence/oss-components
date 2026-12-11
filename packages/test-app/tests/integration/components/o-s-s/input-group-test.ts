@@ -54,9 +54,9 @@ module('Integration | Component | o-s-s/input-group', function (hooks) {
 
   test('it fails if no prefix or suffix parameters are passed', async function (assert: Assert) {
     assert.expect(1);
-    setupOnerror((err: Error) => {
+    setupOnerror((error: Error) => {
       assert.strictEqual(
-        err.message,
+        error.message,
         'Assertion Failed: [component][OSS::InputGroup] No @prefix or @suffix parameter were passed. If you are not going to use any, you should use an OSS::InputContainer.'
       );
     });

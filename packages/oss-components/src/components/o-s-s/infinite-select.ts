@@ -254,15 +254,15 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   }
 
   private _focusElementAt(index: number): void {
-    const el = document.querySelectorAll(
+    const element = document.querySelectorAll(
       `[data-internal-id="${this.elementId}"] .upf-infinite-select__items-container li`
     )[index] as HTMLElement;
-    el?.focus();
+    element?.focus();
   }
 
   private _focusInput(): void {
-    const el = document.querySelector(`[data-internal-id="${this.elementId}"] input`) as HTMLElement;
-    el?.focus();
+    const element = document.querySelector(`[data-internal-id="${this.elementId}"] input`) as HTMLElement;
+    element?.focus();
   }
 
   private handleArrowDown(self: any, e: KeyboardEvent): void {

@@ -67,7 +67,7 @@ async function viteBuild(root, { base = '/', plugin = assetMap() } = {}) {
   return outDir;
 }
 
-async function devServer(t, root, base = '/plugin/') {
+async function developmentServer(t, root, base = '/plugin/') {
   const server = await createServer({
     root,
     base,
@@ -102,7 +102,7 @@ function builtCode(outDir, extension) {
 }
 
 test('dev server injects an empty, disabled map rooted at the base', async (t) => {
-  const transform = await devServer(t, fixture(t));
+  const transform = await developmentServer(t, fixture(t));
   for (const file of ['index.html', 'tests/index.html'])
     assert.deepEqual(manifestIn(await transform(file)), {
       assets: {},
@@ -214,7 +214,7 @@ for (const [description, html, error] of invalidEntries) {
   });
 
   test(`dev server rejects ${description}`, async (t) => {
-    const transform = await devServer(t, fixture(t, { 'tests/index.html': html }));
+    const transform = await developmentServer(t, fixture(t, { 'tests/index.html': html }));
     await assert.rejects(transform('tests/index.html'), error);
   });
 }

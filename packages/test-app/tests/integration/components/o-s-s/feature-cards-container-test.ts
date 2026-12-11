@@ -132,9 +132,9 @@ module('Integration | Component | o-s-s/feature-cards-container', function (hook
   module('Error management', () => {
     test('it throws when @cards is missing', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [OSS::FeatureCardsContainer] The @cards parameter is mandatory'
         );
       });
@@ -146,9 +146,9 @@ module('Integration | Component | o-s-s/feature-cards-container', function (hook
       assert.expect(1);
       this.cards = [];
 
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [OSS::FeatureCardsContainer] @cards must contain between 1 and 3 cards'
         );
       });

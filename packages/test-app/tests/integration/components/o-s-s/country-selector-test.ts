@@ -244,9 +244,9 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
   module('error management', () => {
     test('it throws an error if @sourceList is not provided', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::CountrySelector] The parameter @sourceList of type object is mandatory'
         );
       });
@@ -259,9 +259,9 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
 
     test('it throws an error if @onChange is not provided', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::CountrySelector] The @onChange parameter is mandatory'
         );
       });

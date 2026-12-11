@@ -102,8 +102,8 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
 
     document.querySelector(`#${this.portalId}`)?.remove();
 
-    const el = this.container.querySelector('.upf-input') as HTMLElement;
-    if (!preventFocus) el?.focus();
+    const element = this.container.querySelector('.upf-input') as HTMLElement;
+    if (!preventFocus) element?.focus();
   }
 
   @action

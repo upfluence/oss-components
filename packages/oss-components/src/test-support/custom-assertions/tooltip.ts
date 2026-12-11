@@ -72,8 +72,8 @@ const assertion = (selector: string): TooltipAssertions => ({
       clock.tick(RENDERING_DELAY + ANIMATION_DURATION);
     });
     await waitFor('.upf-tooltip', { timeout: 50 })
-      .catch((err) => {
-        if (err.message === 'waitFor timed out waiting for selector ".upf-tooltip"') result = true;
+      .catch((error) => {
+        if (error.message === 'waitFor timed out waiting for selector ".upf-tooltip"') result = true;
       })
       .finally(() => {
         actual = document.querySelector('.upf-tooltip');

@@ -16,8 +16,8 @@ export const extractCSSVars = (): string[] =>
     .flat()
     .filter((cssRule: CSSStyleRule) => cssRule.selectorText === ':root')
     .map((cssRule: CSSStyleRule) => {
-      const cssVars = cssRule.cssText.split('{')[1];
-      return !cssVars ? [] : (cssVars.split('}')?.[0] || '').trim().split(';');
+      const cssVariables = cssRule.cssText.split('{')[1];
+      return !cssVariables ? [] : (cssVariables.split('}')?.[0] || '').trim().split(';');
     })
     .flat()
     .filter((text) => !isBlank(text));

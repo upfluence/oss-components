@@ -71,7 +71,7 @@ export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSm
 
   get values(): SmartImmersiveSelectItem[] {
     let values: SmartImmersiveSelectItem[] = [
-      ...(this.args.values?.filter((el) => !isBlank(el) && el !== undefined) ?? [])
+      ...(this.args.values?.filter((element) => !isBlank(element) && element !== undefined) ?? [])
     ];
 
     if (this.displayedItems > 0 && values.length > this.displayedItems) {

@@ -185,9 +185,9 @@ module('Integration | Component | o-s-s/completion-badge', function (hooks) {
   module('Error management', function () {
     test('it throws an error when an unsupported skin is passed', async function (assert: Assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
+      setupOnerror((error: Error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::CompletionBadge] Unknown skin. Available skins are: primary, success, alert, error, xtd-cyan, xtd-orange, xtd-yellow, xtd-lime, xtd-blue, xtd-violet, xtd-smart'
         );
       });
@@ -197,9 +197,9 @@ module('Integration | Component | o-s-s/completion-badge', function (hooks) {
 
     test('it throws an error when an unsupported size is passed', async function (assert: Assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
+      setupOnerror((error: Error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::CompletionBadge] Unknown size. Available sizes are: sm, md, lg'
         );
       });
@@ -209,9 +209,9 @@ module('Integration | Component | o-s-s/completion-badge', function (hooks) {
 
     test('it throws an error if no argument is passed', async function (assert: Assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
+      setupOnerror((error: Error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::CompletionBadge] One of @icon, @image or @text arguments is mandatory. You passed 0 arguments'
         );
       });
@@ -221,9 +221,9 @@ module('Integration | Component | o-s-s/completion-badge', function (hooks) {
 
     test('it throws an error if more than one content argument is passed', async function (assert: Assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
+      setupOnerror((error: Error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::CompletionBadge] One of @icon, @image or @text arguments is mandatory. You passed 2 arguments'
         );
       });

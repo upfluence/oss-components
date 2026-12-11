@@ -73,7 +73,7 @@ export default defineConfig(
         'unicorn/prefer-array-flat-map': 'off',
         // TODO(eslint-wave-2): re-enable, 2 reports left (test-app has no engines, so Node 16 is assumed)
         'n/no-unsupported-features/node-builtins': 'off',
-        // TODO(eslint-wave-2): re-enable, 184 reports left (renames, done on the review branch)
+        // TODO(eslint-wave-2): re-enable, 47 reports left (names to pick by hand)
         'unicorn/name-replacements': 'off'
       }
     }

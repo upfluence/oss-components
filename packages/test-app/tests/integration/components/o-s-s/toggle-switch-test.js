@@ -40,9 +40,9 @@ module('Integration | Component | o-s-s/toggle-switch', function (hooks) {
   module('Error management', function () {
     test('it throws an error if no onChange action is passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err) => {
+      setupOnerror((error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ToggleSwitch] Please provide an onChange action'
         );
       });
@@ -54,9 +54,9 @@ module('Integration | Component | o-s-s/toggle-switch', function (hooks) {
       assert.expect(1);
       this.onChange = () => {};
 
-      setupOnerror((err) => {
+      setupOnerror((error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ToggleSwitch] Please provide a boolean @value. @value is undefined'
         );
       });
@@ -68,9 +68,9 @@ module('Integration | Component | o-s-s/toggle-switch', function (hooks) {
       assert.expect(1);
       this.onChange = () => {};
 
-      setupOnerror((err) => {
+      setupOnerror((error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ToggleSwitch] Please provide a boolean @value. @value is string'
         );
       });

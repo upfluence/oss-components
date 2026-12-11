@@ -107,9 +107,9 @@ module('Integration | Component | o-s-s/chip', function (hooks) {
   module('Error management', function () {
     test('It throws an error if @onRemove is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::Chip] The parameter @onRemove of type function is mandatory'
         );
       });
@@ -118,8 +118,8 @@ module('Integration | Component | o-s-s/chip', function (hooks) {
 
     test('It throws an error if @label is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [component][OSS::Chip] The @label parameter is mandatory');
+      setupOnerror((error: any) => {
+        assert.strictEqual(error.message, 'Assertion Failed: [component][OSS::Chip] The @label parameter is mandatory');
       });
       await renderExpectingError(this, hbs`{{#if this.show}}<OSS::Chip @onRemove={{this.onRemove}} />{{/if}}`);
     });

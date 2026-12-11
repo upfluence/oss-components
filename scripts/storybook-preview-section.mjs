@@ -52,13 +52,13 @@ function merge(description, pr, body) {
 }
 
 const status = process.argv[2];
-const { GITHUB_REPOSITORY: repo, PR: pr, SHA: sha, PREVIEW_FOLDER: folder } = process.env;
-if (!STATUSES[status] || !repo || !pr || !sha || !folder)
+const { GITHUB_REPOSITORY: repository, PR: pr, SHA: sha, PREVIEW_FOLDER: folder } = process.env;
+if (!STATUSES[status] || !repository || !pr || !sha || !folder)
   throw new Error(
     'Usage: GITHUB_REPOSITORY= PR= SHA= PREVIEW_FOLDER= storybook-preview-section.mjs <pending|ready|failed>'
   );
 
-const endpoint = `repos/${repo}/pulls/${pr}`;
+const endpoint = `repos/${repository}/pulls/${pr}`;
 const current = execFileSync('gh', ['api', endpoint, '--jq', '.body // ""'], { encoding: 'utf8' });
 const description = current.replace(/\n$/, '');
 const cells = STATUSES[status](`https://${DOMAIN}/${folder}/`, new Date());

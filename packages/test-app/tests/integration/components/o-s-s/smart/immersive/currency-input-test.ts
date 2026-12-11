@@ -250,9 +250,9 @@ module('Integration | Component | o-s-s/smart/immersive/currency-input', functio
 
   test('It throws an error if @onChange is not passed', async function (assert) {
     assert.expect(1);
-    setupOnerror((err: any) => {
+    setupOnerror((error: any) => {
       assert.strictEqual(
-        err.message,
+        error.message,
         'Assertion Failed: [component][OSS::Smart::Immersive::CurrencyInput] The parameter @onChange of type function is mandatory'
       );
     });

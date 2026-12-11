@@ -72,7 +72,7 @@ export default class OSSContextMenuComponent extends Component<OSSContextMenuSig
   onClickOutsidePanel(_: HTMLElement, event: Event): void {
     if (
       (event.target && this.referenceTarget?.contains(event.target as HTMLElement)) ||
-      this.contextMenuPanels.some((el) => el.contains(event.target as HTMLElement))
+      this.contextMenuPanels.some((element) => element.contains(event.target as HTMLElement))
     )
       return;
 

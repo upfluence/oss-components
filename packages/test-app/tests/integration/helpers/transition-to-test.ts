@@ -53,8 +53,8 @@ module('Integration | Helper | transition-to', function (hooks) {
   module('Error management', function () {
     test('it throws an error if the route argument is missing', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [helper][OSS::transition-to] route argument is mandatory');
+      setupOnerror((error: Error) => {
+        assert.strictEqual(error.message, 'Assertion Failed: [helper][OSS::transition-to] route argument is mandatory');
       });
 
       await render(hbs`<a {{on "click" (transition-to)}}>link</a>`);
@@ -62,9 +62,9 @@ module('Integration | Helper | transition-to', function (hooks) {
 
     test('it throws an error if both models and model arguments are passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
+      setupOnerror((error: Error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [helper][OSS::transition-to] only one of model or models argument must be provided'
         );
       });
@@ -74,9 +74,9 @@ module('Integration | Helper | transition-to', function (hooks) {
 
     test('it throws an error if queryParams argument is passed but is not an object', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
+      setupOnerror((error: Error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [helper][OSS::transition-to] queryParams argument must be an object'
         );
       });

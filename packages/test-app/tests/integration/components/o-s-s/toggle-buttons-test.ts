@@ -173,9 +173,9 @@ module('Integration | Component | o-s-s/toggle-buttons', function (hooks) {
   module('Error management', () => {
     test('it throws an error if @toggles is not provided', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ToggleButtons] The @toggles parameter of type Toggle[] is mandatory'
         );
       });
@@ -188,9 +188,9 @@ module('Integration | Component | o-s-s/toggle-buttons', function (hooks) {
 
     test('it throws an error if @onSelection is not provided', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ToggleButtons] The @onSelection parameter of type function is mandatory'
         );
       });
@@ -203,9 +203,9 @@ module('Integration | Component | o-s-s/toggle-buttons', function (hooks) {
 
     test('it throws an error if @selectedToggle is not provided', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ToggleButtons] The @selectedToggle parameter of type string or null is mandatory'
         );
       });
@@ -220,9 +220,9 @@ module('Integration | Component | o-s-s/toggle-buttons', function (hooks) {
       assert.expect(1);
       this.selectedToggle = 'toto';
 
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ToggleButtons] The @selectedToggle parameter should be null or a value of toggles'
         );
       });

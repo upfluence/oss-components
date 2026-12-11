@@ -131,9 +131,9 @@ module('Integration | Component | o-s-s/empty-state', function (hooks) {
   module('error management', function () {
     test('it throws an error without @title or a title named block', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::EmptyState] You must pass a title via @title or the "title" named block.'
         );
       });
@@ -143,9 +143,9 @@ module('Integration | Component | o-s-s/empty-state', function (hooks) {
 
     test('it throws an error if the @subtitle parameter is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::EmptyState] The subtitle parameter is mandatory'
         );
       });

@@ -75,8 +75,8 @@ export default class OSSNumberInput<T extends OSSNumberInputArgs = OSSNumberInpu
   }
 
   @action
-  registerInputElement(el: HTMLElement): void {
-    this.inputElement = el.querySelector('input');
+  registerInputElement(element: HTMLElement): void {
+    this.inputElement = element.querySelector('input');
   }
 
   @action
