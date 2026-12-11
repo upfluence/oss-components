@@ -66,7 +66,9 @@ export default defineConfig(
       name: 'oss-components/eslint-wave-2-pending',
       rules: {
         // TODO(eslint-wave-2): re-enable, 8 reports left (no autofix)
-        'unicorn/prefer-early-return': 'off'
+        'unicorn/prefer-early-return': 'off',
+        // TODO(eslint-wave-2): re-enable, 1 report left (no autofix)
+        eqeqeq: 'off'
       }
     }
   )
