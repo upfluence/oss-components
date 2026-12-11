@@ -277,7 +277,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   private handleArrowUp(self: any, event: KeyboardEvent): void {
     event.preventDefault();
 
-    if (self._focusElement == 0) {
+    if (self._focusElement === 0) {
       if (self.searchEnabled) self._focusInput();
 
       return;
