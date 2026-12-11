@@ -149,7 +149,7 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
   }
 
   @action
-  registerMouseEnterOnParent(element: HTMLElement, templateArgs: Array<(event: PointerEvent) => void>): void {
+  registerMouseEnterOnParent(element: HTMLElement, templateArgs: ((event: PointerEvent) => void)[]): void {
     const callback = templateArgs[0];
     if (callback) {
       const targetElement = element.parentElement?.matches('li[role="button"]') ? element.parentElement : element;
