@@ -176,6 +176,9 @@
       "types": "./declarations/types.d.ts",
       "default": "./dist/types.js"
     },
+    "./template-registry": {
+      "types": "./declarations/template-registry.d.ts"
+    },
     "./patterns/*": {
       "types": "./declarations/patterns/*.d.ts",
       "default": "./dist/patterns/*.js"
