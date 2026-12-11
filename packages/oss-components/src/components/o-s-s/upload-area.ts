@@ -304,19 +304,21 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
     if (this.args.disabled) return;
     this.args.onHandleFileUpload?.();
     this.localFeedbackMessage = undefined;
-    if (await this._validateFile(file)) {
-      if (this.args.onDryRun) {
-        this.args.onDryRun(file);
-        return;
-      }
+    if (!(await this._validateFile(file))) {
+      return;
+    }
 
-      if (this.editingFileIndex !== undefined) {
-        this.selectedFiles[this.editingFileIndex] = file;
-        this.selectedFiles = [...this.selectedFiles];
-        this.editingFileIndex = undefined;
-      } else {
-        this.selectedFiles = [...this.selectedFiles, ...[file]];
-      }
+    if (this.args.onDryRun) {
+      this.args.onDryRun(file);
+      return;
+    }
+
+    if (this.editingFileIndex !== undefined) {
+      this.selectedFiles[this.editingFileIndex] = file;
+      this.selectedFiles = [...this.selectedFiles];
+      this.editingFileIndex = undefined;
+    } else {
+      this.selectedFiles = [...this.selectedFiles, ...[file]];
     }
   }
 

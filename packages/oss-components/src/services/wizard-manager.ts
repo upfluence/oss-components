@@ -78,13 +78,15 @@ export default class WizardManager extends Service {
     this.applyConfigOptions();
     this.initialized = true;
     const firstFocusableStep = this.sections[0]?.steps.find((step: Step) => step.displayState !== 'empty');
-    if (firstFocusableStep) {
-      this.focusedStepId = firstFocusableStep.id;
-      this.setDisplayStates();
-      next(this, () => {
-        document.getElementById(firstFocusableStep.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
+    if (!firstFocusableStep) {
+      return;
     }
+
+    this.focusedStepId = firstFocusableStep.id;
+    this.setDisplayStates();
+    next(this, () => {
+      document.getElementById(firstFocusableStep.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   }
 
   selectSection(sectionId: string): void {
@@ -177,11 +179,13 @@ export default class WizardManager extends Service {
 
   toggleStepVisibility(stepId: string, hidden: boolean): void {
     const step = this.findStepById(stepId);
-    if (step) {
-      set(step, 'hidden', hidden);
-      this.setDisplayStates();
-      this.notifySectionChange();
+    if (!step) {
+      return;
     }
+
+    set(step, 'hidden', hidden);
+    this.setDisplayStates();
+    this.notifySectionChange();
   }
 
   enableWheelScroll(): void {
@@ -224,18 +228,20 @@ export default class WizardManager extends Service {
     if (!targetStep) {
       targetStep = this.findStepById(stepId);
     }
-    if (targetStep) {
-      set(this, 'focusedStepId', targetStep.id);
-      this.setDisplayStates();
-      next(this, () => {
-        document.getElementById(stepId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (stepId !== this.focusedStepId) {
-          next(this, () => {
-            this.focusStep(stepId);
-          });
-        }
-      });
+    if (!targetStep) {
+      return;
     }
+
+    set(this, 'focusedStepId', targetStep.id);
+    this.setDisplayStates();
+    next(this, () => {
+      document.getElementById(stepId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (stepId !== this.focusedStepId) {
+        next(this, () => {
+          this.focusStep(stepId);
+        });
+      }
+    });
   }
 
   private setDisplayStates(): void {
@@ -299,14 +305,16 @@ export default class WizardManager extends Service {
   }
 
   private applyConfigOptions(): void {
-    if (this.configOptions?.centerStepsInContainer && this.sections?.length > 0) {
-      this.sections[0]!.steps.unshift({ id: guidFor('empty-step-top'), key: '', displayState: 'empty' });
-      this.sections[this.sections.length - 1]!.steps.push({
-        id: guidFor('empty-step-bottom'),
-        key: '',
-        displayState: 'empty'
-      });
+    if (!(this.configOptions?.centerStepsInContainer && this.sections?.length > 0)) {
+      return;
     }
+
+    this.sections[0]!.steps.unshift({ id: guidFor('empty-step-top'), key: '', displayState: 'empty' });
+    this.sections[this.sections.length - 1]!.steps.push({
+      id: guidFor('empty-step-bottom'),
+      key: '',
+      displayState: 'empty'
+    });
   }
 
   private markCompletionOnStep(stepId: string, value: boolean): void {

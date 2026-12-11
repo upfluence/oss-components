@@ -45,10 +45,12 @@ export default class OSSCodeBlock extends Component<OSSCodeBlockSignature> {
 
   constructor(owner: Owner, args: OSSCodeBlockArgs) {
     super(owner, args);
-    if (this.args.collapseHeight) {
-      this.componentHeight = this.args.collapseHeight;
-      this.collapsable = true;
+    if (!this.args.collapseHeight) {
+      return;
     }
+
+    this.componentHeight = this.args.collapseHeight;
+    this.collapsable = true;
   }
 
   get heightStyle(): string | null {

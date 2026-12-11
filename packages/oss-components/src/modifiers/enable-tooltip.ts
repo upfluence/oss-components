@@ -196,15 +196,17 @@ export function initEventListener(state: EnableTooltipState, element: HTMLElemen
     });
   }
 
-  if (triggerEvents.includes('focus')) {
-    element.addEventListener('focusin', () => {
-      delayedRender(state);
-    });
-
-    element.addEventListener('focusout', (event) => {
-      destroyWithEvent(state, event);
-    });
+  if (!triggerEvents.includes('focus')) {
+    return;
   }
+
+  element.addEventListener('focusin', () => {
+    delayedRender(state);
+  });
+
+  element.addEventListener('focusout', (event) => {
+    destroyWithEvent(state, event);
+  });
 }
 
 export default setModifierManager(

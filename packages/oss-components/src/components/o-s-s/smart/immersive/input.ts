@@ -35,10 +35,12 @@ export default class OSSSmartImmersiveInputComponent extends OSSInputContainer<O
 
   @action
   onChange(_: string, event: Event): void {
-    if (this.args.onChange) {
-      const target = event.target as HTMLInputElement;
-      this.args.onChange(target.value);
+    if (!this.args.onChange) {
+      return;
     }
+
+    const target = event.target as HTMLInputElement;
+    this.args.onChange(target.value);
   }
 
   @action

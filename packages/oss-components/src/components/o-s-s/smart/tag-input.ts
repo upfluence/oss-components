@@ -106,17 +106,19 @@ export default class OSSSmartTagInput extends Component<OSSSmartTagInputSignatur
   }
 
   private formatAndNotify(): void {
-    if (this.inputValue.trim().length > 0) {
-      let type: TagType = 'keyword';
-      if (this.inputValue.startsWith('@')) {
-        type = 'mention';
-      } else if (this.inputValue.startsWith('#')) {
-        type = 'hashtag';
-      }
-      const keyword = { value: this.inputValue.trim(), type };
-      this.args.onKeydown(keyword);
-      this.inputValue = '';
+    if (!(this.inputValue.trim().length > 0)) {
+      return;
     }
+
+    let type: TagType = 'keyword';
+    if (this.inputValue.startsWith('@')) {
+      type = 'mention';
+    } else if (this.inputValue.startsWith('#')) {
+      type = 'hashtag';
+    }
+    const keyword = { value: this.inputValue.trim(), type };
+    this.args.onKeydown(keyword);
+    this.inputValue = '';
   }
 
   private focusKeywordInput(): void {

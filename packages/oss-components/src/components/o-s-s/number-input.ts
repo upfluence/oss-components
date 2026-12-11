@@ -111,19 +111,23 @@ export default class OSSNumberInput<T extends OSSNumberInputArgs = OSSNumberInpu
   @action
   increaseValue(event: PointerEvent | KeyboardEvent): void {
     if (this.inputElement) this.inputElement.focus();
-    if (this.args.max === undefined || Number(this.localValue) + this.step <= this.args.max) {
-      this.localValue = Number(this.localValue) + (event.shiftKey ? this.step * 2 : this.step);
-      this.checkUserInput();
+    if (!(this.args.max === undefined || Number(this.localValue) + this.step <= this.args.max)) {
+      return;
     }
+
+    this.localValue = Number(this.localValue) + (event.shiftKey ? this.step * 2 : this.step);
+    this.checkUserInput();
   }
 
   @action
   decreaseValue(event: PointerEvent | KeyboardEvent): void {
     if (this.inputElement) this.inputElement.focus();
-    if (this.args.min === undefined || Number(this.localValue) - this.step >= this.args.min) {
-      this.localValue = Number(this.localValue) - (event.shiftKey ? this.step * 2 : this.step);
-      this.checkUserInput();
+    if (!(this.args.min === undefined || Number(this.localValue) - this.step >= this.args.min)) {
+      return;
     }
+
+    this.localValue = Number(this.localValue) - (event.shiftKey ? this.step * 2 : this.step);
+    this.checkUserInput();
   }
 
   @action

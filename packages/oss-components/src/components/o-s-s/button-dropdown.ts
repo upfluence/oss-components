@@ -66,10 +66,12 @@ export default class OSSButtonDropdown extends Component<OSSButtonDropdownSignat
 
   @action
   onMainAction(event: MouseEvent): void {
-    if (this.args.mainAction) {
-      event.stopPropagation();
-      this.args.mainAction();
+    if (!this.args.mainAction) {
+      return;
     }
+
+    event.stopPropagation();
+    this.args.mainAction();
   }
 
   @action

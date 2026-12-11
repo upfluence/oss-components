@@ -301,10 +301,12 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
       return;
     }
 
-    if (self._focusElement > 0) {
-      self._focusElement--;
-      self._focusElementAt(self._focusElement);
+    if (!(self._focusElement > 0)) {
+      return;
     }
+
+    self._focusElement--;
+    self._focusElementAt(self._focusElement);
   }
 
   private handleEnter(self: any, e: KeyboardEvent): void {

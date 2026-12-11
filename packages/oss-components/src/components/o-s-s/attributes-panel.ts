@@ -77,15 +77,17 @@ export default class OSSAttributesPanel extends Component<OSSAttributesPanelSign
 
   @action
   onSave(): void {
-    if (!this.isLoading) {
-      this.isLoading = true;
-      this.args
-        .onSave()
-        .then(() => {
-          this.toggleMode();
-        })
-        .catch(() => {})
-        .finally(() => (this.isLoading = false));
+    if (this.isLoading) {
+      return;
     }
+
+    this.isLoading = true;
+    this.args
+      .onSave()
+      .then(() => {
+        this.toggleMode();
+      })
+      .catch(() => {})
+      .finally(() => (this.isLoading = false));
   }
 }

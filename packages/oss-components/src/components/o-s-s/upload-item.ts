@@ -142,11 +142,13 @@ export default class OSSUploadItem<T extends OSSUploadItemArgs = OSSUploadItemAr
   performUpload(event?: PointerEvent): void {
     event?.stopPropagation();
 
-    if (this.request) {
-      this.uploading = true;
-      this.error = undefined;
-      this.args.uploader.upload(this.request, this.args.rules);
+    if (!this.request) {
+      return;
     }
+
+    this.uploading = true;
+    this.error = undefined;
+    this.args.uploader.upload(this.request, this.args.rules);
   }
 
   @action

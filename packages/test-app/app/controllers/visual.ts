@@ -271,10 +271,12 @@ export default class Visual extends Controller {
 
   @action
   increaseProgress(): void {
-    if (this.dynamicProgress < 100) {
-      set(this, 'dynamicProgress', this.dynamicProgress + 10);
-      setTimeout(() => this.increaseProgress(), 1000);
+    if (!(this.dynamicProgress < 100)) {
+      return;
     }
+
+    set(this, 'dynamicProgress', this.dynamicProgress + 10);
+    setTimeout(() => this.increaseProgress(), 1000);
   }
 
   @action

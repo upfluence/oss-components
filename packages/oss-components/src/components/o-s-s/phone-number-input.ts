@@ -181,11 +181,13 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   }
 
   private loadExistingNumber(): void {
-    if (this.args.prefix) {
-      const purePrefix = this.args.prefix.replace(/\D/g, '');
-      this.selectedCountry =
-        this._countries.find((country: CountryData) => country.countryCallingCodes[0] === purePrefix) ||
-        this._countries[0]!;
+    if (!this.args.prefix) {
+      return;
     }
+
+    const purePrefix = this.args.prefix.replace(/\D/g, '');
+    this.selectedCountry =
+      this._countries.find((country: CountryData) => country.countryCallingCodes[0] === purePrefix) ||
+      this._countries[0]!;
   }
 }
