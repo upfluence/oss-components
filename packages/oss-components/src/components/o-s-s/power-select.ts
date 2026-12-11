@@ -22,9 +22,24 @@ interface OSSPowerSelectArgs extends BaseDropdownArgs {
   borderless?: boolean;
 }
 
+interface OSSPowerSelectSignature {
+  Args: OSSPowerSelectArgs;
+  Blocks: {
+    /** Content rendered before the selected items */
+    prefix: [];
+    /** Content of each selected item */
+    'selected-item': [item: any, index: number];
+    /** Content of each option */
+    'option-item': [item: any, index: number];
+    /** Rendered when there are no items */
+    'empty-state': [];
+  };
+  Element: HTMLElement;
+}
+
 const DEFAULT_PLACEHOLDER = 'Select an item';
 
-export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
+export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectSignature> {
   cleanupDrodpownAutoplacement?: () => void;
 
   get placeholder(): string {

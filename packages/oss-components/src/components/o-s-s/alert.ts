@@ -1,4 +1,5 @@
 import { action } from '@ember/object';
+import type { htmlSafe } from '@ember/template';
 import Component from '@glimmer/component';
 
 type skinType = 'info' | 'success' | 'error' | 'warning';
@@ -12,9 +13,9 @@ export interface OSSAlertArgs {
    */
   skin?: skinType;
   /** The value of the title */
-  title?: string;
+  title?: string | ReturnType<typeof htmlSafe>;
   /** The value of the subtitle */
-  subtitle?: string;
+  subtitle?: string | ReturnType<typeof htmlSafe>;
   /**
    * When enabled, the alert can be closed by clicking on the cross icon
    * @default false

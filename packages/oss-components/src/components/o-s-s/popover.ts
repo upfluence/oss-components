@@ -7,7 +7,7 @@ export interface OSSPopoverArgs {
   /** The arrow placement definition */
   arrowPlacement: Placement;
   /** Title of the popover */
-  title: string;
+  title?: string;
   /** Subtitle of the popover, displayed below the title */
   subtitle?: string;
   /** Adjust size */

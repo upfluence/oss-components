@@ -1,5 +1,7 @@
 import { setModifierManager, capabilities, type ModifierManager } from '@ember/modifier';
 
+import type { FunctionBasedModifier } from 'ember-modifier';
+
 const SCROLL_SHADOW_CLASS = 'scroll-shadow';
 
 type ColorAvailable = 'field' | undefined;
@@ -7,6 +9,11 @@ type State = {
   element: Element;
   resizeObserver: ResizeObserver;
 };
+
+interface ScrollShadowSignature {
+  Element: Element;
+  Args: { Named: { color?: ColorAvailable } };
+}
 
 export default setModifierManager(
   () =>
@@ -61,4 +68,4 @@ export default setModifierManager(
       }
     }) as unknown as ModifierManager<unknown>,
   class scrollShadow {}
-);
+) as unknown as FunctionBasedModifier<ScrollShadowSignature>;

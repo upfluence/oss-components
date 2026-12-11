@@ -14,7 +14,7 @@ import BaseDropdown, { type BaseDropdownArgs } from './private/base-dropdown';
 
 interface OSSSelectArgs extends BaseDropdownArgs {
   value: any;
-  items: any[];
+  items: readonly any[];
   targetLabel?: string;
   placeholder?: string;
   disabled?: boolean;
@@ -30,7 +30,20 @@ interface OSSSelectArgs extends BaseDropdownArgs {
   onSearch?(keyword: string): void;
 }
 
-export default class OSSSelect extends BaseDropdown<OSSSelectArgs> {
+interface OSSSelectSignature {
+  Args: OSSSelectArgs;
+  Blocks: {
+    /** Replaces the label of the selected value */
+    selected: [value: any];
+    /** Content of each option */
+    option: [item: any, index: number];
+    /** Rendered when there are no items */
+    'empty-state': [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSSelect extends BaseDropdown<OSSSelectSignature> {
   @service declare intl: IntlService;
 
   @tracked displaySelect: boolean = false;

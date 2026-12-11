@@ -4,11 +4,16 @@ import { isTesting } from '@embroider/macros';
 import Component from '@glimmer/component';
 
 export interface BaseModalArgs {
-  close(event: PointerEvent | KeyboardEvent | MouseEvent | Event): void;
+  close?(event: PointerEvent | KeyboardEvent | MouseEvent | Event): void;
   disableClickOutside?: boolean;
 }
 
-export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
+export interface BaseModalSignature {
+  Args: BaseModalArgs;
+  Element: HTMLElement;
+}
+
+export default class BaseModal<S extends BaseModalSignature> extends Component<S> {
   declare private _elem: HTMLElement;
   declare private _parent: HTMLElement;
   declare protected initialTarget: HTMLElement | null;
@@ -50,7 +55,7 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
 
   @action
   closeModal(event: PointerEvent | KeyboardEvent | MouseEvent | Event): void {
-    this.args.close(event);
+    this.args.close?.(event);
   }
 
   @action

@@ -5,6 +5,8 @@ import copy from 'rollup-plugin-copy';
 import styles from 'rollup-plugin-styles';
 import { visualizer } from 'rollup-plugin-visualizer';
 
+import templateRegistry from './rollup/template-registry.mjs';
+
 const addon = new Addon({ srcDir: 'src', destDir: 'dist' });
 
 export default {
@@ -37,6 +39,7 @@ export default {
     babel({ babelHelpers: 'bundled', extensions: ['.js', '.ts'] }),
     addon.hbs(),
     addon.declarations('declarations'),
+    templateRegistry('declarations'),
     addon.clean(),
     copy({
       targets: [

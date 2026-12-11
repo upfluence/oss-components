@@ -26,7 +26,12 @@ interface OSSCountrySelectorArgs extends BaseDropdownArgs {
   onChange(item: Item | null): void;
 }
 
-export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorArgs> {
+interface OSSCountrySelectorSignature {
+  Args: OSSCountrySelectorArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorSignature> {
   @service declare intl: IntlService;
 
   @tracked filteredItems: Item[];

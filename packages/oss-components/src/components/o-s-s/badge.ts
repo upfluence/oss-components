@@ -39,11 +39,11 @@ export const SkinDefinition: SkinDefType = {
 
 export interface OSSBadgeArgs {
   /** Font Awesome class, for example: far fa-envelope-open */
-  icon: string;
+  icon?: string;
   /** URL of an image */
-  image: string;
+  image?: string;
   /** Text to display inside the badge */
-  text: string;
+  text?: string;
   /** Adjust the skin of the badge */
   skin?: SkinType;
   /**
@@ -69,7 +69,7 @@ export default class OSSBadge<T extends OSSBadgeArgs = OSSBadgeArgs> extends Com
 
     if (bypassAssertions) return;
 
-    const contentArguments = [args.icon, args.image, args.text].filter((arg: string) => arg);
+    const contentArguments = [args.icon, args.image, args.text].filter((arg) => arg);
 
     assert(
       `[component][OSS::Badge] One of @icon, @image or @text arguments is mandatory. You passed ${contentArguments.length} arguments`,
