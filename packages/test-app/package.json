@@ -46,7 +46,7 @@
     "@types/rsvp": "^4.0.8",
     "@types/sinon": "^22.0.2",
     "@upfluence/oss-components": "workspace:*",
-    "@upfluence/w-conf": "^0.4.0",
+    "@upfluence/w-conf": "catalog:",
     "babel-plugin-ember-template-compilation": "^3.1.0",
     "broccoli": "^3.5.2",
     "decorator-transforms": "^2.3.1",
