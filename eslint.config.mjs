@@ -61,13 +61,6 @@ export default defineConfig(
     {
       files: ['packages/oss-components/src/**/*.stories.{js,gts}'],
       rules: { 'ember/no-test-support-import': 'off' }
-    },
-    {
-      name: 'oss-components/eslint-wave-2-pending',
-      rules: {
-        // TODO(eslint-wave-2): re-enable, 2 reports left (test-app has no engines, so Node 16 is assumed)
-        'n/no-unsupported-features/node-builtins': 'off'
-      }
     }
   )
 );
