@@ -111,7 +111,7 @@ export default class Smart extends Controller {
   toggleCurrencyInputLoading(): void {
     this.currencyInputLoading = !this.currencyInputLoading;
 
-    if (this.currencyInputLoading === false) this.currencyValue = 77777777777;
+    if (this.currencyInputLoading === false) this.currencyValue = 77_777_777_777;
   }
   @action
   toggleSmartFeedbackLoading(): void {

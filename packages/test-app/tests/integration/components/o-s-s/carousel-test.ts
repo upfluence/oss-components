@@ -280,7 +280,7 @@ module('Integration | Component | o-s-s/carousel', function (hooks) {
     });
 
     test('When autoPlay is updated, the new interval is applied', async function (assert) {
-      this.autoPlay = 10000;
+      this.autoPlay = 10_000;
       await renderCarousel();
 
       set(this, 'autoPlay', 50);
@@ -294,7 +294,7 @@ module('Integration | Component | o-s-s/carousel', function (hooks) {
       this.autoPlay = 50;
       await renderCarousel();
 
-      set(this, 'autoPlay', 10000);
+      set(this, 'autoPlay', 10_000);
       await settled();
       clock.tick(120);
 

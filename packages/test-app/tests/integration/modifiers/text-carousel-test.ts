@@ -34,7 +34,7 @@ module('Integration | Modifier | text-carousel', function (hooks) {
     this.clock.tick(30);
     assert.dcn('carousel').hasText('Putting it together...');
 
-    this.clock.tick(6_000);
+    this.clock.tick(6000);
     assert.dcn('carousel').hasText('Putting it together...');
   });
 

@@ -50,14 +50,14 @@ module('Integration | Helper | format-money', function (hooks) {
     });
 
     test('Applies a M notation to millions when compact is passed as true', async function (assert) {
-      this.amount = 1234567.89;
+      this.amount = 1_234_567.89;
 
       await render(hbs`<div>{{format-money this.amount this.currency this.format this.compact}}</div>`);
       assert.dom('div').hasText('$1.2M');
     });
 
     test('Applies a B notation to billions when compact is passed as true', async function (assert) {
-      this.amount = 1234567890.89;
+      this.amount = 1_234_567_890.89;
 
       await render(hbs`<div>{{format-money this.amount this.currency this.format this.compact}}</div>`);
       assert.dom('div').hasText('$1.2B');
@@ -71,28 +71,28 @@ module('Integration | Helper | format-money', function (hooks) {
     });
 
     test(`Below ${PREVENT_COMPACT_NOTATION_ON_CENTS_BELOW} value, it applies a division by 100 when compact is passed as true`, async function (assert) {
-      this.amount = 83489;
+      this.amount = 83_489;
 
       await render(hbs`<div>{{format-money this.amount this.currency this.format this.compact}}</div>`);
       assert.dom('div').hasText('$834.89');
     });
 
     test('Applies a division by 100 and K notation to thousands when compact is passed as true', async function (assert) {
-      this.amount = 123457;
+      this.amount = 123_457;
 
       await render(hbs`<div>{{format-money this.amount this.currency this.format this.compact}}</div>`);
       assert.dom('div').hasText('$1.2K');
     });
 
     test('Applies a division by 100 and M notation to millions when compact is passed as true', async function (assert) {
-      this.amount = 123457890;
+      this.amount = 123_457_890;
 
       await render(hbs`<div>{{format-money this.amount this.currency this.format this.compact}}</div>`);
       assert.dom('div').hasText('$1.2M');
     });
 
     test('Applies a division by 100 and B notation to billions when compact is passed as true', async function (assert) {
-      this.amount = 123457890123;
+      this.amount = 123_457_890_123;
 
       await render(hbs`<div>{{format-money this.amount this.currency this.format this.compact}}</div>`);
       assert.dom('div').hasText('$1.2B');
