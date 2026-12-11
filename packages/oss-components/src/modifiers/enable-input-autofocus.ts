@@ -1,5 +1,11 @@
 import { setModifierManager, capabilities, type ModifierManager } from '@ember/modifier';
 
+import type { FunctionBasedModifier } from 'ember-modifier';
+
+interface EnableInputAutofocusSignature {
+  Element: HTMLElement;
+}
+
 export default setModifierManager(
   () =>
     ({
@@ -31,4 +37,4 @@ export default setModifierManager(
       destroyModifier(): void {} // keep even if empty
     }) as unknown as ModifierManager<unknown>,
   class EnableInputAutofocusModifierManager {}
-);
+) as unknown as FunctionBasedModifier<EnableInputAutofocusSignature>;

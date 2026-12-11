@@ -3,6 +3,8 @@ import { run } from '@ember/runloop';
 import { isEmpty } from '@ember/utils';
 import { isTesting } from '@embroider/macros';
 
+import type { FunctionBasedModifier } from 'ember-modifier';
+
 import { createAnimation } from '../utils/animation-manager';
 import Dope, { type Placement } from '../utils/dope';
 import { hasOverflow, type OverflowDirection } from '../utils/element';
@@ -21,6 +23,11 @@ type TooltipConfig = {
 type EnableTooltipArgs = {
   named: TooltipConfig;
 };
+
+interface EnableTooltipSignature {
+  Element: HTMLElement;
+  Args: { Named: TooltipConfig };
+}
 
 type EnableTooltipState = {
   originElement: HTMLElement;
@@ -256,4 +263,4 @@ export default setModifierManager(
       }
     }) as unknown as ModifierManager<unknown>,
   class EnableTooltipModifierNewManager {}
-);
+) as unknown as FunctionBasedModifier<EnableTooltipSignature>;
