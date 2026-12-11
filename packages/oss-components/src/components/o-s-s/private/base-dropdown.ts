@@ -31,11 +31,9 @@ export default class OSSBaseDropdown<T extends BaseDropdownArgs> extends Compone
   }
 
   get safeFeedbackMessage(): FeedbackMessage | undefined {
-    if (this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)) {
-      return this.args.feedbackMessage;
-    }
-
-    return undefined;
+    return this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)
+      ? this.args.feedbackMessage
+      : undefined;
   }
 
   @action

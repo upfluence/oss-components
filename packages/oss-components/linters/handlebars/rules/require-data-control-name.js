@@ -83,11 +83,7 @@ class RequireDataControlName extends Rule {
   }
 
   hasDataControlName(node) {
-    if (!node.attributes) {
-      return false;
-    }
-
-    return node.attributes.some((attr) => attr.name === 'data-control-name');
+    return !node.attributes ? false : node.attributes.some((attr) => attr.name === 'data-control-name');
   }
 }
 

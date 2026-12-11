@@ -54,10 +54,7 @@ export default class OSSCodeBlock extends Component<OSSCodeBlockSignature> {
   }
 
   get heightStyle(): string | null {
-    if (this.args.collapseHeight) {
-      return `height: ${this.componentHeight}px;`;
-    }
-    return null;
+    return this.args.collapseHeight ? `height: ${this.componentHeight}px;` : null;
   }
 
   get codeLineArray(): string[] {

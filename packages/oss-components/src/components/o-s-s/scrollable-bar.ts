@@ -93,8 +93,7 @@ export default class OSSScrollableBar extends Component<OSSScrollableBarSignatur
   }
 
   private get scrollWidth(): number {
-    if (!this.containerElement) return 0;
-    return this.containerElement.clientWidth / 3;
+    return !this.containerElement ? 0 : this.containerElement.clientWidth / 3;
   }
 
   @action

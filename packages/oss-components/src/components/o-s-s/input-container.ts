@@ -58,11 +58,9 @@ export default class OSSInputContainer<T extends OSSInputContainerArgs = OSSInpu
   OSSInputContainerSignature<T>
 > {
   get feedbackMessage(): FeedbackMessage | undefined {
-    if (this.args.feedbackMessage && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.args.feedbackMessage.type)) {
-      return this.args.feedbackMessage;
-    }
-
-    return undefined;
+    return this.args.feedbackMessage && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.args.feedbackMessage.type)
+      ? this.args.feedbackMessage
+      : undefined;
   }
 
   get messageIcon(): string | undefined {

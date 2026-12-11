@@ -30,10 +30,7 @@ export default class OSSModalDialog extends BaseModal<OSSModalDialogArgs> {
   }
 
   get modalSize(): string {
-    if (this.args.size) {
-      return `oss-modal-dialog-${this.args.size}`;
-    }
-    return 'oss-modal-dialog-sm';
+    return this.args.size ? `oss-modal-dialog-${this.args.size}` : 'oss-modal-dialog-sm';
   }
 
   private modalQueueCheck(): void {

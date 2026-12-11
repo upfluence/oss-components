@@ -72,8 +72,9 @@ export class AssetURLTable {
   }
 
   private withPrefix(url: string): string {
-    if (this.isAbsolute(url) || url.startsWith(this.prefix)) return url;
-    return `${this.prefix.replace(/\/+$/, '')}/${url.replace(/^\/+/, '')}`;
+    return this.isAbsolute(url) || url.startsWith(this.prefix)
+      ? url
+      : `${this.prefix.replace(/\/+$/, '')}/${url.replace(/^\/+/, '')}`;
   }
 }
 

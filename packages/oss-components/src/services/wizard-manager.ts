@@ -133,10 +133,7 @@ export default class WizardManager extends Service {
       const isValid = step!.validateStep ? await step!.validateStep() : true;
       if (!isValid) {
         const failingStepIndex = currentStepIndex + i;
-        if (failingStepIndex !== currentStepIndex) {
-          return this.allSteps[failingStepIndex]?.id ?? null;
-        }
-        return null;
+        return failingStepIndex !== currentStepIndex ? (this.allSteps[failingStepIndex]?.id ?? null) : null;
       }
     }
     return targetStepId;
@@ -152,10 +149,7 @@ export default class WizardManager extends Service {
 
   findStepsForSectionKey(sectionKey: string): Step[] {
     const section = this.sections.find((section: Section) => section.key === sectionKey);
-    if (section) {
-      return section.steps.filter((step: Step) => step.displayState !== 'empty');
-    }
-    return [];
+    return section ? section.steps.filter((step: Step) => step.displayState !== 'empty') : [];
   }
 
   findStepByKey(stepKey: string): Step | undefined {
@@ -214,10 +208,7 @@ export default class WizardManager extends Service {
 
   private findFirstFocusableStepInSection(sectionId: string): Step | undefined {
     const section = this.sections.find((section: Section) => section.id === sectionId);
-    if (section) {
-      return section.steps.find((step: Step) => step.displayState !== 'empty' && !step.hidden);
-    }
-    return undefined;
+    return section ? section.steps.find((step: Step) => step.displayState !== 'empty' && !step.hidden) : undefined;
   }
 
   private focusStep(stepId: string): void {

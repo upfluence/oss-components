@@ -38,10 +38,9 @@ export default class OSSSmartButton extends OSSButton<OSSSmartButtonArgs> {
   }
 
   get smartSkin(): string {
-    if (!this.args.skin) {
-      return SmartSkinDefinition.primary;
-    }
-    return SmartSkinDefinition[this.args.skin as SmartSkinType] ?? SmartSkinDefinition.primary;
+    return !this.args.skin
+      ? SmartSkinDefinition.primary
+      : (SmartSkinDefinition[this.args.skin as SmartSkinType] ?? SmartSkinDefinition.primary);
   }
 
   get computedSmartClasses(): string {

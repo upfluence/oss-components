@@ -37,9 +37,9 @@ export default class OSSUrlInput extends Component<OSSUrlInputSignature> {
   @tracked validInput: boolean = true;
 
   get errorLabel(): string {
-    if (!this.validInput)
-      return this.args?.errorMessage || this.intl.t('oss-components.url-input.default_format_error');
-    return '';
+    return !this.validInput
+      ? this.args?.errorMessage || this.intl.t('oss-components.url-input.default_format_error')
+      : '';
   }
 
   @action

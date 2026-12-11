@@ -147,25 +147,17 @@ export default class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends 
   }
 
   get skin(): string {
-    if (!this.args.skin) {
-      return SkinDefinition.default;
-    }
-    return SkinDefinition[this.args.skin as SkinType] ?? SkinDefinition.default;
+    return !this.args.skin
+      ? SkinDefinition.default
+      : (SkinDefinition[this.args.skin as SkinType] ?? SkinDefinition.default);
   }
 
   get size(): string | null {
-    if (!this.args.size) {
-      return null;
-    }
-    return SizeDefinition[this.args.size as SizeType];
+    return !this.args.size ? null : SizeDefinition[this.args.size as SizeType];
   }
 
   get theme(): ThemeType {
-    if (!this.args.theme || !Object.keys(ThemeDefinition).includes(this.args.theme)) {
-      return 'light';
-    }
-
-    return this.args.theme;
+    return !this.args.theme || !Object.keys(ThemeDefinition).includes(this.args.theme) ? 'light' : this.args.theme;
   }
 
   get computedClass() {

@@ -35,14 +35,11 @@ export default class OSSCompletionBadgeComponent extends OSSBadge<OSSCompletionB
   get progressRingStyle(): ReturnType<typeof htmlSafe> {
     const progress = this.animatedProgress;
     const angle = (progress / 100) * 360;
-    if (progress >= 100) {
-      return htmlSafe(
-        `background: conic-gradient(var(${SUCCESS_COLOR}) 0deg 360deg, var(${SUCCESS_COLOR}) 360deg 360deg);`
-      );
-    }
-    return htmlSafe(
-      `background: conic-gradient(var(${PROGRESS_COLOR}) 0deg ${angle}deg, var(${BACKGROUND_COLOR}) ${angle}deg 360deg);`
-    );
+    return progress >= 100
+      ? htmlSafe(`background: conic-gradient(var(${SUCCESS_COLOR}) 0deg 360deg, var(${SUCCESS_COLOR}) 360deg 360deg);`)
+      : htmlSafe(
+          `background: conic-gradient(var(${PROGRESS_COLOR}) 0deg ${angle}deg, var(${BACKGROUND_COLOR}) ${angle}deg 360deg);`
+        );
   }
 
   override get computedClass(): string {

@@ -153,11 +153,7 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
 
   get selectedCurrency(): Currency | undefined {
     if (isEmpty(this.args.currency)) {
-      if (this.args.options?.allowEmpty) {
-        return undefined;
-      }
-
-      return this.currencies[0]!;
+      return this.args.options?.allowEmpty ? undefined : this.currencies[0]!;
     }
     return this.currencies.find((currency: Currency) => currency.code === this.args.currency) ?? this.currencies[0]!;
   }
@@ -192,11 +188,9 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
   }
 
   get feedbackMessage(): FeedbackMessage | undefined {
-    if (this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)) {
-      return this.args.feedbackMessage;
-    }
-
-    return undefined;
+    return this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)
+      ? this.args.feedbackMessage
+      : undefined;
   }
 
   get messageIcon(): string | undefined {
@@ -214,10 +208,9 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
   }
 
   get authorizedFloatInputs(): string[] {
-    if (this.args.allowFloatValues === false) {
-      return AUTHORIZED_INPUTS.filter((key: string) => !['.', ','].includes(key));
-    }
-    return AUTHORIZED_INPUTS;
+    return this.args.allowFloatValues === false
+      ? AUTHORIZED_INPUTS.filter((key: string) => !['.', ','].includes(key))
+      : AUTHORIZED_INPUTS;
   }
 
   @action

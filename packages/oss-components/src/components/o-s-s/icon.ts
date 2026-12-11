@@ -36,10 +36,9 @@ export default class OSSIcon extends Component<OSSIconSignature> {
   }
 
   get iconClass(): string {
-    if (typeof this.args.icon === 'string' && !this.args.icon.includes('fa-') && this.args.style === 'flag') {
-      return `fflag-${this.args.icon} ff-sm ff-round`;
-    }
-    return this.args.icon;
+    return typeof this.args.icon === 'string' && !this.args.icon.includes('fa-') && this.args.style === 'flag'
+      ? `fflag-${this.args.icon} ff-sm ff-round`
+      : this.args.icon;
   }
 
   get computedClass(): string {

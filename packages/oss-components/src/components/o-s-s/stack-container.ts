@@ -109,9 +109,6 @@ export default class OSSStackContainerComponent extends Component<OSSStackContai
 
   private ensureNegativeMargin(margin: string): string {
     const parsedMargin = parseInt(margin);
-    if (isNaN(parsedMargin)) {
-      return DEFAULT_MARGIN;
-    }
-    return `-${Math.abs(parsedMargin)}px`;
+    return isNaN(parsedMargin) ? DEFAULT_MARGIN : `-${Math.abs(parsedMargin)}px`;
   }
 }

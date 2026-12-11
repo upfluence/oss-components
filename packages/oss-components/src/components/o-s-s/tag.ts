@@ -120,7 +120,6 @@ export default class OSSTag extends Component<OSSTagSignature> {
   }
 
   get flagIcon(): string | undefined {
-    if (!this.args.icon || !this.iconIsFlag) return undefined;
-    return this.args.icon.replace('flag-', '');
+    return !this.args.icon || !this.iconIsFlag ? undefined : this.args.icon.replace('flag-', '');
   }
 }

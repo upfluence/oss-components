@@ -107,10 +107,7 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   }
 
   get visibilityIcon(): 'fa-eye' | 'fa-eye-slash' {
-    if (this.visibility === 'password') {
-      return 'fa-eye';
-    }
-    return 'fa-eye-slash';
+    return this.visibility === 'password' ? 'fa-eye' : 'fa-eye-slash';
   }
 
   get errorMessage(): string | null {
@@ -175,8 +172,7 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
 
   private testAllValidators(value: string): boolean {
     return this.inputValidators.every((key: InputValidator) => {
-      if (!this.validatorSet[key]) return false;
-      return this.validatorSet[key]!.regex.test(value!);
+      return !this.validatorSet[key] ? false : this.validatorSet[key]!.regex.test(value!);
     });
   }
 

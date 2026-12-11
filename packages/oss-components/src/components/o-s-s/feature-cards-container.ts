@@ -45,9 +45,7 @@ export default class OSSFeatureCardsContainer extends Component<OSSFeatureCardsC
   }
 
   private getDefaultCardShadowVariant(cardsCount: number, index: number): OSSFeatureCardShadowVariant {
-    if (this.isCenterCard(cardsCount, index)) return 'lg';
-
-    return 'sm';
+    return this.isCenterCard(cardsCount, index) ? 'lg' : 'sm';
   }
 
   private getDefaultCardColorVariant(cardsCount: number, index: number): OSSFeatureCardColorVariant {
