@@ -162,7 +162,7 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           .dom('.upf-infinite-select__items-container .upf-infinite-select__item')
           .exists({ count: FAKE_DATA.length });
 
-        let displayedNames = [];
+        const displayedNames = [];
         document.querySelectorAll('.upf-infinite-select__items-container .upf-infinite-select__item').forEach((x) => {
           displayedNames.push(x.textContent.trim());
         });
@@ -193,7 +193,7 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           .dom('.upf-infinite-select__items-container .upf-infinite-select__item')
           .exists({ count: FAKE_DATA.length });
 
-        let displayedNames = [];
+        const displayedNames = [];
         document.querySelectorAll('.upf-infinite-select__items-container .upf-infinite-select__item').forEach((x) => {
           displayedNames.push(x.textContent.trim());
         });

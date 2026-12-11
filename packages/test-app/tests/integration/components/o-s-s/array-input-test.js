@@ -12,7 +12,7 @@ module('Integration | Component | OSS::ArrayInput', function (hooks) {
 
   async function fillInputAndValidate(keyword = 'keyword') {
     await fillIn('.array-input-container input', keyword);
-    let input = find('.array-input-container input');
+    const input = find('.array-input-container input');
     await triggerKeyEvent(input, 'keydown', 'Enter', { code: 'Enter' });
   }
 
@@ -122,7 +122,7 @@ module('Integration | Component | OSS::ArrayInput', function (hooks) {
       await render(hbs`<OSS::ArrayInput @keyboardTriggers={{array " "}} />`);
 
       await fillIn('.array-input-container input', 'foobar');
-      let input = find('.array-input-container input');
+      const input = find('.array-input-container input');
       await triggerKeyEvent(input, 'keydown', ' ');
 
       assert.dom('.upf-chip').exists();
