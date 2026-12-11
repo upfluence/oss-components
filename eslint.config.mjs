@@ -68,7 +68,9 @@ export default defineConfig(
         // TODO(eslint-wave-2): re-enable, 8 reports left (no autofix)
         'unicorn/prefer-early-return': 'off',
         // TODO(eslint-wave-2): re-enable, 1 report left (no autofix)
-        eqeqeq: 'off'
+        eqeqeq: 'off',
+        // TODO(eslint-wave-2): re-enable, 2 reports left (suggestions only, no autofix)
+        'unicorn/prefer-array-flat-map': 'off'
       }
     }
   )
