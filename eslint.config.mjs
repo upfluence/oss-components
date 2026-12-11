@@ -65,8 +65,6 @@ export default defineConfig(
     {
       name: 'oss-components/eslint-wave-2-pending',
       rules: {
-        // TODO(eslint-wave-2): re-enable, 2 reports left (suggestions only, no autofix)
-        'unicorn/prefer-array-flat-map': 'off',
         // TODO(eslint-wave-2): re-enable, 2 reports left (test-app has no engines, so Node 16 is assumed)
         'n/no-unsupported-features/node-builtins': 'off'
       }

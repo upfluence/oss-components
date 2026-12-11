@@ -13,14 +13,12 @@ export const extractCSSVars = (): string[] =>
         return false;
       }
     })
-    .map((styleSheet) => Array.from(styleSheet.cssRules))
-    .flat()
+    .flatMap((styleSheet) => Array.from(styleSheet.cssRules))
     .filter((cssRule: CSSStyleRule) => cssRule.selectorText === ':root')
-    .map((cssRule: CSSStyleRule) => {
+    .flatMap((cssRule: CSSStyleRule) => {
       const cssVariables = cssRule.cssText.split('{')[1];
       return !cssVariables ? [] : (cssVariables.split('}')?.[0] || '').trim().split(';');
     })
-    .flat()
     .filter((text) => !isBlank(text));
 
 export interface OSSIllustrationArgs {
