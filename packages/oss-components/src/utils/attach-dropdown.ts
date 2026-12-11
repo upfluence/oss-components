@@ -108,18 +108,18 @@ export default function attachDropdown(
           visibility: middlewareData.hide.referenceHidden ? 'hidden' : 'visible'
         });
 
-      if (middlewareData.arrow) {
-        const { x: arrowX, y: arrowY } = middlewareData.arrow;
-        const staticSide = RELATIVE_ARROW_PLACEMENT[placement.split('-')![0]! as Side];
+      if (!middlewareData.arrow) return;
 
-        Object.assign((arrowElement as HTMLElement).style, {
-          left: arrowX != null ? `${arrowX}px` : '',
-          top: arrowY != null ? `${arrowY}px` : '',
-          right: '',
-          bottom: '',
-          [staticSide]: '-4px'
-        });
-      }
+      const { x: arrowX, y: arrowY } = middlewareData.arrow;
+      const staticSide = RELATIVE_ARROW_PLACEMENT[placement.split('-')![0]! as Side];
+
+      Object.assign((arrowElement as HTMLElement).style, {
+        left: arrowX != null ? `${arrowX}px` : '',
+        top: arrowY != null ? `${arrowY}px` : '',
+        right: '',
+        bottom: '',
+        [staticSide]: '-4px'
+      });
     });
   };
 

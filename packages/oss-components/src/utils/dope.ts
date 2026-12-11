@@ -139,12 +139,11 @@ export default class DynamicObjectPlacement {
       element.style.setProperty('--upf-modifier-tooltip-top', `${currentTopValue - correctionValue}px`);
     }
 
-    if (elementBoundingClientRect.bottom > window.innerHeight - this.elementOptions.viewportOffset) {
-      const currentTopValue = parseInt(element.style.getPropertyValue('--upf-modifier-tooltip-top').replace('px', ''));
-      const correctionValue =
-        elementBoundingClientRect.bottom - window.innerHeight + this.elementOptions.viewportOffset;
-      element.style.setProperty('--upf-modifier-tooltip-top', `${currentTopValue - correctionValue}px`);
-    }
+    if (elementBoundingClientRect.bottom <= window.innerHeight - this.elementOptions.viewportOffset) return;
+
+    const currentTopValue = parseInt(element.style.getPropertyValue('--upf-modifier-tooltip-top').replace('px', ''));
+    const correctionValue = elementBoundingClientRect.bottom - window.innerHeight + this.elementOptions.viewportOffset;
+    element.style.setProperty('--upf-modifier-tooltip-top', `${currentTopValue - correctionValue}px`);
   }
 
   private horizontalAdjustmentRelativeToViewPort(element: HTMLElement): void {
@@ -157,12 +156,13 @@ export default class DynamicObjectPlacement {
       element.style.setProperty('--upf-modifier-tooltip-left', `${currentTopValue + correctionValue}px`);
     }
 
-    if (elementBoundingClientRect.left + this.elementWidth - this.elementOptions.viewportOffset > window.innerWidth) {
-      const currentTopValue = parseInt(element.style.getPropertyValue('--upf-modifier-tooltip-left').replace('px', ''));
-      const correctionValue =
-        elementBoundingClientRect.left + this.elementWidth + this.elementOptions.viewportOffset - window.innerWidth;
-      element.style.setProperty('--upf-modifier-tooltip-left', `${currentTopValue - correctionValue}px`);
-    }
+    if (elementBoundingClientRect.left + this.elementWidth - this.elementOptions.viewportOffset <= window.innerWidth)
+      return;
+
+    const currentTopValue = parseInt(element.style.getPropertyValue('--upf-modifier-tooltip-left').replace('px', ''));
+    const correctionValue =
+      elementBoundingClientRect.left + this.elementWidth + this.elementOptions.viewportOffset - window.innerWidth;
+    element.style.setProperty('--upf-modifier-tooltip-left', `${currentTopValue - correctionValue}px`);
   }
 
   private computedArrowLeftPosition(element: HTMLElement, target: HTMLElement): number {

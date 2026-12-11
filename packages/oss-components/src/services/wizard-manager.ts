@@ -103,16 +103,16 @@ export default class WizardManager extends Service {
 
     const targetStepIndex = this.findIndexOfStep(stepId);
     const currentStepIndex = this.focusedStepId ? this.findIndexOfStep(this.focusedStepId) : -1;
-    if (currentStepIndex !== -1) {
-      const stepsToValidate = this.allSteps.slice(currentStepIndex, targetStepIndex);
+    if (currentStepIndex === -1) return;
 
-      const stepIdToFocus = await this.runValidationsSequentiallyAndReturnFirstFailingStep(
-        stepsToValidate,
-        currentStepIndex,
-        stepId
-      );
-      if (stepIdToFocus) this.focusStep(stepIdToFocus);
-    }
+    const stepsToValidate = this.allSteps.slice(currentStepIndex, targetStepIndex);
+
+    const stepIdToFocus = await this.runValidationsSequentiallyAndReturnFirstFailingStep(
+      stepsToValidate,
+      currentStepIndex,
+      stepId
+    );
+    if (stepIdToFocus) this.focusStep(stepIdToFocus);
   }
 
   private async runValidationsSequentiallyAndReturnFirstFailingStep(
