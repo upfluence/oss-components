@@ -86,6 +86,24 @@ module('Integration | Component | o-s-s/scrollable-bar', function (hooks) {
     assert.dom('div').hasText('All Replies Applications Emails Payment Drafts');
   });
 
+  module('Shadow color', function () {
+    test('it applies the white modifier class when @shadowColor is white', async function (this: TestContext, assert) {
+      await render(hbs`
+        <OSS::ScrollableBar @shadowColor="white" style="max-width:250px;">
+          <:content as |callbacks|>
+            <div {{did-insert callbacks.setupFn}} {{will-destroy callbacks.teardownFn}}>All</div>
+          </:content>
+        </OSS::ScrollableBar>
+      `);
+      assert.dom('.scrollable-bar-container').hasClass('scrollable-bar-container--white');
+    });
+
+    test('it does not apply the white modifier class by default', async function (this: TestContext, assert) {
+      await renderComponentDefaultButton();
+      assert.dom('.scrollable-bar-container').doesNotHaveClass('scrollable-bar-container--white');
+    });
+  });
+
   async function renderComponentDefaultButton() {
     await render(hbs`
       <OSS::ScrollableBar style="max-width:250px;">

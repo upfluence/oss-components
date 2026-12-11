@@ -15,6 +15,11 @@ export interface OSSScrollableBarArgs {
    * @default true
    */
   focusNewElementOnEntry?: boolean;
+  /**
+   * Color of the edge fading gradients
+   * @default 'default'
+   */
+  shadowColor?: 'default' | 'white';
 }
 
 export interface OSSScrollableBarSignature {
@@ -72,6 +77,15 @@ export default class OSSScrollableBar extends Component<OSSScrollableBarSignatur
       innerContainerStyle += ` ${baseStyle}--scrollable-right`;
     }
     return innerContainerStyle;
+  }
+
+  get computedClasses(): string {
+    const classes = [];
+    if (this.args.shadowColor) {
+      classes.push(`scrollable-bar-container--${this.args.shadowColor}`);
+    }
+
+    return classes.join(' ');
   }
 
   private get containerElement(): HTMLElement | null {
