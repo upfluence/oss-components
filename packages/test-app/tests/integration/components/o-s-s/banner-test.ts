@@ -194,7 +194,7 @@ module('Integration | Component | o-s-s/banner', function (hooks) {
     ALLOWED_FEEDBACK_MESSAGE_TYPES.forEach((type: FeedbackMessageType) => {
       test(`When feedback type is ${type}, the border has the corresponding class`, async function (assert) {
         this.feedbackMessage = {
-          type: type,
+          type,
           value: 'This is a feedback message'
         };
         await render(hbs`<OSS::Banner @feedbackMessage={{this.feedbackMessage}} />`);
@@ -204,7 +204,7 @@ module('Integration | Component | o-s-s/banner', function (hooks) {
 
       test(`when feedback message is ${type}, the feedback text has the corresponding class`, async function (assert) {
         this.feedbackMessage = {
-          type: type,
+          type,
           value: 'This is a feedback message'
         };
         await render(hbs`<OSS::Banner @feedbackMessage={{this.feedbackMessage}} />`);

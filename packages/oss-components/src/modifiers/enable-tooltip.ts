@@ -111,7 +111,7 @@ function computePosition(state: EnableTooltipState) {
     state.tooltipElement!,
     state.originElement,
     {
-      placement: placement,
+      placement,
       cssVariableName: 'modifier-tooltip',
       targetOffset: 9,
       viewportOffset: 6

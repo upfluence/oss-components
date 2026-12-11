@@ -342,7 +342,7 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
       module(`for ${type} type`, () => {
         module('when @feedbackMessage is provided', () => {
           test(`the correct message is displayed`, async function (assert) {
-            this.feedbackMessage = { type: type, value: `This is an ${type} message` };
+            this.feedbackMessage = { type, value: `This is an ${type} message` };
             await render(
               hbs`<OSS::CountrySelector @onChange={{this.onchange}} @sourceList={{this.countries}} @feedbackMessage={{this.feedbackMessage}} />`
             );
@@ -350,7 +350,7 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
           });
 
           test(`the correct border is displayed`, async function (assert) {
-            this.feedbackMessage = { type: type, value: `This is an ${type} message` };
+            this.feedbackMessage = { type, value: `This is an ${type} message` };
             await render(
               hbs`<OSS::CountrySelector @onChange={{this.onchange}} @sourceList={{this.countries}} @feedbackMessage={{this.feedbackMessage}} />`
             );

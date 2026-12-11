@@ -39,7 +39,7 @@ const items = [
 ];
 
 const defaultArgs = {
-  items: items,
+  items,
   offset: { mainAxis: -100, crossAxis: -100 },
   placement: 'bottom-start',
   onMouseLeave: fn(),
