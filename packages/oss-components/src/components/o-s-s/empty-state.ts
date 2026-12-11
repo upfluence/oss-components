@@ -12,7 +12,7 @@ export interface OSSEmptyStateArgs {
   /** A title displayed below the icon or badge when the title named block is not provided */
   title?: string | ReturnType<typeof htmlSafe>;
   /** A subtitle displayed under the title in the component */
-  subtitle: ReturnType<typeof htmlSafe>;
+  subtitle: string | ReturnType<typeof htmlSafe>;
   /** The size of the state */
   size?: 'sm' | 'md';
 }

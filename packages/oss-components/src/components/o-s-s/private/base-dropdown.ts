@@ -14,7 +14,12 @@ export interface BaseDropdownArgs {
   hasError?: boolean;
 }
 
-export default class OSSBaseDropdown<T extends BaseDropdownArgs> extends Component<T> {
+export interface BaseDropdownSignature {
+  Args: BaseDropdownArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSBaseDropdown<S extends BaseDropdownSignature> extends Component<S> {
   declare container: HTMLElement & { open?: boolean };
   declare observer: MutationObserver;
   declare portalTarget: HTMLElement;

@@ -23,7 +23,12 @@ const BTN_STYLE_MATCHER: Record<Skin, string> = {
   error: 'destructive'
 };
 
-export default class OSSDialog extends BaseModal<OSSDialogArgs> {
+export interface OSSDialogSignature {
+  Args: OSSDialogArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSDialog extends BaseModal<OSSDialogSignature> {
   constructor(owner: Owner, args: OSSDialogArgs) {
     super(owner, args);
 

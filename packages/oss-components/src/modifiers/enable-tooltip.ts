@@ -1,5 +1,6 @@
 import { setModifierManager, capabilities, type ModifierManager } from '@ember/modifier';
 import { run } from '@ember/runloop';
+import type { htmlSafe } from '@ember/template';
 import { isEmpty } from '@ember/utils';
 import { isTesting } from '@embroider/macros';
 
@@ -9,11 +10,13 @@ import { createAnimation } from '../utils/animation-manager';
 import Dope, { type Placement } from '../utils/dope';
 import { hasOverflow, type OverflowDirection } from '../utils/element';
 
+type TooltipContent = string | ReturnType<typeof htmlSafe>;
+
 type TooltipConfig = {
-  title?: string;
+  title?: TooltipContent;
   placement?: Placement;
   trigger?: string;
-  subtitle?: string;
+  subtitle?: TooltipContent;
   icon?: string;
   html?: boolean;
   displayOnlyOnOverflow?: boolean;
@@ -46,16 +49,16 @@ const DEFAULT_CONFIGURATION = {
   html: false
 };
 
-function setElementContent(element: HTMLElement, value?: string, htmlSafe?: boolean): void {
+function setElementContent(element: HTMLElement, value?: TooltipContent, htmlSafe?: boolean): void {
   if (htmlSafe) {
-    element.innerHTML = value || '';
+    element.innerHTML = value?.toString() || '';
     element.dataset.htmlSafe = 'true';
   } else {
-    element.innerText = value || '';
+    element.innerText = value?.toString() || '';
   }
 }
 
-function generateTitle(container: HTMLElement, title?: string, html?: boolean): void {
+function generateTitle(container: HTMLElement, title?: TooltipContent, html?: boolean): void {
   if (!title) return;
   const titleSpan = document.createElement('span');
   titleSpan.className = 'title';
@@ -70,7 +73,7 @@ function generateIcon(container: HTMLElement, icon?: string): void {
   container.append(iconI);
 }
 
-function generateSubTitle(container: HTMLElement, subtitle?: string, html?: boolean): void {
+function generateSubTitle(container: HTMLElement, subtitle?: TooltipContent, html?: boolean): void {
   if (!subtitle) return;
   const subtitleSpan = document.createElement('span');
   subtitleSpan.className = 'subtitle';
