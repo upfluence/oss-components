@@ -108,6 +108,6 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
 
   @action
   onError(event: Event): void {
-    (<HTMLImageElement>event.target).src = FALLBACK_SVG_URL;
+    (event.target as HTMLImageElement).src = FALLBACK_SVG_URL;
   }
 }

@@ -190,10 +190,10 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
 
   @action
   onFileSelected(event: Event): void {
-    const files = (<HTMLInputElement>event.target).files || [];
+    const files = (event.target as HTMLInputElement).files || [];
     if (files.length === 0) return;
     this._handleFileUpload(files[0]!);
-    (<HTMLInputElement>event.target).value = '';
+    (event.target as HTMLInputElement).value = '';
   }
 
   @action
@@ -221,8 +221,8 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
   _onDragLeave(event: DragEvent): void {
     if (this.args.disabled) return;
     if (
-      (<HTMLElement>event.target).classList.contains('oss-upload-area--dragging') &&
-      !this._DOMElement.contains(<Node>event.relatedTarget)
+      (event.target as HTMLElement).classList.contains('oss-upload-area--dragging') &&
+      !this._DOMElement.contains(event.relatedTarget as Node)
     )
       this.dragging = false;
   }

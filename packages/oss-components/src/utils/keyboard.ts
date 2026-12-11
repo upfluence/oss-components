@@ -25,7 +25,9 @@ function _ensureValueFormat(event: KeyboardEvent, regexp: RegExp, allowDecimal: 
   const checks = [];
 
   checks.push(
-    event.key === '.' ? allowDecimal && (<HTMLInputElement>event.target).value.indexOf('.') < 0 : regexp.test(event.key)
+    event.key === '.'
+      ? allowDecimal && (event.target as HTMLInputElement).value.indexOf('.') < 0
+      : regexp.test(event.key)
   );
 
   if (!checks.every((c) => c) && !AUTHORIZED_INPUTS.find((key: string) => key === event.key)) event.preventDefault();

@@ -79,7 +79,7 @@ export default class OSSUploadItem<T extends OSSUploadItemArgs = OSSUploadItemAr
       };
 
       this.performUpload();
-    } else this.fileUrl = (<FileArtifact>this.args.file).url;
+    } else this.fileUrl = (this.args.file as FileArtifact).url;
   }
 
   get icon(): string {

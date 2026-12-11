@@ -82,7 +82,7 @@ export default class OSSArrayInput extends Component<OSSArrayInputSignature> {
   }
 
   private _editPreviousEntry(): void {
-    this.currentValue = <string>this.items.pop();
+    this.currentValue = this.items.pop() as string;
     this._triggerComponentRedraw();
     this._onChange();
   }

@@ -96,7 +96,7 @@ export default class OSSAvatar extends Component<OSSAvatarSignature> {
 
   @action
   imageLoadError(event: Event): void {
-    (<HTMLImageElement>event.target).src = DEFAULT_IMAGE_URL;
+    (event.target as HTMLImageElement).src = DEFAULT_IMAGE_URL;
     this.hasError = true;
   }
 }

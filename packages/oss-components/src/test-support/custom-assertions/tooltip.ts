@@ -95,7 +95,7 @@ const assertion = (selector: string): TooltipAssertions => ({
     const titleContainer = document.querySelector('.upf-tooltip .title-container .title');
 
     if (titleContainer) {
-      actual = (<HTMLElement>titleContainer).innerText;
+      actual = (titleContainer as HTMLElement).innerText;
       result = actual === title;
     }
 
@@ -115,7 +115,7 @@ const assertion = (selector: string): TooltipAssertions => ({
     const subtitleContainer = document.querySelector('.upf-tooltip .subtitle');
 
     if (subtitleContainer) {
-      actual = (<HTMLElement>subtitleContainer).innerText;
+      actual = (subtitleContainer as HTMLElement).innerText;
       result = actual === subtitle;
     }
 
@@ -131,7 +131,7 @@ const assertion = (selector: string): TooltipAssertions => ({
     await triggerEventOnElement(selector);
 
     const subtitleContainer = document.querySelector('.upf-tooltip .subtitle');
-    const actual = (<HTMLElement>subtitleContainer)?.innerText;
+    const actual = (subtitleContainer as HTMLElement)?.innerText;
     const result = isEmpty(actual);
 
     QUnit.assert.pushResult({
@@ -185,7 +185,7 @@ const assertion = (selector: string): TooltipAssertions => ({
     const tooltip = document.querySelector('.upf-tooltip');
 
     if (tooltip) {
-      actual = (<HTMLElement>tooltip).dataset.placement || '';
+      actual = (tooltip as HTMLElement).dataset.placement || '';
       result = actual === placement;
     }
 
@@ -201,7 +201,7 @@ const assertion = (selector: string): TooltipAssertions => ({
     await triggerEventOnElement(selector);
 
     const titleContainer = document.querySelector('.upf-tooltip .title-container .title');
-    const actual = (<HTMLElement>titleContainer)?.dataset.htmlSafe;
+    const actual = (titleContainer as HTMLElement)?.dataset.htmlSafe;
     const result = actual === 'true';
 
     QUnit.assert.pushResult({
@@ -216,7 +216,7 @@ const assertion = (selector: string): TooltipAssertions => ({
     await triggerEventOnElement(selector);
 
     const titleContainer = document.querySelector('.upf-tooltip .title-container .title');
-    const actual = (<HTMLElement>titleContainer)?.dataset.htmlSafe;
+    const actual = (titleContainer as HTMLElement)?.dataset.htmlSafe;
     const result = actual === undefined;
 
     QUnit.assert.pushResult({

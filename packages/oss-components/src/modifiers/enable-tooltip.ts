@@ -134,7 +134,7 @@ function renderTooltip(state: EnableTooltipState): void {
 }
 
 function destroyWithEvent(state: EnableTooltipState, event?: Event) {
-  const relatedTarget = (<MouseEvent>event)?.relatedTarget;
+  const relatedTarget = (event as MouseEvent)?.relatedTarget;
   if (relatedTarget instanceof Node && state.originElement.contains(relatedTarget)) return;
 
   destroy(state);
@@ -229,10 +229,10 @@ export default setModifierManager(
         const { title, subtitle, icon, html } = state.tooltipConfig;
 
         const titleSpan = state.tooltipElement.querySelector('.title-container .title');
-        if (titleSpan) setElementContent(<HTMLElement>titleSpan, title, html);
+        if (titleSpan) setElementContent(titleSpan as HTMLElement, title, html);
 
         const subtitleSpan = state.tooltipElement.querySelector('.subtitle');
-        if (subtitleSpan) setElementContent(<HTMLElement>subtitleSpan, subtitle, html);
+        if (subtitleSpan) setElementContent(subtitleSpan as HTMLElement, subtitle, html);
 
         const iconI = state.tooltipElement.querySelector('.title-container i');
         if (iconI && icon) iconI.className = icon;
