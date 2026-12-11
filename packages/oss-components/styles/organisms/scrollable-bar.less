@@ -95,6 +95,15 @@
     }
   }
 
+  &--white {
+    .inner-container-btn {
+      &--scrollable-right::after,
+      &--scrollable-left::before {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--color-white) 100%);
+      }
+    }
+  }
+
   .inner-container-icon {
     &--scrollable-right::after {
       position: absolute;
@@ -116,15 +125,6 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--color-white) 100%);
 
       transform: rotate(90deg);
-    }
-  }
-
-  &--plain {
-    .inner-container-btn {
-      &--scrollable-right::after,
-      &--scrollable-left::before {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--color-white) 100%);
-      }
     }
   }
 }

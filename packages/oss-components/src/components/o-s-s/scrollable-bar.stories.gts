@@ -4,8 +4,8 @@ import OSSScrollableBar from './scrollable-bar.ts';
 
 const Template = (args) => ({
   template: hbs`
-    <div style="width: 300px; background-color: {{if this.plain 'white' 'var(--color-gray-50)'}};" >
-      <OSS::ScrollableBar @buttonStyle={{this.buttonStyle}} @plain={{this.plain}}>
+    <div style="width: 300px; background-color: {{if (eq this.shadowColor 'white') 'white' 'var(--color-gray-50)'}};" >
+      <OSS::ScrollableBar @buttonStyle={{this.buttonStyle}} @shadowColor={{this.shadowColor}}>
             <:content as |callbacks|>
               <div {{did-insert callbacks.setupFn}} {{will-destroy callbacks.teardownFn}}>All</div>
               <div {{did-insert callbacks.setupFn}} {{will-destroy callbacks.teardownFn}}>Replies</div>
@@ -24,7 +24,7 @@ const Template = (args) => ({
 
 const defaultArgs = {
   buttonStyle: undefined,
-  plain: undefined
+  shadowColor: undefined
 };
 
 export default {
