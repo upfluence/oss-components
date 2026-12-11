@@ -22,9 +22,7 @@ export default class OSSSmartSkeleton extends OSSSkeleton<OSSSmartSkeletonArgs> 
     }
   }
 
-  inlineStyles = helper((_, { rowStyle }: { rowStyle: string }): string => {
-    return [rowStyle, this.backgroundImage].join('; ');
-  });
+  inlineStyles = helper((_, { rowStyle }: { rowStyle: string }): string => [rowStyle, this.backgroundImage].join('; '));
 
   get height(): number {
     return parseInt((this.args.height || MIN_HEIGHT) as string);

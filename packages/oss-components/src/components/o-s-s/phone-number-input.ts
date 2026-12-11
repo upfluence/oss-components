@@ -110,12 +110,11 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
 
   @action
   onSearch(keyword: string): void {
-    this.filteredCountries = this._countries.filter((country: CountryData) => {
-      return (
+    this.filteredCountries = this._countries.filter(
+      (country: CountryData) =>
         country.name.toLowerCase().indexOf(keyword.toLowerCase()) !== -1 ||
         country.countryCallingCodes[0]?.indexOf(keyword) !== -1
-      );
-    });
+    );
   }
 
   @action

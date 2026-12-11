@@ -115,9 +115,9 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
 
   @action
   search(keyword: string): void {
-    this.filteredItems = this.args.sourceList.filter((item: Item) => {
-      return item.name.toLowerCase().indexOf(keyword.toLowerCase()) !== -1;
-    });
+    this.filteredItems = this.args.sourceList.filter(
+      (item: Item) => item.name.toLowerCase().indexOf(keyword.toLowerCase()) !== -1
+    );
   }
 
   @action

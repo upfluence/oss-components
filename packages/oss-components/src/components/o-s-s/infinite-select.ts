@@ -120,11 +120,11 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     assert('[component][OSS::InfiniteSelect] `onSelect` action is mandatory', typeof this.args.onSelect === 'function');
   }
 
-  findItemIndex = helper((_, { item }: { item: InfinityItem }): number => {
-    return Object.values(this.groups)
+  findItemIndex = helper((_, { item }: { item: InfinityItem }): number =>
+    Object.values(this.groups)
       .flat()
-      .findIndex((element) => element === item);
-  });
+      .findIndex((element) => element === item)
+  );
 
   get groups(): InfinityItemByGroup {
     return (this.args.items ?? []).reduce<InfinityItemByGroup>((groups, item) => {

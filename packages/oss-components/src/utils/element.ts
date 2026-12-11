@@ -7,7 +7,5 @@ export function hasOverflow(element: HTMLElement, direction: OverflowDirection =
       : element.offsetHeight < element.scrollHeight;
   }
 
-  return Array.from(element.children).some((child: Element) => {
-    return hasOverflow(child as HTMLElement, direction);
-  });
+  return Array.from(element.children).some((child: Element) => hasOverflow(child as HTMLElement, direction));
 }

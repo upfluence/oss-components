@@ -55,9 +55,7 @@ export default class OSSProgressBar extends Component<OSSProgressBarSignature> {
     }
   }
 
-  getSegmentValue = helper((_, { skin }: { skin: ProgressBarSkin }): number => {
-    return this.skins[skin] ?? 0;
-  });
+  getSegmentValue = helper((_, { skin }: { skin: ProgressBarSkin }): number => this.skins[skin] ?? 0);
 
   progressBarStyle = helper((_, { value }: { value: number }): ReturnType<typeof htmlSafe> => {
     const styles = [`width: ${value}%`, `--progress-bar-animation-width: ${value}%`];

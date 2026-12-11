@@ -36,9 +36,9 @@ interface OSSSmartImmersiveSelectArgs extends BaseDropdownArgs {
 export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSmartImmersiveSelectArgs> {
   cleanupDrodpownAutoplacement?: () => void;
 
-  isSelected = helper((_, { value }: { value: any }): boolean => {
-    return this.args.values?.some((item) => item.value === value) || false;
-  });
+  isSelected = helper(
+    (_, { value }: { value: any }): boolean => this.args.values?.some((item) => item.value === value) || false
+  );
 
   get hasValue(): boolean {
     return !isBlank(this.args.values);
@@ -75,9 +75,7 @@ export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSm
 
   get values(): SmartImmersiveSelectItem[] {
     let values: SmartImmersiveSelectItem[] = [
-      ...(this.args.values?.filter((el) => {
-        return !isBlank(el) && el !== undefined;
-      }) ?? [])
+      ...(this.args.values?.filter((el) => !isBlank(el) && el !== undefined) ?? [])
     ];
 
     if (this.displayedItems > 0 && values.length > this.displayedItems) {

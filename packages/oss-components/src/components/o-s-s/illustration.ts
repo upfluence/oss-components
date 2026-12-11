@@ -3,8 +3,8 @@ import { isBlank } from '@ember/utils';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-export const extractCSSVars = (): string[] => {
-  return Array.from(document.styleSheets)
+export const extractCSSVars = (): string[] =>
+  Array.from(document.styleSheets)
     .filter((styleSheet) => {
       try {
         return styleSheet.cssRules;
@@ -21,7 +21,6 @@ export const extractCSSVars = (): string[] => {
     })
     .flat()
     .filter((text) => !isBlank(text));
-};
 
 export interface OSSIllustrationArgs {
   /** Path to an SVG Illustration */

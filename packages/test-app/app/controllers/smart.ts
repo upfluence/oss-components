@@ -72,9 +72,7 @@ export default class Smart extends Controller {
   }
 
   get fakeSelectedItems(): { value: string; label: string }[] {
-    const mapped = this.items.map((item) => {
-      return { value: item.value, label: item.label };
-    });
+    const mapped = this.items.map((item) => ({ value: item.value, label: item.label }));
     return [...mapped, ...mapped, ...mapped];
   }
 

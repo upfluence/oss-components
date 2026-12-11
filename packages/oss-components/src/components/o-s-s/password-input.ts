@@ -115,12 +115,10 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   }
 
   get validationIcons(): { state: ValidationState; icon: ValidationStateIcon }[] {
-    return Object.keys(STATE_ICON_MAPPING).map((state: ValidationState) => {
-      return {
-        state,
-        icon: STATE_ICON_MAPPING[state]
-      };
-    });
+    return Object.keys(STATE_ICON_MAPPING).map((state: ValidationState) => ({
+      state,
+      icon: STATE_ICON_MAPPING[state]
+    }));
   }
 
   get autocomplete(): string {
@@ -146,9 +144,7 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
     (
       _,
       { validator, state }: { validator: ValidationTemplateAttributes; state: ValidationState }
-    ): 'visible' | 'invisible' => {
-      return validator.state === state ? 'visible' : 'invisible';
-    }
+    ): 'visible' | 'invisible' => (validator.state === state ? 'visible' : 'invisible')
   );
 
   @action
@@ -171,9 +167,9 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   }
 
   private testAllValidators(value: string): boolean {
-    return this.inputValidators.every((key: InputValidator) => {
-      return !this.validatorSet[key] ? false : this.validatorSet[key]!.regex.test(value!);
-    });
+    return this.inputValidators.every((key: InputValidator) =>
+      !this.validatorSet[key] ? false : this.validatorSet[key]!.regex.test(value!)
+    );
   }
 
   private validationStateFromRegex(regex: RegExp): ValidationState {

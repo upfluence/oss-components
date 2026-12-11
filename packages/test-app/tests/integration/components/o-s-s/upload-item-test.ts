@@ -9,13 +9,12 @@ import sinon from 'sinon';
 import MockUploader from '@upfluence/oss-components/test-support/services/uploader';
 import { FilePrivacy } from '@upfluence/oss-components/types/uploader';
 
-const buildFile = (name = '1px.png', type = 'image/png') => {
-  return new File(
+const buildFile = (name = '1px.png', type = 'image/png') =>
+  new File(
     [new Blob(['iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='])],
     name,
     { type }
   );
-};
 
 module('Integration | Component | o-s-s/upload-item', function (hooks) {
   setupRenderingTest(hooks);

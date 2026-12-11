@@ -32,9 +32,7 @@ export default setModifierManager(
         state.element = element;
 
         state.resizeObserver = new ResizeObserver((entries: ResizeObserverEntry[]) => {
-          const observedEntry = entries.find((entry) => {
-            return entry.target === element;
-          });
+          const observedEntry = entries.find((entry) => entry.target === element);
 
           if (observedEntry) {
             const hasScrollbar = observedEntry.target.scrollHeight > observedEntry.target.clientHeight;

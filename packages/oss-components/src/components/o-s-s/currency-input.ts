@@ -251,11 +251,10 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
 
   @action
   onSearch(keyword: any): void {
-    this.filteredCurrencies = this.currencies.filter((currency: Currency) => {
-      return (
+    this.filteredCurrencies = this.currencies.filter(
+      (currency: Currency) =>
         currency.code.toLowerCase().indexOf(keyword.toLowerCase()) !== -1 || currency.symbol.indexOf(keyword) !== -1
-      );
-    });
+    );
   }
 
   @action
