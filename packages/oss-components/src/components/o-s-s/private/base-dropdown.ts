@@ -19,7 +19,7 @@ export interface BaseDropdownSignature {
   Element: HTMLElement;
 }
 
-export default class OSSBaseDropdown<S extends BaseDropdownSignature> extends Component<S> {
+export default class OSSBaseDropdown<S extends BaseDropdownSignature | BaseDropdownArgs> extends Component<S> {
   declare container: HTMLElement & { open?: boolean };
   declare observer: MutationObserver;
   declare portalTarget: HTMLElement;

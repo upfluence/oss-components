@@ -13,7 +13,7 @@ export interface BaseModalSignature {
   Element: HTMLElement;
 }
 
-export default class BaseModal<S extends BaseModalSignature> extends Component<S> {
+export default class BaseModal<S extends BaseModalSignature | BaseModalArgs> extends Component<S> {
   declare private _elem: HTMLElement;
   declare private _parent: HTMLElement;
   declare protected initialTarget: HTMLElement | null;
