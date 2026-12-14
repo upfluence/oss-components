@@ -1,7 +1,9 @@
 import Component from '@glimmer/component';
 
-type Placement = 'top' | 'left' | 'right' | 'bottom';
-type Size = 'sm' | 'md';
+export const POPOVER_PLACEMENTS = ['top', 'left', 'right', 'bottom'] as const;
+type Placement = (typeof POPOVER_PLACEMENTS)[number];
+export const POPOVER_SIZES = ['sm', 'md'] as const;
+type Size = (typeof POPOVER_SIZES)[number];
 
 export interface OSSPopoverArgs {
   /** The arrow placement definition */

@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 
-type Size = 'xs' | 'sm' | 'md' | 'xl';
+export const SMART_BLOB_SIZES = ['xs', 'sm', 'md', 'xl'] as const;
+type Size = (typeof SMART_BLOB_SIZES)[number];
 
 export interface SmartBlobArgs {
   /**

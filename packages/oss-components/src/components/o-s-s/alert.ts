@@ -2,7 +2,8 @@ import { action } from '@ember/object';
 import type { htmlSafe } from '@ember/template';
 import Component from '@glimmer/component';
 
-type skinType = 'info' | 'success' | 'error' | 'warning';
+export const ALERT_SKINS = ['info', 'success', 'error', 'warning'] as const;
+type skinType = (typeof ALERT_SKINS)[number];
 
 const DEFAULT_SKIN = 'info';
 

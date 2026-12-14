@@ -2,7 +2,8 @@ import { assert } from '@ember/debug';
 import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 
-export type SizeType = 'sm' | 'md' | 'lg';
+export const BADGE_SIZES = ['sm', 'md', 'lg'] as const;
+export type SizeType = (typeof BADGE_SIZES)[number];
 export type SizeDefType = { [key in SizeType]: string };
 export const SizeDefinition: SizeDefType = {
   sm: 'upf-badge--size-sm',
@@ -10,18 +11,20 @@ export const SizeDefinition: SizeDefType = {
   lg: 'upf-badge--size-lg'
 };
 
-export type SkinType =
-  | 'primary'
-  | 'success'
-  | 'alert'
-  | 'error'
-  | 'xtd-cyan'
-  | 'xtd-orange'
-  | 'xtd-yellow'
-  | 'xtd-lime'
-  | 'xtd-blue'
-  | 'xtd-violet'
-  | 'xtd-smart';
+export const BADGE_SKINS = [
+  'primary',
+  'success',
+  'alert',
+  'error',
+  'xtd-cyan',
+  'xtd-orange',
+  'xtd-yellow',
+  'xtd-lime',
+  'xtd-blue',
+  'xtd-violet',
+  'xtd-smart'
+] as const;
+export type SkinType = (typeof BADGE_SKINS)[number];
 export type SkinDefType = { [key in SkinType]: string };
 export const SkinDefinition: SkinDefType = {
   primary: 'upf-badge--primary',

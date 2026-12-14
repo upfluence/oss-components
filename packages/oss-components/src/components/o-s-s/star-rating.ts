@@ -4,7 +4,8 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-type StarType = 'solid' | 'regular';
+export const STAR_TYPES = ['solid', 'regular'] as const;
+type StarType = (typeof STAR_TYPES)[number];
 type Star = { type: StarType };
 
 export interface OSSStarRatingArgs {

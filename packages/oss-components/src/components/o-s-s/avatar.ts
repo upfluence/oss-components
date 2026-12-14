@@ -6,7 +6,8 @@ import { tracked } from '@glimmer/tracking';
 import type { OSSBadgeArgs } from './badge';
 
 type SizeDefType = { [key in SizeType]: string };
-export type SizeType = 'xs' | 'sm' | 'md' | 'lg';
+export const AVATAR_SIZES = ['xs', 'sm', 'md', 'lg'] as const;
+export type SizeType = (typeof AVATAR_SIZES)[number];
 export const SizeDefinition: SizeDefType = {
   xs: 'upf-avatar--xs',
   sm: 'upf-avatar--sm',

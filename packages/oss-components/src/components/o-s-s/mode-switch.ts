@@ -7,7 +7,16 @@ import Component from '@glimmer/component';
 
 import type { OSSTagArgs } from './tag';
 
-type Skin = 'primary' | 'xtd-blue' | 'xtd-cyan' | 'xtd-lime' | 'xtd-orange' | 'xtd-violet' | 'xtd-yellow';
+export const MODE_SWITCH_SKINS = [
+  'primary',
+  'xtd-blue',
+  'xtd-cyan',
+  'xtd-lime',
+  'xtd-orange',
+  'xtd-violet',
+  'xtd-yellow'
+] as const;
+type Skin = (typeof MODE_SWITCH_SKINS)[number];
 
 export type ModeSwitchOption = {
   key: string;

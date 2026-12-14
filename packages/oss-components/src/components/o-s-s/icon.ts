@@ -2,7 +2,8 @@ import { assert } from '@ember/debug';
 import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 
-export type IconStyle = 'solid' | 'regular' | 'light' | 'duotone' | 'brand' | 'flag' | 'duotone-regular';
+export const ICON_STYLES = ['solid', 'regular', 'light', 'duotone', 'brand', 'flag', 'duotone-regular'] as const;
+export type IconStyle = (typeof ICON_STYLES)[number];
 
 export interface OSSIconArgs {
   /** The fontawesome icon value */

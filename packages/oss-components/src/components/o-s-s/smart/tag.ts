@@ -4,7 +4,8 @@ import { tracked } from '@glimmer/tracking';
 
 import { runSmartGradientAnimation } from '../../../utils/run-smart-gradient-animation';
 
-export type TagType = 'keyword' | 'hashtag' | 'mention';
+export const SMART_TAG_TYPES = ['keyword', 'hashtag', 'mention'] as const;
+export type TagType = (typeof SMART_TAG_TYPES)[number];
 export type TagTypeDefinition = { icon?: string; color: string };
 
 const TypeDefinition: Record<TagType, TagTypeDefinition> = {

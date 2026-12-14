@@ -4,7 +4,8 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-export type Mode = 'view' | 'edition';
+export const ATTRIBUTES_PANEL_MODES = ['view', 'edition'] as const;
+export type Mode = (typeof ATTRIBUTES_PANEL_MODES)[number];
 
 export interface OSSAttributesPanelArgs {
   /** The title of the panel */
