@@ -25,7 +25,7 @@ export interface OSSUploadItemArgs {
    * The privacy value of uploaded file. If the value is public, it will be visible by everyone, otherwise it will only
    * be visible by logged-in users
    */
-  privacy: FilePrivacy;
+  privacy: `${FilePrivacy}`;
   /** The scope value */
   scope: string;
   /**
@@ -71,7 +71,7 @@ export default class OSSUploadItem<T extends OSSUploadItemArgs = OSSUploadItemAr
     if (args.file instanceof File) {
       this.request = {
         file: args.file,
-        privacy: args.privacy,
+        privacy: args.privacy as FilePrivacy,
         scope: args.scope,
         onSuccess: this.onUploadSuccess,
         onFailure: this.onUploadFailure,

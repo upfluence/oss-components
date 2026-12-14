@@ -17,12 +17,12 @@ export interface OSSStarRatingArgs {
    * The color of the active stars
    * @default 'yellow'
    */
-  activeColor?: StarColor;
+  activeColor?: keyof typeof StarColor;
   /**
    * The color of the inactive stars
    * @default 'grey'
    */
-  passiveColor?: StarColor;
+  passiveColor?: keyof typeof StarColor;
   passiveStyle?: StarType;
   /**
    * Removes the pointer cursor from the stars
