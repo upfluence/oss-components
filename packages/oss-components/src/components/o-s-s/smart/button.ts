@@ -3,7 +3,8 @@ import type Owner from '@ember/owner';
 
 import OSSButton, { type OSSButtonArgs } from '../button';
 
-type SmartSkinType = 'primary' | 'secondary';
+export const SMART_BUTTON_SKINS = ['primary', 'secondary'] as const;
+type SmartSkinType = (typeof SMART_BUTTON_SKINS)[number];
 
 type SmartSkinDefType = {
   [key in SmartSkinType]: string;

@@ -4,7 +4,8 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-type StarType = 'solid' | 'regular';
+export const STAR_TYPES = ['solid', 'regular'] as const;
+type StarType = (typeof STAR_TYPES)[number];
 type Star = { type: StarType };
 
 export interface OSSStarRatingArgs {
@@ -16,12 +17,12 @@ export interface OSSStarRatingArgs {
    * The color of the active stars
    * @default 'yellow'
    */
-  activeColor?: StarColor;
+  activeColor?: keyof typeof StarColor;
   /**
    * The color of the inactive stars
    * @default 'grey'
    */
-  passiveColor?: StarColor;
+  passiveColor?: keyof typeof StarColor;
   passiveStyle?: StarType;
   /**
    * Removes the pointer cursor from the stars

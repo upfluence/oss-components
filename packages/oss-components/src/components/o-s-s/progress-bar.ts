@@ -8,7 +8,8 @@ export const PROGRESS_BAR_SKINS = ['pending', 'attention', 'warning', 'success',
 export type ProgressBarSkins = (typeof PROGRESS_BAR_SKINS)[number];
 export type ProgressBarSkin = ProgressBarSkins;
 
-type ProgressBarSizes = 'xs' | 'sm';
+export const PROGRESS_BAR_SIZES = ['xs', 'sm'] as const;
+type ProgressBarSizes = (typeof PROGRESS_BAR_SIZES)[number];
 
 export interface OSSProgressBarArgs {
   /** Numbered value between 0 & 100 */

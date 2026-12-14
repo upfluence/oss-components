@@ -33,7 +33,18 @@ interface OSSSmartImmersiveSelectArgs extends BaseDropdownArgs {
   onBottomReached?: () => void;
 }
 
-export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSmartImmersiveSelectArgs> {
+interface OSSSmartImmersiveSelectSignature {
+  Args: OSSSmartImmersiveSelectArgs;
+  Blocks: {
+    /** Content of each selected item */
+    'selected-item': [item: SmartImmersiveSelectItem];
+    /** Content of each option */
+    'option-item': [item: SmartImmersiveSelectItem];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSmartImmersiveSelectSignature> {
   cleanupDrodpownAutoplacement?: () => void;
 
   isSelected = helper((_, { value }: { value: any }): boolean => {

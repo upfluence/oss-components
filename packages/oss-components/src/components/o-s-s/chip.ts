@@ -4,7 +4,8 @@ import type Owner from '@ember/owner';
 import { htmlSafe } from '@ember/template';
 import Component from '@glimmer/component';
 
-export type SkinType = 'default' | 'primary' | 'success' | 'danger';
+export const CHIP_SKINS = ['default', 'primary', 'success', 'danger'] as const;
+export type SkinType = (typeof CHIP_SKINS)[number];
 
 type SkinDefType = {
   [key in SkinType]: string;

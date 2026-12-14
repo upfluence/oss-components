@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import type Owner from '@ember/owner';
 import type RouterService from '@ember/routing/router-service';
 import { service } from '@ember/service';
+import type { htmlSafe } from '@ember/template';
 import Component from '@glimmer/component';
 
 export type LinkType = {
@@ -12,9 +13,9 @@ export type LinkType = {
 
 export interface OSSLinkArgs {
   /** Icon set on the left position. Font Awesome class, for example: far fa-link */
-  icon: string;
+  icon?: string;
   /** Label of the link. */
-  label: string;
+  label: string | ReturnType<typeof htmlSafe>;
   /**
    * Object composed of 'href' and 'target' which allows to define the redirection. These are the same attributes as for
    * the HTML element `<a>`

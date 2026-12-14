@@ -1,8 +1,11 @@
 import { setModifierManager, capabilities, type ModifierManager } from '@ember/modifier';
 
+import type { FunctionBasedModifier } from 'ember-modifier';
+
 import {
   installScrollReachedModifier,
   updateScrollReachedModifier,
+  type ScrollReachedSignature,
   type State
 } from './install-scroll-reached-modifier';
 
@@ -37,4 +40,4 @@ export default setModifierManager(
       }
     }) as unknown as ModifierManager<unknown>,
   class OnTopReachedModifierManager {}
-);
+) as unknown as FunctionBasedModifier<ScrollReachedSignature>;

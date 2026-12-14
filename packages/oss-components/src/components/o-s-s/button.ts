@@ -4,36 +4,40 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-export type SkinType =
-  | 'default'
-  | 'primary'
-  | 'primary-smart'
-  | 'secondary'
-  | 'secondary-smart'
-  | 'destructive'
-  | 'success'
-  | 'alert'
-  | 'instagram'
-  | 'facebook'
-  | 'youtube'
-  | 'primary-gradient'
-  | 'xtd-cyan'
-  | 'xtd-orange'
-  | 'xtd-yellow'
-  | 'xtd-lime'
-  | 'xtd-blue'
-  | 'xtd-violet';
+export const BUTTON_SKINS = [
+  'default',
+  'primary',
+  'primary-smart',
+  'secondary',
+  'secondary-smart',
+  'destructive',
+  'success',
+  'alert',
+  'instagram',
+  'facebook',
+  'youtube',
+  'primary-gradient',
+  'xtd-cyan',
+  'xtd-orange',
+  'xtd-yellow',
+  'xtd-lime',
+  'xtd-blue',
+  'xtd-violet'
+] as const;
+export type SkinType = (typeof BUTTON_SKINS)[number];
 
 type SkinDefType = {
   [key in SkinType]: string;
 };
 
-export type SizeType = 'xs' | 'sm' | 'md' | 'lg';
+export const BUTTON_SIZES = ['xs', 'sm', 'md', 'lg'] as const;
+export type SizeType = (typeof BUTTON_SIZES)[number];
 type SizeDefType = {
   [key in SizeType]: string;
 };
 
-type ThemeType = 'light' | 'dark';
+export const BUTTON_THEMES = ['light', 'dark'] as const;
+type ThemeType = (typeof BUTTON_THEMES)[number];
 type ThemeDefType = {
   [key in ThemeType]?: string;
 };

@@ -35,7 +35,7 @@ export interface OSSUploadAreaArgs {
    * be visible by logged-in users
    * @default 'private'
    */
-  privacy?: FilePrivacy;
+  privacy?: `${FilePrivacy}`;
   /** The scope value */
   scope?: string;
   /** The rules to upload a file. There are two rules types: filesize and filetype */
@@ -158,7 +158,7 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
   }
 
   get filePrivacy(): FilePrivacy {
-    return this.args.privacy || FilePrivacy.PRIVATE;
+    return (this.args.privacy as FilePrivacy | undefined) || FilePrivacy.PRIVATE;
   }
 
   get scope(): string {

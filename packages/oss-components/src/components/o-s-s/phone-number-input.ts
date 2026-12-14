@@ -27,7 +27,12 @@ const AUTHORIZED_KEYS = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab'
 const AUTHORIZED_COMBO_KEYS = ['v', 'a', 'z', 'c', 'x'];
 const NOT_NUMERIC = /[^\d]/g;
 
-export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInputArgs> {
+interface OSSPhoneNumberInputSignature {
+  Args: OSSPhoneNumberInputArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInputSignature> {
   @service declare intl: IntlService;
 
   private _countries = countries;

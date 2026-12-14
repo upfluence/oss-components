@@ -8,7 +8,8 @@ import { tracked } from '@glimmer/tracking';
 import { runSmartGradientAnimation } from '../../../../utils/run-smart-gradient-animation';
 
 const FALLBACK_SVG_URL = '/@upfluence/oss-components/assets/images/picture-frame.svg';
-type size = 'sm' | 'md' | 'lg';
+export const SMART_IMMERSIVE_LOGO_SIZES = ['sm', 'md', 'lg'] as const;
+type size = (typeof SMART_IMMERSIVE_LOGO_SIZES)[number];
 
 export interface OSSSmartImmersiveLogoArgs {
   /** Icon name and color for icon mode (e.g., "rabbit:orange") */

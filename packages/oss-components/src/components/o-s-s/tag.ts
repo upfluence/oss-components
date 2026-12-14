@@ -3,20 +3,22 @@ import type Owner from '@ember/owner';
 import { htmlSafe, type SafeString } from '@ember/template';
 import Component from '@glimmer/component';
 
-export type SkinType =
-  | 'primary'
-  | 'primary-gradient'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'secondary'
-  | 'xtd-orange'
-  | 'xtd-cyan'
-  | 'xtd-yellow'
-  | 'xtd-blue'
-  | 'xtd-violet'
-  | 'xtd-lime'
-  | 'chat-gpt';
+export const TAG_SKINS = [
+  'primary',
+  'primary-gradient',
+  'success',
+  'warning',
+  'danger',
+  'secondary',
+  'xtd-orange',
+  'xtd-cyan',
+  'xtd-yellow',
+  'xtd-blue',
+  'xtd-violet',
+  'xtd-lime',
+  'chat-gpt'
+] as const;
+export type SkinType = (typeof TAG_SKINS)[number];
 
 type SkinDefType = {
   [key in SkinType]: string;

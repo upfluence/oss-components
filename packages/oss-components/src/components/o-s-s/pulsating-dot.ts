@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 
-type Skin = 'primary' | 'success' | 'error' | 'warning';
+export const PULSATING_DOT_SKINS = ['primary', 'success', 'error', 'warning'] as const;
+type Skin = (typeof PULSATING_DOT_SKINS)[number];
 
 export interface OSSPulsatingDotArgs {
   /**

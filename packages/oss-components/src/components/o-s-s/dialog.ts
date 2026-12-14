@@ -5,7 +5,8 @@ import type Owner from '@ember/owner';
 import { isSafeString } from '../../utils';
 import BaseModal, { type BaseModalArgs } from './private/base-modal';
 
-export type Skin = 'alert' | 'primary' | 'error';
+export const DIALOG_SKINS = ['alert', 'primary', 'error'] as const;
+export type Skin = (typeof DIALOG_SKINS)[number];
 export type ButtonDefinition = { label: string; action: () => unknown; loading?: boolean; icon?: string };
 
 export interface OSSDialogArgs extends BaseModalArgs {
@@ -23,7 +24,12 @@ const BTN_STYLE_MATCHER: Record<Skin, string> = {
   error: 'destructive'
 };
 
-export default class OSSDialog extends BaseModal<OSSDialogArgs> {
+export interface OSSDialogSignature {
+  Args: OSSDialogArgs;
+  Element: HTMLElement;
+}
+
+export default class OSSDialog extends BaseModal<OSSDialogSignature> {
   constructor(owner: Owner, args: OSSDialogArgs) {
     super(owner, args);
 

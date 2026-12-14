@@ -85,6 +85,20 @@ FontAwesome is owned by the consuming app: install your licensed FontAwesome pac
 
 Follow [Consumer-owned asset maps](docs/asset-map.md). The consuming app explicitly calls `injectAssetMap` from `@upfluence/oss-components/build/classic-asset-map.cjs` (classic builds) or adds the `assetMap` plugin from `@upfluence/oss-components/build/vite-asset-map.mjs` (Vite builds); addon hooks do not activate either. Remove competing ember-cli-ifa registrations when adopting this adapter.
 
+### Glint template registry
+
+`.gts` and `.gjs` files import OSS components, helpers and modifiers directly, with no setup. `.hbs` templates checked by Glint 1 (`ember-loose` environment) resolve them by name through Glint's registry: extend the one OSS generates rather than declaring OSS entries yourself.
+
+```ts
+import type OSSComponentsRegistry from '@upfluence/oss-components/template-registry';
+
+declare module '@glint/environment-ember-loose/registry' {
+  export default interface Registry extends OSSComponentsRegistry {}
+}
+```
+
+It lists every component, helper and modifier the app namespace re-exports: components as both `OSS::Button` and `o-s-s/button`, helpers and modifiers by their dashed name. Drop your own OSS entries when you adopt it: an entry declared in your `Registry` silently wins over the generated one, so a leftover copy keeps its stale types. To override an entry on purpose, extend `Omit<OSSComponentsRegistry, 'enable-tooltip'>` and declare yours. Components still written in JavaScript accept no arguments until they're converted to TypeScript with a signature. Glint 2 doesn't check `.hbs` templates, so the registry only matters while an app runs Glint 1 on them.
+
 ## Patterns
 
 Patterns attach a UX behavior to an existing action, such as asking for confirmation before running it. Import them from `@upfluence/oss-components/patterns/...` and see the [Patterns docs in Storybook](https://storybook.upfluence.co/?path=/docs/patterns-confirmation--docs) (source in [`packages/test-app/stories/patterns`](packages/test-app/stories/patterns)).
@@ -144,11 +158,11 @@ pnpm destroy component o-s-s/example-card --dry-run
 
 Add `--dry-run` to either command to preview the file paths. Components get paired `.ts` and `.hbs` files and a colocated story. Rendering tests go in the test app's `tests/integration` directory. Services and utilities get unit tests. Helpers and modifiers default to classes and accept `--blueprint function`.
 
-Rollup discovers the generated modules. Wildcard exports provide the compiled JavaScript and declarations under the canonical package paths. The pnpm lockfile pins the generator branch's resolved commit. Run `pnpm -w update @upfluence/ember-blueprints` to pick up a newer commit from that branch.
+Rollup discovers the generated modules and adds them to the [Glint template registry](#glint-template-registry). Wildcard exports provide the compiled JavaScript and declarations under the canonical package paths. The pnpm lockfile pins the generator branch's resolved commit. Run `pnpm -w update @upfluence/ember-blueprints` to pick up a newer commit from that branch.
 
 ## Packaging and release
 
-`prepack` builds JavaScript and declarations. Verify with `npm pack --dry-run` from `packages/oss-components`. Runtime exports, styles, public assets, translations, the asset-map build adapters (the classic wrapper and the Vite plugin), and the template lint plugin are included; stories and test-app files are excluded.
+`prepack` builds JavaScript and declarations. Verify with `npm pack --dry-run` from `packages/oss-components`. Runtime exports, styles, public assets, translations, the asset-map build adapters (the classic wrapper and the Vite plugin), the Glint template registry, and the template lint plugin are included; stories and test-app files are excluded.
 
 Release versioning uses root `pnpm exec release-it major`; tagged CI publishes from the addon package to GitHub Packages after checks and both Ember scenarios pass. Use `pnpm exec release-it major --dry-run --ci` to inspect the release workflow. The migration itself does not publish or change versions.
 

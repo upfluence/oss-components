@@ -1,6 +1,8 @@
 import { setModifierManager, capabilities, type ModifierManager } from '@ember/modifier';
 import { scheduleOnce } from '@ember/runloop';
 
+import type { FunctionBasedModifier } from 'ember-modifier';
+
 import attachDropdown, { type AttachmentOptions } from '../utils/attach-dropdown';
 
 type AttachElementArgs = {
@@ -8,6 +10,12 @@ type AttachElementArgs = {
     to: string | HTMLElement;
   } & AttachmentOptions;
 };
+
+interface AttachElementSignature {
+  Element: HTMLElement;
+  Args: { Named: AttachElementArgs['named'] };
+}
+
 type AttachElementState = {
   cleanupDrodpownAutoplacement?: () => void;
   referenceTarget: HTMLElement | null;
@@ -66,4 +74,4 @@ export default setModifierManager(
     }) as unknown as ModifierManager<unknown>,
 
   class AttachElementModifierNewManager {}
-);
+) as unknown as FunctionBasedModifier<AttachElementSignature>;

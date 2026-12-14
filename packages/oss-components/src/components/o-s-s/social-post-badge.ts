@@ -3,18 +3,20 @@ import { action } from '@ember/object';
 import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 
-export type SocialPostType =
-  | 'article'
-  | 'facebook_status'
-  | 'instagram_media'
-  | 'instagram_reel'
-  | 'tiktok_video'
-  | 'story'
-  | 'tweet'
-  | 'pin'
-  | 'youtube_video'
-  | 'youtube_short'
-  | 'twitch_stream';
+export const SOCIAL_POST_TYPES = [
+  'article',
+  'facebook_status',
+  'instagram_media',
+  'instagram_reel',
+  'tiktok_video',
+  'story',
+  'tweet',
+  'pin',
+  'youtube_video',
+  'youtube_short',
+  'twitch_stream'
+] as const;
+export type SocialPostType = (typeof SOCIAL_POST_TYPES)[number];
 
 type skinDefinitionType = { [key in SocialPostType]: string };
 

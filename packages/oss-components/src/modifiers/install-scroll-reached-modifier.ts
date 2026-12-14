@@ -8,6 +8,11 @@ export type State = {
 type Callback = (...args: [Element, Event]) => unknown;
 type ShouldTrigger = (...args: [Element, number]) => boolean;
 
+export interface ScrollReachedSignature {
+  Element: Element;
+  Args: { Positional: [callback: Callback]; Named: { offset?: number } };
+}
+
 const TRIGGER_OFFSET = 20;
 
 export function installScrollReachedModifier(

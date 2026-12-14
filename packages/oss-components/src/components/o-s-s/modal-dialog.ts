@@ -5,6 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import BaseModal, { type BaseModalArgs } from './private/base-modal';
 
 export interface OSSModalDialogArgs extends BaseModalArgs {
+  close: NonNullable<BaseModalArgs['close']>;
   title: string;
   subtitle?: string;
   icon?: string;
@@ -12,7 +13,20 @@ export interface OSSModalDialogArgs extends BaseModalArgs {
   enqueue?: boolean;
 }
 
-export default class OSSModalDialog extends BaseModal<OSSModalDialogArgs> {
+export interface OSSModalDialogSignature {
+  Args: OSSModalDialogArgs;
+  Blocks: {
+    /** Illustration rendered above the content */
+    illustration: [];
+    /** Body of the modal */
+    content: [];
+    /** Footer of the modal, usually its actions */
+    footer: [];
+  };
+  Element: HTMLElement;
+}
+
+export default class OSSModalDialog extends BaseModal<OSSModalDialogSignature> {
   @tracked displayModal: boolean = true;
 
   constructor(owner: Owner, args: OSSModalDialogArgs) {

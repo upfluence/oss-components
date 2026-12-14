@@ -3,7 +3,8 @@ import { action } from '@ember/object';
 import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 
-export type textAreaResizeOptions = 'vertical' | 'horizontal' | 'none';
+export const TEXT_AREA_RESIZE_OPTIONS = ['vertical', 'horizontal', 'none'] as const;
+export type textAreaResizeOptions = (typeof TEXT_AREA_RESIZE_OPTIONS)[number];
 
 export interface OSSTextAreaArgs {
   /**

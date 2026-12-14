@@ -2,7 +2,8 @@ import { assert } from '@ember/debug';
 import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 
-export type SizeType = 'sm' | 'md' | 'lg';
+export const BADGE_SIZES = ['sm', 'md', 'lg'] as const;
+export type SizeType = (typeof BADGE_SIZES)[number];
 export type SizeDefType = { [key in SizeType]: string };
 export const SizeDefinition: SizeDefType = {
   sm: 'upf-badge--size-sm',
@@ -10,18 +11,20 @@ export const SizeDefinition: SizeDefType = {
   lg: 'upf-badge--size-lg'
 };
 
-export type SkinType =
-  | 'primary'
-  | 'success'
-  | 'alert'
-  | 'error'
-  | 'xtd-cyan'
-  | 'xtd-orange'
-  | 'xtd-yellow'
-  | 'xtd-lime'
-  | 'xtd-blue'
-  | 'xtd-violet'
-  | 'xtd-smart';
+export const BADGE_SKINS = [
+  'primary',
+  'success',
+  'alert',
+  'error',
+  'xtd-cyan',
+  'xtd-orange',
+  'xtd-yellow',
+  'xtd-lime',
+  'xtd-blue',
+  'xtd-violet',
+  'xtd-smart'
+] as const;
+export type SkinType = (typeof BADGE_SKINS)[number];
 export type SkinDefType = { [key in SkinType]: string };
 export const SkinDefinition: SkinDefType = {
   primary: 'upf-badge--primary',
@@ -39,11 +42,11 @@ export const SkinDefinition: SkinDefType = {
 
 export interface OSSBadgeArgs {
   /** Font Awesome class, for example: far fa-envelope-open */
-  icon: string;
+  icon?: string;
   /** URL of an image */
-  image: string;
+  image?: string;
   /** Text to display inside the badge */
-  text: string;
+  text?: string;
   /** Adjust the skin of the badge */
   skin?: SkinType;
   /**
@@ -69,7 +72,7 @@ export default class OSSBadge<T extends OSSBadgeArgs = OSSBadgeArgs> extends Com
 
     if (bypassAssertions) return;
 
-    const contentArguments = [args.icon, args.image, args.text].filter((arg: string) => arg);
+    const contentArguments = [args.icon, args.image, args.text].filter((arg) => arg);
 
     assert(
       `[component][OSS::Badge] One of @icon, @image or @text arguments is mandatory. You passed ${contentArguments.length} arguments`,

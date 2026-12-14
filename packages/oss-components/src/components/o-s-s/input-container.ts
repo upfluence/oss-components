@@ -9,7 +9,7 @@ export type { FeedbackMessage };
 
 export interface OSSInputContainerArgs {
   /** Value of the input */
-  value?: string;
+  value?: string | null;
   /**
    * Disable the default input (when not passing an input named block)
    * @default false

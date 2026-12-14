@@ -4,7 +4,8 @@ import Component from '@glimmer/component';
 import type { FeedbackMessage } from '../../types';
 import { ALLOWED_FEEDBACK_MESSAGE_TYPES } from '../../utils';
 
-type SizeType = 'sm' | 'md' | 'lg';
+export const BANNER_SIZES = ['sm', 'md', 'lg'] as const;
+type SizeType = (typeof BANNER_SIZES)[number];
 
 export interface OSSBannerArgs {
   /** Sets the component's title */
