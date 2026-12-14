@@ -1,1 +1,0 @@
-import{n as r}from"./rolldown-runtime-Db735jMf.js";import{f as n,u as e}from"./index-Cn-XMJI4-D3gXRbkD.js";import{t}from"./helper-D4qOdsZr.js";function o([r,n],e){return e.forceNumber&&("number"!=typeof r&&(r=Number(r)),"number"!=typeof n&&(n=Number(n))),r>n}var u;function m(){return(m=r(()=>{t(),u=e(o)}))()}function f(){return(f=r(()=>{m()}))()}export{u as n,m as r,f as t};
