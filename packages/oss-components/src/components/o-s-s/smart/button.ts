@@ -5,11 +5,11 @@ import OSSButton, { type OSSButtonArgs } from '../button';
 
 type SmartSkinType = 'primary' | 'secondary';
 
-type SmartSkinDefType = {
+type SmartSkinDefinitionType = {
   [key in SmartSkinType]: string;
 };
 
-const SmartSkinDefinition: SmartSkinDefType = {
+const SmartSkinDefinition: SmartSkinDefinitionType = {
   primary: 'primary',
   secondary: 'secondary'
 };

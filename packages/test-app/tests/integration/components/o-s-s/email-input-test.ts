@@ -76,9 +76,9 @@ module('Integration | Component | o-s-s/email-input', function (hooks) {
 
   test('it throws an error when the @value parameter is missing', async function (assert) {
     assert.expect(1);
-    setupOnerror((err: any) => {
+    setupOnerror((error: any) => {
       assert.strictEqual(
-        err.message,
+        error.message,
         'Assertion Failed: [component][OSS::EmailInput] The @value parameter is mandatory'
       );
     });

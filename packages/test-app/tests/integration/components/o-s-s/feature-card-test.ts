@@ -89,8 +89,8 @@ module('Integration | Component | o-s-s/feature-card', function (hooks) {
   module('Error management', () => {
     test('it throws when @title is missing', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [OSS::FeatureCard] The @title parameter is mandatory');
+      setupOnerror((error: any) => {
+        assert.strictEqual(error.message, 'Assertion Failed: [OSS::FeatureCard] The @title parameter is mandatory');
       });
 
       await renderExpectingError(
@@ -101,8 +101,11 @@ module('Integration | Component | o-s-s/feature-card', function (hooks) {
 
     test('it throws when @description is missing', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [OSS::FeatureCard] The @description parameter is mandatory');
+      setupOnerror((error: any) => {
+        assert.strictEqual(
+          error.message,
+          'Assertion Failed: [OSS::FeatureCard] The @description parameter is mandatory'
+        );
       });
 
       await renderExpectingError(
@@ -113,9 +116,9 @@ module('Integration | Component | o-s-s/feature-card', function (hooks) {
 
     test('it throws when @image is missing', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [OSS::FeatureCard] The @image parameter is mandatory and must contain a src key'
         );
       });
@@ -128,9 +131,9 @@ module('Integration | Component | o-s-s/feature-card', function (hooks) {
 
     test('it throws when @colorVariant is unknown', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [OSS::FeatureCard] @colorVariant must be one of: blue, violet, yellow'
         );
       });
@@ -143,8 +146,8 @@ module('Integration | Component | o-s-s/feature-card', function (hooks) {
 
     test('it throws when @shadowVariant is unknown', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [OSS::FeatureCard] @shadowVariant must be one of: sm, lg');
+      setupOnerror((error: any) => {
+        assert.strictEqual(error.message, 'Assertion Failed: [OSS::FeatureCard] @shadowVariant must be one of: sm, lg');
       });
 
       await renderExpectingError(

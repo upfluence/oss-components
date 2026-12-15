@@ -7,12 +7,12 @@ import sinon from 'sinon';
 import type WizardManager from '@upfluence/oss-components/services/wizard-manager';
 import type { WizardConfiguration } from '@upfluence/oss-components/services/wizard-manager';
 
-function createStep(key: string, opts: any = {}) {
-  return { key, componentClass: {}, ...opts };
+function createStep(key: string, options: any = {}) {
+  return { key, componentClass: {}, ...options };
 }
 
-function createSection(key: string, steps: any[], opts: any = {}) {
-  return { key, steps, ...opts };
+function createSection(key: string, steps: any[], options: any = {}) {
+  return { key, steps, ...options };
 }
 
 module('Unit | Service | wizard-manager', function (hooks) {

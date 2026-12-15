@@ -222,14 +222,14 @@ export default class Visual extends Controller {
   }
 
   @action
-  onRadioBtnChange(radioBtnKey: 'radio1' | 'radio2', newValue: boolean): void {
-    this[radioBtnKey] = newValue;
+  onRadioBtnChange(radioButtonKey: 'radio1' | 'radio2', newValue: boolean): void {
+    this[radioButtonKey] = newValue;
   }
 
   @action
   toggleMedia(key: string): void {
     console.log('toggled key', key);
-    const index = this.media.findIndex((el) => el.key === key) as number;
+    const index = this.media.findIndex((element) => element.key === key) as number;
     this.media[index]!.active = !this.media[index]?.active;
   }
 

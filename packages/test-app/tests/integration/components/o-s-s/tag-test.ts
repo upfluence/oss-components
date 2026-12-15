@@ -110,9 +110,9 @@ module('Integration | Component | o-s-s/tag', function (hooks) {
 
   test('it fails if @label and @icon are missing', async function (assert) {
     assert.expect(1);
-    setupOnerror((err: { message: string }) => {
+    setupOnerror((error: { message: string }) => {
       assert.strictEqual(
-        err.message,
+        error.message,
         'Assertion Failed: [component][OSS::Tag] You must pass either a @label or an @icon argument.'
       );
     });

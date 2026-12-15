@@ -39,10 +39,10 @@ module('Integration | Component | o-s-s/form', function (hooks) {
     assert.ok(
       this.onSetup.calledOnceWithExactly(
         sinon.match(
-          (obj: unknown) =>
-            obj &&
-            typeof obj === 'object' &&
-            ['validateForm', 'validateField', 'getErrors', 'clearErrors'].every((func) => func in obj)
+          (object: unknown) =>
+            object &&
+            typeof object === 'object' &&
+            ['validateForm', 'validateField', 'getErrors', 'clearErrors'].every((method) => method in object)
         )
       )
     );

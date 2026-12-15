@@ -153,9 +153,9 @@ module('Integration | Component | o-s-s/smart/button', function (hooks) {
   module('Error management', function () {
     test('it fails if @label, @icon and @iconUrl are missing', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: { message: string }) => {
+      setupOnerror((error: { message: string }) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::Smart::Button] You must pass either a @label, an @icon or an @iconUrl argument.'
         );
       });

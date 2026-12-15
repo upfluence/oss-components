@@ -47,7 +47,7 @@ function addonPublicAssets() {
 }
 
 async function viteBuild(root, { base = '/', plugin = assetMap() } = {}) {
-  const outDir = path.join(root, 'dist');
+  const outputDirectory = path.join(root, 'dist');
   await build({
     root,
     base,
@@ -56,7 +56,7 @@ async function viteBuild(root, { base = '/', plugin = assetMap() } = {}) {
     logLevel: 'silent',
     plugins: [addonPublicAssets(), plugin],
     build: {
-      outDir,
+      outDir: outputDirectory,
       emptyOutDir: true,
       assetsInlineLimit: 0,
       rolldownOptions: {
@@ -64,10 +64,10 @@ async function viteBuild(root, { base = '/', plugin = assetMap() } = {}) {
       }
     }
   });
-  return outDir;
+  return outputDirectory;
 }
 
-async function devServer(t, root, base = '/plugin/') {
+async function developmentServer(t, root, base = '/plugin/') {
   const server = await createServer({
     root,
     base,
@@ -88,12 +88,12 @@ function manifestIn(html) {
   return JSON.parse(decodeURIComponent(content));
 }
 
-function manifestAt(outDir, file = 'index.html') {
-  return manifestIn(fs.readFileSync(path.join(outDir, file), 'utf8'));
+function manifestAt(outputDirectory, file = 'index.html') {
+  return manifestIn(fs.readFileSync(path.join(outputDirectory, file), 'utf8'));
 }
 
-function builtCode(outDir, extension) {
-  const assets = path.join(outDir, 'assets');
+function builtCode(outputDirectory, extension) {
+  const assets = path.join(outputDirectory, 'assets');
   return fs
     .readdirSync(assets)
     .filter((file) => file.endsWith(extension))
@@ -102,7 +102,7 @@ function builtCode(outDir, extension) {
 }
 
 test('dev server injects an empty, disabled map rooted at the base', async (t) => {
-  const transform = await devServer(t, fixture(t));
+  const transform = await developmentServer(t, fixture(t));
   for (const file of ['index.html', 'tests/index.html'])
     assert.deepEqual(manifestIn(await transform(file)), {
       assets: {},
@@ -114,10 +114,10 @@ test('dev server injects an empty, disabled map rooted at the base', async (t) =
 
 test('build maps app public and addon public assets to hashed copies', async (t) => {
   const root = fixture(t);
-  const outDir = await viteBuild(root);
-  const manifest = manifestAt(outDir);
+  const outputDirectory = await viteBuild(root);
+  const manifest = manifestAt(outputDirectory);
 
-  assert.deepEqual(manifestAt(outDir, 'tests/index.html'), manifest);
+  assert.deepEqual(manifestAt(outputDirectory, 'tests/index.html'), manifest);
   assert.equal(manifest.prepend, '');
   assert.equal(manifest.rootURL, '/');
   assert.equal(manifest.enabled, true);
@@ -128,23 +128,23 @@ test('build maps app public and addon public assets to hashed copies', async (t)
     assert.match(hashed, /-[\da-f]{16}\.svg$/);
     assert.equal(path.posix.dirname(hashed), path.posix.dirname(logical), 'keeps the directory layout');
     assert.equal(
-      fs.readFileSync(path.join(outDir, hashed), 'utf8'),
-      fs.readFileSync(path.join(outDir, logical), 'utf8')
+      fs.readFileSync(path.join(outputDirectory, hashed), 'utf8'),
+      fs.readFileSync(path.join(outputDirectory, logical), 'utf8')
     );
   }
 
-  const viteHashed = fs.readdirSync(path.join(outDir, 'assets')).filter((file) => file.startsWith('logo-'));
+  const viteHashed = fs.readdirSync(path.join(outputDirectory, 'assets')).filter((file) => file.startsWith('logo-'));
   assert.equal(viteHashed.length, 1, 'Vite still fingerprints imported assets itself, once');
-  assert.ok(fs.existsSync(path.join(outDir, 'robots.txt')));
+  assert.ok(fs.existsSync(path.join(outputDirectory, 'robots.txt')));
 });
 
 test('an absolute base becomes the CDN prepend', async (t) => {
-  const outDir = await viteBuild(fixture(t), { base: 'https://cdn.example.com/amb/' });
-  const manifest = manifestAt(outDir);
+  const outputDirectory = await viteBuild(fixture(t), { base: 'https://cdn.example.com/amb/' });
+  const manifest = manifestAt(outputDirectory);
   assert.equal(manifest.prepend, 'https://cdn.example.com/amb/');
   assert.equal(manifest.rootURL, '/');
   for (const hashed of Object.values(manifest.assets))
-    assert.ok(fs.existsSync(path.join(outDir, hashed)), `${hashed} is an output-relative path`);
+    assert.ok(fs.existsSync(path.join(outputDirectory, hashed)), `${hashed} is an output-relative path`);
 });
 
 test('build rewrites stable URLs of public files in modules to their hashed copies', async (t) => {
@@ -155,12 +155,12 @@ test('build rewrites stable URLs of public files in modules to their hashed copi
       'document.body.dataset.unknown = "/assets/images/unknown.svg";'
     ].join('\n')
   });
-  const outDir = await viteBuild(root, { base: 'https://cdn.example.com/amb/' });
-  const js = builtCode(outDir, '.js');
-  const hashed = manifestAt(outDir).assets[appAsset];
+  const outputDirectory = await viteBuild(root, { base: 'https://cdn.example.com/amb/' });
+  const js = builtCode(outputDirectory, '.js');
+  const hashed = manifestAt(outputDirectory).assets[appAsset];
 
   assert.ok(js.includes(`https://cdn.example.com/amb/${hashed}`), 'points at the hashed copy on the base');
-  assert.ok(fs.existsSync(path.join(outDir, hashed)));
+  assert.ok(fs.existsSync(path.join(outputDirectory, hashed)));
   assert.match(js, new RegExp(`["'\`]${appAsset}["'\`]`), 'bare logical names stay for the asset-map helper');
   assert.ok(js.includes('/assets/images/unknown.svg'), 'unknown URLs stay as written');
 });
@@ -174,22 +174,22 @@ test('build hands Less url()s of public files to Vite, which hashes them', async
       ".unknown { background: url('/assets/images/unknown.svg'); }"
     ].join('\n')
   });
-  const outDir = await viteBuild(root, { base: 'https://cdn.example.com/amb/' });
-  const urls = [...builtCode(outDir, '.css').matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(([, url]) => url);
+  const outputDirectory = await viteBuild(root, { base: 'https://cdn.example.com/amb/' });
+  const urls = [...builtCode(outputDirectory, '.css').matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(([, url]) => url);
 
   for (const name of ['consumer', 'body']) {
     const url = urls.find((candidate) => candidate.includes(name));
     assert.match(url, new RegExp(`^https://cdn\\.example\\.com/amb/assets/${name}-[\\w-]+\\.(svg|woff2)$`));
-    assert.ok(fs.existsSync(path.join(outDir, url.replace('https://cdn.example.com/amb/', ''))));
+    assert.ok(fs.existsSync(path.join(outputDirectory, url.replace('https://cdn.example.com/amb/', ''))));
   }
   assert.ok(urls.includes('/assets/images/unknown.svg'), 'unknown URLs stay as written');
 });
 
 test('extensions narrows the fingerprinted files', async (t) => {
-  const outDir = await viteBuild(fixture(t, { 'public/assets/images/photo.png': 'png' }), {
+  const outputDirectory = await viteBuild(fixture(t, { 'public/assets/images/photo.png': 'png' }), {
     plugin: assetMap({ extensions: ['.PNG'] })
   });
-  assert.deepEqual(Object.keys(manifestAt(outDir).assets), ['assets/images/photo.png']);
+  assert.deepEqual(Object.keys(manifestAt(outputDirectory).assets), ['assets/images/photo.png']);
 });
 
 test('rebuilds with the same plugin instance map the new content, not stale data', async (t) => {
@@ -214,7 +214,7 @@ for (const [description, html, error] of invalidEntries) {
   });
 
   test(`dev server rejects ${description}`, async (t) => {
-    const transform = await devServer(t, fixture(t, { 'tests/index.html': html }));
+    const transform = await developmentServer(t, fixture(t, { 'tests/index.html': html }));
     await assert.rejects(transform('tests/index.html'), error);
   });
 }
@@ -228,13 +228,13 @@ test('relativeBase rewrites stable URLs and Less url()s relative to the document
     'main.js': `import "./styles.less";\ndocument.body.dataset.app = "/${appAsset}";\n`,
     'styles.less': `.app { background: url('/${appAsset}'); }\n`
   });
-  const outDir = await viteBuild(root, { base: './', plugin: assetMap({ relativeBase: true }) });
-  const manifest = manifestAt(outDir);
+  const outputDirectory = await viteBuild(root, { base: './', plugin: assetMap({ relativeBase: true }) });
+  const manifest = manifestAt(outputDirectory);
   assert.equal(manifest.prepend, '');
   assert.equal(manifest.rootURL, './');
-  assert.ok(builtCode(outDir, '.js').includes(`./${manifest.assets[appAsset]}`));
+  assert.ok(builtCode(outputDirectory, '.js').includes(`./${manifest.assets[appAsset]}`));
 
-  const url = builtCode(outDir, '.css').match(/url\(["']?([^"')]*consumer[^"')]*)["']?\)/)[1];
+  const url = builtCode(outputDirectory, '.css').match(/url\(["']?([^"')]*consumer[^"')]*)["']?\)/)[1];
   assert.doesNotMatch(url, /^\//);
-  assert.ok(fs.existsSync(path.join(outDir, 'assets', url)));
+  assert.ok(fs.existsSync(path.join(outputDirectory, 'assets', url)));
 });

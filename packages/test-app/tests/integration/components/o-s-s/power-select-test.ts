@@ -514,9 +514,9 @@ module('Integration | Component | o-s-s/power-select', function (hooks) {
   module('Error management', () => {
     test('without selected-item named block', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::PowerSelect] You must pass selected-item named block'
         );
       });
@@ -528,9 +528,9 @@ module('Integration | Component | o-s-s/power-select', function (hooks) {
 
     test('without option-item named block', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::PowerSelect] You must pass option-item named block'
         );
       });

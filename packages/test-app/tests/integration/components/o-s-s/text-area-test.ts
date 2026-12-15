@@ -139,9 +139,9 @@ module('Integration | Component | o-s-s/text-area', function (hooks) {
   module('error management', () => {
     test('it throws an error if @resize is not a correct value', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::TextArea] The @resize parameter should be a value of resize'
         );
       });

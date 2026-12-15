@@ -133,8 +133,8 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   }
 
   @action
-  registerInputElement(el: HTMLElement): void {
-    this.inputElement = el;
+  registerInputElement(element: HTMLElement): void {
+    this.inputElement = element;
   }
 
   @action

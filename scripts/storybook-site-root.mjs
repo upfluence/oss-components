@@ -111,7 +111,7 @@ if (!site || !output) throw new Error('Usage: storybook-site-root.mjs <gh-pages 
 
 const { entries, dropped } = buildSiteRoot(site, output);
 console.log(
-  `Root redirects to ${entries[0].version}/. Versions: ${entries.map((e) => `${e.version} (${e.title})`).join(', ')}.`
+  `Root redirects to ${entries[0].version}/. Versions: ${entries.map((entry) => `${entry.version} (${entry.title})`).join(', ')}.`
 );
 if (dropped.length)
-  console.log(`Dropped (over ${KEPT_VERSIONS} versions): ${dropped.map((e) => e.version).join(', ')}.`);
+  console.log(`Dropped (over ${KEPT_VERSIONS} versions): ${dropped.map((entry) => entry.version).join(', ')}.`);

@@ -255,8 +255,8 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
   }
 
   @action
-  toggleCurrencySelector(e: any): void {
-    e.stopPropagation();
+  toggleCurrencySelector(event: any): void {
+    event.stopPropagation();
 
     if (!this.allowCurrencyUpdate || this.disabled) return;
     this.currencySelectorShown = !this.currencySelectorShown;

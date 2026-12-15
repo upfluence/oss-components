@@ -10,10 +10,10 @@ DOMPurify.addHook('afterSanitizeAttributes', (node: Element) => {
   if (node.tagName === 'A' && node.getAttribute('target') === '_blank') node.setAttribute('rel', 'noopener noreferrer');
 
   // Block url(), @import, @font-face and hex-encoded variants in style attributes
-  if (node.hasAttribute('style')) {
-    const styleValue = node.getAttribute('style') || '';
-    if (/(\burl\s*\(|\\75\\72\\6[cC]|@import|@font-face)/i.test(styleValue)) node.removeAttribute('style');
-  }
+  if (!node.hasAttribute('style')) return;
+
+  const styleValue = node.getAttribute('style') || '';
+  if (/(\burl\s*\(|\\75\\72\\6[cC]|@import|@font-face)/i.test(styleValue)) node.removeAttribute('style');
 });
 
 /**

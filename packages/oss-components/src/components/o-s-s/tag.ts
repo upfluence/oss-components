@@ -18,12 +18,12 @@ export type SkinType =
   | 'xtd-lime'
   | 'chat-gpt';
 
-type SkinDefType = {
+type SkinDefinitionType = {
   [key in SkinType]: string;
 };
 const BASE_CLASS = 'upf-tag';
 
-export const SkinDefinition: SkinDefType = {
+export const SkinDefinition: SkinDefinitionType = {
   primary: 'regular',
   'primary-gradient': 'primary-gradient',
   success: 'success',

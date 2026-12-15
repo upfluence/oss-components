@@ -256,9 +256,9 @@ module('Integration | Component | o-s-s/modal-dialog', function (hooks) {
   module('Error management', function () {
     test('The component throws an error if the title parameter is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ModalDialog] The title parameter is mandatory'
         );
       });
@@ -271,9 +271,9 @@ module('Integration | Component | o-s-s/modal-dialog', function (hooks) {
 
     test('The component throws an error if the close parameter is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::ModalDialog] The close function is mandatory'
         );
       });

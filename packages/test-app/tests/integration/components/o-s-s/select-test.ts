@@ -572,9 +572,9 @@ module('Integration | Component | o-s-s/select', function (hooks) {
   module('Error management', function () {
     test('it throws an error if no @onChange arg is passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
+      setupOnerror((error: Error) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::Select] The parameter @onChange of type function is mandatory'
         );
       });
@@ -584,8 +584,11 @@ module('Integration | Component | o-s-s/select', function (hooks) {
 
     test('it throws an error if the component is invoked with no option named blocked', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: Error) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [component][OSS::Select] You must pass option named block');
+      setupOnerror((error: Error) => {
+        assert.strictEqual(
+          error.message,
+          'Assertion Failed: [component][OSS::Select] You must pass option named block'
+        );
       });
 
       await render(hbs`<OSS::Select @onChange={{this.onChange}} />`);

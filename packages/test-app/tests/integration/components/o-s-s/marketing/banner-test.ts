@@ -231,8 +231,8 @@ module('Integration | Component | o-s-s/marketing/banner', function (hooks) {
   module('Error management', function () {
     test('It throws an error if @title is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [component][OSS::Marketing::Banner] @title is required');
+      setupOnerror((error: any) => {
+        assert.strictEqual(error.message, 'Assertion Failed: [component][OSS::Marketing::Banner] @title is required');
       });
       await renderExpectingError(
         this,
@@ -242,8 +242,11 @@ module('Integration | Component | o-s-s/marketing/banner', function (hooks) {
 
     test('It throws an error if @subtitle is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [component][OSS::Marketing::Banner] @subtitle is required');
+      setupOnerror((error: any) => {
+        assert.strictEqual(
+          error.message,
+          'Assertion Failed: [component][OSS::Marketing::Banner] @subtitle is required'
+        );
       });
       await renderExpectingError(this, hbs`{{#if this.show}}<OSS::Marketing::Banner @title={{this.title}} />{{/if}}`);
     });

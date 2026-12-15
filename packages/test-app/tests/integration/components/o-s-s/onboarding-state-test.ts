@@ -124,8 +124,8 @@ module('Integration | Component | o-s-s/onboarding-state', function (hooks) {
   module('Error management', () => {
     test('for title parameter, the component throws an error if the parameter is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
-        assert.strictEqual(err.message, 'Assertion Failed: [OSS::OnboardingState] The @title parameter is mandatory');
+      setupOnerror((error: any) => {
+        assert.strictEqual(error.message, 'Assertion Failed: [OSS::OnboardingState] The @title parameter is mandatory');
       });
 
       await renderExpectingError(this, hbs`{{#if this.show}}<OSS::OnboardingState />{{/if}}`);
@@ -133,9 +133,9 @@ module('Integration | Component | o-s-s/onboarding-state', function (hooks) {
 
     test('for subtitle, the component throws an error if the parameter is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [OSS::OnboardingState] The @subtitle parameter is mandatory'
         );
       });
@@ -145,9 +145,9 @@ module('Integration | Component | o-s-s/onboarding-state', function (hooks) {
 
     test('for imageUrl, the component throws an error if the parameter is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [OSS::OnboardingState] The @imageUrl parameter is mandatory'
         );
       });

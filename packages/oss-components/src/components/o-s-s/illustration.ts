@@ -3,6 +3,7 @@ import { isBlank } from '@ember/utils';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
+// eslint-disable-next-line unicorn/name-replacements -- exported util, renaming it would break consumers
 export const extractCSSVars = (): string[] =>
   Array.from(document.styleSheets)
     .filter((styleSheet) => {
@@ -12,14 +13,12 @@ export const extractCSSVars = (): string[] =>
         return false;
       }
     })
-    .map((styleSheet) => Array.from(styleSheet.cssRules))
-    .flat()
+    .flatMap((styleSheet) => Array.from(styleSheet.cssRules))
     .filter((cssRule: CSSStyleRule) => cssRule.selectorText === ':root')
-    .map((cssRule: CSSStyleRule) => {
-      const cssVars = cssRule.cssText.split('{')[1];
-      return !cssVars ? [] : (cssVars.split('}')?.[0] || '').trim().split(';');
+    .flatMap((cssRule: CSSStyleRule) => {
+      const cssVariables = cssRule.cssText.split('{')[1];
+      return !cssVariables ? [] : (cssVariables.split('}')?.[0] || '').trim().split(';');
     })
-    .flat()
     .filter((text) => !isBlank(text));
 
 export interface OSSIllustrationArgs {

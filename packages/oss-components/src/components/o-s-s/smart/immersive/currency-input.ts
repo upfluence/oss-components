@@ -71,8 +71,8 @@ export default class OSSSmartImmersiveCurrencyInput extends OSSCurrencyInput<OSS
   }
 
   @action
-  toggleCurrencySelector(e: any): void {
-    super.toggleCurrencySelector(e);
+  toggleCurrencySelector(event: any): void {
+    super.toggleCurrencySelector(event);
 
     scheduleOnce('afterRender', this, this.setupDropdownAutoplacement);
   }

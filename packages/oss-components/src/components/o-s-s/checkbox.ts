@@ -8,8 +8,8 @@ import type { FeedbackMessage } from './input-container';
 
 export const AVAILABLE_SIZES = ['sm'];
 type SizeType = 'sm';
-type SizeDefType = { [key in SizeType]: string };
-const SizeDefinition: SizeDefType = {
+type SizeDefinitionType = { [key in SizeType]: string };
+const SizeDefinition: SizeDefinitionType = {
   sm: 'upf-checkbox--sm'
 };
 

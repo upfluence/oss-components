@@ -19,9 +19,9 @@ module('Integration | Component | o-s-s/stats/banner', function (hooks) {
     module('Title', function () {
       test('it throws an assertion error when neither @titleConfig.text nor the title named block is passed', async function (assert) {
         assert.expect(1);
-        setupOnerror((err: Error) => {
+        setupOnerror((error: Error) => {
           assert.strictEqual(
-            err.message,
+            error.message,
             'Assertion Failed: [component][OSS::Stats::Banner] You must pass a title via @titleConfig.text or the "title" named block.'
           );
         });

@@ -22,8 +22,8 @@ module('Integration | Modifiers | modifiers/attach-element', function (hooks) {
     const expectedEmptyAttributes = ['max-width', 'min-width', 'width', 'left', 'top', 'visibility'];
 
     const attachedElement = find('.attached-element') as HTMLElement;
-    expectedEmptyAttributes.forEach((attr) => {
-      assert.strictEqual(attachedElement.style.getPropertyValue(attr), '');
+    expectedEmptyAttributes.forEach((attribute) => {
+      assert.strictEqual(attachedElement.style.getPropertyValue(attribute), '');
     });
   });
 
@@ -42,8 +42,8 @@ module('Integration | Modifiers | modifiers/attach-element', function (hooks) {
     const expectedFilledAttributes = ['max-width', 'min-width', 'width', 'left', 'top', 'visibility'];
 
     const attachedElement = find('.attached-element') as HTMLElement;
-    expectedFilledAttributes.forEach((attr) => {
-      assert.notEqual(attachedElement.style.getPropertyValue(attr), '');
+    expectedFilledAttributes.forEach((attribute) => {
+      assert.notEqual(attachedElement.style.getPropertyValue(attribute), '');
     });
   });
 });

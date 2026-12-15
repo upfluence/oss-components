@@ -101,7 +101,7 @@ export default class OSSScrollableBar extends Component<OSSScrollableBarSignatur
 
   @action
   unobserveIntersection(element: HTMLElement): void {
-    this.filterEntries = this.filterEntries.filter((e) => e.target !== element);
+    this.filterEntries = this.filterEntries.filter((filterEntry) => filterEntry.target !== element);
     this.intersectionObserver.unobserve(element);
   }
 
@@ -126,8 +126,11 @@ export default class OSSScrollableBar extends Component<OSSScrollableBarSignatur
   private intersectionObserverCallback(entries: IntersectionObserverEntry[]): void {
     entries.forEach((entry) => {
       if (entry.rootBounds)
-        this.filterEntries = [...this.filterEntries.filter((e) => e.target !== entry.target), entry];
-      else this.filterEntries = [...this.filterEntries.filter((e) => e.target !== entry.target)];
+        this.filterEntries = [
+          ...this.filterEntries.filter((filterEntry) => filterEntry.target !== entry.target),
+          entry
+        ];
+      else this.filterEntries = [...this.filterEntries.filter((filterEntry) => filterEntry.target !== entry.target)];
     });
   }
 }

@@ -18,10 +18,10 @@ class NoBareHTMLButton extends Rule {
   }
 
   _hasUnrecommendedNode(node) {
-    const buttonInvokationExpr = ['MustacheStatement', 'BlockStatement'].includes(node.type)
+    const buttonInvokationExpression = ['MustacheStatement', 'BlockStatement'].includes(node.type)
       ? node.path.original
       : node.tag;
-    return ['button'].includes(buttonInvokationExpr);
+    return ['button'].includes(buttonInvokationExpression);
   }
 
   _logError(node) {

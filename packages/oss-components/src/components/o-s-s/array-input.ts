@@ -53,13 +53,13 @@ export default class OSSArrayInput extends Component<OSSArrayInputSignature> {
   }
 
   get computedClasses(): string {
-    const arr: string[] = ['array-input-container'];
+    const array: string[] = ['array-input-container'];
 
-    if (this.args.disabled) arr.push('array-input-container--disabled');
+    if (this.args.disabled) array.push('array-input-container--disabled');
 
-    if (this.args.errorMessage) arr.push('array-input-container--errored');
+    if (this.args.errorMessage) array.push('array-input-container--errored');
 
-    return arr.join(' ');
+    return array.join(' ');
   }
 
   get keyboardTriggers(): string[] {

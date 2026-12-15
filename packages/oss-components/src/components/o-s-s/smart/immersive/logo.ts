@@ -53,18 +53,18 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
   constructor(owner: Owner, args: OSSSmartImmersiveLogoArgs) {
     super(owner, args);
 
-    if (!args.url && args.icon) {
-      const parts = args.icon.split(':');
-      if (parts)
-        assert(
-          `Invalid icon format "${args.icon}". Expected format is "iconName:colorName".`,
-          parts.length === 2 &&
-            typeof parts[0] === 'string' &&
-            typeof parts[1] === 'string' &&
-            parts[0].trim().length > 0 &&
-            parts[1].trim().length > 0
-        );
-    }
+    if (args.url || !args.icon) return;
+
+    const parts = args.icon.split(':');
+    if (parts)
+      assert(
+        `Invalid icon format "${args.icon}". Expected format is "iconName:colorName".`,
+        parts.length === 2 &&
+          typeof parts[0] === 'string' &&
+          typeof parts[1] === 'string' &&
+          parts[0].trim().length > 0 &&
+          parts[1].trim().length > 0
+      );
   }
 
   get size(): size {
