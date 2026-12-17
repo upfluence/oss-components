@@ -12,9 +12,13 @@ import type { OSSBadgeArgs } from '../badge';
 import type { OSSIconArgs } from '../icon';
 import type { OSSTagArgs } from '../tag';
 
+export type OSSInfiniteSelectOptionTooltip = { title: ReturnType<IntlService['t']>; placement?: string };
+
 type IconSpec = OSSIconArgs & {
-  tooltip?: { title: ReturnType<IntlService['t']>; placement?: string };
+  tooltip?: OSSInfiniteSelectOptionTooltip;
 };
+
+export type OSSInfiniteSelectOptionSkin = 'default' | 'danger';
 
 interface OSSInfiniteSelectOptionComponentSignature {
   Args: {
@@ -59,6 +63,16 @@ interface OSSInfiniteSelectOptionComponentSignature {
      * @default false
      */
     disabled?: boolean;
+    /**
+     * Optional tooltip shown when hovering the whole option, including when it is disabled. Object with properties:
+     * title, placement
+     */
+    tooltip?: OSSInfiniteSelectOptionTooltip;
+    /**
+     * The visual variant of the option. Use "danger" for destructive actions
+     * @default 'default'
+     */
+    skin?: OSSInfiniteSelectOptionSkin;
     /** Callback function called when the option is selected/deselected */
     onSelect(value: boolean, event?: PointerEvent): void;
   };
@@ -99,6 +113,9 @@ export default class OSSInfiniteSelectOptionComponent extends Component<OSSInfin
     }
     if (this.args.disabled) {
       classes.push('oss-infinite-select-option--disabled');
+    }
+    if (this.args.skin === 'danger') {
+      classes.push('oss-infinite-select-option--danger');
     }
     return classes.join(' ');
   }

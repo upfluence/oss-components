@@ -1,4 +1,4 @@
-import { render, click } from '@ember/test-helpers';
+import { render, click, type TestContext } from '@ember/test-helpers';
 import { setupOnerror } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
@@ -166,6 +166,43 @@ module('Integration | Component | o-s-s/infinite-select/option', function (hooks
         await click('.upf-checkbox input');
         assert.ok(this.onSelect.calledOnceWith(false));
       });
+    });
+  });
+
+  module('for @tooltip argument', () => {
+    test('it renders the tooltip on the whole option when hovered', async function (this: TestContext, assert) {
+      this.tooltip = { title: 'Tooltip', placement: 'right' };
+      await render(
+        hbs`<OSS::InfiniteSelect::Option @title={{this.title}} @tooltip={{this.tooltip}} @onSelect={{this.onSelect}} />`
+      );
+
+      await assert.tooltip('.oss-infinite-select-option').hasTitle('Tooltip');
+      await assert.tooltip('.oss-infinite-select-option').hasPlacement('right');
+    });
+
+    test('it renders the tooltip when the option is disabled', async function (this: TestContext, assert) {
+      this.tooltip = { title: 'Not available' };
+      await render(
+        hbs`<OSS::InfiniteSelect::Option @title={{this.title}} @disabled={{true}} @tooltip={{this.tooltip}} @onSelect={{this.onSelect}} />`
+      );
+
+      await assert.tooltip('.oss-infinite-select-option').hasTitle('Not available');
+    });
+  });
+
+  module('for @skin argument', () => {
+    test('it renders the danger class when the value is "danger"', async function (this: TestContext, assert) {
+      await render(
+        hbs`<OSS::InfiniteSelect::Option @title={{this.title}} @skin="danger" @onSelect={{this.onSelect}} />`
+      );
+
+      assert.dom('.oss-infinite-select-option').hasClass('oss-infinite-select-option--danger');
+    });
+
+    test('it does not render the danger class by default', async function (this: TestContext, assert) {
+      await render(hbs`<OSS::InfiniteSelect::Option @title={{this.title}} @onSelect={{this.onSelect}} />`);
+
+      assert.dom('.oss-infinite-select-option').doesNotHaveClass('oss-infinite-select-option--danger');
     });
   });
 

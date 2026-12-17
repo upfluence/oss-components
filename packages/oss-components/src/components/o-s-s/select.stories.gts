@@ -94,6 +94,17 @@ export default {
       },
       control: { type: 'text' }
     },
+    valueKey: {
+      description:
+        'The attribute used to compare the current value with the items. Without it, the comparison is done by reference.',
+      table: {
+        type: {
+          summary: 'string'
+        },
+        defaultValue: { summary: 'undefined' }
+      },
+      control: { type: 'text' }
+    },
     placeholder: {
       description: 'Placeholder',
       table: {
@@ -297,6 +308,32 @@ const WithEmptyStateNamedBlockTemplate = (args) => ({
   context: args
 });
 
+const WithRowNamedBlockTemplate = (args) => ({
+  template: hbs`
+  <div style="width: 250px">
+    <OSS::Select
+      @items={{this.items}} @value={{this.value}} @targetLabel={{this.targetLabel}} @placeholder={{this.placeholder}}
+      @onSearch={{this.onSearch}} @onChange={{this.onChange}}>
+      <:row as |item Option|>
+        <Option @title={{item.name}} @subtitle={{item.characters}} />
+      </:row>
+    </OSS::Select>
+  </div>
+  `,
+  context: args
+});
+
+const WithoutOptionBlockTemplate = (args) => ({
+  template: hbs`
+  <div style="width: 250px">
+    <OSS::Select
+      @items={{this.items}} @value={{this.value}} @targetLabel={{this.targetLabel}} @valueKey={{this.valueKey}}
+      @placeholder={{this.placeholder}} @onSearch={{this.onSearch}} @onChange={{this.onChange}} />
+  </div>
+  `,
+  context: args
+});
+
 export const Default = {};
 
 export const SmartSkin = {
@@ -309,4 +346,20 @@ export const WithSelectedNamedBlock = {
 
 export const WithEmptyStateNamedBlock = {
   render: WithEmptyStateNamedBlockTemplate
+};
+
+export const WithRowNamedBlock = {
+  render: WithRowNamedBlockTemplate
+};
+
+export const WithoutOptionBlock = {
+  render: WithoutOptionBlockTemplate
+};
+
+export const WithValueKey = {
+  render: WithoutOptionBlockTemplate,
+  args: {
+    value: { ...FAKE_DATA[1] },
+    valueKey: 'name'
+  }
 };

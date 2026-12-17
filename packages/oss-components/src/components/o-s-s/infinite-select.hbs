@@ -5,6 +5,7 @@
     {{unless this.inline 'upf-infinite-select--absolute'}}
     upf-infinite-select--{{this.skin}}"
   {{did-insert this.onRender}}
+  {{did-update this.registerTriggerElement @triggerElement}}
   ...attributes
 >
   {{#if this.searchEnabled}}
@@ -14,7 +15,6 @@
       @onChange={{this.updateSearchKeyword}}
       class="upf-infinite-select--search"
       {{on "keydown" this.handleKeyEventInput}}
-      {{did-insert this.initSearchInput}}
     />
   {{/if}}
   <div class="upf-infinite-select__container">
@@ -23,7 +23,7 @@
       class="upf-infinite-select__items-container
         {{if (eq this.items.length 0) 'upf-infinite-select__items-container--empty'}}"
       {{on-bottom-reached this.onBottomReached}}
-      {{scroll-shadow}}
+      {{scroll-shadow followScroll=true}}
       {{on "keydown" this.handleKeyEvent}}
     >
       {{#if (and @loading (not @loadingMore))}}
@@ -35,13 +35,13 @@
               {{#let (this.findItemIndex item=item) as |index|}}
                 <li
                   class="upf-infinite-select__item
+                    {{if this.focusStylesDisabled ' upf-infinite-select__item--disabled-focus'}}
                     {{if
-                      (and (eq index this._focusElement) this.focusStylesDisabled)
-                      ' upf-infinite-select__item--disabled-focus'
+                      (and this.triggerElement (eq index this._focusElement) (not this.focusStylesDisabled))
+                      ' upf-infinite-select__item--active'
                     }}"
                   role="button"
                   {{on "mouseenter" (fn this.handleItemHover index)}}
-                  {{on "mouseleave" this.clearHoverState}}
                   {{on "click" (fn this.didSelectItem item)}}
                   tabindex="0"
                 >

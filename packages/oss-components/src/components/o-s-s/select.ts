@@ -1,5 +1,6 @@
+import { helper } from '@ember/component/helper';
 import { assert } from '@ember/debug';
-import { action } from '@ember/object';
+import { action, get } from '@ember/object';
 import type Owner from '@ember/owner';
 import { scheduleOnce } from '@ember/runloop';
 import { service } from '@ember/service';
@@ -16,6 +17,7 @@ interface OSSSelectArgs extends BaseDropdownArgs {
   value: any;
   items: any[];
   targetLabel?: string;
+  valueKey?: string;
   placeholder?: string;
   disabled?: boolean;
   errorMessage?: string;
@@ -36,6 +38,17 @@ export default class OSSSelect extends BaseDropdown<OSSSelectArgs> {
   @tracked displaySelect: boolean = false;
 
   cleanupDrodpownAutoplacement?: () => void;
+
+  isSelected = helper((_, { item }: { item: any }): boolean => {
+    const { value, valueKey } = this.args;
+
+    if (value === undefined || value === null) return false;
+    if (!valueKey) return item === value;
+
+    const currentKey = get(value, valueKey);
+
+    return currentKey !== undefined && currentKey !== null && get(item, valueKey) === currentKey;
+  });
 
   constructor(owner: Owner, args: OSSSelectArgs) {
     super(owner, args);
@@ -134,11 +147,6 @@ export default class OSSSelect extends BaseDropdown<OSSSelectArgs> {
   @action
   handleSelectorClose(): void {
     this.hideSelector();
-  }
-
-  @action
-  ensureBlockPresence(hasOptionItem: boolean): void {
-    assert(`[component][OSS::Select] You must pass option named block`, hasOptionItem);
   }
 
   @action
