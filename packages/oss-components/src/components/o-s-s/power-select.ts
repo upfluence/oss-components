@@ -54,7 +54,7 @@ export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
 
   @action
   handleSelectorClose(): void {
-    if (!(!this.container.hasAttribute('open') && document.querySelector(`#${this.portalId}`))) return;
+    if (this.container.hasAttribute('open') || !document.querySelector(`#${this.portalId}`)) return;
 
     document.querySelector(`#${this.portalId}`)!.remove();
     this.cleanupDrodpownAutoplacement?.();

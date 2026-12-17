@@ -101,7 +101,7 @@ export default class OSSSmartTagInput extends Component<OSSSmartTagInputSignatur
   }
 
   private formatAndNotify(): void {
-    if (!(this.inputValue.trim().length > 0)) return;
+    if (this.inputValue.trim().length === 0) return;
 
     let type: TagType = 'keyword';
     if (this.inputValue.startsWith('@')) type = 'mention';

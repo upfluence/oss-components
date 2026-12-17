@@ -98,7 +98,7 @@ export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSm
 
   @action
   handleSelectorClose(): void {
-    if (!(!this.container.hasAttribute('open') && document.querySelector(`#${this.portalId}`))) return;
+    if (this.container.hasAttribute('open') || !document.querySelector(`#${this.portalId}`)) return;
 
     document.querySelector(`#${this.portalId}`)!.remove();
     this.cleanupDrodpownAutoplacement?.();

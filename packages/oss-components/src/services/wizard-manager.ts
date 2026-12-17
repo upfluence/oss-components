@@ -284,7 +284,7 @@ export default class WizardManager extends Service {
   }
 
   private applyConfigOptions(): void {
-    if (!(this.configOptions?.centerStepsInContainer && this.sections?.length > 0)) return;
+    if (!this.configOptions?.centerStepsInContainer || !this.sections?.length) return;
 
     this.sections[0]!.steps.unshift({ id: guidFor('empty-step-top'), key: '', displayState: 'empty' });
     this.sections[this.sections.length - 1]!.steps.push({

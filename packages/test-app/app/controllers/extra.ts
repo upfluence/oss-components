@@ -26,7 +26,7 @@ export class MockUploader extends BaseUploader {
       request.onProgress?.(progressEvent);
       progressStep += 250;
 
-      if (!(progressStep === 1000)) return;
+      if (progressStep !== 1000) return;
 
       if (this.mode === 'success')
         request.onSuccess?.({

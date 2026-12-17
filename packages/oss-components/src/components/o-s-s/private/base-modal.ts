@@ -55,7 +55,7 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
 
   @action
   closeOnEscape(event: KeyboardEvent): void {
-    if (!(event.key === 'Escape')) return;
+    if (event.key !== 'Escape') return;
 
     event.stopPropagation();
     this.closeModal(event);
