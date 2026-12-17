@@ -7,8 +7,8 @@ settings:
 catalogs:
   default:
     '@upfluence/w-conf':
-      specifier: git+https://github.com/upfluence/w-conf.git#pn/eslint-wave-2-adjustments
-      version: 0.5.0
+      specifier: ^0.5.1
+      version: 0.5.1
     typescript:
       specifier: 5.9.3
       version: 5.9.3
@@ -28,7 +28,7 @@ importers:
         version: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc
       '@upfluence/w-conf':
         specifier: 'catalog:'
-        version: https://codeload.github.com/upfluence/w-conf/tar.gz/d43b2b266163a284be634be7122f5791ff937178(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
+        version: 0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
       '@vitejs/devtools':
         specifier: ^0.8.3
         version: 0.8.3(@vitejs/devtools-rolldown@0.8.3)(@vitejs/devtools-vite@0.8.3)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8)
@@ -155,7 +155,7 @@ importers:
         version: 22.0.2
       '@upfluence/w-conf':
         specifier: 'catalog:'
-        version: https://codeload.github.com/upfluence/w-conf/tar.gz/d43b2b266163a284be634be7122f5791ff937178(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
+        version: 0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
       babel-plugin-ember-template-compilation:
         specifier: ^2.2.1
         version: 2.2.1
@@ -320,7 +320,7 @@ importers:
         version: link:../oss-components
       '@upfluence/w-conf':
         specifier: 'catalog:'
-        version: https://codeload.github.com/upfluence/w-conf/tar.gz/d43b2b266163a284be634be7122f5791ff937178(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
+        version: 0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
       babel-plugin-ember-template-compilation:
         specifier: ^3.1.0
         version: 3.1.0
@@ -3330,9 +3330,8 @@ packages:
     engines: {node: ^22.13.0 || >=24}
     hasBin: true
 
-  '@upfluence/w-conf@https://codeload.github.com/upfluence/w-conf/tar.gz/d43b2b266163a284be634be7122f5791ff937178':
-    resolution: {gitHosted: true, integrity: sha512-GUsVN9kVW54S7RbEUjC6vPx61nhDbwyVU1OSWvIpA9enNMG1EzNdu/d/+SYVMXgEnGqFr/5QcN+xQxVpkS2aWQ==, tarball: https://codeload.github.com/upfluence/w-conf/tar.gz/d43b2b266163a284be634be7122f5791ff937178}
-    version: 0.5.0
+  '@upfluence/w-conf@0.5.1':
+    resolution: {integrity: sha512-/Y8wYVrsUEUwPMfcL9X2rBUXPhboOn++LlLmdEtYGwy5xmprjmK2dPBW/XsxtLY5pnRRkSxlNXgnhmgiH+barg==, tarball: https://npm.pkg.github.com/download/@upfluence/w-conf/0.5.1/27554b15bd0c239fd82add6e40ce71dc239fb263}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       '@trivago/prettier-plugin-sort-imports': ^5.2.2
@@ -13461,7 +13460,7 @@ snapshots:
       '@codemod-utils/ember': 4.2.2
       yargs: 18.2.0
 
-  '@upfluence/w-conf@https://codeload.github.com/upfluence/w-conf/tar.gz/d43b2b266163a284be634be7122f5791ff937178(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)':
+  '@upfluence/w-conf@0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.8.0)
       '@trivago/prettier-plugin-sort-imports': 6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3)

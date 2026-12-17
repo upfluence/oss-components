@@ -3,7 +3,7 @@ packages:
 
 catalog:
   'typescript': 5.9.3
-  '@upfluence/w-conf': git+https://github.com/upfluence/w-conf.git#pn/eslint-wave-2-adjustments
+  '@upfluence/w-conf': ^0.5.1
 
 onlyBuiltDependencies:
   - '@upfluence/ember-blueprints'
