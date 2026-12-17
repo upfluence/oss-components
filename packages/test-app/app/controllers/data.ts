@@ -41,11 +41,9 @@ export default class Data extends Controller {
 
   @action
   onUrlInputChange(newValue: string, isValid: boolean): void {
-    console.log('newValue : ' + newValue);
-    console.log('Value test against regext valid ? ' + isValid);
-    if (isValid) {
-      this.shopUrl = newValue.replace('https://', '').replace('http://', '');
-    }
+    console.log(`newValue : ${newValue}`);
+    console.log(`Value test against regext valid ? ${isValid}`);
+    if (isValid) this.shopUrl = newValue.replace('https://', '').replace('http://', '');
   }
 
   @action
@@ -70,10 +68,10 @@ export default class Data extends Controller {
   @action
   onRemove(): Promise<string> {
     console.log('on remove');
-    return new Promise((res) => {
+    return new Promise((resolve) => {
       setTimeout(() => {
         this.revealed = true;
-        return res('success');
+        return resolve('success');
       }, 1000);
     });
   }
@@ -81,10 +79,10 @@ export default class Data extends Controller {
   @action
   onRevealEmailError(): Promise<string> {
     console.log('on reveal email error');
-    return new Promise((res, rej) => {
+    return new Promise((resolve, reject) => {
       setTimeout(() => {
         this.toast.error('There was an error retrieving the email address. Try again later.', 'Error');
-        return rej('failed');
+        return reject('failed');
       }, 1000);
     });
   }
@@ -92,10 +90,10 @@ export default class Data extends Controller {
   @action
   onRevealEmailSuccess(): Promise<string> {
     console.log('on reveal email success');
-    return new Promise((res) => {
+    return new Promise((resolve) => {
       setTimeout(() => {
         this.revealed = true;
-        return res('success');
+        return resolve('success');
       }, 1000);
     });
   }

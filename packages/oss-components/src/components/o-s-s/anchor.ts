@@ -51,19 +51,15 @@ export default class OSSAnchor extends Component<OSSAnchorSignature> {
   get rel(): string {
     const relations: string[] = [];
 
-    if (this.noopener) {
-      relations.push('noopener');
-    }
+    if (this.noopener) relations.push('noopener');
 
-    if (this.noreferrer) {
-      relations.push('noreferrer');
-    }
+    if (this.noreferrer) relations.push('noreferrer');
 
     return relations.join(' ');
   }
 
   get isInternalRoute(): boolean {
-    const route = this.args.routePrefix ? this.args.routePrefix + '.' + this.args.link : this.args.link;
+    const route = this.args.routePrefix ? `${this.args.routePrefix}.${this.args.link}` : this.args.link;
     try {
       return Boolean(this.router.urlFor(route));
     } catch {

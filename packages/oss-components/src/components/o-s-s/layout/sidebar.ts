@@ -60,9 +60,7 @@ export default class OSSLayoutSidebar extends Component<OSSLayoutSidebarSignatur
   get computedClasses(): string {
     const classes = ['oss-sidebar-container'];
 
-    if (this.expanded) {
-      classes.push('oss-sidebar-container--expanded');
-    }
+    if (this.expanded) classes.push('oss-sidebar-container--expanded');
 
     return classes.join(' ');
   }
@@ -77,7 +75,7 @@ export default class OSSLayoutSidebar extends Component<OSSLayoutSidebarSignatur
     this.upfLocalStorage.saveItem(SIDEBAR_EXPANDED_STATE, String(this.expanded));
     document.documentElement.style.setProperty(
       '--sidebar-width',
-      'var(--sidebar-' + (this.expanded ? 'expanded' : 'default') + '-width)'
+      `var(--sidebar-${this.expanded ? 'expanded' : 'default'}-width)`
     );
   }
 
@@ -87,7 +85,7 @@ export default class OSSLayoutSidebar extends Component<OSSLayoutSidebarSignatur
       (Boolean(this.args.expandable) && this.upfLocalStorage.getItem(SIDEBAR_EXPANDED_STATE) !== 'false');
     document.documentElement.style.setProperty(
       '--sidebar-width',
-      'var(--sidebar-' + (this.expanded ? 'expanded' : 'default') + '-width)'
+      `var(--sidebar-${this.expanded ? 'expanded' : 'default'}-width)`
     );
   }
 }

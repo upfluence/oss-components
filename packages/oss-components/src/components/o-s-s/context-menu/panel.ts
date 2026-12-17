@@ -115,12 +115,11 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
 
   @action
   onSubPanelMouseLeave(event: MouseEvent): void {
-    if (this.subReferenceTarget && !this.subReferenceTarget.contains(event.relatedTarget as HTMLElement)) {
+    if (this.subReferenceTarget && !this.subReferenceTarget.contains(event.relatedTarget as HTMLElement))
       this.clearSubMenu();
-    }
-    if (this.currentPanel && this.currentPanel.contains(event.relatedTarget as HTMLElement)) {
-      return;
-    }
+
+    if (this.currentPanel && this.currentPanel.contains(event.relatedTarget as HTMLElement)) return;
+
     this.args.onMouseLeave?.(event);
   }
 
@@ -132,9 +131,7 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
   @action
   mouseLeave(event: MouseEvent): void {
     const relatedTarget = event.relatedTarget as HTMLElement;
-    if (this.subPanelElement?.contains(relatedTarget) || relatedTarget?.classList.contains('upf-tooltip')) {
-      return;
-    }
+    if (this.subPanelElement?.contains(relatedTarget) || relatedTarget?.classList.contains('upf-tooltip')) return;
 
     this.args.onMouseLeave?.(event);
     this.clearSubMenu();
@@ -148,18 +145,16 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
   @action
   callAction(action: ContextMenuItem['action'], event?: MouseEvent): void {
     const returnValue = action?.(event);
-    if (returnValue !== false) {
-      this.args.onClose?.();
-    }
+    if (returnValue !== false) this.args.onClose?.();
   }
 
   @action
-  registerMouseEnterOnParent(element: HTMLElement, templateArgs: Array<(event: PointerEvent) => void>): void {
+  registerMouseEnterOnParent(element: HTMLElement, templateArgs: ((event: PointerEvent) => void)[]): void {
     const callback = templateArgs[0];
-    if (callback) {
-      const targetElement = element.parentElement?.matches('li[role="button"]') ? element.parentElement : element;
-      targetElement.addEventListener('pointerenter', callback);
-    }
+    if (!callback) return;
+
+    const targetElement = element.parentElement?.matches('li[role="button"]') ? element.parentElement : element;
+    targetElement.addEventListener('pointerenter', callback);
   }
 
   private clearSubMenu(): void {
@@ -173,7 +168,7 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
   private initializeDropdown(): void {
     const referenceTarget = this.args.referenceTarget;
     const floatingTarget = document.querySelector(`#${this.portalId}`);
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDropdownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
@@ -184,7 +179,6 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
           maxHeight: 480
         }
       );
-    }
   }
 
   private setupSubMenu(items: ContextMenuItem[], index: number, event: PointerEvent): void {

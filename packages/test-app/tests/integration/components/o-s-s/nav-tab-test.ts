@@ -118,9 +118,9 @@ module('Integration | Component | o-s-s/nav-tab', function (hooks) {
   module('Error management', function () {
     test('It throws an error if @onSelection is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::NavTab] The parameter @onSelection of type function is mandatory'
         );
       });
@@ -129,9 +129,9 @@ module('Integration | Component | o-s-s/nav-tab', function (hooks) {
 
     test('It throws an error if @tabArray is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::NavTab] The parameter @tabArray is mandatory'
         );
       });
@@ -141,9 +141,9 @@ module('Integration | Component | o-s-s/nav-tab', function (hooks) {
     test('It throws an error if @tabArray is empty', async function (assert) {
       assert.expect(1);
       this.tabArray = [];
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::NavTab] The parameter @tabArray is mandatory'
         );
       });
@@ -156,9 +156,9 @@ module('Integration | Component | o-s-s/nav-tab', function (hooks) {
     test('It throws an error if @label and @icon is missing for any element in @tabArray', async function (assert) {
       assert.expect(1);
       this.tabArray.push({ label: '', key: 'foo', icon: '' });
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::NavTab] The @label or @icon parameter is mandatory for each element in @tabArray'
         );
       });

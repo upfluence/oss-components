@@ -31,11 +31,9 @@ export default class OSSBaseDropdown<T extends BaseDropdownArgs> extends Compone
   }
 
   get safeFeedbackMessage(): FeedbackMessage | undefined {
-    if (this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)) {
-      return this.args.feedbackMessage;
-    }
-
-    return undefined;
+    return this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)
+      ? this.args.feedbackMessage
+      : undefined;
   }
 
   @action
@@ -43,24 +41,18 @@ export default class OSSBaseDropdown<T extends BaseDropdownArgs> extends Compone
     event.stopPropagation();
     event.preventDefault();
 
-    if (this.container.hasAttribute('open')) {
-      this.container.removeAttribute('open');
-    } else {
-      this.container.setAttribute('open', '');
-    }
+    if (this.container.hasAttribute('open')) this.container.removeAttribute('open');
+    else this.container.setAttribute('open', '');
 
     this.isOpen = this.container.hasAttribute('open');
 
-    if (this.isOpen) {
-      this.clearExistingDropdowns();
-    }
+    if (this.isOpen) this.clearExistingDropdowns();
   }
 
   @action
   onClickOutside(_: HTMLElement, event: MouseEvent): void {
-    if (!this.args.captureClickOutside || this.container.contains(event.target as HTMLElement)) {
-      event.stopPropagation();
-    }
+    if (!this.args.captureClickOutside || this.container.contains(event.target as HTMLElement)) event.stopPropagation();
+
     this.closeDropdown();
   }
 
@@ -71,26 +63,22 @@ export default class OSSBaseDropdown<T extends BaseDropdownArgs> extends Compone
     this.observer = new MutationObserver(() => {
       this.isOpen = this.container.hasAttribute('open');
 
-      if (!this.container.hasAttribute('open')) {
-        this.handleSelectorClose();
-      }
+      if (!this.container.hasAttribute('open')) this.handleSelectorClose();
     });
     this.observer.observe(this.container, { attributes: true, attributeFilter: ['open'] });
-    if (this.args.focusOnOpen) {
+    if (this.args.focusOnOpen)
       this.container
         .querySelector('.upf-power-select__array-container')
         ?.addEventListener('click', this.scrollIntoView);
-    }
   }
 
   @action
   disconnectObserver(): void {
     this.observer?.disconnect();
-    if (this.args.focusOnOpen) {
+    if (this.args.focusOnOpen)
       this.container
         .querySelector('.upf-power-select__array-container')
         ?.removeEventListener('click', this.scrollIntoView);
-    }
   }
 
   @action
@@ -110,9 +98,7 @@ export default class OSSBaseDropdown<T extends BaseDropdownArgs> extends Compone
     const openedDetails = document.querySelectorAll('[data-toggle="oss-dropdown"][open]');
 
     openedDetails.forEach((details: HTMLElement & { open?: boolean }) => {
-      if (details !== this.container) {
-        details.removeAttribute('open');
-      }
+      if (details !== this.container) details.removeAttribute('open');
     });
   }
 }

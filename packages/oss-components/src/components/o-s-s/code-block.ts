@@ -45,17 +45,14 @@ export default class OSSCodeBlock extends Component<OSSCodeBlockSignature> {
 
   constructor(owner: Owner, args: OSSCodeBlockArgs) {
     super(owner, args);
-    if (this.args.collapseHeight) {
-      this.componentHeight = this.args.collapseHeight;
-      this.collapsable = true;
-    }
+    if (!this.args.collapseHeight) return;
+
+    this.componentHeight = this.args.collapseHeight;
+    this.collapsable = true;
   }
 
   get heightStyle(): string | null {
-    if (this.args.collapseHeight) {
-      return `height: ${this.componentHeight}px;`;
-    }
-    return null;
+    return this.args.collapseHeight ? `height: ${this.componentHeight}px;` : null;
   }
 
   get codeLineArray(): string[] {
@@ -65,9 +62,7 @@ export default class OSSCodeBlock extends Component<OSSCodeBlockSignature> {
   @action
   copyToClipboard(): void {
     navigator.clipboard.writeText(this.args.content);
-    if (this.args.onCopyMessage) {
-      this.toast.success(this.args.onCopyMessage, '');
-    }
+    if (this.args.onCopyMessage) this.toast.success(this.args.onCopyMessage, '');
   }
 
   @action

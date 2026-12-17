@@ -52,7 +52,7 @@ export type ToastEntry = {
 type ToastFunction = (
   message: string | ReturnType<IntlService['t']>,
   title: string | ReturnType<IntlService['t']>,
-  opts?: ToastOptions
+  options?: ToastOptions
 ) => void;
 
 const DEFAULT_TOAST_TIMEOUT = 5000;
@@ -126,11 +126,11 @@ export default class Toast extends Service {
     return (
       message: string | ReturnType<IntlService['t']>,
       title?: string | ReturnType<IntlService['t']>,
-      opts?: ToastOptions
+      options?: ToastOptions
     ): void => {
       if (isEmpty(message) && isEmpty(title)) return;
 
-      const { badge, link, timeout, onclick } = { ...DEFAULT_OPTIONS, ...(opts || {}) };
+      const { badge, link, timeout, onclick } = { ...DEFAULT_OPTIONS, ...(options || {}) };
       const toast: ToastEntry = {
         id: ++this.nextId,
         createdAt: Date.now(),

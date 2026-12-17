@@ -33,7 +33,7 @@ export default class extends BaseUploader implements UploaderInterface {
         return;
       }
 
-      if (this.mode === 'success') {
+      if (this.mode === 'success')
         request.onSuccess?.({
           key: 'uploader/foo.png',
           filename: 'Foo.png',
@@ -41,11 +41,10 @@ export default class extends BaseUploader implements UploaderInterface {
           content_type: 'png',
           size: 1000
         });
-      } else {
+      else
         request.onFailure?.({
           payload: {}
         });
-      }
 
       this.mode = 'success';
     };

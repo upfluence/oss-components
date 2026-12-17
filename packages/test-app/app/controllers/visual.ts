@@ -222,14 +222,14 @@ export default class Visual extends Controller {
   }
 
   @action
-  onRadioBtnChange(radioBtnKey: 'radio1' | 'radio2', newValue: boolean): void {
-    this[radioBtnKey] = newValue;
+  onRadioBtnChange(radioButtonKey: 'radio1' | 'radio2', newValue: boolean): void {
+    this[radioButtonKey] = newValue;
   }
 
   @action
   toggleMedia(key: string): void {
     console.log('toggled key', key);
-    const index = this.media.findIndex((el) => el.key === key) as number;
+    const index = this.media.findIndex((element) => element.key === key) as number;
     this.media[index]!.active = !this.media[index]?.active;
   }
 
@@ -240,7 +240,7 @@ export default class Visual extends Controller {
 
   @action
   onRatingClick(rating: number): void {
-    console.log('You have rated with: ' + rating);
+    console.log(`You have rated with: ${rating}`);
     this.rating = rating;
   }
 
@@ -271,10 +271,10 @@ export default class Visual extends Controller {
 
   @action
   increaseProgress(): void {
-    if (this.dynamicProgress < 100) {
-      set(this, 'dynamicProgress', this.dynamicProgress + 10);
-      setTimeout(() => this.increaseProgress(), 1000);
-    }
+    if (this.dynamicProgress >= 100) return;
+
+    set(this, 'dynamicProgress', this.dynamicProgress + 10);
+    setTimeout(() => this.increaseProgress(), 1000);
   }
 
   @action

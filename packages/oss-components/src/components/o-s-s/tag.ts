@@ -18,12 +18,12 @@ export type SkinType =
   | 'xtd-lime'
   | 'chat-gpt';
 
-type SkinDefType = {
+type SkinDefinitionType = {
   [key in SkinType]: string;
 };
 const BASE_CLASS = 'upf-tag';
 
-export const SkinDefinition: SkinDefType = {
+export const SkinDefinition: SkinDefinitionType = {
   primary: 'regular',
   'primary-gradient': 'primary-gradient',
   success: 'success',
@@ -96,17 +96,11 @@ export default class OSSTag extends Component<OSSTagSignature> {
   get computedClass(): string {
     const classes = [BASE_CLASS];
 
-    if (this.skin) {
-      classes.push(`upf-tag--${this.skin}`);
-    }
+    if (this.skin) classes.push(`upf-tag--${this.skin}`);
 
-    if (this.args.plain) {
-      classes.push('upf-tag--plain');
-    }
+    if (this.args.plain) classes.push('upf-tag--plain');
 
-    if (this.args.size === 'xs') {
-      classes.push('upf-tag--xs');
-    }
+    if (this.args.size === 'xs') classes.push('upf-tag--xs');
 
     return classes.join(' ');
   }
@@ -120,7 +114,6 @@ export default class OSSTag extends Component<OSSTagSignature> {
   }
 
   get flagIcon(): string | undefined {
-    if (!this.args.icon || !this.iconIsFlag) return undefined;
-    return this.args.icon.replace('flag-', '');
+    return !this.args.icon || !this.iconIsFlag ? undefined : this.args.icon.replace('flag-', '');
   }
 }

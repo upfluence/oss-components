@@ -8,7 +8,7 @@ import sinon from 'sinon';
 module('Integration | Component | modifiers/scroll-shadow', function (hooks) {
   setupRenderingTest(hooks);
 
-  const itemNumbers: Array<number> = new Array(6).fill(null).map((_, i) => i);
+  const itemNumbers: number[] = new Array(6).fill(null).map((_, i) => i);
 
   class ResizeObserverMock {
     observe() {}

@@ -6,7 +6,7 @@ export const PREVENT_COMPACT_NOTATION_ON_CENTS_BELOW = PREVENT_COMPACT_NOTATION_
 const _getFormatter = function (currency: string, compact?: boolean) {
   return Intl.NumberFormat(['en-EN', 'fr-FR'], {
     style: 'currency',
-    currency: currency,
+    currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: compact ? 1 : undefined,
     notation: compact ? 'compact' : undefined

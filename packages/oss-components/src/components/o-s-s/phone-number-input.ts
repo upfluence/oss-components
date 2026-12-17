@@ -66,12 +66,10 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   get interactiveClasses(): string {
     const classArray: string[] = [];
 
-    if (this.isOpen) {
-      classArray.push('phone-number-input--active');
-    }
-    if (this.displayErrorBorder) {
-      classArray.push('phone-number-input--error');
-    }
+    if (this.isOpen) classArray.push('phone-number-input--active');
+
+    if (this.displayErrorBorder) classArray.push('phone-number-input--error');
+
     return classArray.join(' ');
   }
 
@@ -84,11 +82,9 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
         ((navigator as any).userAgentData?.platform === 'Windows' && event.ctrlKey)) &&
       AUTHORIZED_COMBO_KEYS.includes(event.key);
 
-    if (event instanceof FocusEvent || /^[0-9]$/i.test(event.key) || isSupportedCombo || isAuthorizedKey) {
-      this.args.onChange('+' + this.selectedCountry.countryCallingCodes[0], this.args.number);
-    } else {
-      event.preventDefault();
-    }
+    if (event instanceof FocusEvent || /^[0-9]$/i.test(event.key) || isSupportedCombo || isAuthorizedKey)
+      this.args.onChange(`+${this.selectedCountry.countryCallingCodes[0]}`, this.args.number);
+    else event.preventDefault();
 
     this.validateInput();
   }
@@ -105,23 +101,22 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
     target.setRangeText(paste, initialSelectionStart, target.selectionEnd ?? initialSelectionStart);
     target.setSelectionRange(finalSelectionPosition, finalSelectionPosition);
 
-    this.args.onChange('+' + this.selectedCountry.countryCallingCodes[0], target.value);
+    this.args.onChange(`+${this.selectedCountry.countryCallingCodes[0]}`, target.value);
   }
 
   @action
   onSearch(keyword: string): void {
-    this.filteredCountries = this._countries.filter((country: CountryData) => {
-      return (
+    this.filteredCountries = this._countries.filter(
+      (country: CountryData) =>
         country.name.toLowerCase().indexOf(keyword.toLowerCase()) !== -1 ||
         country.countryCallingCodes[0]?.indexOf(keyword) !== -1
-      );
-    });
+    );
   }
 
   @action
   onSelect(value: CountryData): void {
     this.selectedCountry = value;
-    this.args.onChange('+' + this.selectedCountry.countryCallingCodes[0], this.args.number);
+    this.args.onChange(`+${this.selectedCountry.countryCallingCodes[0]}`, this.args.number);
     this.hideCountrySelector();
   }
 
@@ -129,9 +124,7 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   toggleDropdown(event: MouseEvent): void {
     super.toggleDropdown(event);
 
-    if (this.isOpen) {
-      scheduleOnce('afterRender', this, this.attachDropdownToContainer);
-    }
+    if (this.isOpen) scheduleOnce('afterRender', this, this.attachDropdownToContainer);
   }
 
   @action
@@ -140,8 +133,8 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   }
 
   @action
-  registerInputElement(el: HTMLElement): void {
-    this.inputElement = el;
+  registerInputElement(element: HTMLElement): void {
+    this.inputElement = element;
   }
 
   @action
@@ -153,13 +146,12 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
     const referenceTarget = this.container;
     const floatingTarget = document.querySelector(`#${this.portalId}`);
 
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDrodpownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         { placementStrategy: 'auto' }
       );
-    }
   }
 
   private hideCountrySelector(): void {
@@ -175,17 +167,15 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
     if (this.args.number.startsWith('+')) {
       this.invalidInputError = this.intl.t('oss-components.phone-input.invalid_input');
       this.args.validates?.(false);
-    } else {
-      this.args.validates?.(true);
-    }
+    } else this.args.validates?.(true);
   }
 
   private loadExistingNumber(): void {
-    if (this.args.prefix) {
-      const purePrefix = this.args.prefix.replace(/\D/g, '');
-      this.selectedCountry =
-        this._countries.find((country: CountryData) => country.countryCallingCodes[0] === purePrefix) ||
-        this._countries[0]!;
-    }
+    if (!this.args.prefix) return;
+
+    const purePrefix = this.args.prefix.replace(/\D/g, '');
+    this.selectedCountry =
+      this._countries.find((country: CountryData) => country.countryCallingCodes[0] === purePrefix) ||
+      this._countries[0]!;
   }
 }

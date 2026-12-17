@@ -28,12 +28,12 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
 
   @action
   initialize(elem: HTMLElement, enableListeners: boolean = true): void {
-    if (enableListeners) {
+    if (enableListeners)
       run(() => {
         document.addEventListener('keyup', this.closeOnEscape);
         document.addEventListener('mousedown', this.trackInitialTarget);
       });
-    }
+
     elem.classList.add('show-modal');
     if (this.scrollbarVisible()) {
       this.prevBodyOverflow = document.body.style.overflow;
@@ -55,10 +55,10 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
 
   @action
   closeOnEscape(event: KeyboardEvent): void {
-    if (event.key === 'Escape') {
-      event.stopPropagation();
-      this.closeModal(event);
-    }
+    if (event.key !== 'Escape') return;
+
+    event.stopPropagation();
+    this.closeModal(event);
   }
 
   @action
@@ -70,9 +70,7 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
   onClickOutside(_: any, event: Event): void {
     if (this.args.disableClickOutside) return;
 
-    if (event.target === this.initialTarget) {
-      this.closeModal(event);
-    }
+    if (event.target === this.initialTarget) this.closeModal(event);
   }
 
   private scrollbarVisible(): boolean {

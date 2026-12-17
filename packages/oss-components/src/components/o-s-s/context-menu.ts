@@ -48,11 +48,8 @@ export default class OSSContextMenuComponent extends Component<OSSContextMenuSig
     if (this.args.loading) return;
     this.displayContextMenuPanel = !this.displayContextMenuPanel;
 
-    if (this.displayContextMenuPanel) {
-      this.args.onMenuOpened?.();
-    } else {
-      this.args.onMenuClosed?.();
-    }
+    if (this.displayContextMenuPanel) this.args.onMenuOpened?.();
+    else this.args.onMenuClosed?.();
   }
 
   @action
@@ -68,14 +65,14 @@ export default class OSSContextMenuComponent extends Component<OSSContextMenuSig
 
   @action
   unregisterContextMenuPanel(element: HTMLElement): void {
-    this.contextMenuPanels = this.contextMenuPanels.filter((el) => el !== element);
+    this.contextMenuPanels = this.contextMenuPanels.filter((panel) => panel !== element);
   }
 
   @action
   onClickOutsidePanel(_: HTMLElement, event: Event): void {
     if (
       (event.target && this.referenceTarget?.contains(event.target as HTMLElement)) ||
-      this.contextMenuPanels.some((el) => el.contains(event.target as HTMLElement))
+      this.contextMenuPanels.some((element) => element.contains(event.target as HTMLElement))
     )
       return;
 

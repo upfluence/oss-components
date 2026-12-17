@@ -23,9 +23,13 @@ export default setModifierManager(
       },
 
       installModifier(state: State, element: Element, { positional, named }: any) {
-        installScrollReachedModifier(state, element, positional, named, (targetElement, offset) => {
-          return Math.ceil(targetElement.scrollTop) <= offset;
-        });
+        installScrollReachedModifier(
+          state,
+          element,
+          positional,
+          named,
+          (targetElement, offset) => Math.ceil(targetElement.scrollTop) <= offset
+        );
       },
 
       updateModifier(state: State, { positional, named }: any) {

@@ -49,17 +49,14 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
       typeof this.args.onChange === 'function'
     );
 
-    if (!isEmpty(this.args.value)) {
-      scheduleOnce('afterRender', this, this.matchValueWithSourceList);
-    }
+    if (!isEmpty(this.args.value)) scheduleOnce('afterRender', this, this.matchValueWithSourceList);
   }
 
   get computedClasses(): string {
     const classes = ['country-selector-container', 'fx-1'];
 
-    if (this.feedbackMessage?.type && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.feedbackMessage.type)) {
+    if (this.feedbackMessage?.type && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.feedbackMessage.type))
       classes.push(`country-selector-container--${this.feedbackMessage?.type}`);
-    }
 
     return classes.join(' ');
   }
@@ -86,10 +83,8 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
   }
 
   @action
-  handleKeyEvent(e: KeyboardEvent): void {
-    if (e.key === 'Enter') {
-      this.toggleDropdown(e);
-    }
+  handleKeyEvent(event: KeyboardEvent): void {
+    if (event.key === 'Enter') this.toggleDropdown(event);
   }
 
   @action
@@ -98,9 +93,7 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
 
     this.filteredItems = this.args.sourceList;
 
-    if (this.isOpen) {
-      scheduleOnce('afterRender', this, this.attachDropdownToInput);
-    }
+    if (this.isOpen) scheduleOnce('afterRender', this, this.attachDropdownToInput);
   }
 
   @action
@@ -109,15 +102,15 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
 
     document.querySelector(`#${this.portalId}`)?.remove();
 
-    const el = this.container.querySelector('.upf-input') as HTMLElement;
-    if (!preventFocus) el?.focus();
+    const element = this.container.querySelector('.upf-input') as HTMLElement;
+    if (!preventFocus) element?.focus();
   }
 
   @action
   search(keyword: string): void {
-    this.filteredItems = this.args.sourceList.filter((item: Item) => {
-      return item.name.toLowerCase().indexOf(keyword.toLowerCase()) !== -1;
-    });
+    this.filteredItems = this.args.sourceList.filter(
+      (item: Item) => item.name.toLowerCase().indexOf(keyword.toLowerCase()) !== -1
+    );
   }
 
   @action
@@ -130,13 +123,12 @@ export default class OSSCountrySelector extends BaseDropdown<OSSCountrySelectorA
     const referenceTarget = this.container.querySelector('.upf-input') as HTMLElement;
     const floatingTarget = document.querySelector(`#${this.portalId}`);
 
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDrodpownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         { placementStrategy: 'auto' }
       );
-    }
   }
 
   private matchValueWithSourceList(): void {

@@ -35,14 +35,11 @@ export default class OSSCompletionBadgeComponent extends OSSBadge<OSSCompletionB
   get progressRingStyle(): ReturnType<typeof htmlSafe> {
     const progress = this.animatedProgress;
     const angle = (progress / 100) * 360;
-    if (progress >= 100) {
-      return htmlSafe(
-        `background: conic-gradient(var(${SUCCESS_COLOR}) 0deg 360deg, var(${SUCCESS_COLOR}) 360deg 360deg);`
-      );
-    }
-    return htmlSafe(
-      `background: conic-gradient(var(${PROGRESS_COLOR}) 0deg ${angle}deg, var(${BACKGROUND_COLOR}) ${angle}deg 360deg);`
-    );
+    return progress >= 100
+      ? htmlSafe(`background: conic-gradient(var(${SUCCESS_COLOR}) 0deg 360deg, var(${SUCCESS_COLOR}) 360deg 360deg);`)
+      : htmlSafe(
+          `background: conic-gradient(var(${PROGRESS_COLOR}) 0deg ${angle}deg, var(${BACKGROUND_COLOR}) ${angle}deg 360deg);`
+        );
   }
 
   override get computedClass(): string {
@@ -52,9 +49,7 @@ export default class OSSCompletionBadgeComponent extends OSSBadge<OSSCompletionB
       classes.push(klass);
     });
 
-    if (this.args.plain) {
-      classes.push('upf-badge--plain');
-    }
+    if (this.args.plain) classes.push('upf-badge--plain');
 
     return classes.join(' ');
   }
@@ -85,9 +80,8 @@ export default class OSSCompletionBadgeComponent extends OSSBadge<OSSCompletionB
 
   @action
   animateProgress(): void {
-    if (this.animationFrameId) {
-      cancelAnimationFrame(this.animationFrameId);
-    }
+    if (this.animationFrameId) cancelAnimationFrame(this.animationFrameId);
+
     const initial = this.animatedProgress;
     const target = this.progressValue;
     const duration = ANIMATION_DURATION;
@@ -104,11 +98,11 @@ export default class OSSCompletionBadgeComponent extends OSSBadge<OSSCompletionB
     const elapsed = now - start;
     const percent = Math.min(elapsed / duration, 1);
     this.animatedProgress = initial + percent * (target - initial);
-    if (percent < 1) {
+    if (percent < 1)
       this.animationFrameId = requestAnimationFrame((nextNow) =>
         this.animateStep(nextNow, initial, target, duration, start)
       );
-    } else {
+    else {
       this.animatedProgress = target;
       this.animationFrameId = undefined;
     }

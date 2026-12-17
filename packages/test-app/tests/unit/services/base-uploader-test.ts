@@ -136,8 +136,8 @@ module('Unit | Service | base-uploader', function (hooks) {
   test('calling the `url` getter throws throws a NotImplemented error', function (assert: Assert) {
     assert.throws(
       () => this.service.url,
-      (err: Error) =>
-        err.message ===
+      (error: Error) =>
+        error.message ===
         '[@upfluence/oss-components::uploader] NotImpemented: Please extend this service and inherit this method.'
     );
   });
@@ -161,9 +161,9 @@ module('Unit | Service | base-uploader', function (hooks) {
         },
         []
       );
-    } catch (err: any) {
+    } catch (error: any) {
       assert.strictEqual(
-        err.message,
+        error.message,
         '[@upfluence/oss-components::uploader] NotImpemented: Please extend this service and inherit this method.'
       );
     }

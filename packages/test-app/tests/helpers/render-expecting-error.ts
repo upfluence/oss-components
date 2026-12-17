@@ -51,9 +51,9 @@ export function setupLeakedRendererGuard(): void {
   // Ember logs "Error occurred: - While rendering…" when a render throws: remember the test if it didn't go
   // through renderExpectingError(), it's the one that leaks.
   console.error = function (...args: unknown[]) {
-    if (!expectingRenderError && typeof args[0] === 'string' && args[0].includes('While rendering')) {
+    if (!expectingRenderError && typeof args[0] === 'string' && args[0].includes('While rendering'))
       culprit = currentTest;
-    }
+
     error.apply(console, args);
   };
 

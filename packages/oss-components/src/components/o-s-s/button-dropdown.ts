@@ -48,12 +48,11 @@ export default class OSSButtonDropdown extends Component<OSSButtonDropdownSignat
       args.label || args.icon
     );
 
-    if (this.args.mainAction) {
+    if (this.args.mainAction)
       assert(
         '[component][OSS::ButtonDropdown] The parameter @mainAction should be a function.',
         typeof this.args.mainAction === 'function'
       );
-    }
   }
 
   get computedClasses(): string {
@@ -66,17 +65,15 @@ export default class OSSButtonDropdown extends Component<OSSButtonDropdownSignat
 
   @action
   onMainAction(event: MouseEvent): void {
-    if (this.args.mainAction) {
-      event.stopPropagation();
-      this.args.mainAction();
-    }
+    if (!this.args.mainAction) return;
+
+    event.stopPropagation();
+    this.args.mainAction();
   }
 
   @action
   onDropdownClick(event: MouseEvent): void {
-    if (!this.args.mainAction) {
-      this.toggleDropdown(event);
-    }
+    if (!this.args.mainAction) this.toggleDropdown(event);
   }
 
   @action

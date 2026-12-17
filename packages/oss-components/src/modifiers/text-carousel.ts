@@ -26,9 +26,7 @@ export default class TextCarouselModifier extends Modifier<TextCarouselArgs> {
   ): void {
     this.clearInterval();
 
-    if (!labels?.length) {
-      throw new Error('[modifier][text-carousel] Requires a non-empty labels array');
-    }
+    if (!labels?.length) throw new Error('[modifier][text-carousel] Requires a non-empty labels array');
 
     let index = 0;
     element.textContent = labels[index] ?? '';
@@ -39,9 +37,7 @@ export default class TextCarouselModifier extends Modifier<TextCarouselArgs> {
       index = loop ? (index + 1) % labels.length : index + 1;
       element.textContent = labels[index] ?? '';
 
-      if (!loop && index >= labels.length - 1) {
-        this.clearInterval();
-      }
+      if (!loop && index >= labels.length - 1) this.clearInterval();
     }, interval);
   }
 

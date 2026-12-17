@@ -69,9 +69,7 @@ export default class OSSCopy extends Component<OSSCopySignature> {
   }
 
   get icon(): string {
-    if (this.showCheckmark) return 'far fa-check';
-
-    return this.args.icon ?? 'far fa-copy';
+    return this.showCheckmark ? 'far fa-check' : (this.args.icon ?? 'far fa-copy');
   }
 
   get tooltip(): string {

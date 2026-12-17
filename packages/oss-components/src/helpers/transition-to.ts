@@ -27,13 +27,9 @@ export default class extends Helper {
     const router = getOwner(this)!.lookup('service:router') as RouterService;
 
     return () => {
-      if (model) {
-        router.transitionTo(route, model, { queryParams: queryParams || {} });
-      } else if (models) {
-        router.transitionTo(route, ...models, { queryParams: queryParams || {} });
-      } else {
-        router.transitionTo(route, { queryParams: queryParams || {} });
-      }
+      if (model) router.transitionTo(route, model, { queryParams: queryParams || {} });
+      else if (models) router.transitionTo(route, ...models, { queryParams: queryParams || {} });
+      else router.transitionTo(route, { queryParams: queryParams || {} });
     };
   }
 }

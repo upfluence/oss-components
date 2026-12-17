@@ -107,10 +107,7 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   }
 
   get visibilityIcon(): 'fa-eye' | 'fa-eye-slash' {
-    if (this.visibility === 'password') {
-      return 'fa-eye';
-    }
-    return 'fa-eye-slash';
+    return this.visibility === 'password' ? 'fa-eye' : 'fa-eye-slash';
   }
 
   get errorMessage(): string | null {
@@ -118,18 +115,15 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   }
 
   get validationIcons(): { state: ValidationState; icon: ValidationStateIcon }[] {
-    return Object.keys(STATE_ICON_MAPPING).map((state: ValidationState) => {
-      return {
-        state,
-        icon: STATE_ICON_MAPPING[state]
-      };
-    });
+    return Object.keys(STATE_ICON_MAPPING).map((state: ValidationState) => ({
+      state,
+      icon: STATE_ICON_MAPPING[state]
+    }));
   }
 
   get autocomplete(): string {
-    if (this.args.autocomplete === 'off') {
-      return 'new-password';
-    }
+    if (this.args.autocomplete === 'off') return 'new-password';
+
     if (this.args.autocomplete) return this.args.autocomplete;
 
     return 'current-password';
@@ -149,23 +143,18 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
     (
       _,
       { validator, state }: { validator: ValidationTemplateAttributes; state: ValidationState }
-    ): 'visible' | 'invisible' => {
-      return validator.state === state ? 'visible' : 'invisible';
-    }
+    ): 'visible' | 'invisible' => (validator.state === state ? 'visible' : 'invisible')
   );
 
   @action
   validateInput(event: InputEvent): void {
     const value = (event?.target as HTMLInputElement)?.value;
     this.regexError = '';
-    if (!this.runValidation || !value) {
-      this.args.validates?.(true);
-    } else if (!this.testAllValidators(value)) {
+    if (!this.runValidation || !value) this.args.validates?.(true);
+    else if (!this.testAllValidators(value)) {
       this.regexError = this.intl.t('oss-components.password-input.regex_error');
       this.args.validates?.(false);
-    } else {
-      this.args.validates?.(true);
-    }
+    } else this.args.validates?.(true);
   }
 
   @action
@@ -174,10 +163,9 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   }
 
   private testAllValidators(value: string): boolean {
-    return this.inputValidators.every((key: InputValidator) => {
-      if (!this.validatorSet[key]) return false;
-      return this.validatorSet[key]!.regex.test(value!);
-    });
+    return this.inputValidators.every((key: InputValidator) =>
+      !this.validatorSet[key] ? false : this.validatorSet[key]!.regex.test(value!)
+    );
   }
 
   private validationStateFromRegex(regex: RegExp): ValidationState {

@@ -47,17 +47,14 @@ export default class OSSProgressBar extends Component<OSSProgressBarSignature> {
         '[component][OSS::ProgressBar] The sum of all skins values must be between 0 and 100',
         total >= 0 && total <= 100
       );
-    } else {
+    } else
       assert(
         '[component][OSS::ProgressBar] You must pass a numbered value between 0 and 100',
         args.value >= 0 && args.value <= 100
       );
-    }
   }
 
-  getSegmentValue = helper((_, { skin }: { skin: ProgressBarSkin }): number => {
-    return this.skins[skin] ?? 0;
-  });
+  getSegmentValue = helper((_, { skin }: { skin: ProgressBarSkin }): number => this.skins[skin] ?? 0);
 
   progressBarStyle = helper((_, { value }: { value: number }): ReturnType<typeof htmlSafe> => {
     const styles = [`width: ${value}%`, `--progress-bar-animation-width: ${value}%`];

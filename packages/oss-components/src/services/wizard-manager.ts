@@ -78,20 +78,18 @@ export default class WizardManager extends Service {
     this.applyConfigOptions();
     this.initialized = true;
     const firstFocusableStep = this.sections[0]?.steps.find((step: Step) => step.displayState !== 'empty');
-    if (firstFocusableStep) {
-      this.focusedStepId = firstFocusableStep.id;
-      this.setDisplayStates();
-      next(this, () => {
-        document.getElementById(firstFocusableStep.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    }
+    if (!firstFocusableStep) return;
+
+    this.focusedStepId = firstFocusableStep.id;
+    this.setDisplayStates();
+    next(this, () => {
+      document.getElementById(firstFocusableStep.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   }
 
   selectSection(sectionId: string): void {
     const firstFocusableStepOfSection = this.findFirstFocusableStepInSection(sectionId);
-    if (firstFocusableStepOfSection) {
-      this.selectStep(firstFocusableStepOfSection.id);
-    }
+    if (firstFocusableStepOfSection) this.selectStep(firstFocusableStepOfSection.id);
   }
 
   async selectStep(stepId: string, bypassValidations?: boolean): Promise<void> {
@@ -105,18 +103,16 @@ export default class WizardManager extends Service {
 
     const targetStepIndex = this.findIndexOfStep(stepId);
     const currentStepIndex = this.focusedStepId ? this.findIndexOfStep(this.focusedStepId) : -1;
-    if (currentStepIndex !== -1) {
-      const stepsToValidate = this.allSteps.slice(currentStepIndex, targetStepIndex);
+    if (currentStepIndex === -1) return;
 
-      const stepIdToFocus = await this.runValidationsSequentiallyAndReturnFirstFailingStep(
-        stepsToValidate,
-        currentStepIndex,
-        stepId
-      );
-      if (stepIdToFocus) {
-        this.focusStep(stepIdToFocus);
-      }
-    }
+    const stepsToValidate = this.allSteps.slice(currentStepIndex, targetStepIndex);
+
+    const stepIdToFocus = await this.runValidationsSequentiallyAndReturnFirstFailingStep(
+      stepsToValidate,
+      currentStepIndex,
+      stepId
+    );
+    if (stepIdToFocus) this.focusStep(stepIdToFocus);
   }
 
   private async runValidationsSequentiallyAndReturnFirstFailingStep(
@@ -131,10 +127,7 @@ export default class WizardManager extends Service {
       const isValid = step!.validateStep ? await step!.validateStep() : true;
       if (!isValid) {
         const failingStepIndex = currentStepIndex + i;
-        if (failingStepIndex !== currentStepIndex) {
-          return this.allSteps[failingStepIndex]?.id ?? null;
-        }
-        return null;
+        return failingStepIndex !== currentStepIndex ? (this.allSteps[failingStepIndex]?.id ?? null) : null;
       }
     }
     return targetStepId;
@@ -150,10 +143,7 @@ export default class WizardManager extends Service {
 
   findStepsForSectionKey(sectionKey: string): Step[] {
     const section = this.sections.find((section: Section) => section.key === sectionKey);
-    if (section) {
-      return section.steps.filter((step: Step) => step.displayState !== 'empty');
-    }
-    return [];
+    return section ? section.steps.filter((step: Step) => step.displayState !== 'empty') : [];
   }
 
   findStepByKey(stepKey: string): Step | undefined {
@@ -177,11 +167,11 @@ export default class WizardManager extends Service {
 
   toggleStepVisibility(stepId: string, hidden: boolean): void {
     const step = this.findStepById(stepId);
-    if (step) {
-      set(step, 'hidden', hidden);
-      this.setDisplayStates();
-      this.notifySectionChange();
-    }
+    if (!step) return;
+
+    set(step, 'hidden', hidden);
+    this.setDisplayStates();
+    this.notifySectionChange();
   }
 
   enableWheelScroll(): void {
@@ -210,10 +200,7 @@ export default class WizardManager extends Service {
 
   private findFirstFocusableStepInSection(sectionId: string): Step | undefined {
     const section = this.sections.find((section: Section) => section.id === sectionId);
-    if (section) {
-      return section.steps.find((step: Step) => step.displayState !== 'empty' && !step.hidden);
-    }
-    return undefined;
+    return section ? section.steps.find((step: Step) => step.displayState !== 'empty' && !step.hidden) : undefined;
   }
 
   private focusStep(stepId: string): void {
@@ -221,21 +208,19 @@ export default class WizardManager extends Service {
       this.findIndexOfStep(stepId) > this.findIndexOfStep(this.focusedStepId) ? 'after' : 'before';
 
     let targetStep = stepPosition === 'after' ? this.nextStep : this.previousStep;
-    if (!targetStep) {
-      targetStep = this.findStepById(stepId);
-    }
-    if (targetStep) {
-      set(this, 'focusedStepId', targetStep.id);
-      this.setDisplayStates();
-      next(this, () => {
-        document.getElementById(stepId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (stepId !== this.focusedStepId) {
-          next(this, () => {
-            this.focusStep(stepId);
-          });
-        }
-      });
-    }
+    if (!targetStep) targetStep = this.findStepById(stepId);
+
+    if (!targetStep) return;
+
+    set(this, 'focusedStepId', targetStep.id);
+    this.setDisplayStates();
+    next(this, () => {
+      document.getElementById(stepId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (stepId !== this.focusedStepId)
+        next(this, () => {
+          this.focusStep(stepId);
+        });
+    });
   }
 
   private setDisplayStates(): void {
@@ -299,21 +284,20 @@ export default class WizardManager extends Service {
   }
 
   private applyConfigOptions(): void {
-    if (this.configOptions?.centerStepsInContainer && this.sections?.length > 0) {
-      this.sections[0]!.steps.unshift({ id: guidFor('empty-step-top'), key: '', displayState: 'empty' });
-      this.sections[this.sections.length - 1]!.steps.push({
-        id: guidFor('empty-step-bottom'),
-        key: '',
-        displayState: 'empty'
-      });
-    }
+    if (!this.configOptions?.centerStepsInContainer || !this.sections?.length) return;
+
+    this.sections[0]!.steps.unshift({ id: guidFor('empty-step-top'), key: '', displayState: 'empty' });
+    this.sections[this.sections.length - 1]!.steps.push({
+      id: guidFor('empty-step-bottom'),
+      key: '',
+      displayState: 'empty'
+    });
   }
 
   private markCompletionOnStep(stepId: string, value: boolean): void {
     const step = this.findStepById(stepId);
-    if (step) {
-      set(step, 'completed', value);
-    }
+    if (step) set(step, 'completed', value);
+
     this.notifySectionChange();
   }
 }

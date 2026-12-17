@@ -46,14 +46,12 @@ class RequireDataControlName extends Rule {
   visitor() {
     return {
       ElementNode: (node) => {
-        if (this.isInteractiveElement(node)) {
-          if (!this.hasDataControlName(node)) {
+        if (this.isInteractiveElement(node))
+          if (!this.hasDataControlName(node))
             this.log({
               message: `Interactive element <${node.tag}> requires a data-control-name attribute`,
               node
             });
-          }
-        }
       }
     };
   }
@@ -75,19 +73,13 @@ class RequireDataControlName extends Rule {
     )
       return true;
 
-    if (node.tag.startsWith('OSS::')) {
-      return !excludedOSSComponents.includes(node.tag);
-    }
+    if (node.tag.startsWith('OSS::')) return !excludedOSSComponents.includes(node.tag);
 
     return false;
   }
 
   hasDataControlName(node) {
-    if (!node.attributes) {
-      return false;
-    }
-
-    return node.attributes.some((attr) => attr.name === 'data-control-name');
+    return !node.attributes ? false : node.attributes.some((attribute) => attribute.name === 'data-control-name');
   }
 }
 

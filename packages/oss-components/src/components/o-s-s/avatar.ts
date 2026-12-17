@@ -5,9 +5,9 @@ import { tracked } from '@glimmer/tracking';
 
 import type { OSSBadgeArgs } from './badge';
 
-type SizeDefType = { [key in SizeType]: string };
+type SizeDefinitionType = { [key in SizeType]: string };
 export type SizeType = 'xs' | 'sm' | 'md' | 'lg';
-export const SizeDefinition: SizeDefType = {
+export const SizeDefinition: SizeDefinitionType = {
   xs: 'upf-avatar--xs',
   sm: 'upf-avatar--sm',
   md: 'upf-avatar--md',
@@ -75,9 +75,7 @@ export default class OSSAvatar extends Component<OSSAvatarSignature> {
     const classes = ['upf-avatar'];
     const size: SizeType = this.args.size || 'md';
 
-    if (this.args.loading) {
-      classes.push('upf-avatar--loading');
-    }
+    if (this.args.loading) classes.push('upf-avatar--loading');
 
     if (this.args.skin) {
       assert(
@@ -98,7 +96,7 @@ export default class OSSAvatar extends Component<OSSAvatarSignature> {
 
   @action
   imageLoadError(event: Event): void {
-    (<HTMLImageElement>event.target).src = DEFAULT_IMAGE_URL;
+    (event.target as HTMLImageElement).src = DEFAULT_IMAGE_URL;
     this.hasError = true;
   }
 }

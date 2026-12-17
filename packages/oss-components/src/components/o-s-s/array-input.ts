@@ -49,23 +49,17 @@ export default class OSSArrayInput extends Component<OSSArrayInputSignature> {
 
   constructor(owner: Owner, args: OSSArrayInputArgs) {
     super(owner, args);
-    if (this.args.values) {
-      this.items = this.args.values;
-    }
+    if (this.args.values) this.items = this.args.values;
   }
 
   get computedClasses(): string {
-    const arr: string[] = ['array-input-container'];
+    const array: string[] = ['array-input-container'];
 
-    if (this.args.disabled) {
-      arr.push('array-input-container--disabled');
-    }
+    if (this.args.disabled) array.push('array-input-container--disabled');
 
-    if (this.args.errorMessage) {
-      arr.push('array-input-container--errored');
-    }
+    if (this.args.errorMessage) array.push('array-input-container--errored');
 
-    return arr.join(' ');
+    return array.join(' ');
   }
 
   get keyboardTriggers(): string[] {
@@ -84,21 +78,17 @@ export default class OSSArrayInput extends Component<OSSArrayInputSignature> {
   }
 
   private _validateEntry(): void {
-    if (!this.args.validator || this.args.validator(this.currentValue)) {
-      this._addEntry();
-    }
+    if (!this.args.validator || this.args.validator(this.currentValue)) this._addEntry();
   }
 
   private _editPreviousEntry(): void {
-    this.currentValue = <string>this.items.pop();
+    this.currentValue = this.items.pop() as string;
     this._triggerComponentRedraw();
     this._onChange();
   }
 
   private _onChange(): void {
-    if (this.args.onChange) {
-      this.args.onChange(this.items);
-    }
+    if (this.args.onChange) this.args.onChange(this.items);
   }
 
   @action
@@ -112,9 +102,8 @@ export default class OSSArrayInput extends Component<OSSArrayInputSignature> {
     if (this.keyboardTriggers.includes(keyboardEvent.key) && this.currentValue.length > 0) {
       keyboardEvent.preventDefault();
       this._validateEntry();
-    } else if (this.currentValue.length === 0 && this.items.length > 0 && keyboardEvent.code === 'Backspace') {
+    } else if (this.currentValue.length === 0 && this.items.length > 0 && keyboardEvent.code === 'Backspace')
       this._editPreviousEntry();
-    }
   }
 
   @action

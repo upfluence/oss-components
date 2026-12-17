@@ -234,9 +234,9 @@ module('Integration | Component | o-s-s/phone-number-input', function (hooks) {
   module('Error management', function () {
     test('It throws an error if @prefix is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::PhoneNumberInput] The parameter @prefix of type string is mandatory'
         );
       });
@@ -250,9 +250,9 @@ module('Integration | Component | o-s-s/phone-number-input', function (hooks) {
 
     test('It throws an error if @number is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::PhoneNumberInput] The parameter @number of type string is mandatory'
         );
       });
@@ -266,9 +266,9 @@ module('Integration | Component | o-s-s/phone-number-input', function (hooks) {
 
     test('It throws an error if @onChange is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::PhoneNumberInput] The parameter @onChange of type function is mandatory'
         );
       });

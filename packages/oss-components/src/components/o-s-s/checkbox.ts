@@ -8,8 +8,8 @@ import type { FeedbackMessage } from './input-container';
 
 export const AVAILABLE_SIZES = ['sm'];
 type SizeType = 'sm';
-type SizeDefType = { [key in SizeType]: string };
-const SizeDefinition: SizeDefType = {
+type SizeDefinitionType = { [key in SizeType]: string };
+const SizeDefinition: SizeDefinitionType = {
   sm: 'upf-checkbox--sm'
 };
 
@@ -56,11 +56,9 @@ export default class OSSCheckbox extends Component<OSSCheckboxSignature> {
   }
 
   get feedbackMessage(): FeedbackMessage | undefined {
-    if (this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)) {
-      return this.args.feedbackMessage;
-    }
-
-    return undefined;
+    return this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)
+      ? this.args.feedbackMessage
+      : undefined;
   }
 
   get elementId(): string {
@@ -70,19 +68,14 @@ export default class OSSCheckbox extends Component<OSSCheckboxSignature> {
   get modifierClasses(): string {
     const classes = [];
 
-    if (this.args.disabled) {
-      classes.push('upf-checkbox--disabled');
-    }
+    if (this.args.disabled) classes.push('upf-checkbox--disabled');
 
-    if (this.args.hasError) {
-      classes.push('upf-checkbox--error');
-    }
+    if (this.args.hasError) classes.push('upf-checkbox--error');
 
     if (this.feedbackMessage) classes.push(` upf-checkbox--${this.feedbackMessage.type}`);
 
-    if (this.args.size && Object.keys(SizeDefinition).includes(this.args.size as SizeType)) {
+    if (this.args.size && Object.keys(SizeDefinition).includes(this.args.size as SizeType))
       classes.push(SizeDefinition[this.args.size]);
-    }
 
     return classes.join(' ');
   }
@@ -90,9 +83,7 @@ export default class OSSCheckbox extends Component<OSSCheckboxSignature> {
   get checkboxClasses(): string {
     const classes = ['upf-checkbox__fake-checkbox'];
 
-    if (this.args.partial) {
-      classes.push('upf-checkbox__fake-checkbox--partial');
-    }
+    if (this.args.partial) classes.push('upf-checkbox__fake-checkbox--partial');
 
     return classes.join(' ');
   }
@@ -102,8 +93,6 @@ export default class OSSCheckbox extends Component<OSSCheckboxSignature> {
     event.preventDefault();
     event.stopPropagation();
 
-    if (!this.args.disabled) {
-      this.args.onChange(!this.args.checked);
-    }
+    if (!this.args.disabled) this.args.onChange(!this.args.checked);
   }
 }

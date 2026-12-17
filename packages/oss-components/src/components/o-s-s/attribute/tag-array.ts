@@ -9,7 +9,7 @@ export interface OSSAttributeTagArrayArgs {
    * An array of tags which will be displayed next to the label.
    * @default []
    */
-  tags?: Array<string>;
+  tags?: string[];
 }
 
 export interface OSSAttributeTagArraySignature {

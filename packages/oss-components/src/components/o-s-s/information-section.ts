@@ -29,6 +29,6 @@ export interface InformationSectionSignature {
 export default class OSSInformationSection extends Component<InformationSectionSignature> {
   get headerComputedClasses(): string {
     const plainClass = this.args.plain === false ? 'background-color-gray-50' : 'background-color-white';
-    return 'fx-row fx-malign-space-between fx-xalign-center padding-px-18 ' + plainClass;
+    return `fx-row fx-malign-space-between fx-xalign-center padding-px-18 ${plainClass}`;
   }
 }

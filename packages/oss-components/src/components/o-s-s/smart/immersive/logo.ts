@@ -53,19 +53,18 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
   constructor(owner: Owner, args: OSSSmartImmersiveLogoArgs) {
     super(owner, args);
 
-    if (!args.url && args.icon) {
-      const parts = args.icon.split(':');
-      if (parts) {
-        assert(
-          `Invalid icon format "${args.icon}". Expected format is "iconName:colorName".`,
-          parts.length === 2 &&
-            typeof parts[0] === 'string' &&
-            typeof parts[1] === 'string' &&
-            parts[0].trim().length > 0 &&
-            parts[1].trim().length > 0
-        );
-      }
-    }
+    if (args.url || !args.icon) return;
+
+    const parts = args.icon.split(':');
+    if (parts)
+      assert(
+        `Invalid icon format "${args.icon}". Expected format is "iconName:colorName".`,
+        parts.length === 2 &&
+          typeof parts[0] === 'string' &&
+          typeof parts[1] === 'string' &&
+          parts[0].trim().length > 0 &&
+          parts[1].trim().length > 0
+      );
   }
 
   get size(): size {
@@ -75,15 +74,11 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
   get computedClass(): string {
     const classes = [BASE_COMPONENT_CLASS];
 
-    if (this.args.loading) {
-      classes.push(`${BASE_COMPONENT_CLASS}--generating`);
-    }
-    if (this.args.hasError) {
-      classes.push(`${BASE_COMPONENT_CLASS}--errored`);
-    }
-    if (this.size) {
-      classes.push(`${BASE_COMPONENT_CLASS}--size-${this.size}`);
-    }
+    if (this.args.loading) classes.push(`${BASE_COMPONENT_CLASS}--generating`);
+
+    if (this.args.hasError) classes.push(`${BASE_COMPONENT_CLASS}--errored`);
+
+    if (this.size) classes.push(`${BASE_COMPONENT_CLASS}--size-${this.size}`);
 
     return classes.join(' ');
   }
@@ -102,9 +97,8 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
 
   @action
   handleLoadingUpdate(): void {
-    if (this.args.loading === false && !isBlank(this.args.url ?? this.args.icon)) {
+    if (this.args.loading === false && !isBlank(this.args.url ?? this.args.icon))
       runSmartGradientAnimation(this.element);
-    }
   }
 
   @action
@@ -114,6 +108,6 @@ export default class OSSSmartImmersiveLogoComponent extends Component<OSSSmartIm
 
   @action
   onError(event: Event): void {
-    (<HTMLImageElement>event.target).src = FALLBACK_SVG_URL;
+    (event.target as HTMLImageElement).src = FALLBACK_SVG_URL;
   }
 }

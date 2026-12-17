@@ -3,8 +3,9 @@ import { isBlank } from '@ember/utils';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-export const extractCSSVars = (): string[] => {
-  return Array.from(document.styleSheets)
+// eslint-disable-next-line unicorn/name-replacements -- exported util, renaming it would break consumers
+export const extractCSSVars = (): string[] =>
+  Array.from(document.styleSheets)
     .filter((styleSheet) => {
       try {
         return styleSheet.cssRules;
@@ -12,17 +13,13 @@ export const extractCSSVars = (): string[] => {
         return false;
       }
     })
-    .map((styleSheet) => Array.from(styleSheet.cssRules))
-    .flat()
+    .flatMap((styleSheet) => Array.from(styleSheet.cssRules))
     .filter((cssRule: CSSStyleRule) => cssRule.selectorText === ':root')
-    .map((cssRule: CSSStyleRule) => {
-      const cssVars = cssRule.cssText.split('{')[1];
-      if (!cssVars) return [];
-      return (cssVars.split('}')?.[0] || '').trim().split(';');
+    .flatMap((cssRule: CSSStyleRule) => {
+      const cssVariables = cssRule.cssText.split('{')[1];
+      return !cssVariables ? [] : (cssVariables.split('}')?.[0] || '').trim().split(';');
     })
-    .flat()
     .filter((text) => !isBlank(text));
-};
 
 export interface OSSIllustrationArgs {
   /** Path to an SVG Illustration */
@@ -45,21 +42,21 @@ export default class OSSIllustration extends Component<OSSIllustrationSignature>
 
   private fetchAndPatchSVG(): void {
     fetch(this.args.src).then((response) => {
-      if (response.ok) {
-        if (response.headers.get('Content-Type') !== 'image/svg+xml') {
-          console.error('Illustration component only supports SVG files');
-          return;
-        }
+      if (!response.ok) return;
 
-        response.text().then((text) => {
-          this.svgDocument = new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('svg');
-
-          if (this.svgDocument) {
-            this.preloaded = true;
-            this.setupCSSVars();
-          }
-        });
+      if (response.headers.get('Content-Type') !== 'image/svg+xml') {
+        console.error('Illustration component only supports SVG files');
+        return;
       }
+
+      response.text().then((text) => {
+        this.svgDocument = new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('svg');
+
+        if (!this.svgDocument) return;
+
+        this.preloaded = true;
+        this.setupCSSVars();
+      });
     });
   }
 

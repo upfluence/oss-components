@@ -5,11 +5,11 @@ import OSSButton, { type OSSButtonArgs } from '../button';
 
 type SmartSkinType = 'primary' | 'secondary';
 
-type SmartSkinDefType = {
+type SmartSkinDefinitionType = {
   [key in SmartSkinType]: string;
 };
 
-const SmartSkinDefinition: SmartSkinDefType = {
+const SmartSkinDefinition: SmartSkinDefinitionType = {
   primary: 'primary',
   secondary: 'secondary'
 };
@@ -38,18 +38,15 @@ export default class OSSSmartButton extends OSSButton<OSSSmartButtonArgs> {
   }
 
   get smartSkin(): string {
-    if (!this.args.skin) {
-      return SmartSkinDefinition.primary;
-    }
-    return SmartSkinDefinition[this.args.skin as SmartSkinType] ?? SmartSkinDefinition.primary;
+    return !this.args.skin
+      ? SmartSkinDefinition.primary
+      : (SmartSkinDefinition[this.args.skin as SmartSkinType] ?? SmartSkinDefinition.primary);
   }
 
   get computedSmartClasses(): string {
     const classes = [this.isCircle ? SMART_SQUARE_CLASS : SMART_BASE_CLASS, `upf-smart-btn--${this.smartSkin}`];
 
-    if (this.size) {
-      classes.push(this.isCircle ? `upf-smart-square-btn--${this.size}` : `upf-smart-btn--${this.size}`);
-    }
+    if (this.size) classes.push(this.isCircle ? `upf-smart-square-btn--${this.size}` : `upf-smart-btn--${this.size}`);
 
     return classes.join(' ');
   }

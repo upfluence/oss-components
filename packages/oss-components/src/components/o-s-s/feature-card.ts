@@ -60,18 +60,17 @@ export default class OSSFeatureCard extends Component<OSSFeatureCardSignature> {
       '[OSS::FeatureCard] The @image parameter is mandatory and must contain a src key',
       typeof args?.image?.src === 'string' && args.image.src.trim().length > 0
     );
-    if (args.colorVariant) {
+    if (args.colorVariant)
       assert(
         `[OSS::FeatureCard] @colorVariant must be one of: ${COLOR_VARIANTS.join(', ')}`,
         COLOR_VARIANTS.includes(args.colorVariant)
       );
-    }
-    if (args.shadowVariant) {
+
+    if (args.shadowVariant)
       assert(
         `[OSS::FeatureCard] @shadowVariant must be one of: ${SHADOW_VARIANTS.join(', ')}`,
         SHADOW_VARIANTS.includes(args.shadowVariant)
       );
-    }
   }
 
   get computedClasses(): string {

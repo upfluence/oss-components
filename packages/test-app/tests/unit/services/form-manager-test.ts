@@ -61,7 +61,7 @@ module('Unit | Service | form-manager', function (hooks) {
 
       this.service.unregisterField('test', 'testField');
 
-      assert.strictEqual(this.service.formValidators['test']['testField'], undefined);
+      assert.strictEqual(this.service.formValidators.test.testField, undefined);
     });
 
     test('it removes the feedback of the unregistered field only', function (this: TestContext, assert) {
@@ -74,7 +74,7 @@ module('Unit | Service | form-manager', function (hooks) {
 
       this.service.unregisterField('test', 'testField');
 
-      assert.deepEqual(this.service.formFeedbacks['test'], { otherField: errorFeedback });
+      assert.deepEqual(this.service.formFeedbacks.test, { otherField: errorFeedback });
     });
 
     test('the form is valid again once its only field in error is unregistered', function (this: TestContext, assert) {
@@ -159,7 +159,7 @@ module('Unit | Service | form-manager', function (hooks) {
         this.service.registerField('test', field, validator);
 
         assert.false(this.formInstance.validateField(field));
-        assert.deepEqual(this.service.formFeedbacks['test'][field], {
+        assert.deepEqual(this.service.formFeedbacks.test[field], {
           kind: 'blank',
           message: { type: 'error', value: 'Error' }
         });
@@ -174,7 +174,7 @@ module('Unit | Service | form-manager', function (hooks) {
         this.service.registerField('test', field, validator);
 
         assert.true(this.formInstance.validateField(field));
-        assert.deepEqual(this.service.formFeedbacks['test'][field], {
+        assert.deepEqual(this.service.formFeedbacks.test[field], {
           kind: 'be_cautious',
           message: { type: 'warning', value: 'warning' }
         });
@@ -187,7 +187,7 @@ module('Unit | Service | form-manager', function (hooks) {
         this.service.registerField('test', field, validator);
 
         assert.true(this.formInstance.validateField(field));
-        assert.strictEqual(this.service.formFeedbacks['test'], undefined);
+        assert.strictEqual(this.service.formFeedbacks.test, undefined);
       });
     });
 
@@ -201,7 +201,7 @@ module('Unit | Service | form-manager', function (hooks) {
         this.service.registerField('test', field, validator);
 
         assert.false(this.formInstance.validateForm());
-        assert.deepEqual(this.service.formFeedbacks['test'][field], {
+        assert.deepEqual(this.service.formFeedbacks.test[field], {
           kind: 'blank',
           message: { type: 'error', value: 'Error' }
         });
@@ -216,7 +216,7 @@ module('Unit | Service | form-manager', function (hooks) {
         this.service.registerField('test', field, validator);
 
         assert.true(this.formInstance.validateForm());
-        assert.deepEqual(this.service.formFeedbacks['test'][field], {
+        assert.deepEqual(this.service.formFeedbacks.test[field], {
           kind: 'be_cautious',
           message: { type: 'warning', value: 'warning' }
         });
@@ -229,7 +229,7 @@ module('Unit | Service | form-manager', function (hooks) {
         this.service.registerField('test', field, validator);
 
         assert.true(this.formInstance.validateForm());
-        assert.strictEqual(this.service.formFeedbacks['test'], undefined);
+        assert.strictEqual(this.service.formFeedbacks.test, undefined);
       });
     });
 
@@ -288,7 +288,7 @@ module('Unit | Service | form-manager', function (hooks) {
 
         this.formInstance.setFieldFeedback(field, feedback);
 
-        assert.deepEqual(this.service.formFeedbacks['test'][field], feedback);
+        assert.deepEqual(this.service.formFeedbacks.test[field], feedback);
       });
     });
 

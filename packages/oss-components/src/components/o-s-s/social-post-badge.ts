@@ -71,13 +71,9 @@ export default class OSSSocialPostBadge extends Component<OSSSocialPostBadgeSign
   get computedClasses(): string {
     const classes = ['oss-social-post-badge', `oss-social-post-badge--${this.args.postType}`];
 
-    if (this.args.plain) {
-      classes.push('oss-social-post-badge--plain');
-    }
+    if (this.args.plain) classes.push('oss-social-post-badge--plain');
 
-    if (this.args.selected) {
-      classes.push('oss-social-post-badge--selected');
-    }
+    if (this.args.selected) classes.push('oss-social-post-badge--selected');
 
     return classes.join(' ');
   }

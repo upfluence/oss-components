@@ -25,12 +25,11 @@ const setupModifier = (state: AttachElementState, element: HTMLElement, args: At
   if (!state.referenceTarget || !state.attachedElement) return;
 
   const attachmentOptions = Object.keys(args.named).reduce((acc: AttachmentOptions, key: string) => {
-    if (key !== 'to' && args.named[key as keyof AttachElementArgs['named']] !== undefined) {
+    if (key !== 'to' && args.named[key as keyof AttachElementArgs['named']] !== undefined)
       acc = {
         ...acc,
         ...{ [key as keyof AttachmentOptions]: args.named[key as keyof Omit<AttachElementArgs['named'], 'to'>] }
       };
-    }
 
     return acc;
   }, {});

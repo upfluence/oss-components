@@ -18,7 +18,7 @@ module('Integration | Component | o-s-s/star-rating', function (hooks) {
     assert.dom('.star-rating').exists();
   });
 
-  for (const starColor in StarColor) {
+  for (const starColor in StarColor)
     test('Passing @activeColor, @passiveColor & @activeStyle applies the correct classes to the component', async function (assert) {
       this.activeColor = starColor;
       this.passiveColor = starColor;
@@ -29,7 +29,6 @@ module('Integration | Component | o-s-s/star-rating', function (hooks) {
       assert.dom('.fas').hasClass(`color-${starColor}`);
       assert.dom('.far').hasClass(`color-${starColor}`);
     });
-  }
 
   test('The number of stars displayed is consistent with the provided @rating', async function (assert) {
     await render(hbs`<OSS::StarRating @rating={{3}} @totalStars={{8}} @passiveStyle='regular'
@@ -61,9 +60,9 @@ module('Integration | Component | o-s-s/star-rating', function (hooks) {
   module('Error management', function () {
     test('failing to pass @rating throws an error', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::StarRating] @rating argument is mandatory and must be a number'
         );
       });
@@ -73,9 +72,9 @@ module('Integration | Component | o-s-s/star-rating', function (hooks) {
 
     test('failing to pass @totalStart throws an error', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::StarRating] @totalStars argument is mandatory and must be a number'
         );
       });

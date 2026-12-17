@@ -13,9 +13,7 @@ export function getIconStyle(fontAwesomeIcon: string): IconStyle {
   let iconStyle: IconStyle = STYLE_MATCHER.far as IconStyle;
 
   Object.keys(STYLE_MATCHER).forEach((style: string) => {
-    if (fontAwesomeIcon.includes(style)) {
-      iconStyle = STYLE_MATCHER[style]!;
-    }
+    if (fontAwesomeIcon.includes(style)) iconStyle = STYLE_MATCHER[style]!;
   });
 
   return iconStyle;

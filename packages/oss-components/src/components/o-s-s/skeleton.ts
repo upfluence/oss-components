@@ -51,12 +51,11 @@ export default class OSSSkeleton<T extends OSSSkeletonArgs = OSSSkeletonArgs> ex
 
     if (preventDefaultAssertions) return;
 
-    if (this.args.direction) {
+    if (this.args.direction)
       assert(
         `[component][OSS::Skeleton] The @direction argument should be a value of ${['row', 'column', 'col']}`,
         ['row', 'column', 'col'].includes(this.args.direction)
       );
-    }
   }
 
   get height(): number {

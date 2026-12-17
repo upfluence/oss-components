@@ -39,12 +39,10 @@ export default class OSSSmartImmersiveCurrencyInput extends OSSCurrencyInput<OSS
   get computedClasses(): string {
     const classes = ['smart-immersive-currency-input-container'];
 
-    if (this.args.value && !this.args.loading) {
-      classes.push('smart-immersive-currency-input-container--filled');
-    }
-    if (this.args.hasError) {
-      classes.push('smart-immersive-currency-input-container--errored');
-    }
+    if (this.args.value && !this.args.loading) classes.push('smart-immersive-currency-input-container--filled');
+
+    if (this.args.hasError) classes.push('smart-immersive-currency-input-container--errored');
+
     return classes.join(' ');
   }
 
@@ -61,9 +59,8 @@ export default class OSSSmartImmersiveCurrencyInput extends OSSCurrencyInput<OSS
 
   @action
   runAnimationOnLoadEnd(): void {
-    if (this.element && this.args.loading === false && !isEmpty(this.args.value)) {
+    if (this.element && this.args.loading === false && !isEmpty(this.args.value))
       runSmartGradientAnimation(this.element);
-    }
   }
 
   @action
@@ -74,8 +71,8 @@ export default class OSSSmartImmersiveCurrencyInput extends OSSCurrencyInput<OSS
   }
 
   @action
-  toggleCurrencySelector(e: any): void {
-    super.toggleCurrencySelector(e);
+  toggleCurrencySelector(event: any): void {
+    super.toggleCurrencySelector(event);
 
     scheduleOnce('afterRender', this, this.setupDropdownAutoplacement);
   }
@@ -92,12 +89,11 @@ export default class OSSSmartImmersiveCurrencyInput extends OSSCurrencyInput<OSS
     const referenceTarget = this.element.querySelector('.currency-selector');
     const floatingTarget = document.querySelector(`#${this.portalId}`);
 
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDrodpownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         { maxHeight: 200, maxWidth: 320, placement: 'bottom-start', fallbackPlacements: ['top-start'] }
       );
-    }
   }
 }

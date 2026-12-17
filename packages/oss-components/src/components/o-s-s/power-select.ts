@@ -54,29 +54,25 @@ export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
 
   @action
   handleSelectorClose(): void {
-    if (!this.container.hasAttribute('open') && document.querySelector(`#${this.portalId}`)) {
-      document.querySelector(`#${this.portalId}`)!.remove();
-      this.cleanupDrodpownAutoplacement?.();
-      this.closeDropdown();
-    }
+    if (this.container.hasAttribute('open') || !document.querySelector(`#${this.portalId}`)) return;
+
+    document.querySelector(`#${this.portalId}`)!.remove();
+    this.cleanupDrodpownAutoplacement?.();
+    this.closeDropdown();
   }
 
   @action
   toggleDropdown(event: MouseEvent): void {
     super.toggleDropdown(event);
 
-    if (!this.isOpen) {
-      return;
-    }
+    if (!this.isOpen) return;
 
     scheduleOnce('afterRender', this, this.setupDropdownAutoplacement);
   }
 
   @action
   resetSearch(): void {
-    if (!this.isOpen) {
-      this.args.onSearch?.('');
-    }
+    if (!this.isOpen) this.args.onSearch?.('');
   }
 
   @action
@@ -90,12 +86,11 @@ export default class OSSPowerSelect extends BaseDropdown<OSSPowerSelectArgs> {
     const referenceTarget = this.container.querySelector('.upf-power-select__array-container');
     const floatingTarget = document.querySelector(`#${this.portalId}`);
 
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDrodpownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         { maxHeight: 300, placementStrategy: 'auto' }
       );
-    }
   }
 }

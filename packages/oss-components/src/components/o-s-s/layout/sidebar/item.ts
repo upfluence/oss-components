@@ -63,32 +63,25 @@ export default class OSSLayoutSidebarItem extends Component<OSSLayoutSidebarItem
   get computedClasses(): string {
     const classes = ['oss-sidebar-item'];
 
-    if (this.args.expanded) {
-      classes.push('oss-sidebar-item--expanded');
-    }
+    if (this.args.expanded) classes.push('oss-sidebar-item--expanded');
 
-    if (this.args.active) {
-      classes.push('active');
-    }
+    if (this.args.active) classes.push('active');
 
     return classes.join(' ');
   }
 
   @action
   onClick(): void {
-    if (this.locked) {
-      this.args.lockedAction?.();
-    } else {
-      this.args.action?.();
-    }
+    if (this.locked) this.args.lockedAction?.();
+    else this.args.action?.();
   }
 
   @action
   handleMouseEnter(event: PointerEvent): void {
     if (this.args.expanded || (event.currentTarget as HTMLElement).closest('.oss-sidebar-group') !== null) return;
 
-    document.querySelectorAll('.oss-sidebar-group__items-container--visible').forEach((el) => {
-      el.classList.remove('oss-sidebar-group__items-container--visible');
+    document.querySelectorAll('.oss-sidebar-group__items-container--visible').forEach((element) => {
+      element.classList.remove('oss-sidebar-group__items-container--visible');
     });
   }
 }

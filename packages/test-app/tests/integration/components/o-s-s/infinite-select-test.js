@@ -162,7 +162,7 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           .dom('.upf-infinite-select__items-container .upf-infinite-select__item')
           .exists({ count: FAKE_DATA.length });
 
-        let displayedNames = [];
+        const displayedNames = [];
         document.querySelectorAll('.upf-infinite-select__items-container .upf-infinite-select__item').forEach((x) => {
           displayedNames.push(x.textContent.trim());
         });
@@ -193,7 +193,7 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           .dom('.upf-infinite-select__items-container .upf-infinite-select__item')
           .exists({ count: FAKE_DATA.length });
 
-        let displayedNames = [];
+        const displayedNames = [];
         document.querySelectorAll('.upf-infinite-select__items-container .upf-infinite-select__item').forEach((x) => {
           displayedNames.push(x.textContent.trim());
         });
@@ -413,8 +413,8 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
                                    @enableKeyboard={{this.enableKeyboard}}/>`
         );
 
-        const el = document.querySelectorAll('.upf-infinite-select__item')[0];
-        assert.ok(_isFocused(el));
+        const element = document.querySelectorAll('.upf-infinite-select__item')[0];
+        assert.ok(_isFocused(element));
         assert.ok(this.onSelect.notCalled);
 
         await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
@@ -506,9 +506,9 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
     module('On item selection, if onSelect is not passed', function () {
       test('it should throw an error', async function (assert) {
         assert.expect(1);
-        setupOnerror((err) => {
+        setupOnerror((error) => {
           assert.strictEqual(
-            err.message,
+            error.message,
             'Assertion Failed: [component][OSS::InfiniteSelect] `onSelect` action is mandatory'
           );
         });
@@ -523,9 +523,9 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
     module('When the search is enabled, if no onSearch hook has been passed', function () {
       test('should throw an error', async function (assert) {
         assert.expect(1);
-        setupOnerror((err) => {
+        setupOnerror((error) => {
           assert.strictEqual(
-            err.message,
+            error.message,
             'Assertion Failed: [component][OSS::InfiniteSelect] Search is enabled without an `onSearch` action being passed'
           );
         });
@@ -564,13 +564,13 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
 
       const groupFruitItems = Array.from(
         document.querySelectorAll('.upf-infinite-select__items-container ul:nth-of-type(1) .upf-infinite-select__item')
-      ).map((el) => el.textContent.trim());
+      ).map((element) => element.textContent.trim());
       const groupVegetableItems = Array.from(
         document.querySelectorAll('.upf-infinite-select__items-container ul:nth-of-type(2) .upf-infinite-select__item')
-      ).map((el) => el.textContent.trim());
+      ).map((element) => element.textContent.trim());
       const groupUngroupedItems = Array.from(
         document.querySelectorAll('.upf-infinite-select__items-container ul:nth-of-type(3) .upf-infinite-select__item')
-      ).map((el) => el.textContent.trim());
+      ).map((element) => element.textContent.trim());
 
       assert.deepEqual(groupFruitItems, ['banana', 'orange', 'apple']);
       assert.deepEqual(groupVegetableItems, ['lettuce', 'carrot', 'spinach']);

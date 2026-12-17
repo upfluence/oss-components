@@ -56,10 +56,7 @@ export default class OSSSmartTag extends Component<OSSSmartTagSignature> {
   }
 
   get displayLabel(): string {
-    if (this.args.label[0] === '@' || this.args.label[0] === '#') {
-      return this.args.label.slice(1);
-    }
-    return this.args.label;
+    return this.args.label[0] === '@' || this.args.label[0] === '#' ? this.args.label.slice(1) : this.args.label;
   }
 
   @action
@@ -76,8 +73,6 @@ export default class OSSSmartTag extends Component<OSSSmartTagSignature> {
 
   @action
   runAnimationOnLoadEnd(): void {
-    if (this.element && this.args.successAnimationOnInsertion) {
-      runSmartGradientAnimation(this.element);
-    }
+    if (this.element && this.args.successAnimationOnInsertion) runSmartGradientAnimation(this.element);
   }
 }

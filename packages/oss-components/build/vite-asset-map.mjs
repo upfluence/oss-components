@@ -51,9 +51,8 @@ function addonPublicFiles(root) {
   } catch {
     return [];
   }
-  if (typeof core.ResolverLoader !== 'function') {
+  if (typeof core.ResolverLoader !== 'function')
     throw new Error(`${PREFIX} @embroider/core no longer exports ResolverLoader, addon public assets can't be listed.`);
-  }
 
   let resolver;
   try {
@@ -63,11 +62,11 @@ function addonPublicFiles(root) {
   }
   return resolver.options.engines.flatMap((engine) =>
     engine.activeAddons.flatMap((addon) => {
-      const pkg = resolver.packageCache.ownerOfFile(addon.root);
-      if (!pkg?.isV2Addon()) return [];
-      return Object.entries(pkg.meta['public-assets'] ?? {}).map(([file, url]) => [
+      const ownerPackage = resolver.packageCache.ownerOfFile(addon.root);
+      if (!ownerPackage?.isV2Addon()) return [];
+      return Object.entries(ownerPackage.meta['public-assets'] ?? {}).map(([file, url]) => [
         path.posix.resolve('/', url).slice(1),
-        path.join(pkg.root, file)
+        path.join(ownerPackage.root, file)
       ]);
     })
   );
@@ -115,9 +114,9 @@ export function assetMap({ extensions = DEFAULT_EXTENSIONS, relativeBase = false
   let stableURLs;
 
   function hashedName(logical) {
-    if (!fingerprintedNames.has(logical)) {
+    if (!fingerprintedNames.has(logical))
       fingerprintedNames.set(logical, hashedFileName(logical, fs.readFileSync(stableFiles.get(logical))));
-    }
+
     return fingerprintedNames.get(logical);
   }
 
@@ -129,14 +128,13 @@ export function assetMap({ extensions = DEFAULT_EXTENSIONS, relativeBase = false
   function hashedAssets(bundle) {
     if (hashed) return hashed;
     const sources = new Map();
-    for (const output of Object.values(bundle)) {
-      if (output.type === 'asset' && !output.originalFileNames?.length && matches(output.fileName)) {
+    for (const output of Object.values(bundle))
+      if (output.type === 'asset' && !output.originalFileNames?.length && matches(output.fileName))
         sources.set(output.fileName, output.source);
-      }
-    }
-    for (const logical of stableFiles.keys()) {
+
+    for (const logical of stableFiles.keys())
       if (matches(logical)) sources.set(logical, fs.readFileSync(stableFiles.get(logical)));
-    }
+
     hashed = [...sources].map(([logical, source]) => ({ logical, fileName: hashedFileName(logical, source), source }));
     return hashed;
   }
@@ -162,9 +160,9 @@ export function assetMap({ extensions = DEFAULT_EXTENSIONS, relativeBase = false
     buildStart() {
       if (config.command !== 'build') return;
       stableFiles = new Map(addonPublicFiles(config.root));
-      if (config.build.copyPublicDir !== false && config.publicDir && fs.existsSync(config.publicDir)) {
+      if (config.build.copyPublicDir !== false && config.publicDir && fs.existsSync(config.publicDir))
         for (const file of publicFiles(config.publicDir)) stableFiles.set(file, path.join(config.publicDir, file));
-      }
+
       fingerprintedNames = new Map();
       const urls = [...stableFiles.keys()].filter(matches).sort((a, b) => b.length - a.length);
       stableURLs = urls.length
@@ -181,9 +179,9 @@ export function assetMap({ extensions = DEFAULT_EXTENSIONS, relativeBase = false
         stableURLs.lastIndex = 0;
 
         const output = new MagicString(code);
-        for (const match of code.matchAll(stableURLs)) {
+        for (const match of code.matchAll(stableURLs))
           output.overwrite(match.index, match.index + match[0].length, builtURL(match[1]));
-        }
+
         return { code: output.toString(), map: output.generateMap({ hires: 'boundary', source: id }) };
       }
     },
@@ -193,9 +191,7 @@ export function assetMap({ extensions = DEFAULT_EXTENSIONS, relativeBase = false
     },
 
     generateBundle(_options, bundle) {
-      for (const { fileName, source } of hashedAssets(bundle)) {
-        this.emitFile({ type: 'asset', fileName, source });
-      }
+      for (const { fileName, source } of hashedAssets(bundle)) this.emitFile({ type: 'asset', fileName, source });
     },
 
     transformIndexHtml: {

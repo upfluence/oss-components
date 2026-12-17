@@ -59,9 +59,7 @@ export default class OSSEmailInput extends Component<OSSEmailInputSignature> {
 
     assert('[component][OSS::EmailInput] The @value parameter is mandatory', typeof args.value !== 'undefined');
 
-    if (typeof args.validateFormat === 'boolean') {
-      this._runValidation = args.validateFormat;
-    }
+    if (typeof args.validateFormat === 'boolean') this._runValidation = args.validateFormat;
   }
 
   get placeholder(): string {
@@ -77,13 +75,10 @@ export default class OSSEmailInput extends Component<OSSEmailInputSignature> {
     this.regexError = '';
     this.args.onChange?.(this.args.value ? this.args.value.toLowerCase() : this.args.value);
 
-    if (!this._runValidation || !this.args.value) {
-      this.args.validates?.(true);
-    } else if (!EMAIL_REGEXP.test(this.args.value)) {
+    if (!this._runValidation || !this.args.value) this.args.validates?.(true);
+    else if (!EMAIL_REGEXP.test(this.args.value)) {
       this.regexError = this.intl.t('oss-components.email-input.regex_error');
       this.args.validates?.(false);
-    } else {
-      this.args.validates?.(true);
-    }
+    } else this.args.validates?.(true);
   }
 }

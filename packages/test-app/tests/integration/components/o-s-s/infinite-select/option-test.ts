@@ -325,20 +325,20 @@ module('Integration | Component | o-s-s/infinite-select/option', function (hooks
       const container = this.element.querySelector('.oss-infinite-select-option__container');
       const elements = Array.from(container!.children);
 
-      const avatarIndex = elements.findIndex((el) =>
-        (el as Element).classList.contains('oss-infinite-select-option__prefix-avatar')
+      const avatarIndex = elements.findIndex((element) =>
+        (element as Element).classList.contains('oss-infinite-select-option__prefix-avatar')
       );
-      const badgeIndex = elements.findIndex((el) =>
-        (el as Element).classList.contains('oss-infinite-select-option__prefix-badge')
+      const badgeIndex = elements.findIndex((element) =>
+        (element as Element).classList.contains('oss-infinite-select-option__prefix-badge')
       );
-      const iconIndex = elements.findIndex((el) =>
-        (el as Element).classList.contains('oss-infinite-select-option__prefix-icon')
+      const iconIndex = elements.findIndex((element) =>
+        (element as Element).classList.contains('oss-infinite-select-option__prefix-icon')
       );
-      const countryIndex = elements.findIndex((el) =>
-        (el as Element).classList.contains('oss-infinite-select-option__prefix-country')
+      const countryIndex = elements.findIndex((element) =>
+        (element as Element).classList.contains('oss-infinite-select-option__prefix-country')
       );
-      const titleIndex = elements.findIndex((el) =>
-        (el as Element).classList.contains('oss-infinite-select-option__title')
+      const titleIndex = elements.findIndex((element) =>
+        (element as Element).classList.contains('oss-infinite-select-option__title')
       );
 
       assert.ok(avatarIndex < badgeIndex, 'Avatar should come before Badge');
@@ -507,16 +507,16 @@ module('Integration | Component | o-s-s/infinite-select/option', function (hooks
       const suffixContainer = containers[1]; // Second container holds suffix elements
       const elements = Array.from(suffixContainer.children);
 
-      const hintIndex = elements.findIndex((el) =>
-        (el as Element).classList.contains('oss-infinite-select-option__suffix-hint')
+      const hintIndex = elements.findIndex((element) =>
+        (element as Element).classList.contains('oss-infinite-select-option__suffix-hint')
       );
-      const tagIndex = elements.findIndex((el) =>
-        (el as Element).classList.contains('oss-infinite-select-option__suffix-tag')
+      const tagIndex = elements.findIndex((element) =>
+        (element as Element).classList.contains('oss-infinite-select-option__suffix-tag')
       );
-      const iconIndex = elements.findIndex((el) =>
-        (el as Element).classList.contains('oss-infinite-select-option__suffix-icon')
+      const iconIndex = elements.findIndex((element) =>
+        (element as Element).classList.contains('oss-infinite-select-option__suffix-icon')
       );
-      const checkIconIndex = elements.findIndex((el) => (el as Element).classList.contains('fa-check'));
+      const checkIconIndex = elements.findIndex((element) => (element as Element).classList.contains('fa-check'));
 
       assert.ok(hintIndex < tagIndex, 'Hint should come before Tag');
       assert.ok(tagIndex < iconIndex, 'Tag should come before Icon');
@@ -527,9 +527,9 @@ module('Integration | Component | o-s-s/infinite-select/option', function (hooks
   module('for errors management', () => {
     test('The component throws an error if the title parameter is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::InfiniteSelect::Option] @title is required'
         );
       });
@@ -538,9 +538,9 @@ module('Integration | Component | o-s-s/infinite-select/option', function (hooks
 
     test('The component throws an error if the onSelect function parameter is not passed', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::InfiniteSelect::Option] The parameter @onSelect of type function is mandatory'
         );
       });

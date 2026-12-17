@@ -7,8 +7,7 @@ export function formatNumericHelper(params: any[]) {
     minimumFractionDigits: 0
   });
 
-  if (isNaN(parseInt(number))) return number;
-  return formatter.format(number);
+  return isNaN(parseInt(number)) ? number : formatter.format(number);
 }
 
 export default Helper.helper(formatNumericHelper);

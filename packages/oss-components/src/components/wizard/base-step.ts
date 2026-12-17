@@ -24,9 +24,8 @@ export abstract class WizardBaseStep<T extends WizardBaseStepSignature> extends 
     if (this.args.step.displayState === 'active' && !this.args.step.visited) {
       this.onFirstInsertion();
       this.args.step.visited = true;
-    } else if (this.args.step.displayState === 'active' && this.args.step.visited) {
-      this.onRevisit();
-    }
+    } else if (this.args.step.displayState === 'active' && this.args.step.visited) this.onRevisit();
+
     if (['previous', 'next'].includes(this.args.step.displayState as string)) this.onLeave();
   }
 }

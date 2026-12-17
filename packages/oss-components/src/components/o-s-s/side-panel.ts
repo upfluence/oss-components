@@ -50,10 +50,9 @@ export default class OssSidePanel extends Component<OssSidePanelSignature> {
   }
 
   get sidePanelSize(): string {
-    if (this.args.size && ['sm', 'md'].includes(this.args.size)) {
-      return `oss-side-panel__content--${this.args.size}`;
-    }
-    return 'oss-side-panel__content--sm';
+    return this.args.size && ['sm', 'md'].includes(this.args.size)
+      ? `oss-side-panel__content--${this.args.size}`
+      : 'oss-side-panel__content--sm';
   }
 
   @action
@@ -65,11 +64,10 @@ export default class OssSidePanel extends Component<OssSidePanelSignature> {
 
   @action
   initialize(enableListeners: boolean = true): void {
-    if (enableListeners) {
+    if (enableListeners)
       run(() => {
         document.addEventListener('mousedown', this.trackInitialTarget);
       });
-    }
   }
 
   @action
@@ -77,9 +75,7 @@ export default class OssSidePanel extends Component<OssSidePanelSignature> {
     const sidePanelElement = backdrop.closest('.oss-side-panel');
     if (sidePanelElement?.contains(event.target as Node)) return;
 
-    if (event.target === this.initialTarget) {
-      this.args.onClose();
-    }
+    if (event.target === this.initialTarget) this.args.onClose();
   }
 
   @action

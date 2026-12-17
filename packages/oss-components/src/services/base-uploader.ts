@@ -39,9 +39,10 @@ export default class BaseUploader extends Service implements UploaderInterface {
 
   private buildValidators(rules: FileValidator[]): Validator[] {
     return rules
-      .filter((rule: FileValidator) => {
-        return AVAILABLE_VALIDATORS.find((validator) => validator.key === rule.type) && !isEmpty(rule.value);
-      })
+      .filter(
+        (rule: FileValidator) =>
+          AVAILABLE_VALIDATORS.find((validator) => validator.key === rule.type) && !isEmpty(rule.value)
+      )
       .map((rule: FileValidator) => {
         const validator = AVAILABLE_VALIDATORS.find((validator) => validator.key === rule.type)!;
 

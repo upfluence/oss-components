@@ -65,17 +65,13 @@ export default class OSSSelect extends BaseDropdown<OSSSelectArgs> {
   get classNames(): string {
     const classes = ['oss-select-container'];
 
-    if (this.args.disabled) {
-      classes.push('oss-select-container--disabled');
-    }
+    if (this.args.disabled) classes.push('oss-select-container--disabled');
 
-    if ((typeof this.args.errorMessage === 'string' && !isEmpty(this.args.errorMessage)) || this.args.hasError) {
+    if ((typeof this.args.errorMessage === 'string' && !isEmpty(this.args.errorMessage)) || this.args.hasError)
       classes.push('oss-select-container--errorful');
-    }
 
-    if (typeof this.args.successMessage === 'string' && !isEmpty(this.args.successMessage)) {
+    if (typeof this.args.successMessage === 'string' && !isEmpty(this.args.successMessage))
       classes.push('oss-select-container--successful');
-    }
 
     return classes.join(' ');
   }
@@ -145,9 +141,7 @@ export default class OSSSelect extends BaseDropdown<OSSSelectArgs> {
   onActionClick(event: PointerEvent): void {
     this.args.action?.onClick(event);
 
-    if (this.args.action?.closeOnClick ?? true) {
-      this.hideSelector();
-    }
+    if (this.args.action?.closeOnClick ?? true) this.hideSelector();
   }
 
   private setupDropdownAutoplacement(): void {
@@ -161,12 +155,11 @@ export default class OSSSelect extends BaseDropdown<OSSSelectArgs> {
     };
     if (this.args.dropdownWidth) attachDropdownOptions.width = this.args.dropdownWidth;
 
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDrodpownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         attachDropdownOptions
       );
-    }
   }
 }

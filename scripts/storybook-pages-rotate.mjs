@@ -89,14 +89,13 @@ function rotate({ cwd, ref, keep, openPRs }) {
       git(cwd, ['rev-list', '--parents', '-n', '1', head]).split(' ').slice(1).join(' ') === parents.join(' '));
 
   let rotated = head;
-  if (!alreadyRotated) {
+  if (!alreadyRotated)
     rotated =
       tree === parentTree
         ? parent
         : git(cwd, ['commit-tree', tree, ...parents.flatMap((sha) => ['-p', sha]), '-F', '-'], {
             input: `Keep the last ${keep} Storybook releases in the gh-pages history\n`
           });
-  }
 
   return { head, rotated, versions, removedPreviews };
 }
@@ -111,9 +110,8 @@ const { values } = parseArgs({
   }
 });
 const keep = Number(values.keep);
-if (!Number.isInteger(keep) || keep < 1) {
+if (!Number.isInteger(keep) || keep < 1)
   throw new Error('Usage: storybook-pages-rotate.mjs --keep <n> [--open-prs 1,2] [--push]');
-}
 
 const cwd = process.cwd();
 const ref = `refs/remotes/${values.remote}/${values.branch}`;
@@ -126,9 +124,8 @@ const after = git(cwd, ['rev-list', '--count', rotated]);
 console.log(`Releases kept: ${versions.join(', ') || 'none'}. Commits: ${before} → ${after}.`);
 if (removedPreviews.length) console.log(`Previews of closed PRs removed: ${removedPreviews.join(', ')}.`);
 
-if (rotated === head) {
-  console.log(`${values.branch} is already rotated.`);
-} else if (values.push) {
+if (rotated === head) console.log(`${values.branch} is already rotated.`);
+else if (values.push) {
   git(cwd, [
     'push',
     `--force-with-lease=refs/heads/${values.branch}:${head}`,
@@ -136,6 +133,4 @@ if (rotated === head) {
     `${rotated}:refs/heads/${values.branch}`
   ]);
   console.log(`Pushed ${rotated} to ${values.branch}.`);
-} else {
-  console.log(`Dry run: ${rotated} was not pushed (pass --push).`);
-}
+} else console.log(`Dry run: ${rotated} was not pushed (pass --push).`);

@@ -24,22 +24,22 @@ export type SkinType =
   | 'xtd-blue'
   | 'xtd-violet';
 
-type SkinDefType = {
+type SkinDefinitionType = {
   [key in SkinType]: string;
 };
 
 export type SizeType = 'xs' | 'sm' | 'md' | 'lg';
-type SizeDefType = {
+type SizeDefinitionType = {
   [key in SizeType]: string;
 };
 
 type ThemeType = 'light' | 'dark';
-type ThemeDefType = {
+type ThemeDefinitionType = {
   [key in ThemeType]?: string;
 };
 type LoadingOptions = { showLabel?: boolean };
 
-const SkinDefinition: SkinDefType = {
+const SkinDefinition: SkinDefinitionType = {
   default: 'default',
   primary: 'primary',
   'primary-smart': 'primary-smart',
@@ -60,13 +60,13 @@ const SkinDefinition: SkinDefType = {
   'xtd-violet': 'extended-violet'
 };
 
-const SizeDefinition: SizeDefType = {
+const SizeDefinition: SizeDefinitionType = {
   xs: 'xs',
   sm: 'sm',
   md: 'md',
   lg: 'lg'
 };
-const ThemeDefinition: ThemeDefType = {
+const ThemeDefinition: ThemeDefinitionType = {
   dark: 'dark-bg'
 };
 
@@ -147,52 +147,36 @@ export default class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends 
   }
 
   get skin(): string {
-    if (!this.args.skin) {
-      return SkinDefinition.default;
-    }
-    return SkinDefinition[this.args.skin as SkinType] ?? SkinDefinition.default;
+    return !this.args.skin
+      ? SkinDefinition.default
+      : (SkinDefinition[this.args.skin as SkinType] ?? SkinDefinition.default);
   }
 
   get size(): string | null {
-    if (!this.args.size) {
-      return null;
-    }
-    return SizeDefinition[this.args.size as SizeType];
+    return !this.args.size ? null : SizeDefinition[this.args.size as SizeType];
   }
 
   get theme(): ThemeType {
-    if (!this.args.theme || !Object.keys(ThemeDefinition).includes(this.args.theme)) {
-      return 'light';
-    }
-
-    return this.args.theme;
+    return !this.args.theme || !Object.keys(ThemeDefinition).includes(this.args.theme) ? 'light' : this.args.theme;
   }
 
   get computedClass() {
     const classes = [this.args.square ? SQUARE_CLASS : BASE_CLASS, `upf-btn--${this.skin}`];
 
-    if (this.size) {
-      classes.push(this.args.square ? `upf-square-btn--${this.size}` : `upf-btn--${this.size}`);
-    }
+    if (this.size) classes.push(this.args.square ? `upf-square-btn--${this.size}` : `upf-btn--${this.size}`);
 
-    if (this.theme !== 'light') {
-      classes.push(`upf-btn--${ThemeDefinition[this.args.theme as ThemeType]}`);
-    }
+    if (this.theme !== 'light') classes.push(`upf-btn--${ThemeDefinition[this.args.theme as ThemeType]}`);
 
     return classes.join(' ');
   }
 
   get loadingState(): boolean {
-    if (!this.DOMElement) {
-      return false;
-    }
+    if (!this.DOMElement) return false;
 
-    if (this.args.loading && !this.args.loadingOptions?.showLabel) {
+    if (this.args.loading && !this.args.loadingOptions?.showLabel)
       // eslint-disable-next-line ember/no-side-effects
       this.DOMElement.style.width = `${this.DOMElement?.offsetWidth}px`;
-    } else {
-      this.DOMElement.style.removeProperty('width');
-    }
+    else this.DOMElement.style.removeProperty('width');
 
     return this.args.loading || false;
   }
@@ -212,13 +196,10 @@ export default class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends 
 
   @action
   onclick() {
-    if (!this.args?.countDown) {
-      return;
-    }
+    if (!this.args?.countDown) return;
 
-    if (this.intervalID) {
-      this.clearInterval(this.intervalID);
-    } else {
+    if (this.intervalID) this.clearInterval(this.intervalID);
+    else {
       this.counterTimeLeft = this.args.countDown.time || DEFAULT_COUNTER_TIME;
       this.intervalState = true;
 
@@ -227,9 +208,8 @@ export default class OSSButton<T extends OSSButtonArgs = OSSButtonArgs> extends 
   }
 
   updateCounter(ctx: any): void {
-    if (ctx.counterTimeLeft > ctx.stepCounterTime) {
-      ctx.counterTimeLeft -= ctx.stepCounterTime;
-    } else {
+    if (ctx.counterTimeLeft > ctx.stepCounterTime) ctx.counterTimeLeft -= ctx.stepCounterTime;
+    else {
       ctx.clearInterval(ctx.intervalID);
       ctx.args.countDown.callback();
     }

@@ -27,9 +27,8 @@ function deployTarget(tag, tags) {
     .map(parse)
     .filter((other) => other?.stable && other.major === release.major && other.minor === release.minor)
     .reduce((a, b) => (compare(a, b) >= 0 ? a : b), release);
-  if (compare(newest, release) > 0) {
+  if (compare(newest, release) > 0)
     return skip(`v${newest.major}.${newest.minor}.${newest.patch} is newer in this minor`);
-  }
 
   const minor = `${release.major}.${release.minor}`;
   return { folder: `v${minor}`, title: tag.slice(1), reason: `newest ${minor}.x release` };

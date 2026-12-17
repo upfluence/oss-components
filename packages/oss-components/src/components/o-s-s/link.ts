@@ -40,11 +40,8 @@ export default class OSSLink extends Component<OSSLinkSignature> {
 
   @action
   goTo() {
-    if (this.args.link) {
-      window.open(this.args.link.href, this.args.link.target)?.focus();
-    }
-    if (this.args.transitionTo) {
-      this.router.transitionTo(this.args.transitionTo);
-    }
+    if (this.args.link) window.open(this.args.link.href, this.args.link.target)?.focus();
+
+    if (this.args.transitionTo) this.router.transitionTo(this.args.transitionTo);
   }
 }

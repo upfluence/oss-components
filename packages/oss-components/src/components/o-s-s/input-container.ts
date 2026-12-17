@@ -58,11 +58,9 @@ export default class OSSInputContainer<T extends OSSInputContainerArgs = OSSInpu
   OSSInputContainerSignature<T>
 > {
   get feedbackMessage(): FeedbackMessage | undefined {
-    if (this.args.feedbackMessage && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.args.feedbackMessage.type)) {
-      return this.args.feedbackMessage;
-    }
-
-    return undefined;
+    return this.args.feedbackMessage && ALLOWED_FEEDBACK_MESSAGE_TYPES.includes(this.args.feedbackMessage.type)
+      ? this.args.feedbackMessage
+      : undefined;
   }
 
   get messageIcon(): string | undefined {
@@ -82,18 +80,14 @@ export default class OSSInputContainer<T extends OSSInputContainerArgs = OSSInpu
   }
 
   get autocomplete(): 'on' | 'off' | 'new-password' {
-    if (this.args.autocomplete === 'off') {
-      return 'new-password';
-    }
+    if (this.args.autocomplete === 'off') return 'new-password';
 
     return AutocompleteValues.includes(this.args.autocomplete ?? '') ? this.args.autocomplete! : 'on';
   }
 
   @action
   _onChange(value: string): void {
-    if (this.args.onChange) {
-      this.args.onChange(value);
-    }
+    if (this.args.onChange) this.args.onChange(value);
   }
 
   @action

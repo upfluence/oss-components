@@ -26,9 +26,7 @@ export default class ApplicationController extends Controller {
   triggerToast(type, maybeLink = undefined) {
     let link;
 
-    if (Object.hasOwn(maybeLink, 'label')) {
-      link = maybeLink;
-    }
+    if (Object.hasOwn(maybeLink, 'label')) link = maybeLink;
 
     this.toast[type](`I am the ${type} subtitle`, 'Title', { link });
   }

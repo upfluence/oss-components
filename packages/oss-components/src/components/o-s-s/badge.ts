@@ -3,6 +3,7 @@ import type Owner from '@ember/owner';
 import Component from '@glimmer/component';
 
 export type SizeType = 'sm' | 'md' | 'lg';
+// eslint-disable-next-line unicorn/name-replacements -- exported type, renaming it would break consumers
 export type SizeDefType = { [key in SizeType]: string };
 export const SizeDefinition: SizeDefType = {
   sm: 'upf-badge--size-sm',
@@ -22,6 +23,7 @@ export type SkinType =
   | 'xtd-blue'
   | 'xtd-violet'
   | 'xtd-smart';
+// eslint-disable-next-line unicorn/name-replacements -- exported type, renaming it would break consumers
 export type SkinDefType = { [key in SkinType]: string };
 export const SkinDefinition: SkinDefType = {
   primary: 'upf-badge--primary',
@@ -84,9 +86,7 @@ export default class OSSBadge<T extends OSSBadgeArgs = OSSBadgeArgs> extends Com
       classes.push(klass);
     });
 
-    if (this.args.plain) {
-      classes.push('upf-badge--plain');
-    }
+    if (this.args.plain) classes.push('upf-badge--plain');
 
     return classes.join(' ');
   }

@@ -72,9 +72,7 @@ export default class Smart extends Controller {
   }
 
   get fakeSelectedItems(): { value: string; label: string }[] {
-    const mapped = this.items.map((item) => {
-      return { value: item.value, label: item.label };
-    });
+    const mapped = this.items.map((item) => ({ value: item.value, label: item.label }));
     return [...mapped, ...mapped, ...mapped];
   }
 
@@ -93,9 +91,7 @@ export default class Smart extends Controller {
   toggleLoading(): void {
     this.loading = !this.loading;
 
-    if (this.loading === false) {
-      this.value = 'Data loaded from a very smart backend';
-    }
+    if (this.loading === false) this.value = 'Data loaded from a very smart backend';
   }
 
   @action
@@ -115,9 +111,7 @@ export default class Smart extends Controller {
   toggleCurrencyInputLoading(): void {
     this.currencyInputLoading = !this.currencyInputLoading;
 
-    if (this.currencyInputLoading === false) {
-      this.currencyValue = 77777777777;
-    }
+    if (this.currencyInputLoading === false) this.currencyValue = 77_777_777_777;
   }
   @action
   toggleSmartFeedbackLoading(): void {
@@ -129,9 +123,7 @@ export default class Smart extends Controller {
 
     let index = 0;
 
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-    }
+    if (this.intervalId) clearInterval(this.intervalId);
 
     this.intervalId = window.setInterval(() => {
       if (index >= wordsToAdd.length) {
@@ -140,9 +132,8 @@ export default class Smart extends Controller {
       }
 
       const wordToAdd = wordsToAdd[index];
-      if (typeof wordToAdd === 'string') {
-        this.feedbackContent = [...this.feedbackContent, { text: wordToAdd }];
-      }
+      if (typeof wordToAdd === 'string') this.feedbackContent = [...this.feedbackContent, { text: wordToAdd }];
+
       index++;
     }, 1000);
   }
@@ -172,11 +163,9 @@ export default class Smart extends Controller {
   onChange(item: { value: any }): void {
     console.log('Selected item:', item);
 
-    if (this.values.some((value) => value.value === item.value)) {
+    if (this.values.some((value) => value.value === item.value))
       this.values = this.values.filter((value) => value.value !== item.value);
-    } else {
-      this.values = [...this.values, { value: item.value }];
-    }
+    else this.values = [...this.values, { value: item.value }];
 
     this.value = item.value;
   }

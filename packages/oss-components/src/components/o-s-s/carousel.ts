@@ -123,9 +123,8 @@ export default class OSSCarousel extends Component<OSSCarouselSignature> {
     this.element = element;
     this.controlNamePrefix = element.getAttribute('data-control-name') || DEFAULT_CONTROL_NAME_PREFIX;
     this.pages = Array.from(this.element.querySelectorAll('.page'));
-    if (this.pages.length === 0) {
-      throw new Error('[component][OSS::Carousel] No pages found in the carousel');
-    }
+    if (this.pages.length === 0) throw new Error('[component][OSS::Carousel] No pages found in the carousel');
+
     this.pages[0]!.classList.add('page--active');
     this.currentPageIndex = 0;
     this.setupAutoPlay();
@@ -134,11 +133,10 @@ export default class OSSCarousel extends Component<OSSCarouselSignature> {
   @action
   setupAutoPlay(): void {
     clearInterval(this.autoPlayInterval);
-    if (this.args.autoPlay) {
+    if (this.args.autoPlay)
       this.autoPlayInterval = setInterval(() => {
         this.nextPage();
       }, this.args.autoPlay);
-    }
   }
 
   @action
@@ -161,11 +159,8 @@ export default class OSSCarousel extends Component<OSSCarouselSignature> {
     const direction = deltaX < 0 ? 'left' : 'right';
     this.args.onSwipe?.(direction);
 
-    if (direction === 'left' && this.canGoToNextPage) {
-      this.nextPage();
-    } else if (direction === 'right' && this.canGoToPreviousPage) {
-      this.previousPage();
-    }
+    if (direction === 'left' && this.canGoToNextPage) this.nextPage();
+    else if (direction === 'right' && this.canGoToPreviousPage) this.previousPage();
   }
 
   @action
@@ -188,9 +183,8 @@ export default class OSSCarousel extends Component<OSSCarouselSignature> {
 
   @action
   displayPage(page: HTMLElement): void {
-    if (this.pages.indexOf(page) === this.currentPageIndex || this.ongoingAnimation) {
-      return;
-    }
+    if (this.pages.indexOf(page) === this.currentPageIndex || this.ongoingAnimation) return;
+
     this.ongoingAnimation = true;
     this.triggerAnimation(page);
     page.classList.add('page--active');
@@ -210,17 +204,16 @@ export default class OSSCarousel extends Component<OSSCarouselSignature> {
   }
 
   private triggerAnimation(page: HTMLElement): void {
-    if (this.animationStyle === 'slide') {
+    if (this.animationStyle === 'slide')
       this.slideAnimationHandler(page, (classesToCleanup: string[]) => {
         this.pages[this.prevPageIndex ?? 0]!.classList.remove('page--active');
         this.pages.forEach((p) => p.classList.remove(...classesToCleanup));
         this.ongoingAnimation = false;
       });
-    } else if (this.animationStyle === 'shift') {
+    else if (this.animationStyle === 'shift')
       this.shiftAnimationHandler(page, () => {
         this.ongoingAnimation = false;
       });
-    }
   }
 
   private slideAnimationHandler: AnimationHandler = (
@@ -250,11 +243,9 @@ export default class OSSCarousel extends Component<OSSCarouselSignature> {
     const classesToCleanup = ['animate--shift-from-left', 'animate--shift-from-right', 'page--active'];
 
     this.pages.forEach((p) => p.classList.remove(...classesToCleanup));
-    if (this.pages.indexOf(page) > this.currentPageIndex) {
-      page.classList.add('animate--shift-from-left');
-    } else {
-      page.classList.add('animate--shift-from-right');
-    }
+    if (this.pages.indexOf(page) > this.currentPageIndex) page.classList.add('animate--shift-from-left');
+    else page.classList.add('animate--shift-from-right');
+
     setTimeout(() => executeAfterAnimation(), ANIMATION_TIME);
   };
 }

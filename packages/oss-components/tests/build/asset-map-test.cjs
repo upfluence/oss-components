@@ -38,7 +38,7 @@ function manifestAt(output, file = 'index.html') {
   return JSON.parse(decodeURIComponent(content));
 }
 
-for (const fingerprintAssetMap of [false, true]) {
+for (const fingerprintAssetMap of [false, true])
   test(`consumer final build includes app and addon assets (hashed manifest: ${fingerprintAssetMap})`, async (t) => {
     const input = fixture(t, {
       [appAsset]: '<svg>app</svg>',
@@ -62,7 +62,6 @@ for (const fingerprintAssetMap of [false, true]) {
     }
     assert.equal(fs.readFileSync(path.join(input, 'index.html'), 'utf8'), html, 'does not mutate the input tree');
   });
-}
 
 test('supports explicit custom manifest paths', async (t) => {
   const input = fixture(t, { [appAsset]: '<svg/>' });
@@ -132,12 +131,11 @@ test('rejects ambiguous manifests', async (t) => {
 });
 
 test('rejects missing placeholders and active IFA integration', async (t) => {
-  for (const entry of ['<html></html>', `${html}<meta name="ember-cli-ifa:assetMap">`]) {
+  for (const entry of ['<html></html>', `${html}<meta name="ember-cli-ifa:assetMap">`])
     await assert.rejects(
       build(t, fixture(t, { 'index.html': entry }), { fingerprint: { enabled: false } }),
       /placeholder|Remove ember-cli-ifa/
     );
-  }
 });
 
 test('rebuilds inject the new manifest, not stale data', async (t) => {

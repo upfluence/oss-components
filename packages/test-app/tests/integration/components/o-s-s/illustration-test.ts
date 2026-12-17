@@ -13,9 +13,7 @@ module('Integration | Component | o-s-s/illustration', function (hooks) {
     this.extractedCSSVars = extractCSSVars().join(';');
 
     await render(hbs`<OSS::Illustration @src="/@upfluence/oss-components/assets/images/no-records.svg" />`);
-    await waitUntil(() => {
-      return find('svg');
-    });
+    await waitUntil(() => find('svg'));
 
     assert.deepEqual(find('svg style')!.textContent!.trim(), `:root { ${this.extractedCSSVars} }`.trim());
   });

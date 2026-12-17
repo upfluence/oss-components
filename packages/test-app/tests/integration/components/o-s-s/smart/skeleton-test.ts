@@ -148,9 +148,9 @@ module('Integration | Component | o-s-s/smart/skeleton', function (hooks) {
   module('Error management', () => {
     test('It throws an error if @direction is provided and does not match required values', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::Smart::Skeleton] The @direction argument should be a value of row,column,col'
         );
       });

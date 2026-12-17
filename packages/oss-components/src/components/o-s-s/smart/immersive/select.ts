@@ -36,9 +36,9 @@ interface OSSSmartImmersiveSelectArgs extends BaseDropdownArgs {
 export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSmartImmersiveSelectArgs> {
   cleanupDrodpownAutoplacement?: () => void;
 
-  isSelected = helper((_, { value }: { value: any }): boolean => {
-    return this.args.values?.some((item) => item.value === value) || false;
-  });
+  isSelected = helper(
+    (_, { value }: { value: any }): boolean => this.args.values?.some((item) => item.value === value) || false
+  );
 
   get hasValue(): boolean {
     return !isBlank(this.args.values);
@@ -46,21 +46,17 @@ export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSm
 
   get computedClasses(): string {
     const classes = ['smart-immersive-select-container'];
-    if (this.hasValue) {
-      classes.push('smart-immersive-select-container--filled');
-    }
-    if (this.args.hasError) {
-      classes.push('smart-immersive-select-container--errored');
-    }
+    if (this.hasValue) classes.push('smart-immersive-select-container--filled');
+
+    if (this.args.hasError) classes.push('smart-immersive-select-container--errored');
+
     return classes.join(' ');
   }
 
   get computedSmartItemStyle(): ReturnType<typeof htmlSafe> {
     const style: string[] = [];
 
-    if (this.args.maxItemWidth) {
-      style.push(`max-width: ${this.args.maxItemWidth}px;`);
-    }
+    if (this.args.maxItemWidth) style.push(`max-width: ${this.args.maxItemWidth}px;`);
 
     return htmlSafe(style.join(' '));
   }
@@ -75,9 +71,7 @@ export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSm
 
   get values(): SmartImmersiveSelectItem[] {
     let values: SmartImmersiveSelectItem[] = [
-      ...(this.args.values?.filter((el) => {
-        return !isBlank(el) && el !== undefined;
-      }) ?? [])
+      ...(this.args.values?.filter((element) => !isBlank(element) && element !== undefined) ?? [])
     ];
 
     if (this.displayedItems > 0 && values.length > this.displayedItems) {
@@ -93,26 +87,22 @@ export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSm
 
   @action
   runAnimationOnLoadEnd(): void {
-    if (this.container && this.args.loading === false && this.hasValue) {
-      runSmartGradientAnimation(this.container);
-    }
+    if (this.container && this.args.loading === false && this.hasValue) runSmartGradientAnimation(this.container);
   }
 
   @action
   onSelect(selection: any): void {
     this.args.onChange?.(selection);
-    if (!this.args.multiple) {
-      this.closeDropdown();
-    }
+    if (!this.args.multiple) this.closeDropdown();
   }
 
   @action
   handleSelectorClose(): void {
-    if (!this.container.hasAttribute('open') && document.querySelector(`#${this.portalId}`)) {
-      document.querySelector(`#${this.portalId}`)!.remove();
-      this.cleanupDrodpownAutoplacement?.();
-      this.closeDropdown();
-    }
+    if (this.container.hasAttribute('open') || !document.querySelector(`#${this.portalId}`)) return;
+
+    document.querySelector(`#${this.portalId}`)!.remove();
+    this.cleanupDrodpownAutoplacement?.();
+    this.closeDropdown();
   }
 
   @action
@@ -143,12 +133,11 @@ export default class OSSSmartImmersiveSelectComponent extends BaseDropdown<OSSSm
     const referenceTarget = this.container.querySelector('.upf-input');
     const floatingTarget = document.querySelector(`#${this.portalId}`);
 
-    if (referenceTarget && floatingTarget) {
+    if (referenceTarget && floatingTarget)
       this.cleanupDrodpownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         { maxHeight: 300, maxWidth: 320, placement: 'bottom-start', fallbackPlacements: ['top-start'] }
       );
-    }
   }
 }

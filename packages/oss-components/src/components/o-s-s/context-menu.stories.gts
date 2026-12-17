@@ -37,7 +37,7 @@ const items = [
 ];
 
 const defaultArgs = {
-  items: items,
+  items,
   label: 'Open menu',
   skin: 'default',
   loading: false,

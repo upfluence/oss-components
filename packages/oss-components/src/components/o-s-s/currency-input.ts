@@ -130,9 +130,7 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
 
     if (preventDefaultAssertions) return;
 
-    if (!this.args.value && !this.args.placeholder) {
-      this.localValue = 0;
-    }
+    if (!this.args.value && !this.args.placeholder) this.localValue = 0;
 
     assert(
       '[component][OSS::CurrencyInput] The parameter @onChange of type function is mandatory',
@@ -153,13 +151,8 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
   }
 
   get selectedCurrency(): Currency | undefined {
-    if (isEmpty(this.args.currency)) {
-      if (this.args.options?.allowEmpty) {
-        return undefined;
-      }
+    if (isEmpty(this.args.currency)) return this.args.options?.allowEmpty ? undefined : this.currencies[0]!;
 
-      return this.currencies[0]!;
-    }
     return this.currencies.find((currency: Currency) => currency.code === this.args.currency) ?? this.currencies[0]!;
   }
 
@@ -181,23 +174,18 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
 
   get computedClasses(): string {
     const classes = ['currency-input-container'];
-    if (this.disabled) {
-      classes.push('currency-input-container--disabled');
-    }
-    if (this.args.errorMessage) {
-      classes.push('currency-input-container--errored');
-    } else if (this.feedbackMessage) {
-      classes.push(`currency-input-container--${this.feedbackMessage.type}`);
-    }
+    if (this.disabled) classes.push('currency-input-container--disabled');
+
+    if (this.args.errorMessage) classes.push('currency-input-container--errored');
+    else if (this.feedbackMessage) classes.push(`currency-input-container--${this.feedbackMessage.type}`);
+
     return classes.join(' ');
   }
 
   get feedbackMessage(): FeedbackMessage | undefined {
-    if (this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)) {
-      return this.args.feedbackMessage;
-    }
-
-    return undefined;
+    return this.args.feedbackMessage && ['error', 'warning', 'success'].includes(this.args.feedbackMessage.type)
+      ? this.args.feedbackMessage
+      : undefined;
   }
 
   get messageIcon(): string | undefined {
@@ -208,28 +196,23 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
 
   get feedbackMessageComputedClasses(): string {
     const classes = ['fx-row', 'fx-xalign-center', 'fx-gap-px-3', 'margin-top-px-6'];
-    if (this.feedbackMessage?.type) {
-      classes.push(`font-color-${this.feedbackMessage.type}-500`);
-    }
+    if (this.feedbackMessage?.type) classes.push(`font-color-${this.feedbackMessage.type}-500`);
+
     return classes.join(' ');
   }
 
   get authorizedFloatInputs(): string[] {
-    if (this.args.allowFloatValues === false) {
-      return AUTHORIZED_INPUTS.filter((key: string) => !['.', ','].includes(key));
-    }
-    return AUTHORIZED_INPUTS;
+    return this.args.allowFloatValues === false
+      ? AUTHORIZED_INPUTS.filter((key: string) => !['.', ','].includes(key))
+      : AUTHORIZED_INPUTS;
   }
 
   @action
   onlyNumeric(event: KeyboardEvent): void {
-    if (['c', 'v'].includes(event.key) && (event.metaKey || event.ctrlKey)) {
-      return;
-    }
+    if (['c', 'v'].includes(event.key) && (event.metaKey || event.ctrlKey)) return;
 
-    if (!NUMERIC_ONLY.test(event.key) && !this.authorizedFloatInputs.find((key: string) => key === event.key)) {
+    if (!NUMERIC_ONLY.test(event.key) && !this.authorizedFloatInputs.find((key: string) => key === event.key))
       event.preventDefault();
-    }
   }
 
   @action
@@ -237,9 +220,9 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
     event.preventDefault();
 
     let paste = (event.clipboardData?.getData('text') ?? '').replace(NOT_NUMERIC_FLOAT, '');
-    if (this.args.allowFloatValues === false && (paste.includes('.') || paste.includes(','))) {
+    if (this.args.allowFloatValues === false && (paste.includes('.') || paste.includes(',')))
       paste = paste.replace(/[.,].*$/, '');
-    }
+
     const target = event.target as HTMLInputElement;
     const initialSelectionStart = target.selectionStart ?? 0;
     const finalSelectionPosition = initialSelectionStart + paste.length;
@@ -259,11 +242,10 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
 
   @action
   onSearch(keyword: any): void {
-    this.filteredCurrencies = this.currencies.filter((currency: Currency) => {
-      return (
+    this.filteredCurrencies = this.currencies.filter(
+      (currency: Currency) =>
         currency.code.toLowerCase().indexOf(keyword.toLowerCase()) !== -1 || currency.symbol.indexOf(keyword) !== -1
-      );
-    });
+    );
   }
 
   @action
@@ -274,8 +256,8 @@ export default class OSSCurrencyInput<T extends OSSCurrencyInputArgs = OSSCurren
   }
 
   @action
-  toggleCurrencySelector(e: any): void {
-    e.stopPropagation();
+  toggleCurrencySelector(event: any): void {
+    event.stopPropagation();
 
     if (!this.allowCurrencyUpdate || this.disabled) return;
     this.currencySelectorShown = !this.currencySelectorShown;

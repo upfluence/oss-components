@@ -39,9 +39,7 @@ const SUFFIX_TYPE_CLASS_MAP: Record<SuffixType, string> = {
 };
 
 const assertion = (selector: string): InfiniteSelectOptionAssertions => {
-  const getElement = (): Element | null => {
-    return document.querySelector(selector);
-  };
+  const getElement = (): Element | null => document.querySelector(selector);
 
   const assertElementExists = (methodName: string): boolean => {
     const element = getElement();

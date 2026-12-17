@@ -112,10 +112,9 @@ export default class OSSLayoutSidebarGroupComponent extends Component<OSSLayoutS
     this.clearTimeouts();
     scheduleOnce('afterRender', this, this.showGroupList);
 
-    document.querySelectorAll('.oss-sidebar-group__items-container--visible').forEach((el) => {
-      if (!this.triggerElement.contains(el)) {
-        el.classList.remove('oss-sidebar-group__items-container--visible');
-      }
+    document.querySelectorAll('.oss-sidebar-group__items-container--visible').forEach((element) => {
+      if (!this.triggerElement.contains(element))
+        element.classList.remove('oss-sidebar-group__items-container--visible');
     });
   }
 

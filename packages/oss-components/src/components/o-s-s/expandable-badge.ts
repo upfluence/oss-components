@@ -42,13 +42,9 @@ export default class OSSExpandableBadgeComponent extends OSSBadge<OSSExpandableB
       classes.push(klass);
     });
 
-    if (this.args.plain) {
-      classes.push('upf-badge--plain');
-    }
+    if (this.args.plain) classes.push('upf-badge--plain');
 
-    if (this.expanded) {
-      classes.push('upf-expandable-badge--expanded');
-    }
+    if (this.expanded) classes.push('upf-expandable-badge--expanded');
 
     return classes.join(' ');
   }

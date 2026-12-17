@@ -6,11 +6,11 @@ import Component from '@glimmer/component';
 
 export type SkinType = 'default' | 'primary' | 'success' | 'danger';
 
-type SkinDefType = {
+type SkinDefinitionType = {
   [key in SkinType]: string;
 };
 
-export const SkinDefinition: SkinDefType = {
+export const SkinDefinition: SkinDefinitionType = {
   default: 'default',
   primary: 'primary',
   success: 'success',
@@ -71,13 +71,9 @@ export default class OSSChip extends Component<OSSChipSignature> {
   get computedClass(): string {
     const classes = [BASE_CLASS_CHIP];
 
-    if (this.skin) {
-      classes.push(`upf-chip--${this.skin}`);
-    }
+    if (this.skin) classes.push(`upf-chip--${this.skin}`);
 
-    if (this.args.disabled) {
-      classes.push('upf-chip--disabled');
-    }
+    if (this.args.disabled) classes.push('upf-chip--disabled');
 
     return classes.join(' ');
   }
@@ -91,9 +87,8 @@ export default class OSSChip extends Component<OSSChipSignature> {
   onCrossClick(event: MouseEvent): void {
     event.stopPropagation();
 
-    if (this.args.disabled) {
-      return;
-    }
+    if (this.args.disabled) return;
+
     this.args.onRemove();
   }
 }

@@ -244,9 +244,9 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
   module('error management', () => {
     test('it throws an error if @sourceList is not provided', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::CountrySelector] The parameter @sourceList of type object is mandatory'
         );
       });
@@ -259,9 +259,9 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
 
     test('it throws an error if @onChange is not provided', async function (assert) {
       assert.expect(1);
-      setupOnerror((err: any) => {
+      setupOnerror((error: any) => {
         assert.strictEqual(
-          err.message,
+          error.message,
           'Assertion Failed: [component][OSS::CountrySelector] The @onChange parameter is mandatory'
         );
       });
@@ -342,7 +342,7 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
       module(`for ${type} type`, () => {
         module('when @feedbackMessage is provided', () => {
           test(`the correct message is displayed`, async function (assert) {
-            this.feedbackMessage = { type: type, value: `This is an ${type} message` };
+            this.feedbackMessage = { type, value: `This is an ${type} message` };
             await render(
               hbs`<OSS::CountrySelector @onChange={{this.onchange}} @sourceList={{this.countries}} @feedbackMessage={{this.feedbackMessage}} />`
             );
@@ -350,7 +350,7 @@ module('Integration | Component | o-s-s/country-selector', function (hooks) {
           });
 
           test(`the correct border is displayed`, async function (assert) {
-            this.feedbackMessage = { type: type, value: `This is an ${type} message` };
+            this.feedbackMessage = { type, value: `This is an ${type} message` };
             await render(
               hbs`<OSS::CountrySelector @onChange={{this.onchange}} @sourceList={{this.countries}} @feedbackMessage={{this.feedbackMessage}} />`
             );

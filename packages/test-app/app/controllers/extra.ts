@@ -26,24 +26,23 @@ export class MockUploader extends BaseUploader {
       request.onProgress?.(progressEvent);
       progressStep += 250;
 
-      if (progressStep === 1000) {
-        if (this.mode === 'success') {
-          request.onSuccess?.({
-            key: 'uploader/foo.png',
-            filename: 'Foo.png',
-            url: 'https://oss-components.upfluence.co/uploader/foo.png',
-            content_type: 'png',
-            size: 1000
-          });
-        } else {
-          request.onFailure?.({
-            payload: {}
-          });
-        }
+      if (progressStep !== 1000) return;
 
-        clearInterval(interval);
-        this.mode = 'success';
-      }
+      if (this.mode === 'success')
+        request.onSuccess?.({
+          key: 'uploader/foo.png',
+          filename: 'Foo.png',
+          url: 'https://oss-components.upfluence.co/uploader/foo.png',
+          content_type: 'png',
+          size: 1000
+        });
+      else
+        request.onFailure?.({
+          payload: {}
+        });
+
+      clearInterval(interval);
+      this.mode = 'success';
     }, 1000);
   }
 
@@ -125,11 +124,7 @@ export default class Extra extends Controller {
   @action
   onSelectionNavTab(selectedTab: object): void {
     this.tabArrayNavTab.forEach((element) => {
-      if (element === selectedTab) {
-        set(element, 'selected', true);
-      } else {
-        set(element, 'selected', false);
-      }
+      set(element, 'selected', element === selectedTab);
     });
   }
 

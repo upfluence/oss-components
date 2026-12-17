@@ -4,30 +4,24 @@ class NoBareHTMLButton extends Rule {
   visitor() {
     return {
       ElementNode(node) {
-        if (this._hasUnrecommendedNode(node)) {
-          this._logError(node);
-        }
+        if (this._hasUnrecommendedNode(node)) this._logError(node);
       },
 
       MustacheStatement(node) {
-        if (this._hasUnrecommendedNode(node)) {
-          this._logError(node);
-        }
+        if (this._hasUnrecommendedNode(node)) this._logError(node);
       },
 
       BlockStatement(node) {
-        if (this._hasUnrecommendedNode(node)) {
-          this._logError(node);
-        }
+        if (this._hasUnrecommendedNode(node)) this._logError(node);
       }
     };
   }
 
   _hasUnrecommendedNode(node) {
-    const buttonInvokationExpr = ['MustacheStatement', 'BlockStatement'].includes(node.type)
+    const buttonInvokationExpression = ['MustacheStatement', 'BlockStatement'].includes(node.type)
       ? node.path.original
       : node.tag;
-    return ['button'].includes(buttonInvokationExpr);
+    return ['button'].includes(buttonInvokationExpression);
   }
 
   _logError(node) {

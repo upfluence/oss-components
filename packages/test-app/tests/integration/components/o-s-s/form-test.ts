@@ -38,13 +38,12 @@ module('Integration | Component | o-s-s/form', function (hooks) {
     assert.dom('form').hasAttribute('id', 'foo-id');
     assert.ok(
       this.onSetup.calledOnceWithExactly(
-        sinon.match((obj: unknown) => {
-          return (
-            obj &&
-            typeof obj === 'object' &&
-            ['validateForm', 'validateField', 'getErrors', 'clearErrors'].every((func) => func in obj)
-          );
-        })
+        sinon.match(
+          (object: unknown) =>
+            object &&
+            typeof object === 'object' &&
+            ['validateForm', 'validateField', 'getErrors', 'clearErrors'].every((method) => method in object)
+        )
       )
     );
     assert.dom().hasText('Foo');
