@@ -60,10 +60,10 @@ module('Integration | Component | o-s-s/button', function (hooks) {
     assert.dom('.upf-btn i.fa-chevron-down').hasClass('margin-left-px-18');
   });
 
-  test('it does not apply margin to suffix icon when label is absent', async function (assert) {
+  test('it applies margin-left-px-6 to suffix icon when only an icon is present', async function (assert) {
     await render(hbs`<OSS::Button @suffixIcon="fas fa-chevron-down" @icon="fas fa-check" />`);
 
-    assert.dom('.upf-btn i.fa-chevron-down').doesNotHaveClass('margin-left-px-18');
+    assert.dom('.upf-btn i.fa-chevron-down').hasClass('margin-left-px-6');
   });
 
   module('it renders with the correct skin', function () {

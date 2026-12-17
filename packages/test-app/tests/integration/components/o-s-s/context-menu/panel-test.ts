@@ -19,6 +19,10 @@ import sinon from 'sinon';
 
 import { SUBPANEL_OFFSET } from '@upfluence/oss-components/components/o-s-s/context-menu/panel';
 
+class ReferenceTargetState {
+  @tracked element: HTMLElement | null = null;
+}
+
 class MenuItemsState {
   @tracked items: unknown[];
 
@@ -131,6 +135,31 @@ module('Integration | Component | o-s-s/context-menu/panel', function (hooks) {
         Number(((topPosition + buttonRef.getBoundingClientRect().height) * 2).toFixed(4)) + 'px';
       assert.strictEqual(expectedLeftPosition, panelRef.style.left);
       assert.strictEqual(expectedTopPosition, panelRef.style.top);
+    });
+  });
+
+  module('placement bottom-end', function () {
+    test('it aligns the panel on the right of its reference target', async function (this: TestContext, assert) {
+      this.reference = new ReferenceTargetState();
+      await render(hbs`
+        <div style="display: flex; justify-content: center;">
+          <OSS::Button id="trigger" @label="Trigger" />
+        </div>
+        {{#if this.reference.element}}
+          <OSS::ContextMenu::Panel @items={{this.items}}
+                                   @referenceTarget={{this.reference.element}}
+                                   @placement="bottom-end" />
+        {{/if}}
+      `);
+
+      this.reference.element = document.querySelector('#trigger') as HTMLElement;
+      await settled();
+
+      const panelRight = (
+        document.querySelector('.context-menu-panel__scrollable-container') as HTMLElement
+      ).getBoundingClientRect().right;
+      const buttonRight = (document.querySelector('#trigger') as HTMLElement).getBoundingClientRect().right;
+      assert.strictEqual(Math.round(panelRight), Math.round(buttonRight));
     });
   });
 

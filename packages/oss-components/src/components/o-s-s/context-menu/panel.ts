@@ -5,10 +5,19 @@ import { isTesting } from '@embroider/macros';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
+import type { Placement } from '@floating-ui/dom';
+
 import attachDropdown from '../../../utils/attach-dropdown';
 import type { ContextMenuItem } from '../context-menu';
 
-export const DEFAULT_PLACEMENT = 'bottom-start';
+export type PanelPlacement = 'bottom-start' | 'bottom-end' | 'right-start';
+
+export const DEFAULT_PLACEMENT: PanelPlacement = 'bottom-start';
+export const FALLBACK_PLACEMENTS: Record<PanelPlacement, Placement[]> = {
+  'bottom-start': ['bottom-end', 'top-start', 'top-end'],
+  'bottom-end': ['bottom-start', 'top-end', 'top-start'],
+  'right-start': ['left-start', 'right-end', 'left-end']
+};
 export const DEFAULT_OFFSET = { mainAxis: 0, crossAxis: 0 };
 export const SUBPANEL_OFFSET = -6;
 
@@ -21,7 +30,7 @@ export interface OSSContextMenuPanelArgs {
    * The placement of the context menu panel relative to its reference target
    * @default 'bottom-start'
    */
-  placement?: 'bottom-start' | 'right-start';
+  placement?: PanelPlacement;
   /**
    * The offset distance between the context menu panel and its reference target. Can be a number or an object
    * specifying mainAxis and crossAxis offsets.
@@ -190,11 +199,14 @@ export default class OSSContextMenuPanelComponent extends Component<OSSContextMe
     const referenceTarget = this.args.referenceTarget;
     const floatingTarget = document.querySelector(`#${this.portalId}`);
     if (referenceTarget && floatingTarget) {
+      const placement = this.args.placement ?? DEFAULT_PLACEMENT;
+
       this.cleanupDropdownAutoplacement = attachDropdown(
         referenceTarget as HTMLElement,
         floatingTarget as HTMLElement,
         {
-          placement: this.args.placement ?? DEFAULT_PLACEMENT,
+          placement,
+          fallbackPlacements: FALLBACK_PLACEMENTS[placement],
           offset: this.args.offset ?? DEFAULT_OFFSET,
           width: 250,
           maxHeight: 480
