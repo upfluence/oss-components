@@ -57,6 +57,14 @@ class TriggerState {
   };
 }
 
+class ItemsState {
+  @tracked items;
+
+  constructor(items) {
+    this.items = items;
+  }
+}
+
 module('Integration | Component | o-s-s/infinite-select', function (hooks) {
   setupRenderingTest(hooks);
   setupIntl(hooks, 'en-us');
@@ -537,6 +545,41 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
                     <OSS::InfiniteSelect::Option @title={{item.name}} @tooltip={{hash title=item.name}} @onSelect={{this.onSelect}} />
                   </:option>
                 </OSS::InfiniteSelect>`
+          );
+        }
+      });
+
+      module('when more items are loaded', function () {
+        test('it should keep the focus on the current row', async function (assert) {
+          this.state = new ItemsState(FAKE_DATA.slice(0, 3));
+          await renderWithItemsState();
+          await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+
+          this.state.items = FAKE_DATA;
+          await settled();
+
+          assert.dom('.upf-infinite-select__item').exists({ count: 11 });
+          assert.dom('.upf-infinite-select__item:nth-of-type(2)').isFocused();
+        });
+
+        test('it should keep the focus on the current row when the items are grouped', async function (assert) {
+          this.state = new ItemsState(FAKE_DATA_GROUPED.slice(0, 4));
+          await renderWithItemsState();
+          await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+
+          this.state.items = FAKE_DATA_GROUPED;
+          await settled();
+
+          assert.dom('.upf-infinite-select__item').exists({ count: 7 });
+          assert
+            .dom('[data-control-name="infinite-select-group-fruit"] .upf-infinite-select__item:nth-of-type(2)')
+            .isFocused();
+        });
+
+        async function renderWithItemsState() {
+          await render(
+            hbs`<OSS::InfiniteSelect @items={{this.state.items}} @inline={{false}} @searchEnabled={{false}}
+                                     @onSelect={{this.onSelect}} @enableKeyboard={{this.enableKeyboard}} />`
           );
         }
       });
