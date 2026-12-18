@@ -32,6 +32,10 @@ function redrawCount(element: HTMLElement): number {
   return NEEDS_REDRAW ? Math.min(element.querySelectorAll('img').length, MAX_REDRAWS) : 0;
 }
 
+function standardStyleProperties(): string[] {
+  return Array.from(getComputedStyle(document.documentElement)).filter((property) => !property.startsWith('--'));
+}
+
 function stripContentAltText(svg: SVGSVGElement): void {
   svg.querySelectorAll('style').forEach((style) => {
     style.textContent = (style.textContent ?? '').replace(FONT_AWESOME_ALT_TEXT, "content: '$1';");
@@ -64,6 +68,7 @@ async function cloneToSvgImage(element: HTMLElement): Promise<HTMLImageElement> 
     height: element.offsetHeight,
     backgroundColor: '#ffffff',
     fetchFn: fetchImage,
+    includeStyleProperties: standardStyleProperties(),
     onCreateForeignObjectSvg: stripContentAltText
   });
 
