@@ -38,6 +38,7 @@ function exposedStyles(): HTMLStyleElement[] {
 module('Unit | Utility | pdf-export/cross-origin-font-faces', (hooks) => {
   hooks.beforeEach(function (this: TestContext) {
     this.fetch = sinon.stub(window, 'fetch');
+    this.cache = new Map();
   });
 
   hooks.afterEach(function (this: TestContext) {
@@ -53,7 +54,7 @@ module('Unit | Utility | pdf-export/cross-origin-font-faces', (hooks) => {
     test('it fetches only that style sheet', async function (this: TestContext, assert) {
       this.fetch.resolves(new Response(SHEET_CSS));
 
-      await exposeCrossOriginFontFaces();
+      await exposeCrossOriginFontFaces(this.cache);
 
       assert.true(this.fetch.calledOnceWithExactly(SHEET_URL, { mode: 'cors', cache: 'force-cache' }));
     });
@@ -61,7 +62,7 @@ module('Unit | Utility | pdf-export/cross-origin-font-faces', (hooks) => {
     test('it exposes its font faces with absolute URLs in a disabled style sheet', async function (this: TestContext, assert) {
       this.fetch.resolves(new Response(SHEET_CSS));
 
-      await exposeCrossOriginFontFaces();
+      await exposeCrossOriginFontFaces(this.cache);
 
       assert.deepEqual(
         exposedStyles().map((style) => style.textContent),
@@ -72,7 +73,7 @@ module('Unit | Utility | pdf-export/cross-origin-font-faces', (hooks) => {
     test('the returned callback removes the exposed font faces', async function (this: TestContext, assert) {
       this.fetch.resolves(new Response(SHEET_CSS));
 
-      const removeFontFaces = await exposeCrossOriginFontFaces();
+      const removeFontFaces = await exposeCrossOriginFontFaces(this.cache);
       removeFontFaces();
 
       assert.strictEqual(exposedStyles().length, 0);
@@ -82,7 +83,7 @@ module('Unit | Utility | pdf-export/cross-origin-font-faces', (hooks) => {
       this.fetch.onFirstCall().rejects(new TypeError('Failed to fetch'));
       this.fetch.onSecondCall().resolves(new Response(SHEET_CSS));
 
-      await exposeCrossOriginFontFaces();
+      await exposeCrossOriginFontFaces(this.cache);
 
       assert.true(
         this.fetch.secondCall.calledWithExactly(
@@ -102,9 +103,40 @@ module('Unit | Utility | pdf-export/cross-origin-font-faces', (hooks) => {
     test('it exposes nothing when the style sheet cannot be fetched', async function (this: TestContext, assert) {
       this.fetch.resolves(new Response('', { status: 403 }));
 
-      await exposeCrossOriginFontFaces();
+      await exposeCrossOriginFontFaces(this.cache);
 
       assert.strictEqual(exposedStyles().length, 0);
+    });
+
+    test('it reuses the font faces already fetched for that style sheet', async function (this: TestContext, assert) {
+      this.fetch.resolves(new Response(SHEET_CSS));
+
+      const removeFontFaces = await exposeCrossOriginFontFaces(this.cache);
+      removeFontFaces();
+      await exposeCrossOriginFontFaces(this.cache);
+
+      assert.deepEqual(this.fetch.args, [[SHEET_URL, { mode: 'cors', cache: 'force-cache' }]]);
+      assert.deepEqual(
+        exposedStyles().map((style) => style.textContent),
+        [EXPOSED_RULES]
+      );
+    });
+
+    test('it fetches the style sheet again after a failed attempt', async function (this: TestContext, assert) {
+      this.fetch.onFirstCall().resolves(new Response('', { status: 403 }));
+      this.fetch.onSecondCall().resolves(new Response(SHEET_CSS));
+
+      await exposeCrossOriginFontFaces(this.cache);
+      await exposeCrossOriginFontFaces(this.cache);
+
+      assert.deepEqual(this.fetch.args, [
+        [SHEET_URL, { mode: 'cors', cache: 'force-cache' }],
+        [SHEET_URL, { mode: 'cors', cache: 'force-cache' }]
+      ]);
+      assert.deepEqual(
+        exposedStyles().map((style) => style.textContent),
+        [EXPOSED_RULES]
+      );
     });
   });
 
@@ -114,7 +146,7 @@ module('Unit | Utility | pdf-export/cross-origin-font-faces', (hooks) => {
     });
 
     test('it fetches nothing', async function (this: TestContext, assert) {
-      await exposeCrossOriginFontFaces();
+      await exposeCrossOriginFontFaces(this.cache);
 
       assert.true(this.fetch.notCalled);
     });

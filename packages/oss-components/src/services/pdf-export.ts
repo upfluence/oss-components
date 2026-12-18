@@ -2,6 +2,7 @@ import Service, { service } from '@ember/service';
 
 import type { IntlService } from 'ember-intl';
 
+import type { FontFaceCache } from '../utils/pdf-export/cross-origin-font-faces';
 import measureBoxes from '../utils/pdf-export/measure-boxes';
 import planPages from '../utils/pdf-export/plan-pages';
 import type ToastService from './toast';
@@ -33,6 +34,8 @@ export default class PdfExportService extends Service {
   @service declare intl: IntlService;
   @service declare toast: ToastService;
 
+  private fontFaces: FontFaceCache = new Map();
+
   async export(element: HTMLElement, { fileName, footer, signal }: PdfExportOptions): Promise<void> {
     await this.waitForAssets(footer ? [element, footer] : [element]);
     signal?.throwIfAborted();
@@ -48,7 +51,8 @@ export default class PdfExportService extends Service {
       footer: visibleFooter,
       signal,
       scale: RENDER_SCALE,
-      quality: JPEG_QUALITY
+      quality: JPEG_QUALITY,
+      fontFaces: this.fontFaces
     });
     signal?.throwIfAborted();
 
