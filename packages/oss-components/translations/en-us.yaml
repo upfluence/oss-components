@@ -20,6 +20,7 @@ oss-components:
     search: Search
   email-input:
     regex_error: Please enter a valid email address.
+    placeholder: e.g., john.doe@example.com
   button:
     cancel_message: Click to cancel {time}s...
   code-block:
