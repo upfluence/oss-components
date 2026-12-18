@@ -13,7 +13,7 @@ export const PROGRESS_COLOR = '--color-primary-500';
 export const BACKGROUND_COLOR = '--color-gray-200';
 export const ANIMATION_DURATION = isTesting() ? 25 : 1200;
 
-interface OSSCompletionBadgeArgs extends OSSBadgeArgs {
+export interface OSSCompletionBadgeArgs extends OSSBadgeArgs {
   progress: number;
 }
 

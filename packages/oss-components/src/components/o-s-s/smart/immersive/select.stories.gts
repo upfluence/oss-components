@@ -1,13 +1,11 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSmartImmersiveSelect from './select.ts';
+import OSSSmartImmersiveSelect, { type OSSSmartImmersiveSelectArgs } from './select.ts';
 
-const TemplateSingle = ({ iconName, iconColor, ...rest }) => {
-  const icon = iconName && iconColor ? `${iconName}:${iconColor}` : undefined;
-
-  return {
-    template: hbs`
+const TemplateSingle = (args: OSSSmartImmersiveSelectArgs) => ({
+  template: hbs`
       <div style="width: 350px; background-color: var(--color-gray-50); padding: var(--spacing-px-24);">
         <OSS::Smart::Immersive::Select
           @placeholder={{this.placeholder}}
@@ -29,14 +27,10 @@ const TemplateSingle = ({ iconName, iconColor, ...rest }) => {
         </OSS::Smart::Immersive::Select>
       </div>
     `,
-    context: {
-      ...rest,
-      icon
-    }
-  };
-};
+  context: args
+});
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::Immersive::Select',
   component: OSSSmartImmersiveSelect,
   render: TemplateSingle,
@@ -57,7 +51,7 @@ export default {
         },
         defaultValue: { summary: '[]' }
       },
-      control: { type: 'array' }
+      control: { type: 'object' }
     },
     loading: {
       name: 'Loading',
@@ -67,7 +61,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -79,7 +73,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -91,7 +85,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -103,7 +97,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: true }
+        defaultValue: { summary: 'true' }
       },
       control: { type: 'boolean' }
     },
@@ -116,7 +110,7 @@ export default {
         },
         defaultValue: { summary: '[]' }
       },
-      control: { type: 'array' }
+      control: { type: 'object' }
     },
     onSearch: {
       description: 'Action triggered when the search field is edited.',
@@ -145,13 +139,13 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=12107-30401&t=YjH2opXU05NndeSa-0'
     }
   }
-};
+} satisfies Meta<OSSSmartImmersiveSelectArgs>;
 
-const Template = ({ iconName, iconColor, ...rest }) => {
-  const icon = iconName && iconColor ? `${iconName}:${iconColor}` : undefined;
+export default meta;
+type Story = StoryObj<OSSSmartImmersiveSelectArgs>;
 
-  return {
-    template: hbs`
+const Template = (args: OSSSmartImmersiveSelectArgs) => ({
+  template: hbs`
         <OSS::Smart::Immersive::Select
           @placeholder={{this.placeholder}}
           @values={{this.values}}
@@ -169,17 +163,13 @@ const Template = ({ iconName, iconColor, ...rest }) => {
           </:option-item>
         </OSS::Smart::Immersive::Select>
     `,
-    context: {
-      ...rest,
-      icon
-    }
-  };
-};
+  context: args
+});
 
-export const Select = {
+export const Select: Story = {
   args: {
     placeholder: 'Placeholder',
-    values: [{ value: 'step 1' }],
+    values: [{ value: 'step 1', label: 'Step 1' }],
     loading: false,
     multiple: false,
     hideCheckboxes: false,
@@ -194,12 +184,15 @@ export const Select = {
   }
 };
 
-export const Multiple = {
+export const Multiple: Story = {
   render: Template,
 
   args: {
     placeholder: 'Placeholder',
-    values: [{ value: 'step 1' }, { value: 'step 2' }],
+    values: [
+      { value: 'step 1', label: 'Step 1' },
+      { value: 'step 2', label: 'Step 2' }
+    ],
     loading: false,
     multiple: true,
     hideCheckboxes: false,

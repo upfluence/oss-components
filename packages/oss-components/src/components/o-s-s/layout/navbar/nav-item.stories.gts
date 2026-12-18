@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSLayoutNavbarNavItem from './nav-item.ts';
+import OSSLayoutNavbarNavItem, { type OSSLayoutNavbarNavItemArgs } from './nav-item.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSLayoutNavbarNavItemArgs) => ({
   template: hbs`
     <div style="height:100vh; padding:5px;">
      <OSS::Layout::Navbar::NavItem @icon={{this.icon}} @label={{this.label}} @active={{this.active}}>
@@ -15,13 +16,13 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSLayoutNavbarNavItemArgs> = {
   icon: 'fa-laptop-code',
   label: 'Label',
   active: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Layout::Navbar::NavItem',
   component: OSSLayoutNavbarNavItem,
   render: Template,
@@ -38,6 +39,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6206&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSLayoutNavbarNavItemArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSLayoutNavbarNavItemArgs>;
+
+export const BasicUsage: Story = {};

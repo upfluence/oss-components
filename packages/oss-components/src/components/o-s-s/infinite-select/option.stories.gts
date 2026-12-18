@@ -1,9 +1,12 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSInfiniteSelectOption from './option.ts';
+import OSSInfiniteSelectOption, { type OSSInfiniteSelectOptionComponentSignature } from './option.ts';
 
-const Template = (args) => ({
+type Args = OSSInfiniteSelectOptionComponentSignature['Args'];
+
+const Template = (args: Args) => ({
   template: hbs`
     <div style="width: 700px; background-color: #ffff;">
       <OSS::InfiniteSelect::Option
@@ -27,7 +30,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Args = {
   title: 'Title',
   subtitle: undefined,
   selectionType: 'single',
@@ -44,7 +47,7 @@ const defaultArgs = {
   onSelect: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::InfiniteSelect::Option',
   component: OSSInfiniteSelectOption,
   render: Template,
@@ -68,11 +71,14 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6188&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<Args>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<Args>;
 
-export const SingleSelectionSelected = {
+export const BasicUsage: Story = {};
+
+export const SingleSelectionSelected: Story = {
   args: {
     title: 'Selected Option',
     selected: true,
@@ -80,14 +86,14 @@ export const SingleSelectionSelected = {
   }
 };
 
-export const MultipleSelection = {
+export const MultipleSelection: Story = {
   args: {
     title: 'Multiple Selection Option',
     selectionType: 'multiple'
   }
 };
 
-export const MultipleSelectionSelected = {
+export const MultipleSelectionSelected: Story = {
   args: {
     title: 'Selected Multiple Option',
     selected: true,
@@ -95,14 +101,14 @@ export const MultipleSelectionSelected = {
   }
 };
 
-export const WithSubtitle = {
+export const WithSubtitle: Story = {
   args: {
     title: 'Title',
     subtitle: 'Subtitle'
   }
 };
 
-export const WithPrefixAvatar = {
+export const WithPrefixAvatar: Story = {
   args: {
     title: 'John Doe',
     subtitle: 'Software Engineer',
@@ -113,7 +119,7 @@ export const WithPrefixAvatar = {
   }
 };
 
-export const WithPrefixBadge = {
+export const WithPrefixBadge: Story = {
   args: {
     title: 'Premium Feature',
     prefixBadge: {
@@ -123,7 +129,7 @@ export const WithPrefixBadge = {
   }
 };
 
-export const WithPrefixIcon = {
+export const WithPrefixIcon: Story = {
   args: {
     title: 'Important Option',
     prefixIcon: {
@@ -133,7 +139,7 @@ export const WithPrefixIcon = {
   }
 };
 
-export const WithPrefixCountry = {
+export const WithPrefixCountry: Story = {
   args: {
     title: 'United States',
     subtitle: 'North America',
@@ -141,7 +147,7 @@ export const WithPrefixCountry = {
   }
 };
 
-export const WithIcon = {
+export const WithIcon: Story = {
   args: {
     title: 'Verified Option',
     icon: {
@@ -151,14 +157,14 @@ export const WithIcon = {
   }
 };
 
-export const WithSuffixHint = {
+export const WithSuffixHint: Story = {
   args: {
     title: 'Option with Hint',
     suffixHint: '+99'
   }
 };
 
-export const WithSuffixTag = {
+export const WithSuffixTag: Story = {
   args: {
     title: 'Tagged Option',
     suffixTag: {
@@ -169,7 +175,7 @@ export const WithSuffixTag = {
   }
 };
 
-export const WithSuffixIcon = {
+export const WithSuffixIcon: Story = {
   args: {
     title: 'Option with Suffix Icon',
     suffixIcon: {
@@ -178,7 +184,7 @@ export const WithSuffixIcon = {
   }
 };
 
-export const Disabled = {
+export const Disabled: Story = {
   args: {
     title: 'Disabled Option',
     subtitle: 'This option cannot be selected',
@@ -186,7 +192,7 @@ export const Disabled = {
   }
 };
 
-export const ComplexExample = {
+export const ComplexExample: Story = {
   args: {
     title: 'Complex Option',
     subtitle: 'With multiple decorators',
@@ -208,7 +214,7 @@ export const ComplexExample = {
   }
 };
 
-const MultipleOptionsTemplate = (args) => ({
+const MultipleOptionsTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 700px; background-color: #ffff;">
       <OSS::InfiniteSelect::Option
@@ -242,11 +248,11 @@ const MultipleOptionsTemplate = (args) => ({
   context: args
 });
 
-export const MultipleOptions = {
+export const MultipleOptions: Story = {
   render: MultipleOptionsTemplate
 };
 
-const WithNamedBlocksTemplate = (args) => ({
+const WithNamedBlocksTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 700px; background-color: #ffff;">
       <OSS::InfiniteSelect::Option
@@ -267,7 +273,7 @@ const WithNamedBlocksTemplate = (args) => ({
   context: args
 });
 
-export const WithNamedBlocks = {
+export const WithNamedBlocks: Story = {
   render: WithNamedBlocksTemplate,
 
   args: {

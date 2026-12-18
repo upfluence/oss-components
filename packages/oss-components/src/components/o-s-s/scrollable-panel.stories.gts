@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSScrollablePanel from './scrollable-panel.ts';
+import OSSScrollablePanel, { type OSSScrollablePanelArgs } from './scrollable-panel.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSScrollablePanelArgs) => ({
   template: hbs`
     <div style="height:200px; width: 300px; background-color: white; " >
       <OSS::ScrollablePanel @plain={{this.plain}}
@@ -26,7 +27,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSScrollablePanelArgs> = {
   plain: false,
   disableShadows: false,
   hideScrollbar: false,
@@ -34,7 +35,7 @@ const defaultArgs = {
   onBottomReached: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::ScrollablePanel',
   component: OSSScrollablePanel,
   render: Template,
@@ -46,9 +47,12 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSScrollablePanelArgs>;
 
-const TemplateHorizontal = (args) => ({
+export default meta;
+type Story = StoryObj<OSSScrollablePanelArgs>;
+
+const TemplateHorizontal = (args: OSSScrollablePanelArgs) => ({
   template: hbs`
     <div style="height:70px; width: 300px; background-color: white; " >
       <OSS::ScrollablePanel @plain={{this.plain}}
@@ -71,7 +75,7 @@ const TemplateHorizontal = (args) => ({
   context: args
 });
 
-export const BasicUsage = {
+export const BasicUsage: Story = {
   argTypes: {
     horizontal: {
       description:
@@ -81,7 +85,7 @@ export const BasicUsage = {
   }
 };
 
-export const HorizontalUsage = {
+export const HorizontalUsage: Story = {
   render: TemplateHorizontal,
   args: {
     horizontal: true

@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSLayoutSidebarGroup from './group.ts';
+import OSSLayoutSidebarGroup, { type OSSLayoutSidebarGroupArgs } from './group.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSLayoutSidebarGroupArgs) => ({
   template: hbs`
     <div style="background: var(--sidebar-bg-color)">
       <OSS::Layout::Sidebar::Group
@@ -13,7 +14,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSLayoutSidebarGroupArgs> = {
   icon: 'far fa-search',
   label: 'Search',
   expanded: false,
@@ -22,7 +23,7 @@ const defaultArgs = {
     {
       icon: 'far fa-search',
       label: 'Search',
-      expanded: false,
+      active: false,
       hasNotifications: false,
       locked: false,
       link: 'http://upfluence.com',
@@ -31,7 +32,7 @@ const defaultArgs = {
     {
       icon: 'far fa-bullseye-pointer',
       label: 'Live Capture',
-      expanded: false,
+      active: false,
       hasNotifications: true,
       locked: false,
       link: 'http://upfluence.com',
@@ -41,7 +42,7 @@ const defaultArgs = {
   ]
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Layout::Sidebar::Group',
   component: OSSLayoutSidebarGroup,
   render: Template,
@@ -58,9 +59,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6206&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSLayoutSidebarGroupArgs>;
 
-const IconNamedBlockTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSLayoutSidebarGroupArgs>;
+
+const IconNamedBlockTemplate = (args: OSSLayoutSidebarGroupArgs) => ({
   template: hbs`
       <OSS::Layout::Sidebar::Group
         @icon={{this.icon}} @label={{this.label}} @expanded={{true}} @items={{this.items}} @collapsible={{this.collapsible}}>
@@ -72,7 +76,7 @@ const IconNamedBlockTemplate = (args) => ({
   context: args
 });
 
-const WithHeaderTagTemplate = (args) => ({
+const WithHeaderTagTemplate = (args: OSSLayoutSidebarGroupArgs) => ({
   template: hbs`
     <div style="background: var(--sidebar-bg-color)">
       <OSS::Layout::Sidebar::Group
@@ -87,13 +91,13 @@ const WithHeaderTagTemplate = (args) => ({
   context: args
 });
 
-export const BasicUsage = {};
+export const BasicUsage: Story = {};
 
-export const WithNamedBlockIcon = {
+export const WithNamedBlockIcon: Story = {
   render: IconNamedBlockTemplate
 };
 
-export const WithHeaderTag = {
+export const WithHeaderTag: Story = {
   render: WithHeaderTagTemplate,
 
   args: {
@@ -101,7 +105,7 @@ export const WithHeaderTag = {
   }
 };
 
-export const WithHeaderTagExpanded = {
+export const WithHeaderTagExpanded: Story = {
   render: WithHeaderTagTemplate,
 
   args: {

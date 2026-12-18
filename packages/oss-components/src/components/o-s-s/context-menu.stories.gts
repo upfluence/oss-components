@@ -1,9 +1,12 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSContextMenu from './context-menu.ts';
+import OSSContextMenu, { type OSSContextMenuArgs } from './context-menu.ts';
 
-const Template = (args) => ({
+type Args = OSSContextMenuArgs & { disabled?: boolean };
+
+const Template = (args: Args) => ({
   template: hbs`<OSS::ContextMenu @items={{this.items}}
                                   @label={{this.label}} 
                                   @skin={{this.skin}} 
@@ -36,7 +39,7 @@ const items = [
   }
 ];
 
-const defaultArgs = {
+const defaultArgs: Partial<Args> = {
   items: items,
   label: 'Open menu',
   skin: 'default',
@@ -54,7 +57,7 @@ const defaultArgs = {
   onMenuClosed: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::ContextMenu',
   component: OSSContextMenu,
   render: Template,
@@ -78,6 +81,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6188&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<Args>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<Args>;
+
+export const BasicUsage: Story = {};

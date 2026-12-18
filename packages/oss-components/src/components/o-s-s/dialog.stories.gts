@@ -1,11 +1,12 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSDialog from './dialog.ts';
+import OSSDialog, { type OSSDialogArgs } from './dialog.ts';
 
 const SkinTypes = ['alert', 'error', 'primary'];
 
-const BasicUsageTemplate = (args) => ({
+const BasicUsageTemplate = (args: OSSDialogArgs) => ({
   template: hbs`
     <OSS::Dialog
       @title={{this.title}}
@@ -17,7 +18,7 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSDialogArgs> = {
   title: 'You are about to discard your changes',
   skin: undefined,
   icon: 'fa-warning',
@@ -25,16 +26,16 @@ const defaultArgs = {
     label: 'Discard',
     action: fn(),
     loading: false,
-    icon: null
+    icon: undefined
   },
   secondaryAction: {
     label: 'Cancel',
     action: fn(),
-    icon: null
+    icon: undefined
   }
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Dialog',
   component: OSSDialog,
   render: BasicUsageTemplate,
@@ -42,7 +43,7 @@ export default {
   // Docgen doesn't read components that extend another OSS component yet, so the args are documented here.
   argTypes: {
     title: {
-      type: { required: true },
+      type: { name: 'string', required: true },
       description: 'The dialog title',
       table: {
         type: {
@@ -53,7 +54,7 @@ export default {
       control: { type: 'text' }
     },
     subtitle: {
-      type: { required: false },
+      type: { name: 'string', required: false },
       description: 'An optional subtitle that will be displayed below the title',
       table: {
         type: {
@@ -85,7 +86,7 @@ export default {
       control: { type: 'text' }
     },
     mainAction: {
-      type: { required: true },
+      type: { name: 'other', value: 'object', required: true },
       description: 'A hash with the main action button properties',
       table: {
         type: {
@@ -98,7 +99,7 @@ export default {
       }
     },
     secondaryAction: {
-      type: { required: true },
+      type: { name: 'other', value: 'object', required: true },
       description: 'A hash with the secondary action button properties',
       table: {
         type: {
@@ -122,6 +123,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=4804-790&p=f&t=eK7N52oGFl9Y0IDC-0'
     }
   }
-};
+} satisfies Meta<OSSDialogArgs>;
 
-export const Usage = {};
+export default meta;
+type Story = StoryObj<OSSDialogArgs>;
+
+export const Usage: Story = {};

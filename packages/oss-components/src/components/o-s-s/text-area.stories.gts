@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSTextArea from './text-area.ts';
+import OSSTextArea, { type OSSTextAreaArgs } from './text-area.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSTextAreaArgs) => ({
   template: hbs`
       <OSS::TextArea @value={{this.value}} @disabled={{this.disabled}} @placeholder={{this.placeholder}}
                      @errorMessage={{this.errorMessage}} @hasError={{this.hasError}} @onChange={{this.onChange}} @rows={{this.rows}}
@@ -12,11 +13,11 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSTextAreaArgs> = {
   value: 'John',
   rows: 2,
   maxLength: undefined,
-  resize: null,
+  resize: undefined,
   disabled: false,
   placeholder: 'this is the placeholder',
   errorMessage: undefined,
@@ -24,7 +25,7 @@ const defaultArgs = {
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::TextArea',
   component: OSSTextArea,
   render: DefaultUsageTemplate,
@@ -44,17 +45,20 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-231391&t=4fMFcsVGXOxOKmLh-4'
     }
   }
-};
+} satisfies Meta<OSSTextAreaArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSTextAreaArgs>;
 
-export const WithError = {
+export const BasicUsage: Story = {};
+
+export const WithError: Story = {
   args: {
     hasError: true
   }
 };
 
-export const WithErrorMessage = {
+export const WithErrorMessage: Story = {
   args: {
     errorMessage: 'This field is required'
   }

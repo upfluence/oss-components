@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSSkeleton from './skeleton.ts';
+import OSSSkeleton, { type OSSSkeletonArgs } from './skeleton.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSSkeletonArgs) => ({
   template: hbs`
     <div class="bg-color-white padding-px-6">
       <OSS::Skeleton @height={{this.height}} @width={{this.width}} @multiple={{this.multiple}} @gap={{this.gap}}
@@ -13,7 +14,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSkeletonArgs> = {
   height: 200,
   width: 300,
   multiple: 1,
@@ -21,7 +22,7 @@ const defaultArgs = {
   randomize: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Skeleton',
   component: OSSSkeleton,
   argTypes: {
@@ -43,6 +44,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1492-11594&t=eMv4qDdYDofkppxA-0'
     }
   }
-};
+} satisfies Meta<OSSSkeletonArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSSkeletonArgs>;
+
+export const Default: Story = {};

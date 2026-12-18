@@ -1,8 +1,15 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSStatsBanner from './banner.ts';
+import OSSStatsBanner, { type OSSStatsBannerArgs } from './banner.ts';
 
-const PlaygroundTemplate = (args) => ({
+type Args = OSSStatsBannerArgs & {
+  ctaPrimaryLabel?: string;
+  ctaSecondaryLabel?: string;
+  customTitle?: string;
+};
+
+const PlaygroundTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 1200px; max-width: 100%;">
       <OSS::Stats::Banner
@@ -36,7 +43,7 @@ const PlaygroundTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<Args> = {
   titleConfig: {
     text: 'Very long stats banner title that should truncate with ellipsis when the available width becomes too small',
     infoCircle: 'This is a helpful description of the stat'
@@ -66,7 +73,7 @@ const defaultArgs = {
   ctaSecondaryLabel: 'Export'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Stats::Banner',
   component: OSSStatsBanner,
   render: PlaygroundTemplate,
@@ -97,9 +104,12 @@ export default {
       url: 'https://www.figma.com/design/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=10473-33118&t=7S673T1Ca3SwQ2Py-4'
     }
   }
-};
+} satisfies Meta<Args>;
 
-const ThreeUpTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<Args>;
+
+const ThreeUpTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 1200px; max-width: 100%;">
       <div class="fx-row fx-gap-px-12" style="flex-wrap: wrap;">
@@ -141,7 +151,7 @@ const ThreeUpTemplate = (args) => ({
   context: args
 });
 
-const DefaultTemplate = (args) => ({
+const DefaultTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 1200px; max-width: 100%;">
       <OSS::Stats::Banner
@@ -162,7 +172,7 @@ const DefaultTemplate = (args) => ({
   context: args
 });
 
-const LoadingTemplate = (args) => ({
+const LoadingTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 1200px; max-width: 100%;">
       <OSS::Stats::Banner
@@ -180,7 +190,7 @@ const LoadingTemplate = (args) => ({
   context: args
 });
 
-const MinimalTemplate = (args) => ({
+const MinimalTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 1200px; max-width: 100%;">
       <OSS::Stats::Banner
@@ -193,7 +203,7 @@ const MinimalTemplate = (args) => ({
   context: args
 });
 
-const TitleSuffixOnlyTemplate = (args) => ({
+const TitleSuffixOnlyTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 1200px; max-width: 100%;">
       <OSS::Stats::Banner
@@ -216,7 +226,7 @@ const TitleSuffixOnlyTemplate = (args) => ({
   context: args
 });
 
-const CustomTitleTemplate = (args) => ({
+const CustomTitleTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 1200px; max-width: 100%;">
       <OSS::Stats::Banner @badge={{this.badge}} @statValue={{this.statValue}}>
@@ -232,7 +242,7 @@ const CustomTitleTemplate = (args) => ({
   context: args
 });
 
-const IntegrationBadgesTemplate = (args) => ({
+const IntegrationBadgesTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 1200px; max-width: 100%;">
       <OSS::Stats::Banner
@@ -256,9 +266,9 @@ const IntegrationBadgesTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const ThreeUpCompact = {
+export const ThreeUpCompact: Story = {
   render: ThreeUpTemplate,
 
   args: {
@@ -278,7 +288,7 @@ export const ThreeUpCompact = {
   }
 };
 
-export const WithDefaultCards = {
+export const WithDefaultCards: Story = {
   render: DefaultTemplate,
 
   args: {
@@ -311,7 +321,7 @@ export const WithDefaultCards = {
   }
 };
 
-export const Loading = {
+export const Loading: Story = {
   render: LoadingTemplate,
 
   args: {
@@ -331,7 +341,7 @@ export const Loading = {
   }
 };
 
-export const Minimal = {
+export const Minimal: Story = {
   render: MinimalTemplate,
 
   args: {
@@ -347,7 +357,7 @@ export const Minimal = {
   }
 };
 
-export const WithTitleSuffixOnly = {
+export const WithTitleSuffixOnly: Story = {
   render: TitleSuffixOnlyTemplate,
 
   args: {
@@ -374,7 +384,7 @@ export const WithTitleSuffixOnly = {
   }
 };
 
-export const WithIntegrationBadges = {
+export const WithIntegrationBadges: Story = {
   render: IntegrationBadgesTemplate,
 
   args: {
@@ -394,7 +404,7 @@ export const WithIntegrationBadges = {
   }
 };
 
-export const WithCustomTitleBlock = {
+export const WithCustomTitleBlock: Story = {
   render: CustomTitleTemplate,
 
   args: {

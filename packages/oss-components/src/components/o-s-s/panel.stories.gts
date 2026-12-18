@@ -1,8 +1,11 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
 import OSSPanel from './panel.js';
 
-const Template = (args) => ({
+type Args = Record<string, never>;
+
+const Template = (args: Args) => ({
   template: hbs`
     <OSS::Panel
     >
@@ -20,7 +23,7 @@ const Template = (args) => ({
   context: args
 });
 
-export default {
+const meta = {
   title: 'Components/OSS::Panel',
   component: OSSPanel,
   render: Template,
@@ -31,6 +34,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<Args>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<Args>;
+
+export const Default: Story = {};

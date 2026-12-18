@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSmartNumberInput from './number-input.ts';
+import OSSSmartNumberInput, { type OSSSmartNumberInputArgs } from './number-input.ts';
 
-const DefaultTemplate = (args) => ({
+const DefaultTemplate = (args: OSSSmartNumberInputArgs) => ({
   template: hbs`
     <OSS::Smart::NumberInput
       @value={{this.value}}
@@ -21,7 +22,7 @@ const DefaultTemplate = (args) => ({
   context: args
 });
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::NumberInput',
   component: OSSSmartNumberInput,
   render: DefaultTemplate,
@@ -116,30 +117,33 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSSmartNumberInputArgs>;
 
-export const Default = {
+export default meta;
+type Story = StoryObj<OSSSmartNumberInputArgs>;
+
+export const Default: Story = {
   args: {
     value: 10,
     onChange: fn()
   }
 };
 
-export const Loading = {
+export const Loading: Story = {
   args: {
     loading: true,
     onChange: fn()
   }
 };
 
-export const Filled = {
+export const Filled: Story = {
   args: {
     value: 100,
     onChange: fn()
   }
 };
 
-export const Error = {
+export const Error: Story = {
   args: {
     value: 50,
     hasError: true,
@@ -148,7 +152,7 @@ export const Error = {
   }
 };
 
-export const Disabled = {
+export const Disabled: Story = {
   args: {
     value: 25,
     disabled: true,

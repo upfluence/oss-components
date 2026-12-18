@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSmartImmersiveCurrencyInput from './currency-input.ts';
+import OSSSmartImmersiveCurrencyInput, { type OSSSmartImmersiveCurrencyInputArgs } from './currency-input.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSSmartImmersiveCurrencyInputArgs) => ({
   template: hbs`
       <div style="width:270px">
         <OSS::Smart::Immersive::CurrencyInput @value={{this.value}} @currency={{this.currency}} @onChange={{this.onChange}}
@@ -14,7 +15,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSmartImmersiveCurrencyInputArgs> = {
   value: 42,
   currency: 'USD',
   onChange: fn(),
@@ -23,7 +24,7 @@ const defaultArgs = {
   placeholder: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::Immersive::CurrencyInput',
   component: OSSSmartImmersiveCurrencyInput,
   render: Template,
@@ -46,7 +47,7 @@ export default {
         type: {
           summary: 'number'
         },
-        defaultValue: { summary: 0 }
+        defaultValue: { summary: '0' }
       },
       control: { type: 'number' }
     },
@@ -56,12 +57,12 @@ export default {
         type: {
           summary: 'string'
         },
-        defaultValue: { summary: null }
+        defaultValue: { summary: 'undefined' }
       },
       control: { type: 'text' }
     },
     onChange: {
-      type: { required: true },
+      type: { name: 'function', required: true },
       description: 'A callback that sends the modifications of the value & the currency back to the parent component',
       table: {
         category: 'Actions',
@@ -76,17 +77,17 @@ export default {
         },
         defaultValue: { summary: 'undefined' }
       },
-      control: { type: 'array' }
-    }
-  },
-  hasError: {
-    description: 'Displays an error border around the input.',
-    table: {
-      type: { summary: 'boolean' },
-      defaultValue: { summary: 'false' }
+      control: { type: 'object' }
     },
-    control: {
-      type: 'boolean'
+    hasError: {
+      description: 'Displays an error border around the input.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' }
+      },
+      control: {
+        type: 'boolean'
+      }
     }
   },
   parameters: {
@@ -101,6 +102,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=12107-30401&t=YjH2opXU05NndeSa-0'
     }
   }
-};
+} satisfies Meta<OSSSmartImmersiveCurrencyInputArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSSmartImmersiveCurrencyInputArgs>;
+
+export const BasicUsage: Story = {};

@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSplitModal from './split-modal.ts';
+import OSSSplitModal, { type OSSSplitModalArgs } from './split-modal.ts';
 
-const BasicUsageTemplate = (args) => ({
+const BasicUsageTemplate = (args: OSSSplitModalArgs) => ({
   template: hbs`
       <OSS::SplitModal @close={{this.close}} @disableClickOutside={{this.disableClickOutside}}>
         <:content>
@@ -20,12 +21,12 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSplitModalArgs> = {
   close: fn(),
   disableClickOutside: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::SplitModal',
   component: OSSSplitModal,
   render: BasicUsageTemplate,
@@ -71,6 +72,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6196&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSSplitModalArgs>;
 
-export const Usage = {};
+export default meta;
+type Story = StoryObj<OSSSplitModalArgs>;
+
+export const Usage: Story = {};

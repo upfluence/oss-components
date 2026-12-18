@@ -1,19 +1,20 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSIllustration from './illustration.ts';
+import OSSIllustration, { type OSSIllustrationArgs } from './illustration.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSIllustrationArgs) => ({
   template: hbs`
     <OSS::Illustration @src={{this.src}} />
   `,
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSIllustrationArgs> = {
   src: '/@upfluence/oss-components/assets/images/no-records.svg'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Illustration',
   component: OSSIllustration,
   render: Template,
@@ -25,6 +26,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSIllustrationArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSIllustrationArgs>;
+
+export const Default: Story = {};

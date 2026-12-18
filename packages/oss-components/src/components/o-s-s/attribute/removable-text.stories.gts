@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSAttributeRemovableText from './removable-text.ts';
+import OSSAttributeRemovableText, { type OSSAttributeRemovableTextArgs } from './removable-text.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSAttributeRemovableTextArgs) => ({
   template: hbs`
     <div style="padding: 12px; background: white">
       <OSS::Attribute::RemovableText @label={{this.label}} @value={{this.value}}
@@ -13,14 +14,14 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSAttributeRemovableTextArgs> = {
   label: 'City',
   value: 'Paris',
   removeTooltip: undefined,
   onRemove: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Attribute::RemovableText',
   component: OSSAttributeRemovableText,
   render: Template,
@@ -33,6 +34,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSAttributeRemovableTextArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSAttributeRemovableTextArgs>;
+
+export const Default: Story = {};

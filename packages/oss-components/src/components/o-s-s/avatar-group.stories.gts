@@ -1,15 +1,16 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSAvatarGroup from './avatar-group.ts';
+import OSSAvatarGroup, { type OSSAvatarGroupArgs } from './avatar-group.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSAvatarGroupArgs) => ({
   template: hbs`
     <OSS::AvatarGroup @avatars={{this.avatars}} @size={{this.size}} @max={{this.max}} @loading={{this.loading}} @loadingCount={{this.loadingCount}} />
   `,
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSAvatarGroupArgs> = {
   avatars: [
     { image: 'https://images.frandroid.com/wp-content/uploads/2019/11/jony-ive-apple.jpg', initials: 'JI' },
     {
@@ -18,12 +19,12 @@ const defaultArgs = {
     }
   ],
   size: 'md',
-  max: null,
+  max: undefined,
   loading: false,
-  loadingCount: null
+  loadingCount: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::AvatarGroup',
   component: OSSAvatarGroup,
   render: Template,
@@ -41,10 +42,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6202&p=f&t=eK7N52oGFl9Y0IDC-0'
     }
   }
-};
+} satisfies Meta<OSSAvatarGroupArgs>;
 
-export const Default = {
-  args: {
-    image: 'https://images.frandroid.com/wp-content/uploads/2019/11/jony-ive-apple.jpg'
-  }
-};
+export default meta;
+type Story = StoryObj<OSSAvatarGroupArgs>;
+
+export const Default: Story = {};

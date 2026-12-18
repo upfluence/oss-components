@@ -1,19 +1,20 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSInfiniteSelect from './infinite-select.ts';
+import OSSInfiniteSelect, { type InfiniteSelectArgs } from './infinite-select.ts';
 
 const FAKE_DATA = [
-  { superhero: 'Batman', characters: 'Bruce Wayne' },
-  { superhero: 'Superman', characters: 'Kal-El' },
-  { superhero: 'Green Arrow', characters: 'Oliver Queen' },
-  { superhero: 'Wonder Woman', characters: 'Princess Diana' },
-  { superhero: 'Martian Manhunter', characters: 'Martian Manhunter' },
-  { superhero: 'Robin/Nightwing', characters: 'Dick Grayson' },
-  { superhero: 'Spider Man', characters: 'Peter Parker' }
+  { superhero: 'Batman', characters: 'Bruce Wayne', selected: false },
+  { superhero: 'Superman', characters: 'Kal-El', selected: false },
+  { superhero: 'Green Arrow', characters: 'Oliver Queen', selected: false },
+  { superhero: 'Wonder Woman', characters: 'Princess Diana', selected: false },
+  { superhero: 'Martian Manhunter', characters: 'Martian Manhunter', selected: false },
+  { superhero: 'Robin/Nightwing', characters: 'Dick Grayson', selected: false },
+  { superhero: 'Spider Man', characters: 'Peter Parker', selected: false }
 ];
 
-const Template = (args) => ({
+const Template = (args: InfiniteSelectArgs) => ({
   template: hbs`
       <OSS::InfiniteSelect
         @items={{this.items}} @itemLabel={{this.itemLabel}} @searchEnabled={{this.searchEnabled}} @onSearch={{this.onSearch}}
@@ -25,7 +26,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<InfiniteSelectArgs> = {
   items: FAKE_DATA,
   itemLabel: 'superhero',
   searchEnabled: true,
@@ -36,7 +37,7 @@ const defaultArgs = {
   enableKeyboard: true,
   skin: 'default',
   action: {
-    skin: 'tertiary',
+    skin: 'default',
     label: 'Add Hero',
     icon: 'fa-plus',
     onClick: fn(),
@@ -48,7 +49,7 @@ const defaultArgs = {
   didRender: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::InfiniteSelect',
   component: OSSInfiniteSelect,
   render: Template,
@@ -65,9 +66,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6188&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<InfiniteSelectArgs>;
 
-const OptionBlockTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<InfiniteSelectArgs>;
+
+const OptionBlockTemplate = (args: InfiniteSelectArgs) => ({
   template: hbs`
     <OSS::InfiniteSelect
       @items={{this.items}} @itemLabel={{this.itemLabel}} @searchEnabled={{this.searchEnabled}} @onSearch={{this.onSearch}}
@@ -82,19 +86,19 @@ const OptionBlockTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const WithOptionBlock = {
+export const WithOptionBlock: Story = {
   render: OptionBlockTemplate
 };
 
-export const EmptyState = {
+export const EmptyState: Story = {
   args: {
     items: []
   }
 };
 
-export const WithGroupsBlock = {
+export const WithGroupsBlock: Story = {
   args: {
     items: FAKE_DATA.map((item, index) => ({
       ...item,

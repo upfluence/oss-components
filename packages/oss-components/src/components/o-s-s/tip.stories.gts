@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSTip from './tip.ts';
+import OSSTip, { type OSSTipArgs } from './tip.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSTipArgs) => ({
   template: hbs`
     <OSS::Tip
       @label={{this.label}}
@@ -15,7 +16,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSTipArgs> = {
   label: 'Label',
   active: false,
   icon: 'fa-handshake',
@@ -23,14 +24,17 @@ const defaultArgs = {
   size: 'sm'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Tip',
   component: OSSTip,
   render: DefaultUsageTemplate,
   args: defaultArgs
-};
+} satisfies Meta<OSSTipArgs>;
 
-const CustomContentTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSTipArgs>;
+
+const CustomContentTemplate = (args: OSSTipArgs) => ({
   template: hbs`
     <OSS::Tip
       @label={{this.label}}
@@ -44,8 +48,8 @@ const CustomContentTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const CustomContent = {
+export const CustomContent: Story = {
   render: CustomContentTemplate
 };

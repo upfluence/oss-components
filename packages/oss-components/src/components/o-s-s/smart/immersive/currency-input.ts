@@ -11,7 +11,7 @@ import attachDropdown from '../../../../utils/attach-dropdown';
 import { runSmartGradientAnimation } from '../../../../utils/run-smart-gradient-animation';
 import OSSCurrencyInput, { type Currency, type OSSCurrencyInputArgs } from '../../currency-input';
 
-interface OSSSmartImmersiveCurrencyInputArgs extends OSSCurrencyInputArgs {
+export interface OSSSmartImmersiveCurrencyInputArgs extends OSSCurrencyInputArgs {
   loading: boolean;
   hasError?: boolean;
   addressableAs?: string;

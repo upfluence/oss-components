@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSAttributeTagArray from './tag-array.ts';
+import OSSAttributeTagArray, { type OSSAttributeTagArrayArgs } from './tag-array.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSAttributeTagArrayArgs) => ({
   template: hbs`
     <div style="padding: 12px; background: white">
       <OSS::Attribute::TagArray @label={{this.label}} @tags={{this.tags}} />
@@ -11,12 +12,12 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSAttributeTagArrayArgs> = {
   label: 'Fruits',
   tags: ['watermelon', 'vodkamelon', 'whiskeymelon', 'tequilamelon']
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Attribute::TagArray',
   component: OSSAttributeTagArray,
   render: Template,
@@ -29,6 +30,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSAttributeTagArrayArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSAttributeTagArrayArgs>;
+
+export const Default: Story = {};

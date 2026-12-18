@@ -1,22 +1,23 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSSmartPill from './pill.ts';
+import OSSSmartPill, { type OSSSmartPillArgs } from './pill.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSSmartPillArgs) => ({
   template: hbs`
       <OSS::Smart::Pill @label={{this.label}} @icon={{this.icon}} @selected={{this.selected}} @disabled={{this.disabled}} @loading={{this.loading}} />
   `,
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSmartPillArgs> = {
   label: 'Pill',
   selected: false,
   disabled: false,
   loading: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::Pill',
   component: OSSSmartPill,
   render: DefaultUsageTemplate,
@@ -84,10 +85,13 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-473117&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSSmartPillArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSSmartPillArgs>;
 
-export const IconOnly = {
+export const BasicUsage: Story = {};
+
+export const IconOnly: Story = {
   args: { label: undefined, icon: 'far fa-bookmark' }
 };

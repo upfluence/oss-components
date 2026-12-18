@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSmartInput from './input.ts';
+import OSSSmartInput, { type SmartInputArgs } from './input.ts';
 
-const Template = (args) => ({
+const Template = (args: SmartInputArgs) => ({
   template: hbs`
      <OSS::Smart::Input
           @value={{this.value}} 
@@ -18,7 +19,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<SmartInputArgs> = {
   value: 'John',
   disabled: false,
   type: undefined,
@@ -28,7 +29,7 @@ const defaultArgs = {
   loading: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::Input',
   component: OSSSmartInput,
   render: Template,
@@ -61,7 +62,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -126,13 +127,13 @@ export default {
       }
     },
     loading: {
-      type: { required: true },
+      type: { name: 'boolean', required: true },
       control: 'boolean',
       description: 'Flag to display loading state',
       defaultValue: false,
       table: {
         type: { summary: 'boolean' },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       }
     }
   },
@@ -147,6 +148,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-473117&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<SmartInputArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<SmartInputArgs>;
+
+export const Default: Story = {};

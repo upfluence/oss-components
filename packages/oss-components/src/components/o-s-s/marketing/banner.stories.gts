@@ -1,6 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSMarketingBanner from './banner.ts';
+import OSSMarketingBanner, { type OSSMarketingBannerArgs } from './banner.ts';
 
 function getAllCSSColorAvailable() {
   const rootStyles = getComputedStyle(document.documentElement);
@@ -18,7 +19,9 @@ function getAllCSSColorAvailable() {
 
 const ColorOptions = getAllCSSColorAvailable();
 
-const BasicUsageTemplate = (args) => ({
+type Args = OSSMarketingBannerArgs & NonNullable<OSSMarketingBannerArgs['options']>;
+
+const BasicUsageTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 600px;">
       <OSS::Marketing::Banner
@@ -36,7 +39,7 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<Args> = {
   title: 'Welcome to Our Platform',
   subtitle: 'Discover powerful tools to grow your business',
   primaryGradiantColor: '--color-violet-100',
@@ -45,7 +48,7 @@ const defaultArgs = {
   illustrationAlwaysVisible: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Marketing::Banner',
   component: OSSMarketingBanner,
   render: BasicUsageTemplate,
@@ -84,7 +87,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: true }
+        defaultValue: { summary: 'true' }
       },
       control: { type: 'boolean' }
     },
@@ -95,7 +98,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     }
@@ -113,9 +116,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6190&p=f&t=eK7N52oGFl9Y0IDC-0'
     }
   }
-};
+} satisfies Meta<Args>;
 
-const WithIllustrationTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<Args>;
+
+const WithIllustrationTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 600px;">
       <OSS::Marketing::Banner
@@ -138,7 +144,7 @@ const WithIllustrationTemplate = (args) => ({
   context: args
 });
 
-const WithActionsTemplate = (args) => ({
+const WithActionsTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 600px;">
       <OSS::Marketing::Banner
@@ -158,7 +164,7 @@ const WithActionsTemplate = (args) => ({
   context: args
 });
 
-const CompleteExampleTemplate = (args) => ({
+const CompleteExampleTemplate = (args: Args) => ({
   template: hbs`
     <div style="width: 600px;">
       <OSS::Marketing::Banner
@@ -188,7 +194,7 @@ const CompleteExampleTemplate = (args) => ({
   context: args
 });
 
-const CompleteExampleTemplateSmallScreen = (args) => ({
+const CompleteExampleTemplateSmallScreen = (args: Args) => ({
   template: hbs`
     <div style="width: 300px;">
       <OSS::Marketing::Banner
@@ -218,9 +224,9 @@ const CompleteExampleTemplateSmallScreen = (args) => ({
   context: args
 });
 
-export const BasicUsage = {};
+export const BasicUsage: Story = {};
 
-export const WithIllustration = {
+export const WithIllustration: Story = {
   render: WithIllustrationTemplate,
 
   args: {
@@ -229,7 +235,7 @@ export const WithIllustration = {
   }
 };
 
-export const WithActions = {
+export const WithActions: Story = {
   render: WithActionsTemplate,
 
   args: {
@@ -238,7 +244,7 @@ export const WithActions = {
   }
 };
 
-export const CompleteExample = {
+export const CompleteExample: Story = {
   render: CompleteExampleTemplate,
 
   args: {
@@ -249,7 +255,7 @@ export const CompleteExample = {
   }
 };
 
-export const CompleteExampleSmallScreen = {
+export const CompleteExampleSmallScreen: Story = {
   render: CompleteExampleTemplateSmallScreen,
 
   args: {

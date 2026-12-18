@@ -1,20 +1,21 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSEmptyState from './empty-state.ts';
+import OSSEmptyState, { type OSSEmptyStateArgs } from './empty-state.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSEmptyStateArgs) => ({
   template: hbs`<OSS::EmptyState @badgeIcon={{this.badgeIcon}} @title={{this.title}} @subtitle={{this.subtitle}} @size={{this.size}} />`,
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSEmptyStateArgs> = {
   badgeIcon: 'fa-thumbs-up',
   title: 'Empty State Title',
   subtitle: 'Additional information here',
   size: 'md'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::EmptyState',
   component: OSSEmptyState,
   argTypes: {
@@ -35,9 +36,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=4110-3753&t=JuSMzlMX9VPAFjWU-4'
     }
   }
-};
+} satisfies Meta<OSSEmptyStateArgs>;
 
-const ImageTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSEmptyStateArgs>;
+
+const ImageTemplate = (args: OSSEmptyStateArgs) => ({
   template: hbs`<OSS::EmptyState @badgeIcon={{this.badgeIcon}} @title={{this.title}} @subtitle={{this.subtitle}} @size={{this.size}}>
     <:image>
       <OSS::Illustration @src="/@upfluence/oss-components/assets/images/no-records.svg" />
@@ -46,7 +50,7 @@ const ImageTemplate = (args) => ({
   context: args
 });
 
-const ActionTemplate = (args) => ({
+const ActionTemplate = (args: OSSEmptyStateArgs) => ({
   template: hbs`<OSS::EmptyState @badgeIcon={{this.badgeIcon}} @title={{this.title}} @subtitle={{this.subtitle}} @size={{this.size}}>
     <:actions>
       <OSS::Button @label="Click me" />
@@ -55,7 +59,7 @@ const ActionTemplate = (args) => ({
   context: args
 });
 
-const TitleTemplate = (args) => ({
+const TitleTemplate = (args: OSSEmptyStateArgs) => ({
   template: hbs`<OSS::EmptyState @badgeIcon={{this.badgeIcon}} @subtitle={{this.subtitle}} @size={{this.size}}>
     <:title>
       <span>{{this.title}}</span>
@@ -64,16 +68,16 @@ const TitleTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const UsageWithImage = {
+export const UsageWithImage: Story = {
   render: ImageTemplate
 };
 
-export const UsageWithActions = {
+export const UsageWithActions: Story = {
   render: ActionTemplate
 };
 
-export const UsageWithTitleBlock = {
+export const UsageWithTitleBlock: Story = {
   render: TitleTemplate
 };

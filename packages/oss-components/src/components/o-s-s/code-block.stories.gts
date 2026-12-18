@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSCodeBlock from './code-block.ts';
+import OSSCodeBlock, { type OSSCodeBlockArgs } from './code-block.ts';
 
-const BasicUsageTemplate = (args) => ({
+const BasicUsageTemplate = (args: OSSCodeBlockArgs) => ({
   template: hbs`
       <OSS::CodeBlock @content={{this.content}} @copyable={{this.copyable}} @scrollable={{this.scrollable}}
                       @collapseHeight={{this.collapseHeight}} @onCopyMessage={{this.onCopyMessage}} />
@@ -10,7 +11,7 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSCodeBlockArgs> = {
   content: `import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
@@ -30,7 +31,7 @@ interface OSSCodeBlockArgs {
   onCopyMessage: 'Copied to clipboard!'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::CodeBlock',
   component: OSSCodeBlock,
   render: BasicUsageTemplate,
@@ -46,6 +47,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6203&p=f&t=eK7N52oGFl9Y0IDC-0'
     }
   }
-};
+} satisfies Meta<OSSCodeBlockArgs>;
 
-export const UsageWithIcon = {};
+export default meta;
+type Story = StoryObj<OSSCodeBlockArgs>;
+
+export const UsageWithIcon: Story = {};

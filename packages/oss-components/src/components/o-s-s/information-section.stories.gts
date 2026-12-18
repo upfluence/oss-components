@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSInformationSection from './information-section.ts';
+import OSSInformationSection, { type InformationSectionArgs } from './information-section.ts';
 
-const Template = (args) => ({
+const Template = (args: InformationSectionArgs) => ({
   template: hbs`
     <OSS::InformationSection
       @title={{this.title}}
@@ -15,7 +16,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<InformationSectionArgs> = {
   title: 'Title',
   subtitle: 'Subtitle',
   imageUrl: '/assets/images/upfluence-white-logo.svg',
@@ -23,7 +24,7 @@ const defaultArgs = {
   plain: true
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::InformationSection',
   component: OSSInformationSection,
   render: Template,
@@ -40,9 +41,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=9149-53222&t=MXQv8vcSqK6Jaxfy-0'
     }
   }
-};
+} satisfies Meta<InformationSectionArgs>;
 
-const BadgeBlockTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<InformationSectionArgs>;
+
+const BadgeBlockTemplate = (args: InformationSectionArgs) => ({
   template: hbs`
     <OSS::InformationSection
       @title={{this.title}}
@@ -58,7 +62,7 @@ const BadgeBlockTemplate = (args) => ({
   context: args
 });
 
-const ActionBlockTemplate = (args) => ({
+const ActionBlockTemplate = (args: InformationSectionArgs) => ({
   template: hbs`
     <OSS::InformationSection
       @title={{this.title}}
@@ -77,7 +81,7 @@ const ActionBlockTemplate = (args) => ({
   context: args
 });
 
-const ContentBlockTemplate = (args) => ({
+const ContentBlockTemplate = (args: InformationSectionArgs) => ({
   template: hbs`
     <OSS::InformationSection
       @title={{this.title}}
@@ -95,16 +99,16 @@ const ContentBlockTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const WithCustomBadge = {
+export const WithCustomBadge: Story = {
   render: BadgeBlockTemplate
 };
 
-export const WithCustomAction = {
+export const WithCustomAction: Story = {
   render: ActionBlockTemplate
 };
 
-export const WithCustomContent = {
+export const WithCustomContent: Story = {
   render: ContentBlockTemplate
 };

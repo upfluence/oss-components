@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSCheckbox from './checkbox.ts';
+import OSSCheckbox, { type OSSCheckboxArgs } from './checkbox.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSCheckboxArgs) => ({
   template: hbs`
     <OSS::Checkbox
       @checked={{this.checked}}
@@ -17,16 +18,16 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSCheckboxArgs> = {
   checked: false,
   partial: false,
   disabled: false,
   hasError: false,
-  size: null,
+  size: undefined,
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Checkbox',
   component: OSSCheckbox,
   render: Template,
@@ -46,6 +47,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1142-1259&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSCheckboxArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSCheckboxArgs>;
+
+export const Default: Story = {};

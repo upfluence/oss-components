@@ -1,6 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSExpandableBadge from './expandable-badge.ts';
+import OSSExpandableBadge, { type OSSExpandableBadgeArgs } from './expandable-badge.ts';
 
 const SizeTypes = ['sm', 'md', 'lg'];
 const SkinTypes = [
@@ -17,7 +18,7 @@ const SkinTypes = [
   'xtd-smart'
 ];
 
-const Template = (args) => ({
+const Template = (args: OSSExpandableBadgeArgs) => ({
   template: hbs`
     <OSS::ExpandableBadge @expandedLabel={{this.expandedLabel}} @image={{this.image}} @icon={{this.icon}} @text={{this.text}}
                           @flag={{this.flag}} @size={{this.size}} @skin={{this.skin}} @plain={{this.plain}} />
@@ -25,7 +26,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSExpandableBadgeArgs> = {
   size: 'md',
   expandedLabel: 'Content',
   icon: undefined,
@@ -36,7 +37,7 @@ const defaultArgs = {
   skin: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::ExpandableBadge',
   component: OSSExpandableBadge,
   render: Template,
@@ -106,7 +107,7 @@ export default {
         defaultValue: { summary: 'undefined' }
       },
       control: { type: 'text' },
-      type: { required: true }
+      type: { name: 'string', required: true }
     },
     flag: {
       description: 'Allows passing a Alpha2 country code to display a flag as the icon.',
@@ -141,27 +142,30 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSExpandableBadgeArgs>;
 
-export const WithIcon = {
+export default meta;
+type Story = StoryObj<OSSExpandableBadgeArgs>;
+
+export const WithIcon: Story = {
   args: {
     icon: 'fas fa-volume-up'
   }
 };
 
-export const WithImage = {
+export const WithImage: Story = {
   args: {
     image: '/@upfluence/oss-components/assets/images/no-image.svg'
   }
 };
 
-export const WithFlag = {
+export const WithFlag: Story = {
   args: {
     flag: 'us'
   }
 };
 
-export const WithText = {
+export const WithText: Story = {
   args: {
     text: '2x'
   }

@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSStackContainer from './stack-container.ts';
+import OSSStackContainer, { type OSSStackContainerArgs } from './stack-container.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSStackContainerArgs) => ({
   template: hbs`
     <OSS::StackContainer
       @direction={{this.direction}}
@@ -19,7 +20,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSStackContainerArgs> = {
   direction: 'row',
   style: 'under',
   pxMargin: '-6px',
@@ -27,7 +28,7 @@ const defaultArgs = {
   subElementClass: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::StackContainer',
   component: OSSStackContainer,
   render: DefaultUsageTemplate,
@@ -40,6 +41,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSStackContainerArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSStackContainerArgs>;
+
+export const BasicUsage: Story = {};

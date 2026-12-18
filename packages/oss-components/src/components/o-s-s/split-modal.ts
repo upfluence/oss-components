@@ -3,7 +3,7 @@ import type Owner from '@ember/owner';
 
 import BaseModal, { type BaseModalArgs } from './private/base-modal';
 
-interface OSSSplitModalArgs extends BaseModalArgs {}
+export interface OSSSplitModalArgs extends BaseModalArgs {}
 
 export default class OSSSplitModal extends BaseModal<OSSSplitModalArgs> {
   constructor(owner: Owner, args: OSSSplitModalArgs) {

@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSInputGroup from './input-group.ts';
+import OSSInputGroup, { type OSSInputGroupArgs } from './input-group.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSInputGroupArgs) => ({
   template: hbs`
       <OSS::InputGroup @prefix={{this.prefix}} @disabled={{this.disabled}} @suffix={{this.suffix}} @type={{this.type}} @value={{this.value}}
                        @errorMessage={{this.errorMessage}} @placeholder={{this.placeholder}} @onChange={{this.onChange}} @autocomplete={{this.autocomplete}} />
@@ -11,7 +12,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSInputGroupArgs> = {
   value: 'John',
   disabled: false,
   type: undefined,
@@ -23,7 +24,7 @@ const defaultArgs = {
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::InputGroup',
   component: OSSInputGroup,
   render: Template,
@@ -40,6 +41,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-231391&t=4fMFcsVGXOxOKmLh-4'
     }
   }
-};
+} satisfies Meta<OSSInputGroupArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSInputGroupArgs>;
+
+export const BasicUsage: Story = {};

@@ -6,7 +6,7 @@ import { runSmartGradientAnimation } from '../../../utils/run-smart-gradient-ani
 import type { OSSTextAreaArgs, textAreaResizeOptions } from '../text-area';
 import OSSTextArea from '../text-area';
 
-interface OSSSmartTextAreaArgs extends OSSTextAreaArgs {
+export interface OSSSmartTextAreaArgs extends OSSTextAreaArgs {
   value: string;
   loading: boolean;
   hasError?: boolean;

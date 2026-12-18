@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSCopy from './copy.ts';
+import OSSCopy, { type OSSCopyArgs } from './copy.ts';
 
-const BasicUsageTemplate = (args) => ({
+const BasicUsageTemplate = (args: OSSCopyArgs) => ({
   template: hbs`
     <div class="fx-col">
       <OSS::Copy @value={{this.value}} @inline={{this.inline}} @icon={{this.icon}} @tooltip={{this.tooltip}} @animated={{this.animated}} />
@@ -10,7 +11,7 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSCopyArgs> = {
   value: 'Your copied value',
   inline: false,
   icon: undefined,
@@ -18,7 +19,7 @@ const defaultArgs = {
   animated: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Copy',
   component: OSSCopy,
   render: BasicUsageTemplate,
@@ -31,6 +32,9 @@ export default {
       iframeHeight: 150
     }
   }
-};
+} satisfies Meta<OSSCopyArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSCopyArgs>;
+
+export const Default: Story = {};

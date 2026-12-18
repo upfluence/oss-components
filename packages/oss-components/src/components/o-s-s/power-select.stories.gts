@@ -1,12 +1,13 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSPowerSelect from './power-select.ts';
+import OSSPowerSelect, { type OSSPowerSelectArgs } from './power-select.ts';
 
 const FAKE_ITEMS = ['Book of Boba Fett', 'The Bad Batch', 'The Clone Wars'];
 const FAKE_SELECTED_ITEMS = ['The Mandalorian'];
 
-const Template = (args) => ({
+const Template = (args: OSSPowerSelectArgs) => ({
   template: hbs`
     <div style="display: flex; justify-content: center; background-color: white; border-radius: 4px">
       <OSS::PowerSelect class='padding-sm' @selectedItems={{this.selectedItems}} @items={{this.items}} @searchEnabled={{this.searchEnabled}}
@@ -26,7 +27,7 @@ const Template = (args) => ({
   context: args
 });
 
-const PrefixTemplate = (args) => ({
+const PrefixTemplate = (args: OSSPowerSelectArgs) => ({
   template: hbs`
     <div style="display: flex; justify-content: center; background-color: white; border-radius: 4px">
       <OSS::PowerSelect class='padding-sm' @selectedItems={{this.selectedItems}} @items={{this.items}}
@@ -49,7 +50,7 @@ const PrefixTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSPowerSelectArgs> = {
   items: FAKE_ITEMS,
   selectedItems: FAKE_SELECTED_ITEMS,
   loading: false,
@@ -65,7 +66,7 @@ const defaultArgs = {
   onBottomReached: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::PowerSelect',
   component: OSSPowerSelect,
   render: Template,
@@ -74,25 +75,25 @@ export default {
   argTypes: {
     items: {
       description: 'List of items to select',
-      type: { required: true },
+      type: { name: 'other', value: 'array', required: true },
       table: {
         type: {
           summary: 'array'
         },
         defaultValue: { summary: '[]' }
       },
-      control: { type: 'array' }
+      control: { type: 'object' }
     },
     selectedItems: {
       description: 'List of selected items',
-      type: { required: true },
+      type: { name: 'other', value: 'array', required: true },
       table: {
         type: {
           summary: 'array'
         },
         defaultValue: { summary: '[]' }
       },
-      control: { type: null }
+      control: false
     },
     loading: {
       description: 'Display loading state of the component',
@@ -177,7 +178,7 @@ export default {
     },
     onChange: {
       description: 'Action executed when item is selected from selection section',
-      type: { required: true },
+      type: { name: 'function', required: true },
       table: {
         category: 'Actions',
         type: {
@@ -225,22 +226,25 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1142-1256&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSPowerSelectArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSPowerSelectArgs>;
 
-export const WithoutSelectedItem = {
+export const Default: Story = {};
+
+export const WithoutSelectedItem: Story = {
   args: {
     selectedItems: []
   }
 };
 
-export const WithoutSearch = {
+export const WithoutSearch: Story = {
   args: {
     searchEnabled: false
   }
 };
 
-export const WithPrefix = {
+export const WithPrefix: Story = {
   render: PrefixTemplate
 };

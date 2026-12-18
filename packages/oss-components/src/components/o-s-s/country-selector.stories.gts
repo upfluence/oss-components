@@ -1,7 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSCountrySelector from './country-selector.ts';
+import OSSCountrySelector, { type OSSCountrySelectorArgs } from './country-selector.ts';
 
 const partialCountries = [
   {
@@ -74,7 +75,7 @@ const gbProvinces = [
   }
 ];
 
-const Template = (args) => ({
+const Template = (args: OSSCountrySelectorArgs) => ({
   template: hbs`<div style="width: 200px">
       <OSS::CountrySelector @sourceList={{this.sourceList}} @value={{this.value}} @onChange={{this.onChange}} />
     </div>
@@ -82,14 +83,14 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSCountrySelectorArgs> = {
   sourceList: partialCountries,
   value: undefined,
   feedbackMessage: undefined,
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::CountrySelector',
   component: OSSCountrySelector,
   render: Template,
@@ -105,7 +106,7 @@ export default {
         },
         defaultValue: { summary: '[]' }
       },
-      control: { type: 'array' }
+      control: { type: 'object' }
     },
     value: {
       description:
@@ -130,7 +131,7 @@ export default {
       control: { type: 'object' }
     },
     onChange: {
-      type: { required: true },
+      type: { name: 'function', required: true },
       description: 'A callback that sends the selected country/province object to the parent component',
       table: {
         category: 'Actions',
@@ -152,23 +153,26 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8602-10065&t=MXQv8vcSqK6Jaxfy-0'
     }
   }
-};
+} satisfies Meta<OSSCountrySelectorArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSCountrySelectorArgs>;
 
-export const ProvinceUsage = {
+export const BasicUsage: Story = {};
+
+export const ProvinceUsage: Story = {
   args: {
     sourceList: gbProvinces
   }
 };
 
-export const PrefilledUsage = {
+export const PrefilledUsage: Story = {
   args: {
     value: 'FR'
   }
 };
 
-export const WithFeedbackMessage = {
+export const WithFeedbackMessage: Story = {
   args: {
     feedbackMessage: { type: 'error', value: 'This is an error message' }
   }

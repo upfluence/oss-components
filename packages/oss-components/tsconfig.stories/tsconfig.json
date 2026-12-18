@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "noEmit": true,
+    "rootDir": "../src"
+  },
+  "include": ["../src/**/*.stories.gts", "../unpublished-development-types/**/*.d.ts"],
+  "exclude": [],
+  "glint": {
+    "environment": ["ember-template-imports"]
+  }
+}

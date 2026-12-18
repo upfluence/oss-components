@@ -6,7 +6,7 @@ import { runSmartGradientAnimation } from '../../../../utils/run-smart-gradient-
 import type { OSSInputContainerArgs } from '../../input-container';
 import OSSInputContainer from '../../input-container';
 
-interface OSSSmartImmersiveInputArgs extends OSSInputContainerArgs {
+export interface OSSSmartImmersiveInputArgs extends OSSInputContainerArgs {
   value: string;
   loading: boolean;
 }

@@ -1,11 +1,12 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSModalDialog from './modal-dialog.ts';
+import OSSModalDialog, { type OSSModalDialogArgs } from './modal-dialog.ts';
 
 const SizeTypes = ['sm', 'md'];
 
-const BasicUsageTemplate = (args) => ({
+const BasicUsageTemplate = (args: OSSModalDialogArgs) => ({
   template: hbs`
       <OSS::ModalDialog @title={{this.title}} @icon={{this.icon}} @close={{this.close}} @subtitle={{this.subtitle}}
                         @size={{this.size}} @enqueue={{this.enqueue}} @disableClickOutside={{this.disableClickOutside}}>
@@ -20,17 +21,17 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSModalDialogArgs> = {
   title: 'Modal Dialog',
   subtitle: 'This is a subtitle',
   size: 'sm',
-  icon: null,
+  icon: undefined,
   close: fn(),
   enqueue: undefined,
   disableClickOutside: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::ModalDialog',
   component: OSSModalDialog,
   render: BasicUsageTemplate,
@@ -122,9 +123,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6196&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSModalDialogArgs>;
 
-const WithIllustrationTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSModalDialogArgs>;
+
+const WithIllustrationTemplate = (args: OSSModalDialogArgs) => ({
   template: hbs`
       <OSS::ModalDialog @title={{this.title}} @close={{this.close}} @subtitle={{this.subtitle}} @size={{this.size}}
                         @icon={{this.icon}} @enqueue={{this.enqueue}} @disableClickOutside={{this.disableClickOutside}}>
@@ -142,8 +146,8 @@ const WithIllustrationTemplate = (args) => ({
   context: args
 });
 
-export const Usage = {};
+export const Usage: Story = {};
 
-export const WithIlllustration = {
+export const WithIlllustration: Story = {
   render: WithIllustrationTemplate
 };

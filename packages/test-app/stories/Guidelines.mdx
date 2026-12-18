@@ -83,23 +83,43 @@ export default class OSSTag extends Component<OSSTagSignature> {}
 ### Stories
 
 Stories live next to their component as `<name>.stories.gts`. Their templates stay `hbs`, and `component` is the
-class itself, imported with a relative path **including its extension**:
+class itself, imported with a relative path **including its extension**. Type `meta` with `satisfies Meta<…>`,
+stories with `StoryObj<…>`, and render functions with the args type so `pnpm typecheck` validates story args and
+`argTypes` against the component signature:
 
 ```typescript
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSTag from './tag.ts';
+import OSSTag, { type OSSTagArgs } from './tag.ts';
 
-export default {
-  title: 'Components/OSS::Tag',
-  component: OSSTag,
-  render: (args) => ({ template: hbs`<OSS::Tag @label={{this.label}} @skin={{this.skin}} />`, context: args }),
-  args: { label: 'Label', skin: 'primary' }
+const Template = (args: OSSTagArgs) => ({
+  template: hbs`<OSS::Tag @label={{this.label}} @skin={{this.skin}} />`,
+  context: args
+});
+
+const defaultArgs: Partial<OSSTagArgs> = {
+  label: 'Label',
+  skin: 'primary'
 };
 
-export const Default = {};
+const meta = {
+  title: 'Components/OSS::Tag',
+  component: OSSTag,
+  render: Template,
+  args: defaultArgs
+} satisfies Meta<OSSTagArgs>;
+
+export default meta;
+type Story = StoryObj<OSSTagArgs>;
+
+export const Default: Story = {};
 ```
 
+- When a story adds story-only args (HTML attributes forwarded through `...attributes`, `@options` keys, or
+  `Story controls`), extend the component's args type: `type Args = OSSButtonArgs & { disabled?: boolean };`, and pass
+  `Args` to `Meta<Args>`, `StoryObj<Args>`, `defaultArgs`, and the render function.
+- `StoryObj` from `ember-storybook` takes the args type directly (`StoryObj<OSSTagArgs>`, not `StoryObj<typeof meta>`).
 - Only add `argTypes` for what the signature can't say: a story-only arg, a `control: false`, a renamed control.
 - Put args that aren't component args under a category, so they show apart in Controls and the docs: `HTML attributes`
   for attributes forwarded through `...attributes` (passed without `@`), `Story controls` for helpers that only exist in

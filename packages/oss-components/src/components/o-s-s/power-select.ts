@@ -7,7 +7,7 @@ import BaseDropdown, { type BaseDropdownArgs } from './private/base-dropdown';
 
 type OperationType = 'selection' | 'deletion';
 
-interface OSSPowerSelectArgs extends BaseDropdownArgs {
+export interface OSSPowerSelectArgs extends BaseDropdownArgs {
   items: any[];
   selectedItems: any[];
   loading?: boolean;

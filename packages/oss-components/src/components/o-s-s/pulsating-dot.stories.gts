@@ -1,17 +1,18 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSPulsatingDot from './pulsating-dot.ts';
+import OSSPulsatingDot, { type OSSPulsatingDotArgs } from './pulsating-dot.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSPulsatingDotArgs) => ({
   template: hbs`<OSS::PulsatingDot @skin={{this.skin}} />`,
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSPulsatingDotArgs> = {
   skin: 'primary'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::PulsatingDot',
   component: OSSPulsatingDot,
   render: Template,
@@ -23,6 +24,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSPulsatingDotArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSPulsatingDotArgs>;
+
+export const Default: Story = {};

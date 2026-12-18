@@ -1,14 +1,15 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSModeSwitch from './mode-switch.ts';
+import OSSModeSwitch, { type ModeSwitchComponentArgs } from './mode-switch.ts';
 
-const Template = (args) => ({
+const Template = (args: ModeSwitchComponentArgs) => ({
   template: hbs`<OSS::ModeSwitch @options={{this.options}} @selected={{this.selected}} @plain={{this.plain}} @size={{this.size}} @disabled={{this.disabled}} @onSelect={{this.onSelect}} />`,
   context: args
 });
 
-export default {
+const meta = {
   title: 'Components/OSS::ModeSwitch',
   component: OSSModeSwitch,
   render: Template,
@@ -27,9 +28,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=6118-15017&t=pVIlyZlo6oyvIQxs-4'
     }
   }
-};
+} satisfies Meta<ModeSwitchComponentArgs>;
 
-export const Default = {
+export default meta;
+type Story = StoryObj<ModeSwitchComponentArgs>;
+
+export const Default: Story = {
   args: {
     options: [
       { key: 'option1', label: 'Option 1', icon: 'check', skin: 'primary' },

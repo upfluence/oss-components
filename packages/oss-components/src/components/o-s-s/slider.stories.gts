@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSlider from './slider.ts';
+import OSSSlider, { type SliderComponentArgs } from './slider.ts';
 
-const Template = (args) => ({
+const Template = (args: SliderComponentArgs) => ({
   template: hbs`
     <OSS::Slider @value={{this.value}}
                  @min={{this.min}}
@@ -22,8 +23,8 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
-  value: 30,
+const defaultArgs: Partial<SliderComponentArgs> = {
+  value: '30',
   min: 0,
   max: 100,
   step: 1,
@@ -37,7 +38,7 @@ const defaultArgs = {
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Slider',
   component: OSSSlider,
   render: Template,
@@ -53,6 +54,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=4584-11977&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<SliderComponentArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<SliderComponentArgs>;
+
+export const Default: Story = {};

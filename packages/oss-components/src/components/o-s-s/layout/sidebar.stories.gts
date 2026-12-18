@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSLayoutSidebar from './sidebar.ts';
+import OSSLayoutSidebar, { type OSSLayoutSidebarArgs } from './sidebar.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSLayoutSidebarArgs) => ({
   template: hbs`
     <div style="height:100vh; padding:5px;">
       <OSS::Layout::Sidebar @expandable={{this.expandable}} @homeParameters={{this.homeParameters}} @alwaysExpanded={{this.alwaysExpanded}} style="height:95vh; overflow: visible">
@@ -21,7 +22,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSLayoutSidebarArgs> = {
   expandable: false,
   homeParameters: {
     logo: '/assets/images/brand-icon.svg',
@@ -30,7 +31,7 @@ const defaultArgs = {
   alwaysExpanded: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Layout::Sidebar',
   component: OSSLayoutSidebar,
   render: Template,
@@ -47,6 +48,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6206&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSLayoutSidebarArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSLayoutSidebarArgs>;
+
+export const BasicUsage: Story = {};

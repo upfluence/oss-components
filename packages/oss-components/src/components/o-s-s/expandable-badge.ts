@@ -6,7 +6,7 @@ import { tracked } from '@glimmer/tracking';
 
 import OSSBadge, { SizeDefinition, SkinDefinition, type OSSBadgeArgs, type SizeType, type SkinType } from './badge';
 
-interface OSSExpandableBadgeArgs extends OSSBadgeArgs {
+export interface OSSExpandableBadgeArgs extends OSSBadgeArgs {
   expandedLabel: string;
   flag?: string;
   iconColorClass?: string;

@@ -1,11 +1,12 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSmartTextArea from './text-area.ts';
+import OSSSmartTextArea, { type OSSSmartTextAreaArgs } from './text-area.ts';
 
 const ResizeTypes = ['horizontal', 'vertical', 'none', null];
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSSmartTextAreaArgs) => ({
   template: hbs`
       <OSS::Smart::TextArea @value={{this.value}} @disabled={{this.disabled}} @placeholder={{this.placeholder}}
                      @hasError={{this.hasError}} @onChange={{this.onChange}} @rows={{this.rows}}
@@ -14,10 +15,10 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSmartTextAreaArgs> = {
   value: 'John',
   rows: 2,
-  resize: null,
+  resize: undefined,
   disabled: false,
   placeholder: 'this is the placeholder',
   hasError: false,
@@ -25,7 +26,7 @@ const defaultArgs = {
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::TextArea',
   component: OSSSmartTextArea,
   render: DefaultUsageTemplate,
@@ -48,7 +49,7 @@ export default {
         type: {
           summary: 'number'
         },
-        defaultValue: { summary: 2 }
+        defaultValue: { summary: '2' }
       },
       control: { type: 'number' }
     },
@@ -69,7 +70,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -89,7 +90,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -99,7 +100,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -124,6 +125,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-473117&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSSmartTextAreaArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSSmartTextAreaArgs>;
+
+export const BasicUsage: Story = {};

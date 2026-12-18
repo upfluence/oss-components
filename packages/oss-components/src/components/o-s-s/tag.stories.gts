@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSTag from './tag.ts';
+import OSSTag, { type OSSTagArgs } from './tag.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSTagArgs) => ({
   template: hbs`
     <OSS::Tag @skin={{this.skin}} @label={{this.label}} @icon={{this.icon}} @hasEllipsis={{this.hasEllipsis}}
               @plain={{this.plain}} @htmlsafe={{this.htmlSafe}} @size={{this.size}} @suffixIcon={{this.suffixIcon}} />
@@ -10,18 +11,18 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSTagArgs> = {
   skin: 'primary',
   label: 'Label',
   icon: 'far fa-thumbs-up',
-  suffixIcon: null,
+  suffixIcon: undefined,
   hasEllipsis: false,
   plain: false,
   htmlSafe: false,
   size: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Tag',
   component: OSSTag,
   argTypes: {
@@ -41,6 +42,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1142-1255&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSTagArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSTagArgs>;
+
+export const Default: Story = {};

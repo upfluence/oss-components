@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSPasswordInput from './password-input.ts';
+import OSSPasswordInput, { type OSSPasswordInputArgs } from './password-input.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSPasswordInputArgs) => ({
   template: hbs`
       <OSS::PasswordInput @value={{this.value}} @placeholder={{this.placeholder}} @validates={{this.validates}}
                           @autocomplete={{this.autocomplete}} @disabled={{this.disabled}} @validatorSet={{this.validatorSet}} />
@@ -11,7 +12,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSPasswordInputArgs> = {
   value: 'myPassword',
   disabled: false,
   placeholder: '*****',
@@ -21,7 +22,7 @@ const defaultArgs = {
   validatorSet: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::PasswordInput',
   component: OSSPasswordInput,
   render: DefaultUsageTemplate,
@@ -37,6 +38,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1142-1256&p=f&t=MXQv8vcSqK6Jaxfy-0'
     }
   }
-};
+} satisfies Meta<OSSPasswordInputArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSPasswordInputArgs>;
+
+export const BasicUsage: Story = {};

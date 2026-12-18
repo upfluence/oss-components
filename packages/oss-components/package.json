@@ -24,7 +24,7 @@
     "lint:fix": "prettier . --write && eslint . --fix && ember-template-lint . --fix",
     "build": "rollup --config",
     "build:analyze": "DEBUG=true rollup --config --perf",
-    "typecheck": "glint",
+    "typecheck": "glint && glint -p tsconfig.stories",
     "prepack": "rollup --config",
     "start": "rollup --config --watch",
     "test:asset-map-build": "node --test tests/build/*-test.cjs tests/build/*-test.mjs"
@@ -53,6 +53,7 @@
     "@glimmer/tracking": "^1.0.4",
     "@glint/core": "^1.5.2",
     "@glint/environment-ember-loose": "^1.5.2",
+    "@glint/environment-ember-template-imports": "^1.5.2",
     "@glint/template": "^1.5.2",
     "@rollup/plugin-babel": "^6.0.4",
     "@rollup/plugin-node-resolve": "^16.0.1",
@@ -71,6 +72,7 @@
     "ember-cli-htmlbars": "^7.0.1",
     "ember-intl": "^6.5.6",
     "ember-source": "~6.12.1",
+    "ember-storybook": "^0.5.1",
     "ember-template-lint": "^3.15.0",
     "eslint": "^10.5.0",
     "less": "^4.2.2",
@@ -83,6 +85,7 @@
     "rollup-plugin-styles": "^4.0.0",
     "rollup-plugin-visualizer": "^5.14.0",
     "sinon": "^22.1.0",
+    "storybook": "^10.6.7",
     "typescript": "catalog:",
     "vite": "^8.3.8",
     "webpack": "^5.95.0"

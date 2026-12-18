@@ -16,7 +16,7 @@ type IconSpec = OSSIconArgs & {
   tooltip?: { title: ReturnType<IntlService['t']>; placement?: string };
 };
 
-interface OSSInfiniteSelectOptionComponentSignature {
+export interface OSSInfiniteSelectOptionComponentSignature {
   Args: {
     /** Optional avatar displayed before the title. Object with properties: image, initials, size, loading */
     prefixAvatar?: OSSAvatarArgs;

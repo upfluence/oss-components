@@ -3,7 +3,7 @@ import type Owner from '@ember/owner';
 
 import OSSToggleButtons, { type OSSToggleButtonsArgs } from '../toggle-buttons';
 
-interface OSSSmartToggleButtonsArgs extends OSSToggleButtonsArgs {}
+export interface OSSSmartToggleButtonsArgs extends OSSToggleButtonsArgs {}
 
 export default class OSSSmartToggleButtons extends OSSToggleButtons<OSSSmartToggleButtonsArgs> {
   constructor(owner: Owner, args: OSSSmartToggleButtonsArgs) {

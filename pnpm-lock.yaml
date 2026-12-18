@@ -126,6 +126,9 @@ importers:
       '@glint/environment-ember-loose':
         specifier: ^1.5.2
         version: 1.5.2(@glimmer/component@2.2.1)(@glint/template@1.5.2)(@types/ember__array@4.0.10(@babel/core@7.29.13))(@types/ember__component@4.0.22(@babel/core@7.29.13))(@types/ember__controller@4.0.12(@babel/core@7.29.13))(@types/ember__object@4.0.12(@babel/core@7.29.13))(@types/ember__routing@4.0.21(@babel/core@7.29.13))(ember-cli-htmlbars@7.0.1(@babel/core@7.29.13)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@3.2.7(@babel/core@7.29.13))
+      '@glint/environment-ember-template-imports':
+        specifier: ^1.5.2
+        version: 1.5.2(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.5.2)(@types/ember__array@4.0.10(@babel/core@7.29.13))(@types/ember__component@4.0.22(@babel/core@7.29.13))(@types/ember__controller@4.0.12(@babel/core@7.29.13))(@types/ember__object@4.0.12(@babel/core@7.29.13))(@types/ember__routing@4.0.21(@babel/core@7.29.13))(ember-cli-htmlbars@7.0.1(@babel/core@7.29.13)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@3.2.7(@babel/core@7.29.13)))(@glint/template@1.5.2)(@types/ember__component@4.0.22(@babel/core@7.29.13))(@types/ember__routing@4.0.21(@babel/core@7.29.13))
       '@glint/template':
         specifier: ^1.5.2
         version: 1.5.2
@@ -180,6 +183,9 @@ importers:
       ember-source:
         specifier: ~6.12.1
         version: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)
+      ember-storybook:
+        specifier: ^0.5.1
+        version: 0.5.1(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8)
       ember-template-lint:
         specifier: ^3.15.0
         version: 3.16.0
@@ -216,6 +222,9 @@ importers:
       sinon:
         specifier: ^22.1.0
         version: 22.1.0
+      storybook:
+        specifier: ^10.6.7
+        version: 10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1)
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -1725,6 +1734,25 @@ packages:
       ember-cli-htmlbars:
         optional: true
       ember-modifier:
+        optional: true
+
+  '@glint/environment-ember-template-imports@1.5.2':
+    resolution: {integrity: sha512-f/asPRUr2YWtwYWlvl67JC6PIlihIiFnEtvESvMnblsDyJPpzJmVFGGlVujCOkajLwbkX9DDEw7fydn64He8Qw==}
+    peerDependencies:
+      '@glint/environment-ember-loose': ^1.5.2
+      '@glint/template': ^1.5.2
+      '@types/ember__component': ^4.0.10
+      '@types/ember__helper': ^4.0.1
+      '@types/ember__modifier': ^4.0.3
+      '@types/ember__routing': ^4.0.12
+    peerDependenciesMeta:
+      '@types/ember__component':
+        optional: true
+      '@types/ember__helper':
+        optional: true
+      '@types/ember__modifier':
+        optional: true
+      '@types/ember__routing':
         optional: true
 
   '@glint/template@1.5.2':
@@ -3315,7 +3343,7 @@ packages:
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@upfluence/ember-blueprints@https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc':
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc}
+    resolution: {tarball: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc}
     version: 0.1.0
     engines: {node: ^22.13.0 || >=24}
     hasBin: true
@@ -4556,6 +4584,9 @@ packages:
   content-disposition@2.0.1:
     resolution: {integrity: sha512-e+H0ZXHSWYrENhQzw1LPuP4oF5MzVKmDU6d3hxlvaPEYLLg62MxtQNPRx4SYSuYJSBUgnQIG4HIN2tEtNv7Dog==}
     engines: {node: '>=18'}
+
+  content-tag@2.0.3:
+    resolution: {integrity: sha512-htLIdtfhhKW2fHlFLnZH7GFzHSdSpHhDLrWVswkNiiPMZ5uXq5JfrGboQKFhNQuAAFF8VNB2EYUj3MsdJrKKpg==}
 
   content-tag@4.2.0:
     resolution: {integrity: sha512-f/o+F3qSa4gg23I7RWy6cMDxP2nPo99YWusxw2bjne7ZC6Acqqf4uB/+87AekOq1ehTocHH7b7nMd2X4S3NHVw==}
@@ -11976,6 +12007,15 @@ snapshots:
       ember-cli-htmlbars: 7.0.1(@babel/core@7.29.13)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5))
       ember-modifier: 3.2.7(@babel/core@7.29.13)
 
+  '@glint/environment-ember-template-imports@1.5.2(@glint/environment-ember-loose@1.5.2(@glimmer/component@2.2.1)(@glint/template@1.5.2)(@types/ember__array@4.0.10(@babel/core@7.29.13))(@types/ember__component@4.0.22(@babel/core@7.29.13))(@types/ember__controller@4.0.12(@babel/core@7.29.13))(@types/ember__object@4.0.12(@babel/core@7.29.13))(@types/ember__routing@4.0.21(@babel/core@7.29.13))(ember-cli-htmlbars@7.0.1(@babel/core@7.29.13)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@3.2.7(@babel/core@7.29.13)))(@glint/template@1.5.2)(@types/ember__component@4.0.22(@babel/core@7.29.13))(@types/ember__routing@4.0.21(@babel/core@7.29.13))':
+    dependencies:
+      '@glint/environment-ember-loose': 1.5.2(@glimmer/component@2.2.1)(@glint/template@1.5.2)(@types/ember__array@4.0.10(@babel/core@7.29.13))(@types/ember__component@4.0.22(@babel/core@7.29.13))(@types/ember__controller@4.0.12(@babel/core@7.29.13))(@types/ember__object@4.0.12(@babel/core@7.29.13))(@types/ember__routing@4.0.21(@babel/core@7.29.13))(ember-cli-htmlbars@7.0.1(@babel/core@7.29.13)(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)))(ember-modifier@3.2.7(@babel/core@7.29.13))
+      '@glint/template': 1.5.2
+      content-tag: 2.0.3
+    optionalDependencies:
+      '@types/ember__component': 4.0.22(@babel/core@7.29.13)
+      '@types/ember__routing': 4.0.21(@babel/core@7.29.13)
+
   '@glint/template@1.5.2': {}
 
   '@handlebars/parser@1.1.0': {}
@@ -12990,12 +13030,12 @@ snapshots:
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__polyfills': 4.0.6
       '@types/ember__routing': 4.0.21(@babel/core@7.29.13)
-      '@types/ember__runloop': 4.0.10
+      '@types/ember__runloop': 4.0.10(@babel/core@7.29.13)
       '@types/ember__service': 4.0.9(@babel/core@7.29.13)
       '@types/ember__string': 3.0.15
       '@types/ember__template': 4.0.7
       '@types/ember__test': 4.0.6(@babel/core@7.29.13)
-      '@types/ember__utils': 4.0.7(@babel/core@7.29.13)
+      '@types/ember__utils': 4.0.7
       '@types/rsvp': 4.0.9
     optional: true
 
@@ -13109,11 +13149,6 @@ snapshots:
       - supports-color
     optional: true
 
-  '@types/ember__runloop@4.0.10':
-    dependencies:
-      '@types/ember': 4.0.11
-    optional: true
-
   '@types/ember__runloop@4.0.10(@babel/core@7.29.13)':
     dependencies:
       '@types/ember': 4.0.11(@babel/core@7.29.13)
@@ -13142,6 +13177,11 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
+    optional: true
+
+  '@types/ember__utils@4.0.7':
+    dependencies:
+      '@types/ember': 4.0.11
     optional: true
 
   '@types/ember__utils@4.0.7(@babel/core@7.29.13)':
@@ -14883,6 +14923,8 @@ snapshots:
       safe-buffer: 5.2.1
 
   content-disposition@2.0.1: {}
+
+  content-tag@2.0.3: {}
 
   content-tag@4.2.0: {}
 
@@ -21355,7 +21397,7 @@ snapshots:
 
   typedoc-plugin-ember@0.0.3(typedoc@0.28.20(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
-      content-tag: 4.2.0
+      content-tag: 4.3.0
       typedoc: 0.28.20(typescript@5.9.3)
       typescript: 5.9.3
 

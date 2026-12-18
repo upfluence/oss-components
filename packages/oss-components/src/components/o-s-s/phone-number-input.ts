@@ -12,7 +12,7 @@ import attachDropdown from '../../utils/attach-dropdown';
 import { countries, type CountryData } from '../../utils/country-codes';
 import BaseDropdown, { type BaseDropdownArgs } from './private/base-dropdown';
 
-interface OSSPhoneNumberInputArgs extends BaseDropdownArgs {
+export interface OSSPhoneNumberInputArgs extends BaseDropdownArgs {
   prefix: string;
   number: string;
   placeholder?: string;

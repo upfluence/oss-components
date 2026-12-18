@@ -12,7 +12,7 @@ import attachDropdown, { type AttachmentOptions } from '../../utils/attach-dropd
 import type { InfiniteSelectAction } from './infinite-select';
 import BaseDropdown, { type BaseDropdownArgs } from './private/base-dropdown';
 
-interface OSSSelectArgs extends BaseDropdownArgs {
+export interface OSSSelectArgs extends BaseDropdownArgs {
   value: any;
   items: any[];
   targetLabel?: string;

@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSAttributesPanel from './attributes-panel.ts';
+import OSSAttributesPanel, { type OSSAttributesPanelArgs } from './attributes-panel.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSAttributesPanelArgs) => ({
   template: hbs`
     <div style="width: 350px; background-color: var(--color-gray-50); padding: var(--spacing-px-24);">
       <OSS::AttributesPanel @title={{this.title}} @icon={{this.icon}} @onSave={{this.onSave}}
@@ -21,7 +22,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSAttributesPanelArgs> = {
   title: 'Title',
   icon: 'fa-laptop-code',
   isSaveDisabled: false,
@@ -32,7 +33,7 @@ const defaultArgs = {
   onEdit: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::AttributesPanel',
   component: OSSAttributesPanel,
   render: DefaultUsageTemplate,
@@ -45,9 +46,12 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSAttributesPanelArgs>;
 
-const WithContextualActionTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSAttributesPanelArgs>;
+
+const WithContextualActionTemplate = (args: OSSAttributesPanelArgs) => ({
   template: hbs`
     <div style="width: 350px; background-color: var(--color-gray-50); padding: var(--spacing-px-24);">
       <OSS::AttributesPanel @title={{this.title}} @icon={{this.icon}} @onSave={{this.onSave}}
@@ -68,8 +72,8 @@ const WithContextualActionTemplate = (args) => ({
   context: args
 });
 
-export const BasicUsage = {};
+export const BasicUsage: Story = {};
 
-export const WithContextualAction = {
+export const WithContextualAction: Story = {
   render: WithContextualActionTemplate
 };

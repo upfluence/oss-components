@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSTogglableSection from './togglable-section.ts';
+import OSSTogglableSection, { type TogglableSectionArgs } from './togglable-section.ts';
 
-const Template = (args) => ({
+const Template = (args: TogglableSectionArgs) => ({
   template: hbs`
     <OSS::TogglableSection
       @title={{this.title}} @subtitle={{this.subtitle}} @toggled={{this.toggled}} @iconUrl={{this.iconUrl}}
@@ -17,7 +18,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<TogglableSectionArgs> = {
   title: 'Settings',
   subtitle: 'Subtitle string',
   toggled: false,
@@ -30,7 +31,7 @@ const defaultArgs = {
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::TogglableSection',
   component: OSSTogglableSection,
   argTypes: {
@@ -50,9 +51,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=7951-6682&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<TogglableSectionArgs>;
 
-const WithActionsNamedBlockTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<TogglableSectionArgs>;
+
+const WithActionsNamedBlockTemplate = (args: TogglableSectionArgs) => ({
   template: hbs`
     <OSS::TogglableSection
       @title={{this.title}} @subtitle={{this.subtitle}} @toggled={{this.toggled}} @iconUrl={{this.iconUrl}}
@@ -69,7 +73,7 @@ const WithActionsNamedBlockTemplate = (args) => ({
   context: args
 });
 
-const WithoutToggleTemplate = (args) => ({
+const WithoutToggleTemplate = (args: TogglableSectionArgs) => ({
   template: hbs`
     <OSS::TogglableSection
       @title={{this.title}} @subtitle={{this.subtitle}} @toggled={{this.toggled}} @iconUrl={{this.iconUrl}}
@@ -83,12 +87,12 @@ const WithoutToggleTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const WithActionsNamedBlock = {
+export const WithActionsNamedBlock: Story = {
   render: WithActionsNamedBlockTemplate
 };
 
-export const WithoutToggle = {
+export const WithoutToggle: Story = {
   render: WithoutToggleTemplate
 };

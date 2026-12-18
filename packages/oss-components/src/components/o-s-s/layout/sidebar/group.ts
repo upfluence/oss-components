@@ -125,7 +125,7 @@ export default class OSSLayoutSidebarGroupComponent extends Component<OSSLayoutS
 
     this.triggerHovered = false;
 
-    this.handleMouseLeaveTimeout = setTimeout(() => {
+    this.handleMouseLeaveTimeout = window.setTimeout(() => {
       const hoveredAway =
         document.querySelector('.oss-sidebar-group.oss-sidebar-group--hovered') !== null &&
         document.querySelector('.oss-sidebar-group.oss-sidebar-group--hovered') !== this.triggerElement;
@@ -165,7 +165,7 @@ export default class OSSLayoutSidebarGroupComponent extends Component<OSSLayoutS
       return;
     }
 
-    this.hideGroupListTimeout = setTimeout(() => hide(), GROUP_LIST_HIDE_DELAY);
+    this.hideGroupListTimeout = window.setTimeout(() => hide(), GROUP_LIST_HIDE_DELAY);
   }
 
   private clearTimeouts(): void {

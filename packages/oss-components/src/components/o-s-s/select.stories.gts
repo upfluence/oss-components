@@ -1,7 +1,8 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSelect from './select.ts';
+import OSSSelect, { type OSSSelectArgs } from './select.ts';
 
 const SkinTypes = ['default', 'smart'];
 
@@ -15,7 +16,7 @@ const FAKE_DATA = [
   { name: 'Spider Man', characters: 'Peter Parker' }
 ];
 
-const Template = (args) => ({
+const Template = (args: OSSSelectArgs) => ({
   template: hbs`
   <div style="width: 250px">
     <OSS::Select
@@ -32,7 +33,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSelectArgs> = {
   items: FAKE_DATA,
   value: FAKE_DATA[0],
   targetLabel: 'name',
@@ -47,7 +48,7 @@ const defaultArgs = {
   dropdownPlacementOptions: undefined,
   skin: 'default',
   action: {
-    skin: 'tertiary',
+    skin: 'default',
     label: 'Add Hero',
     icon: 'fa-plus',
     onClick: fn(),
@@ -57,7 +58,7 @@ const defaultArgs = {
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Select',
   component: OSSSelect,
   render: Template,
@@ -72,7 +73,7 @@ export default {
         },
         defaultValue: { summary: '[]' }
       },
-      control: { type: 'array' }
+      control: { type: 'object' }
     },
     value: {
       description: 'The selected value',
@@ -110,7 +111,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -120,7 +121,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -145,7 +146,7 @@ export default {
       control: { type: 'text' }
     },
     onChange: {
-      type: { required: true },
+      type: { name: 'function', required: true },
       description: 'Function to be called with the clicked item',
       table: {
         category: 'Actions',
@@ -175,7 +176,7 @@ export default {
     action: {
       description:
         'An optional action button to display in the footer of the select dropdown. The action object accepts the following properties: `skin` (string, default: "primary"), `label` (string, optional), `icon` (string, optional), `onClick` (function, required), `closeOnClick` (boolean, default: true).',
-      type: { name: 'object' },
+      type: { name: 'other', value: 'object' },
       table: {
         type: {
           summary: 'SelectAction'
@@ -201,7 +202,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -218,7 +219,7 @@ export default {
     dropdownPlacementOptions: {
       description:
         'Options to be passed to the floating-ui library to control the dropdown placement. For more information, see https://github.com/upfluence/oss-components/blob/master/addon/utils/attach-dropdown.ts#L26',
-      type: { name: 'object' },
+      type: { name: 'other', value: 'object' },
       table: {
         type: {
           summary: 'AttachmentOptions'
@@ -239,9 +240,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6188&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSSelectArgs>;
 
-const SmartSkinTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSSelectArgs>;
+
+const SmartSkinTemplate = (args: OSSSelectArgs) => ({
   template: hbs`
   <div style="width: 250px">
     <OSS::Select
@@ -256,7 +260,7 @@ const SmartSkinTemplate = (args) => ({
   context: args
 });
 
-const WithSelectedNamedBlockTemplate = (args) => ({
+const WithSelectedNamedBlockTemplate = (args: OSSSelectArgs) => ({
   template: hbs`
   <div style="width: 250px">
     <OSS::Select
@@ -275,7 +279,7 @@ const WithSelectedNamedBlockTemplate = (args) => ({
   context: args
 });
 
-const WithEmptyStateNamedBlockTemplate = (args) => ({
+const WithEmptyStateNamedBlockTemplate = (args: OSSSelectArgs) => ({
   template: hbs`
   <div style="width: 250px">
     <OSS::Select
@@ -297,16 +301,16 @@ const WithEmptyStateNamedBlockTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const SmartSkin = {
+export const SmartSkin: Story = {
   render: SmartSkinTemplate
 };
 
-export const WithSelectedNamedBlock = {
+export const WithSelectedNamedBlock: Story = {
   render: WithSelectedNamedBlockTemplate
 };
 
-export const WithEmptyStateNamedBlock = {
+export const WithEmptyStateNamedBlock: Story = {
   render: WithEmptyStateNamedBlockTemplate
 };

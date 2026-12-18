@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSForm from './form.ts';
+import OSSForm, { type OSSFormArgs } from './form.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSFormArgs) => ({
   template: hbs`
     <OSS::Form @onSetup={{this.onSetup}} @onSubmit={{this.onSubmit}}>
       <:content>
@@ -13,7 +14,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSFormArgs> = {
   onSetup(instance) {
     console.log('Form instance setup:', instance);
   },
@@ -22,7 +23,7 @@ const defaultArgs = {
   }
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Form',
   component: OSSForm,
   render: Template,
@@ -35,6 +36,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSFormArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSFormArgs>;
+
+export const Default: Story = {};

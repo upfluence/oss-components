@@ -14,7 +14,7 @@ export type SmartImmersiveSelectItem = {
   label: string;
 };
 
-interface OSSSmartImmersiveSelectArgs extends BaseDropdownArgs {
+export interface OSSSmartImmersiveSelectArgs extends BaseDropdownArgs {
   values?: SmartImmersiveSelectItem[];
   items: SmartImmersiveSelectItem[];
   placeholder?: string;

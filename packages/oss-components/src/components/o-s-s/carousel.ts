@@ -135,7 +135,7 @@ export default class OSSCarousel extends Component<OSSCarouselSignature> {
   setupAutoPlay(): void {
     clearInterval(this.autoPlayInterval);
     if (this.args.autoPlay) {
-      this.autoPlayInterval = setInterval(() => {
+      this.autoPlayInterval = window.setInterval(() => {
         this.nextPage();
       }, this.args.autoPlay);
     }

@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSLayoutSidebarItem from './item.ts';
+import OSSLayoutSidebarItem, { type OSSLayoutSidebarItemArgs } from './item.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSLayoutSidebarItemArgs) => ({
   template: hbs`
     <div style="background: var(--sidebar-bg-color)">
       <OSS::Layout::Sidebar::Item @icon={{this.icon}} @locked={{this.locked}}
@@ -17,7 +18,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSLayoutSidebarItemArgs> = {
   icon: 'far fa-search',
   label: 'Search',
   expanded: false,
@@ -28,7 +29,7 @@ const defaultArgs = {
   action: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Layout::Sidebar::Item',
   component: OSSLayoutSidebarItem,
   render: Template,
@@ -45,9 +46,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6206&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSLayoutSidebarItemArgs>;
 
-const IconNamedBlockTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSLayoutSidebarItemArgs>;
+
+const IconNamedBlockTemplate = (args: OSSLayoutSidebarItemArgs) => ({
   template: hbs`
       <OSS::Layout::Sidebar::Item
         @icon={{this.icon}} @locked={{this.locked}} @hasNotifications={{this.hasNotifications}}
@@ -61,13 +65,13 @@ const IconNamedBlockTemplate = (args) => ({
   context: args
 });
 
-export const BasicUsage = {};
+export const BasicUsage: Story = {};
 
-export const WithNamedBlockIcon = {
+export const WithNamedBlockIcon: Story = {
   render: IconNamedBlockTemplate
 };
 
-export const WithTag = {
+export const WithTag: Story = {
   args: {
     expanded: true,
     tag: { label: 'New', skin: 'chat-gpt', plain: true }

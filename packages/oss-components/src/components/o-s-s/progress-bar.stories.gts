@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSProgressBar from './progress-bar.ts';
+import OSSProgressBar, { type OSSProgressBarArgs } from './progress-bar.ts';
 
-const BasicUsageTemplate = (args) => ({
+const BasicUsageTemplate = (args: OSSProgressBarArgs) => ({
   template: hbs`
     <div style="background-color: #1c1c1c;width:200px">
       <OSS::ProgressBar
@@ -20,7 +21,7 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSProgressBarArgs> = {
   value: 30,
   label: 'Hello',
   displayValue: true,
@@ -29,7 +30,7 @@ const defaultArgs = {
   skins: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::ProgressBar',
   component: OSSProgressBar,
   render: BasicUsageTemplate,
@@ -45,6 +46,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=9252-80010&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSProgressBarArgs>;
 
-export const Usage = {};
+export default meta;
+type Story = StoryObj<OSSProgressBarArgs>;
+
+export const Usage: Story = {};

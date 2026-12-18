@@ -20,7 +20,7 @@ type Item = {
   code?: string;
 };
 
-interface OSSCountrySelectorArgs extends BaseDropdownArgs {
+export interface OSSCountrySelectorArgs extends BaseDropdownArgs {
   sourceList: Item[];
   value?: string;
   onChange(item: Item | null): void;

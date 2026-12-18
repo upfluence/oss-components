@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSIcon from './icon.ts';
+import OSSIcon, { type OSSIconArgs } from './icon.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSIconArgs) => ({
   template: hbs`
     <div style="font-size: 60px;">
       <OSS::Icon @icon={{this.icon}} @style={{this.style}} />
@@ -11,12 +12,12 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSIconArgs> = {
   icon: 'fa-laptop-code',
   style: 'regular'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Icon',
   component: OSSIcon,
   render: Template,
@@ -29,6 +30,9 @@ export default {
       iframeHeight: 200
     }
   }
-};
+} satisfies Meta<OSSIconArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSIconArgs>;
+
+export const BasicUsage: Story = {};

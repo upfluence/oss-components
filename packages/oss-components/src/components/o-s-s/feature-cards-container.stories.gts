@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSFeatureCardsContainer from './feature-cards-container.ts';
+import OSSFeatureCardsContainer, { type OSSFeatureCardsContainerArgs } from './feature-cards-container.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSFeatureCardsContainerArgs) => ({
   template: hbs`
     <div style="display: flex; justify-content: center; overflow-x: auto; min-inline-size: 950px;">
       <OSS::FeatureCardsContainer @cards={{this.cards}} />
@@ -11,7 +12,7 @@ const Template = (args) => ({
   context: args
 });
 
-export default {
+const meta = {
   title: 'Components/OSS::FeatureCardsContainer',
   component: OSSFeatureCardsContainer,
   render: Template,
@@ -27,14 +28,17 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=11260-16590&p=f&t=MXQv8vcSqK6Jaxfy-0'
     }
   }
-};
+} satisfies Meta<OSSFeatureCardsContainerArgs>;
+
+export default meta;
+type Story = StoryObj<OSSFeatureCardsContainerArgs>;
 
 const defaultImage = {
   src: '/@upfluence/oss-components/assets/images/no-image.svg',
   alt: 'No image illustration'
 };
 
-const threeCardsArgs = {
+const threeCardsArgs: OSSFeatureCardsContainerArgs = {
   cards: [
     {
       title: 'Creator discovery at scale',
@@ -77,18 +81,18 @@ const oneCardArgs = {
   cards: threeCardsArgs.cards.slice(0, 1)
 };
 
-export const ThreeCards = {
+export const ThreeCards: Story = {
   args: threeCardsArgs
 };
 
-export const ThreeCardsWithContainerDefaults = {
+export const ThreeCardsWithContainerDefaults: Story = {
   args: threeCardsWithDefaultsArgs
 };
 
-export const TwoCards = {
+export const TwoCards: Story = {
   args: twoCardsArgs
 };
 
-export const OneCard = {
+export const OneCard: Story = {
   args: oneCardArgs
 };

@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSCarousel from './carousel.ts';
+import OSSCarousel, { type OSSCarouselArgs } from './carousel.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSCarouselArgs) => ({
   template: hbs`
     <OSS::Carousel @showIndicators={{this.showIndicators}} @showControls={{this.showControls}}
                    @animationStyle={{this.animationStyle}} @buttonIcon={{this.buttonIcon}}
@@ -25,7 +26,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSCarouselArgs> = {
   buttonIcon: undefined,
   animationStyle: undefined,
   showIndicators: undefined,
@@ -35,7 +36,7 @@ const defaultArgs = {
   indicatorsPosition: 'top'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Carousel',
   component: OSSCarousel,
   argTypes: {
@@ -52,6 +53,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSCarouselArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSCarouselArgs>;
+
+export const Default: Story = {};

@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSmartToggleButtons from './toggle-buttons.ts';
+import OSSSmartToggleButtons, { type OSSSmartToggleButtonsArgs } from './toggle-buttons.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSSmartToggleButtonsArgs) => ({
   template: hbs`
     <div style="width: 250px">
       <OSS::Smart::ToggleButtons @toggles={{this.toggles}} @selectedToggle={{this.selectedToggle}} @onSelection={{this.onSelection}} @disabled={{this.disabled}} />
@@ -12,7 +13,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSmartToggleButtonsArgs> = {
   toggles: [
     { value: 'categories', label: 'Categories' },
     { value: 'products', label: 'Products' }
@@ -22,7 +23,7 @@ const defaultArgs = {
   disabled: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::ToggleButtons',
   component: OSSSmartToggleButtons,
   render: DefaultUsageTemplate,
@@ -30,7 +31,7 @@ export default {
   // Docgen doesn't read components that extend another OSS component yet, so the args are documented here.
   argTypes: {
     toggles: {
-      type: { required: true },
+      type: { name: 'other', value: 'array', required: true },
       description: 'An array of toggles passed to the component',
       table: {
         type: {
@@ -41,7 +42,7 @@ export default {
       control: { type: 'object' }
     },
     selectedToggle: {
-      type: { required: true },
+      type: { name: 'string', required: true },
       description: 'Value selected',
       table: {
         type: {
@@ -52,7 +53,7 @@ export default {
       control: { type: 'text' }
     },
     disabled: {
-      type: { required: false },
+      type: { name: 'boolean', required: false },
       description: 'Disabled state',
       table: {
         type: { summary: 'boolean' },
@@ -61,7 +62,7 @@ export default {
       control: { type: 'boolean' }
     },
     onSelection: {
-      type: { required: true },
+      type: { name: 'function', required: true },
       description: 'Action triggered when selecting a new toggle',
       table: {
         category: 'Actions',
@@ -83,11 +84,14 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-473117&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSSmartToggleButtonsArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSSmartToggleButtonsArgs>;
 
-export const WithImage = {
+export const Default: Story = {};
+
+export const WithImage: Story = {
   args: {
     toggles: [
       { value: 'categories', label: 'Categories', icon: 'fas fa-tags' },

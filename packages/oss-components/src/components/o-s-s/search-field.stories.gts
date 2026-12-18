@@ -1,22 +1,23 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSearchField from './search-field.ts';
+import OSSSearchField, { type OSSSearchFieldArgs } from './search-field.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSSearchFieldArgs) => ({
   template: hbs`
       <OSS::SearchField @value={{this.value}} @placeholder={{this.placeholder}} @onChange={{this.onChange}} />
   `,
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSearchFieldArgs> = {
   value: 'John',
   placeholder: 'My placeholder',
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::SearchField',
   component: OSSSearchField,
   render: Template,
@@ -33,6 +34,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1142-1256&p=f&t=MXQv8vcSqK6Jaxfy-0'
     }
   }
-};
+} satisfies Meta<OSSSearchFieldArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSSearchFieldArgs>;
+
+export const BasicUsage: Story = {};

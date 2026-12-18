@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSPopover from './popover.ts';
+import OSSPopover, { type OSSPopoverArgs } from './popover.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSPopoverArgs) => ({
   template: hbs`
     <OSS::Popover @arrowPlacement={{this.arrowPlacement}} @title={{this.title}} @subtitle={{this.subtitle}} @size={{this.size}}>
       <:content>
@@ -13,14 +14,14 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSPopoverArgs> = {
   arrowPlacement: 'top',
   title: 'Popover Title',
   subtitle: 'Subtitle',
   size: 'sm'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Popover',
   component: OSSPopover,
   render: Template,
@@ -36,9 +37,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=4559-5946&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSPopoverArgs>;
 
-const WithContextualActionsTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSPopoverArgs>;
+
+const WithContextualActionsTemplate = (args: OSSPopoverArgs) => ({
   template: hbs`
     <OSS::Popover @arrowPlacement={{this.arrowPlacement}} @title={{this.title}} @subtitle={{this.subtitle}} @size={{this.size}}>
       <:contextual-actions>
@@ -53,7 +57,7 @@ const WithContextualActionsTemplate = (args) => ({
   context: args
 });
 
-const WithIllustrationTemplate = (args) => ({
+const WithIllustrationTemplate = (args: OSSPopoverArgs) => ({
   template: hbs`
     <OSS::Popover @arrowPlacement={{this.arrowPlacement}} @title={{this.title}} @subtitle={{this.subtitle}} @size={{this.size}}>
       <:illustration>
@@ -68,7 +72,7 @@ const WithIllustrationTemplate = (args) => ({
   context: args
 });
 
-const WithCustomTitleTemplate = (args) => ({
+const WithCustomTitleTemplate = (args: OSSPopoverArgs) => ({
   template: hbs`
     <OSS::Popover @arrowPlacement={{this.arrowPlacement}} @size={{this.size}}>
       <:title>
@@ -83,16 +87,16 @@ const WithCustomTitleTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const WithContextualActions = {
+export const WithContextualActions: Story = {
   render: WithContextualActionsTemplate
 };
 
-export const WithIllustration = {
+export const WithIllustration: Story = {
   render: WithIllustrationTemplate
 };
 
-export const WithCustomTitle = {
+export const WithCustomTitle: Story = {
   render: WithCustomTitleTemplate
 };

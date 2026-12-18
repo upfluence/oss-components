@@ -1,11 +1,16 @@
 import { set } from '@ember/object';
 
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSContextMenuPanel from './panel.ts';
+import OSSContextMenuPanel, { type OSSContextMenuPanelArgs } from './panel.ts';
 
-const Template = (args) => ({
+type Args = OSSContextMenuPanelArgs & {
+  postRender?: (self: Args, element: HTMLElement) => void;
+};
+
+const Template = (args: Args) => ({
   template: hbs`
     <div style="background-color: #ffff;" {{did-insert (fn this.postRender this)}}>
       {{#if this.referenceTarget}}
@@ -38,7 +43,7 @@ const items = [
   }
 ];
 
-const defaultArgs = {
+const defaultArgs: Partial<Args> = {
   items: items,
   offset: { mainAxis: -100, crossAxis: -100 },
   placement: 'bottom-start',
@@ -51,7 +56,7 @@ const defaultArgs = {
   }
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::ContextMenu::Panel',
   component: OSSContextMenuPanel,
   render: Template,
@@ -76,6 +81,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6188&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<Args>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<Args>;
+
+export const BasicUsage: Story = {};

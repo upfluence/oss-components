@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSInputContainer from './input-container.ts';
+import OSSInputContainer, { type OSSInputContainerArgs } from './input-container.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSInputContainerArgs) => ({
   template: hbs`
       <OSS::InputContainer @value={{this.value}} @disabled={{this.disabled}} @placeholder={{this.placeholder}} @type={{this.type}}
                            @feedbackMessage={{this.feedbackMessage}} @errorMessage={{this.errorMessage}} @onChange={{this.onChange}} @autocomplete={{this.autocomplete}} />
@@ -11,7 +12,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-export default {
+const meta = {
   title: 'Components/OSS::InputContainer',
   component: OSSInputContainer,
   render: DefaultUsageTemplate,
@@ -26,9 +27,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-231391&t=4fMFcsVGXOxOKmLh-4'
     }
   }
-};
+} satisfies Meta<OSSInputContainerArgs>;
 
-const defaultArgs = {
+export default meta;
+type Story = StoryObj<OSSInputContainerArgs>;
+
+const defaultArgs: Partial<OSSInputContainerArgs> = {
   value: 'John',
   disabled: false,
   type: undefined,
@@ -39,7 +43,7 @@ const defaultArgs = {
   onChange: fn()
 };
 
-const AdvancedWithNamedBlocksTemplate = (args) => ({
+const AdvancedWithNamedBlocksTemplate = (args: OSSInputContainerArgs) => ({
   template: hbs`
       <OSS::InputContainer>
         <:prefix>
@@ -64,11 +68,11 @@ const AdvancedWithNamedBlocksTemplate = (args) => ({
   context: args
 });
 
-export const BasicUsage = {
+export const BasicUsage: Story = {
   args: defaultArgs
 };
 
-export const AdvancedWithNamedBlocks = {
+export const AdvancedWithNamedBlocks: Story = {
   render: AdvancedWithNamedBlocksTemplate,
   args: {}
 };

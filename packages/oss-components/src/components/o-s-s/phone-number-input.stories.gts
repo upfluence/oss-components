@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSPhoneNumberInput from './phone-number-input.ts';
+import OSSPhoneNumberInput, { type OSSPhoneNumberInputArgs } from './phone-number-input.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSPhoneNumberInputArgs) => ({
   template: hbs`
       <OSS::PhoneNumberInput @prefix={{this.prefix}} @number={{this.number}} @onChange={{this.onChange}}
                              @validates={{this.validates}} @placeholder={{this.placeholder}} />
@@ -11,7 +12,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSPhoneNumberInputArgs> = {
   prefix: '+33',
   number: '742424242',
   placeholder: '(415) 000 0000',
@@ -19,7 +20,7 @@ const defaultArgs = {
   validates: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::PhoneNumberInput',
   component: OSSPhoneNumberInput,
   render: DefaultUsageTemplate,
@@ -96,6 +97,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-231391&t=4fMFcsVGXOxOKmLh-4'
     }
   }
-};
+} satisfies Meta<OSSPhoneNumberInputArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSPhoneNumberInputArgs>;
+
+export const BasicUsage: Story = {};

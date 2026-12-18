@@ -1,6 +1,7 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSCompletionBadge from './completion-badge.ts';
+import OSSCompletionBadge, { type OSSCompletionBadgeArgs } from './completion-badge.ts';
 
 const SizeTypes = ['sm', 'md', 'lg'];
 const SkinTypes = [
@@ -17,7 +18,7 @@ const SkinTypes = [
   'xtd-smart'
 ];
 
-const Template = (args) => ({
+const Template = (args: OSSCompletionBadgeArgs) => ({
   template: hbs`
     <OSS::CompletionBadge @progress={{this.progress}} @image={{this.image}} @icon={{this.icon}} @text={{this.text}}
                           @flag={{this.flag}} @size={{this.size}} @skin={{this.skin}} @plain={{this.plain}} />
@@ -25,7 +26,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSCompletionBadgeArgs> = {
   progress: 42,
   size: 'md',
   icon: undefined,
@@ -35,7 +36,7 @@ const defaultArgs = {
   skin: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::CompletionBadge',
   component: OSSCompletionBadge,
   render: Template,
@@ -115,21 +116,24 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSCompletionBadgeArgs>;
 
-export const WithIcon = {
+export default meta;
+type Story = StoryObj<OSSCompletionBadgeArgs>;
+
+export const WithIcon: Story = {
   args: {
     icon: 'fas fa-volume-up'
   }
 };
 
-export const WithImage = {
+export const WithImage: Story = {
   args: {
     image: '/@upfluence/oss-components/assets/images/no-image.svg'
   }
 };
 
-export const WithText = {
+export const WithText: Story = {
   args: {
     text: '2x'
   }

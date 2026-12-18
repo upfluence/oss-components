@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSScrollableBar from './scrollable-bar.ts';
+import OSSScrollableBar, { type OSSScrollableBarArgs } from './scrollable-bar.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSScrollableBarArgs) => ({
   template: hbs`
     <div style="width: 300px; background-color: {{if (eq this.shadowColor 'white') 'white' 'var(--color-gray-50)'}};" >
       <OSS::ScrollableBar @buttonStyle={{this.buttonStyle}} @shadowColor={{this.shadowColor}}>
@@ -22,12 +23,12 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSScrollableBarArgs> = {
   buttonStyle: undefined,
   shadowColor: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::ScrollableBar',
   component: OSSScrollableBar,
   render: Template,
@@ -39,6 +40,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSScrollableBarArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSScrollableBarArgs>;
+
+export const BasicUsage: Story = {};

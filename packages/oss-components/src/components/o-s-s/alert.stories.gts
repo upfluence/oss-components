@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSAlert from './alert.ts';
+import OSSAlert, { type OSSAlertArgs } from './alert.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSAlertArgs) => ({
   template: hbs`
       <OSS::Alert @skin={{this.skin}} @title={{this.title}} @subtitle={{this.subtitle}}
                   @closable={{this.closable}} @onClose={{this.onClose}} />
@@ -11,7 +12,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSAlertArgs> = {
   skin: 'info',
   title: 'Title',
   subtitle: 'I am a subtitle in the alert',
@@ -19,7 +20,7 @@ const defaultArgs = {
   onClose: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Alert',
   component: OSSAlert,
   render: Template,
@@ -36,9 +37,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6189&p=f&t=4fMFcsVGXOxOKmLh-0'
     }
   }
-};
+} satisfies Meta<OSSAlertArgs>;
 
-const ExtraContentTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSAlertArgs>;
+
+const ExtraContentTemplate = (args: OSSAlertArgs) => ({
   template: hbs`
       <OSS::Alert @skin={{this.skin}} @title={{this.title}} @subtitle={{this.subtitle}}
                   @closable={{this.closable}} @onClose={{this.onClose}}>
@@ -53,8 +57,8 @@ const ExtraContentTemplate = (args) => ({
   context: args
 });
 
-export const BasicUsage = {};
+export const BasicUsage: Story = {};
 
-export const UsageExtraContent = {
+export const UsageExtraContent: Story = {
   render: ExtraContentTemplate
 };

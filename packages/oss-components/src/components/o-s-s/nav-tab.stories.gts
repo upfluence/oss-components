@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSNavTab from './nav-tab.ts';
+import OSSNavTab, { type OSSNavTabArgs } from './nav-tab.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSNavTabArgs) => ({
   template: hbs`
   <div class="background-color-white padding-px-6">
     <OSS::NavTab @onSelection={{this.onSelection}} @tabArray={{this.tabArray}} />
@@ -12,16 +13,40 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSNavTabArgs> = {
   tabArray: [
-    { key: 'tab', label: 'Tab', icon: 'far fa-thumbs-up' },
-    { key: 'tab2', label: 'Tab2', icon: 'far fa-thumbs-up' },
-    { key: 'tab3', label: 'Tab3' },
-    { key: 'tab4', icon: 'far fa-thumbs-up' },
-    { key: 'tab5', label: 'Tab', icon: 'far fa-thumbs-up', infoCircle: true },
-    { key: 'tab6', label: 'Tab', icon: 'far fa-thumbs-up', infoCircle: true, notificationDot: true },
-    { key: 'tab7', label: 'Tab', icon: 'far fa-thumbs-up', infoCircle: true, notificationDot: true, selected: true },
-    { key: 'tab8', label: 'Tab', icon: 'far fa-thumbs-up', infoCircle: true, notificationDot: true, disabled: true },
+    { key: 'tab', label: 'Tab', icon: 'far fa-thumbs-up', selected: false, disabled: false },
+    { key: 'tab2', label: 'Tab2', icon: 'far fa-thumbs-up', selected: false, disabled: false },
+    { key: 'tab3', label: 'Tab3', selected: false, disabled: false },
+    { key: 'tab4', icon: 'far fa-thumbs-up', selected: false, disabled: false },
+    { key: 'tab5', label: 'Tab', icon: 'far fa-thumbs-up', infoCircle: true, selected: false, disabled: false },
+    {
+      key: 'tab6',
+      label: 'Tab',
+      icon: 'far fa-thumbs-up',
+      infoCircle: true,
+      notificationDot: true,
+      selected: false,
+      disabled: false
+    },
+    {
+      key: 'tab7',
+      label: 'Tab',
+      icon: 'far fa-thumbs-up',
+      infoCircle: true,
+      notificationDot: true,
+      selected: true,
+      disabled: false
+    },
+    {
+      key: 'tab8',
+      label: 'Tab',
+      icon: 'far fa-thumbs-up',
+      infoCircle: true,
+      notificationDot: true,
+      selected: false,
+      disabled: true
+    },
     {
       key: 'tab9',
       label: 'Tab',
@@ -38,13 +63,14 @@ const defaultArgs = {
       infoCircle: true,
       notificationDot: true,
       selected: true,
+      disabled: false,
       tag: { label: 'X', skin: 'danger' }
     }
   ],
   onSelection: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::NavTab',
   component: OSSNavTab,
   render: Template,
@@ -60,6 +86,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6195&p=f&t=AsdGbaychQPIaGnK-0'
     }
   }
-};
+} satisfies Meta<OSSNavTabArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSNavTabArgs>;
+
+export const Default: Story = {};

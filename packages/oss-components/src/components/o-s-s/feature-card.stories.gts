@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSFeatureCard from './feature-card.ts';
+import OSSFeatureCard, { type OSSFeatureCardArgs } from './feature-card.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSFeatureCardArgs) => ({
   template: hbs`
     <OSS::FeatureCard
       @title={{this.title}}
@@ -15,7 +16,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSFeatureCardArgs> = {
   title: 'Audience & content insights',
   description: 'Pull demographics and media performance into your BI to target smarter and report faster.',
   image: {
@@ -26,7 +27,7 @@ const defaultArgs = {
   shadowVariant: 'lg'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::FeatureCard',
   component: OSSFeatureCard,
   argTypes: {
@@ -47,6 +48,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=11260-16590&p=f&t=MXQv8vcSqK6Jaxfy-0'
     }
   }
-};
+} satisfies Meta<OSSFeatureCardArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSFeatureCardArgs>;
+
+export const Default: Story = {};

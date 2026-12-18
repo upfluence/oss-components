@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSToggleButtons from './toggle-buttons.ts';
+import OSSToggleButtons, { type OSSToggleButtonsArgs } from './toggle-buttons.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSToggleButtonsArgs) => ({
   template: hbs`
     <div style="width: 250px">
       <OSS::ToggleButtons @toggles={{this.toggles}} @selectedToggle={{this.selectedToggle}} @onSelection={{this.onSelection}} @disabled={{this.disabled}} />
@@ -12,7 +13,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSToggleButtonsArgs> = {
   toggles: [
     { value: 'categories', label: 'Categories' },
     { value: 'products', label: 'Products' }
@@ -22,7 +23,7 @@ const defaultArgs = {
   disabled: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::ToggleButtons',
   component: OSSToggleButtons,
   render: DefaultUsageTemplate,
@@ -39,6 +40,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8652-57552&t=MXQv8vcSqK6Jaxfy-4'
     }
   }
-};
+} satisfies Meta<OSSToggleButtonsArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSToggleButtonsArgs>;
+
+export const Default: Story = {};

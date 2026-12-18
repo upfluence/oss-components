@@ -1,16 +1,17 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSChip from './chip.ts';
+import OSSChip, { type OSSChipArgs } from './chip.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSChipArgs) => ({
   template: hbs`
     <OSS::Chip @skin={{this.skin}} @label={{this.label}} @onRemove={{this.onRemove}} @disabled={{this.disabled}} @maxDisplayWidth={{this.maxDisplayWidth}} />
   `,
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSChipArgs> = {
   skin: 'default',
   label: 'Label',
   disabled: false,
@@ -18,7 +19,7 @@ const defaultArgs = {
   onRemove: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Chip',
   component: OSSChip,
   render: Template,
@@ -34,9 +35,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1142-1255&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSChipArgs>;
 
-const WithPrefixTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSChipArgs>;
+
+const WithPrefixTemplate = (args: OSSChipArgs) => ({
   template: hbs`
     <OSS::Chip @skin={{this.skin}} @label={{this.label}} @onRemove={{this.onRemove}} @disabled={{this.disabled}} @maxDisplayWidth={{this.maxDisplayWidth}}>
       <:prefix>
@@ -47,8 +51,8 @@ const WithPrefixTemplate = (args) => ({
   context: args
 });
 
-export const Default = {};
+export const Default: Story = {};
 
-export const UsageWithPrefix = {
+export const UsageWithPrefix: Story = {
   render: WithPrefixTemplate
 };

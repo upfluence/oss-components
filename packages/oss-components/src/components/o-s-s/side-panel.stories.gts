@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSidePanel from './side-panel.ts';
+import OSSSidePanel, { type OssSidePanelArgs } from './side-panel.ts';
 
-const BasicUsageTemplate = (args) => ({
+const BasicUsageTemplate = (args: OssSidePanelArgs) => ({
   template: hbs`
     <OSS::SidePanel 
       @visible={{this.visible}} 
@@ -26,7 +27,7 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OssSidePanelArgs> = {
   visible: true,
   backdrop: true,
   size: 'sm',
@@ -34,7 +35,7 @@ const defaultArgs = {
   onClose: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::SidePanel',
   component: OSSSidePanel,
   render: BasicUsageTemplate,
@@ -46,6 +47,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OssSidePanelArgs>;
 
-export const Usage = {};
+export default meta;
+type Story = StoryObj<OssSidePanelArgs>;
+
+export const Usage: Story = {};

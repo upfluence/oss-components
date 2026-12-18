@@ -6,7 +6,7 @@ import { htmlSafe } from '@ember/template';
 import type { OSSSkeletonArgs } from '../skeleton';
 import OSSSkeleton from '../skeleton';
 
-interface OSSSmartSkeletonArgs extends OSSSkeletonArgs {}
+export interface OSSSmartSkeletonArgs extends OSSSkeletonArgs {}
 
 const MIN_HEIGHT = 10;
 

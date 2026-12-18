@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSBanner from './banner.ts';
+import OSSBanner, { type OSSBannerArgs } from './banner.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSBannerArgs) => ({
   template: hbs`
       <OSS::Banner @title={{this.title}} @subtitle={{this.subtitle}} @icon={{this.icon}} @plain={{this.plain}}
                    @image={{this.image}} @selected={{this.selected}} @disabled={{this.disabled}} @size={{this.size}}
@@ -11,7 +12,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSBannerArgs> = {
   title: 'Content of the Title',
   subtitle: 'Content of the Subtitle',
   icon: undefined,
@@ -23,7 +24,7 @@ const defaultArgs = {
   size: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Banner',
   component: OSSBanner,
   render: Template,
@@ -40,9 +41,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1343-6190&p=f&t=eK7N52oGFl9Y0IDC-0'
     }
   }
-};
+} satisfies Meta<OSSBannerArgs>;
 
-const CustomTitleTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSBannerArgs>;
+
+const CustomTitleTemplate = (args: OSSBannerArgs) => ({
   template: hbs`
       <OSS::Banner @title={{this.title}} @subtitle={{this.subtitle}} @icon={{this.icon}} @plain={{this.plain}}
                    @image={{this.image}} @selected={{this.selected}} @disabled={{this.disabled}} @size={{this.size}}
@@ -57,7 +61,7 @@ const CustomTitleTemplate = (args) => ({
   context: args
 });
 
-const CustomIconTemplate = (args) => ({
+const CustomIconTemplate = (args: OSSBannerArgs) => ({
   template: hbs`
       <OSS::Banner @title={{this.title}} @subtitle={{this.subtitle}} @icon={{this.icon}} @plain={{this.plain}}
                    @image={{this.image}} @selected={{this.selected}} @disabled={{this.disabled}} @size={{this.size}}
@@ -70,7 +74,7 @@ const CustomIconTemplate = (args) => ({
   context: args
 });
 
-const ActionTemplate = (args) => ({
+const ActionTemplate = (args: OSSBannerArgs) => ({
   template: hbs`
       <OSS::Banner @title={{this.title}} @subtitle={{this.subtitle}} @icon={{this.icon}} @plain={{this.plain}}
                    @image={{this.image}} @selected={{this.selected}} @disabled={{this.disabled}} @size={{this.size}}
@@ -83,27 +87,27 @@ const ActionTemplate = (args) => ({
   context: args
 });
 
-export const UsageWithIcon = {
+export const UsageWithIcon: Story = {
   args: {
     icon: 'fas fa-info-circle'
   }
 };
 
-export const UsageWithImage = {
+export const UsageWithImage: Story = {
   args: {
     image:
       'https://thepressfree.com/wp-content/uploads/2021/11/Voici-pourquoi-Bruce-Banner-netait-plus-Smart-Hulk-dans-la-800x445.jpg'
   }
 };
 
-export const UsageWithCustomIcon = {
+export const UsageWithCustomIcon: Story = {
   render: CustomIconTemplate
 };
 
-export const UsageWithActionsBlock = {
+export const UsageWithActionsBlock: Story = {
   render: ActionTemplate
 };
 
-export const UsageWithCustomTitle = {
+export const UsageWithCustomTitle: Story = {
   render: CustomTitleTemplate
 };

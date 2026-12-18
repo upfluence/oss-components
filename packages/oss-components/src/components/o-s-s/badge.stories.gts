@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSBadge from './badge.ts';
+import OSSBadge, { type OSSBadgeArgs } from './badge.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSBadgeArgs) => ({
   template: hbs`
     <OSS::Badge @image={{this.image}} @icon={{this.icon}} @text={{this.text}} @size={{this.size}} @skin={{this.skin}}
                 @plain={{this.plain}} />
@@ -10,7 +11,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSBadgeArgs> = {
   size: 'md',
   icon: undefined,
   image: undefined,
@@ -19,7 +20,7 @@ const defaultArgs = {
   skin: undefined
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Badge',
   component: OSSBadge,
   render: Template,
@@ -35,21 +36,24 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1142-1254&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSBadgeArgs>;
 
-export const WithIcon = {
+export default meta;
+type Story = StoryObj<OSSBadgeArgs>;
+
+export const WithIcon: Story = {
   args: {
     icon: 'fas fa-volume-up'
   }
 };
 
-export const WithImage = {
+export const WithImage: Story = {
   args: {
     image: 'https://images.frandroid.com/wp-content/uploads/2019/11/jony-ive-apple.jpg'
   }
 };
 
-export const WithText = {
+export const WithText: Story = {
   args: {
     text: '2x'
   }

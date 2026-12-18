@@ -1,19 +1,26 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
 import UpfStat from './upf-stat.js';
 
-const Template = (args) => ({
+interface Args {
+  name?: string;
+  data?: string;
+  label?: string;
+}
+
+const Template = (args: Args) => ({
   template: hbs`{{upf-stat name=this.name data=this.data label=this.label}}`,
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Args = {
   name: 'Stat',
   data: '80',
   label: 'Label'
 };
 
-export default {
+const meta = {
   title: 'Components/Stats',
   component: UpfStat,
   render: Template,
@@ -59,6 +66,9 @@ export default {
       iframeHeight: 150
     }
   }
-};
+} satisfies Meta<Args>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<Args>;
+
+export const Default: Story = {};

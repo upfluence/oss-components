@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSAttributePhoneNumber from './phone-number.ts';
+import OSSAttributePhoneNumber, { type OSSAttributePhoneNumberArgs } from './phone-number.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSAttributePhoneNumberArgs) => ({
   template: hbs`
     <div style="padding: 12px; background: white">
       <OSS::Attribute::PhoneNumber @countryCode={{this.countryCode}} @prefix={{this.prefix}} @number={{this.number}} />
@@ -11,13 +12,13 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSAttributePhoneNumberArgs> = {
   countryCode: 'FR',
   prefix: '+33',
   number: '612345678'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Attribute::PhoneNumber',
   component: OSSAttributePhoneNumber,
   render: Template,
@@ -30,6 +31,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSAttributePhoneNumberArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSAttributePhoneNumberArgs>;
+
+export const Default: Story = {};

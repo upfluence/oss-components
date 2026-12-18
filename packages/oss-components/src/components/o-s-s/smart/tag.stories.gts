@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSSmartTag from './tag.ts';
+import OSSSmartTag, { type OSSSmartTagArgs } from './tag.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSSmartTagArgs) => ({
   template: hbs`
     <OSS::Smart::Tag
       @label={{this.label}}
@@ -15,14 +16,14 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSmartTagArgs> = {
   label: 'Tag',
   type: 'keyword',
   size: 'md',
   successAnimationOnInsertion: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::Tag',
   component: OSSSmartTag,
   render: Template,
@@ -38,6 +39,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-473117&p=f&t=pVIlyZlo6oyvIQxs-0'
     }
   }
-};
+} satisfies Meta<OSSSmartTagArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSSmartTagArgs>;
+
+export const Default: Story = {};

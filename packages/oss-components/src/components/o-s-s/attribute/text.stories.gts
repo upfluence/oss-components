@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSAttributeText from './text.ts';
+import OSSAttributeText, { type OSSAttributeTextArgs } from './text.ts';
 
-const BasicUsageTemplate = (args) => ({
+const BasicUsageTemplate = (args: OSSAttributeTextArgs) => ({
   template: hbs`
     <div style="padding: 12px; background: white">
       <OSS::Attribute::Text @value={{this.value}} @label={{this.label}} @tooltip={{this.tooltip}}
@@ -12,13 +13,13 @@ const BasicUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSAttributeTextArgs> = {
   label: 'Label',
   value: 'Your copied value',
   copyable: true
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Attribute::Text',
   component: OSSAttributeText,
   render: BasicUsageTemplate,
@@ -32,6 +33,9 @@ export default {
       iframeHeight: 150
     }
   }
-};
+} satisfies Meta<OSSAttributeTextArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSAttributeTextArgs>;
+
+export const Default: Story = {};

@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSSmartImmersiveInput from './input.ts';
+import OSSSmartImmersiveInput, { type OSSSmartImmersiveInputArgs } from './input.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSSmartImmersiveInputArgs) => ({
   template: hbs`
     <OSS::Smart::Immersive::Input @value={{this.value}} @disabled={{this.disabled}} @placeholder={{this.placeholder}} @type={{this.type}}
                               @errorMessage={{this.errorMessage}} @onChange={{this.onChange}} />
@@ -11,7 +12,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSmartImmersiveInputArgs> = {
   value: 'John',
   disabled: false,
   type: undefined,
@@ -20,7 +21,7 @@ const defaultArgs = {
   onChange: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::Immersive::Input',
   component: OSSSmartImmersiveInput,
   render: DefaultUsageTemplate,
@@ -53,7 +54,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -109,11 +110,14 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=12107-30401&t=YjH2opXU05NndeSa-0'
     }
   }
-};
+} satisfies Meta<OSSSmartImmersiveInputArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSSmartImmersiveInputArgs>;
 
-const PrefixUsageTemplate = (args) => ({
+export const BasicUsage: Story = {};
+
+const PrefixUsageTemplate = (args: OSSSmartImmersiveInputArgs) => ({
   template: hbs`
       <OSS::Smart::Immersive::Input @value={{this.value}} @disabled={{this.disabled}} @placeholder={{this.placeholder}} @type={{this.type}}
                                @errorMessage={{this.errorMessage}} @onChange={{this.onChange}}>
@@ -125,11 +129,11 @@ const PrefixUsageTemplate = (args) => ({
   context: args
 });
 
-export const PrefixUsage = {
+export const PrefixUsage: Story = {
   render: PrefixUsageTemplate
 };
 
-const SuffixUsageTemplate = (args) => ({
+const SuffixUsageTemplate = (args: OSSSmartImmersiveInputArgs) => ({
   template: hbs`
       <OSS::Smart::Immersive::Input @value={{this.value}} @disabled={{this.disabled}} @placeholder={{this.placeholder}} @type={{this.type}}
                                @errorMessage={{this.errorMessage}} @onChange={{this.onChange}}>
@@ -141,6 +145,6 @@ const SuffixUsageTemplate = (args) => ({
   context: args
 });
 
-export const SuffixUsage = {
+export const SuffixUsage: Story = {
   render: SuffixUsageTemplate
 };

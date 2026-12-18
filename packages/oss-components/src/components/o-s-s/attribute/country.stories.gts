@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSAttributeCountry from './country.ts';
+import OSSAttributeCountry, { type OSSAttributeCountryArgs } from './country.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSAttributeCountryArgs) => ({
   template: hbs`
     <div style="padding: 12px; background: white">
       <OSS::Attribute::Country @countryCode={{this.countryCode}} />
@@ -11,11 +12,11 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSAttributeCountryArgs> = {
   countryCode: 'FR'
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Attribute::Country',
   component: OSSAttributeCountry,
   render: Template,
@@ -28,6 +29,9 @@ export default {
       }
     }
   }
-};
+} satisfies Meta<OSSAttributeCountryArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSAttributeCountryArgs>;
+
+export const Default: Story = {};

@@ -1,10 +1,11 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSSmartSkeleton from './skeleton.ts';
+import OSSSmartSkeleton, { type OSSSmartSkeletonArgs } from './skeleton.ts';
 
 const DirectionTypes = ['row', 'col', 'column'];
 
-const Template = (args) => ({
+const Template = (args: OSSSmartSkeletonArgs) => ({
   template: hbs`
     <div class="bg-color-white padding-px-6">
       <OSS::Smart::Skeleton @height={{this.height}} @width={{this.width}} @multiple={{this.multiple}} @gap={{this.gap}}
@@ -15,7 +16,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSmartSkeletonArgs> = {
   height: 200,
   width: 300,
   multiple: 1,
@@ -23,7 +24,7 @@ const defaultArgs = {
   randomize: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::Skeleton',
   component: OSSSmartSkeleton,
   render: Template,
@@ -76,7 +77,7 @@ export default {
         type: {
           summary: 'boolean'
         },
-        defaultValue: { summary: false }
+        defaultValue: { summary: 'false' }
       },
       control: { type: 'boolean' }
     },
@@ -100,6 +101,9 @@ export default {
       iframeHeight: 250
     }
   }
-};
+} satisfies Meta<OSSSmartSkeletonArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSSmartSkeletonArgs>;
+
+export const Default: Story = {};

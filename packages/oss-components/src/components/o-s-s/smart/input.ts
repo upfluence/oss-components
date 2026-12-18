@@ -5,7 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import { runSmartGradientAnimation } from '../../../utils/run-smart-gradient-animation';
 import OSSInputContainer, { type OSSInputContainerArgs } from '../input-container';
 
-interface SmartInputArgs extends Omit<OSSInputContainerArgs, 'autocomplete'> {
+export interface SmartInputArgs extends Omit<OSSInputContainerArgs, 'autocomplete'> {
   loading: boolean;
 }
 

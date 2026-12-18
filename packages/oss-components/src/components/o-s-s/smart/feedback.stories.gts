@@ -1,8 +1,9 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
-import OSSSmartFeedback from './feedback.ts';
+import OSSSmartFeedback, { type OSSSmartFeedbackArgs } from './feedback.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSSmartFeedbackArgs) => ({
   template: hbs`
     <div class="bg-color-white padding-px-6">
       <OSS::Smart::Feedback
@@ -16,14 +17,14 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSSmartFeedbackArgs> = {
   loading: false,
   collapsible: true,
   content: [{ text: 'This is feedback content.' }],
   error: null
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Smart::Feedback',
   component: OSSSmartFeedback,
   render: Template,
@@ -41,11 +42,14 @@ export default {
       url: 'https://www.figma.com/design/IuFBmVBSUpaDxFVQFJ3P6y/%F0%9F%94%B2-Define-Jaice-bubble-patterns?node-id=21647-1142'
     }
   }
-};
+} satisfies Meta<OSSSmartFeedbackArgs>;
 
-export const Default = {};
+export default meta;
+type Story = StoryObj<OSSSmartFeedbackArgs>;
 
-export const WithSections = {
+export const Default: Story = {};
+
+export const WithSections: Story = {
   args: {
     content: [
       { title: 'Risk Summary', text: 'This influencer has a low risk profile.' },
@@ -54,14 +58,14 @@ export const WithSections = {
   }
 };
 
-export const Loading = {
+export const Loading: Story = {
   args: {
     loading: true,
     content: []
   }
 };
 
-export const WithError = {
+export const WithError: Story = {
   args: {
     content: [],
     error: {

@@ -1,8 +1,15 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 
 import OSSPanelRow from './row.js';
 
-const Template = (args) => ({
+interface Args {
+  label?: string;
+  icon?: string;
+  disabled?: boolean;
+}
+
+const Template = (args: Args) => ({
   template: hbs`
     <OSS::Panel>
       <:content>
@@ -13,13 +20,13 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Args = {
   label: 'Label',
   icon: 'fa-search',
   disabled: false
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::Panel::Row',
   component: OSSPanelRow,
   render: Template,
@@ -65,6 +72,9 @@ export default {
       iframeHeight: 120
     }
   }
-};
+} satisfies Meta<Args>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<Args>;
+
+export const BasicUsage: Story = {};

@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSCurrencyInput from './currency-input.ts';
+import OSSCurrencyInput, { type OSSCurrencyInputArgs } from './currency-input.ts';
 
-const Template = (args) => ({
+const Template = (args: OSSCurrencyInputArgs) => ({
   template: hbs`
       <div style="width:270px">
         <OSS::CurrencyInput @value={{this.value}} @currency={{this.currency}} @onChange={{this.onChange}}
@@ -15,7 +16,7 @@ const Template = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: Partial<OSSCurrencyInputArgs> = {
   value: 42,
   currency: 'USD',
   disabled: false,
@@ -33,7 +34,7 @@ const defaultArgs = {
   }
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::CurrencyInput',
   component: OSSCurrencyInput,
   render: Template,
@@ -50,6 +51,9 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=8613-231391&t=4fMFcsVGXOxOKmLh-4'
     }
   }
-};
+} satisfies Meta<OSSCurrencyInputArgs>;
 
-export const BasicUsage = {};
+export default meta;
+type Story = StoryObj<OSSCurrencyInputArgs>;
+
+export const BasicUsage: Story = {};

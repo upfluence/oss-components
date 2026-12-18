@@ -1,9 +1,10 @@
 import { hbs } from 'ember-cli-htmlbars';
+import type { Meta, StoryObj } from 'ember-storybook';
 import { fn } from 'storybook/test';
 
-import OSSAccessPanel from './access-panel.ts';
+import OSSAccessPanel, { type OSSAccessPanelArgs } from './access-panel.ts';
 
-const DefaultUsageTemplate = (args) => ({
+const DefaultUsageTemplate = (args: OSSAccessPanelArgs) => ({
   template: hbs`
     <div style="width: 350px; background-color: var(--color-gray-50); padding: var(--spacing-px-24);">
       <OSS::AccessPanel
@@ -19,7 +20,7 @@ const DefaultUsageTemplate = (args) => ({
   context: args
 });
 
-const defaultArgs = {
+const defaultArgs: OSSAccessPanelArgs = {
   records: [{ label: 'foo' }, { label: 'bar' }],
   initialLoad: false,
   loading: false,
@@ -29,7 +30,7 @@ const defaultArgs = {
   onSearch: fn()
 };
 
-export default {
+const meta = {
   title: 'Components/OSS::AccessPanel',
   component: OSSAccessPanel,
   render: DefaultUsageTemplate,
@@ -46,9 +47,12 @@ export default {
       url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1475-10417&p=f&t=4fMFcsVGXOxOKmLh-0'
     }
   }
-};
+} satisfies Meta<OSSAccessPanelArgs>;
 
-const CustomContentTemplate = (args) => ({
+export default meta;
+type Story = StoryObj<OSSAccessPanelArgs>;
+
+const CustomContentTemplate = (args: OSSAccessPanelArgs) => ({
   template: hbs`
     <div style="width: 350px; background-color: var(--color-gray-50); padding: var(--spacing-px-24);">
       <OSS::AccessPanel
@@ -70,7 +74,7 @@ const CustomContentTemplate = (args) => ({
   context: args
 });
 
-const CustomLoadingStatesTemplate = (args) => ({
+const CustomLoadingStatesTemplate = (args: OSSAccessPanelArgs) => ({
   template: hbs`
     <div style="width: 350px; background-color: var(--color-gray-50); padding: var(--spacing-px-24);">
       <OSS::AccessPanel
@@ -93,26 +97,26 @@ const CustomLoadingStatesTemplate = (args) => ({
   context: args
 });
 
-export const BasicUsage = {};
+export const BasicUsage: Story = {};
 
-export const CustomContent = {
+export const CustomContent: Story = {
   render: CustomContentTemplate
 };
 
-export const SearchDisabled = {
+export const SearchDisabled: Story = {
   args: {
     onSearch: undefined
   }
 };
 
-export const LoadingState = {
+export const LoadingState: Story = {
   args: {
     loading: true,
     initialLoad: false
   }
 };
 
-export const CustomLoadingState = {
+export const CustomLoadingState: Story = {
   render: CustomLoadingStatesTemplate,
 
   args: {
