@@ -17,6 +17,7 @@ oss-components:
     placeholder: Enter your password
   phone-input:
     invalid_input: Please select your country from the selector
+    search: Search
   email-input:
     regex_error: Please enter a valid email address.
   button:
