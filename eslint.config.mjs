@@ -49,6 +49,7 @@ export default defineConfig(
         ...DEFAULT_NODE_FILES,
         '**/*.config.mjs',
         '**/.template-lintrc.js',
+        '**/.lint-todorc.js',
         '**/.storybook/main.mjs',
         'packages/*/config/**/*.js',
         'packages/*/ember-cli-build.js',

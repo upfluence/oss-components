@@ -5,6 +5,7 @@
 **/tmp
 **/storybook-static
 **/.node_modules.ember-try
+**/.lint-todo
 pnpm-lock.yaml
 packages/oss-components/README.md
 packages/oss-components/LICENSE.md
