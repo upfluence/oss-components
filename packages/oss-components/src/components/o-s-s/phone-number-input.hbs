@@ -43,7 +43,7 @@
         @items={{this.filteredCountries}}
         @onSearch={{this.onSearch}}
         @onSelect={{this.onSelect}}
-        @searchPlaceholder="Search"
+        @searchPlaceholder={{t "oss-components.phone-input.search"}}
         id={{this.portalId}}
         class={{concat "margin-top-px-0 phone-number-container__dropdown " this.dropdownAddressableClass}}
         {{on-click-outside this.onClickOutside}}
