@@ -2,7 +2,7 @@ import { jsPDF } from 'jspdf';
 import { createContext, destroyContext, domToForeignObjectSvg } from 'modern-screenshot';
 
 import corsFetch from './cors-fetch';
-import exposeCrossOriginFontFaces from './cross-origin-font-faces';
+import exposeCrossOriginFontFaces, { type FontFaceCache } from './cross-origin-font-faces';
 import type { PdfPage } from './plan-pages';
 
 export type RenderOptions = {
@@ -10,6 +10,7 @@ export type RenderOptions = {
   footer?: HTMLElement;
   scale: number;
   quality: number;
+  fontFaces: FontFaceCache;
   signal?: AbortSignal;
 };
 
@@ -177,7 +178,7 @@ async function assemblePdf(element: HTMLElement, options: RenderOptions): Promis
 }
 
 export default async function renderPdf(element: HTMLElement, options: RenderOptions): Promise<Blob> {
-  const removeFontFaces = await exposeCrossOriginFontFaces();
+  const removeFontFaces = await exposeCrossOriginFontFaces(options.fontFaces);
 
   try {
     return await assemblePdf(element, options);

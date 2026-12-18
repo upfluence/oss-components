@@ -1,5 +1,7 @@
 import corsFetch from './cors-fetch';
 
+export type FontFaceCache = Map<string, Promise<string[]>>;
+
 const FONT_FACE_RULE = /@font-face\s*{[^}]*}/g;
 const CSS_URL = /url\(\s*(['"]?)(.*?)\1\s*\)/g;
 
@@ -20,24 +22,32 @@ function toAbsoluteUrl(url: string, baseUrl: string): string {
 }
 
 async function fetchFontFaces(href: string): Promise<string[]> {
-  try {
-    const response = await corsFetch(href);
-    if (!response.ok) return [];
+  const response = await corsFetch(href);
+  if (!response.ok) throw new Error(`[utils][pdf-export] The style sheet ${href} could not be fetched.`);
 
-    const css = await response.text();
-    return (css.match(FONT_FACE_RULE) ?? []).map((rule) =>
-      rule.replace(CSS_URL, (_match, quote: string, url: string) => `url(${quote}${toAbsoluteUrl(url, href)}${quote})`)
-    );
-  } catch {
-    return [];
-  }
+  const css = await response.text();
+  return (css.match(FONT_FACE_RULE) ?? []).map((rule) =>
+    rule.replace(CSS_URL, (_match, quote: string, url: string) => `url(${quote}${toAbsoluteUrl(url, href)}${quote})`)
+  );
 }
 
-export default async function exposeCrossOriginFontFaces(): Promise<() => void> {
+function cachedFontFaces(href: string, cache: FontFaceCache): Promise<string[]> {
+  const cached = cache.get(href);
+  if (cached) return cached;
+
+  const request = fetchFontFaces(href).catch(() => {
+    cache.delete(href);
+    return [];
+  });
+  cache.set(href, request);
+  return request;
+}
+
+export default async function exposeCrossOriginFontFaces(cache: FontFaceCache): Promise<() => void> {
   const hrefs = Array.from(document.styleSheets).flatMap((sheet) =>
     sheet.href && !isReadable(sheet) ? [sheet.href] : []
   );
-  const rules = (await Promise.all(hrefs.map(fetchFontFaces))).flat();
+  const rules = (await Promise.all(hrefs.map((href) => cachedFontFaces(href, cache)))).flat();
   if (rules.length === 0) return () => {};
 
   const style = document.createElement('style');
