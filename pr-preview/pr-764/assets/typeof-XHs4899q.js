@@ -1,0 +1,1 @@
+import{n as o}from"./rolldown-runtime-Db735jMf.js";function t(o){return t="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(o){return typeof o}:function(o){return o&&"function"==typeof Symbol&&o.constructor===Symbol&&o!==Symbol.prototype?"symbol":typeof o},t(o)}function n(){return(n=o(()=>{}))()}export{n,t};
