@@ -8,7 +8,7 @@
       class="upf-badge upf-badge--shape-round upf-badge--size-md"
     />
   {{else if @image}}
-    <img class="upf-badge upf-badge--size-md upf-badge--shape-round" src={{@image}} alt="banner" />
+    <img class="upf-badge upf-badge--size-md upf-badge--shape-round" src={{@image}} alt="" role="presentation" />
   {{/if}}
   <div class="fx-col fx-1 {{if (not-eq @size 'sm') 'fx-gap-px-3'}}">
     {{#if @title}}
