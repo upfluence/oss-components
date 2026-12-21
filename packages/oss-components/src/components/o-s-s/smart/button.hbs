@@ -4,6 +4,7 @@
     type="button"
     class={{this.computedSmartClasses}}
     disabled={{@disabled}}
+    aria-label={{if this.isCircle @label}}
     {{did-insert this.didInsert}}
     {{on "click" this.onclick}}
   >
