@@ -35,7 +35,8 @@ module.exports = {
 };
 ```
 
-In a project that already has bare strings, record them as todos once, and commit the `.lint-todo` folder:
+Before generating todos, create the `.lint-todorc.js` configuration shown below to disable decay. Then record existing
+bare strings as todos and commit the `.lint-todo` folder:
 
 ```bash
 pnpm exec ember-template-lint . --update-todo
