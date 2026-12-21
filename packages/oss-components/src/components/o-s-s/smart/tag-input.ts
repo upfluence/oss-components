@@ -53,10 +53,7 @@ export default class OSSSmartTagInput extends Component<OSSSmartTagInputSignatur
 
     if (isBlank(this.inputValue)) classes.push('tag-input--empty');
 
-    if (this.args.hasError) {
-      console.log('input has error');
-      classes.push('tag-input--error');
-    }
+    if (this.args.hasError) classes.push('tag-input--error');
     return classes.join(' ');
   }
 
