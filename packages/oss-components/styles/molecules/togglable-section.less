@@ -21,8 +21,12 @@
     }
   }
 
-  .header-block:hover {
+  .header-block:not(.header-block--static):hover {
     background-color: var(--color-gray-50);
+  }
+
+  .header-block--static {
+    cursor: default;
   }
 
   &--size-sm {

@@ -3,7 +3,8 @@
     class="header-block fx-row
       {{this.paddingClass}}
       fx-gap-px-12 fx-xalign-center width-pc-100 inner-header
-      {{if @toggled 'background-color-gray-50'}}"
+      {{if @toggled 'background-color-gray-50'}}
+      {{unless this.isSwitchable 'header-block--static'}}"
     {{on "click" this.onHeaderClick}}
     role="button"
   >
