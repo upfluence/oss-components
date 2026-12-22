@@ -18,11 +18,11 @@ type IconSpec = OSSIconArgs & {
 
 interface OSSInfiniteSelectOptionComponentSignature {
   Args: {
-    /** Optional avatar displayed before the title. Object with properties: image, initials, size, loading */
+    /** Optional avatar displayed before the title */
     prefixAvatar?: OSSAvatarArgs;
-    /** Optional badge displayed before the title. Object with properties: icon, image, text, skin, plain, size */
+    /** Optional badge displayed before the title */
     prefixBadge?: OSSBadgeArgs;
-    /** Optional icon displayed before the title. Object with properties: icon, style, tooltip */
+    /** Optional icon displayed before the title */
     prefixIcon?: IconSpec;
     /** Optional country flag displayed before the title. Use alpha2 country code (e.g., "US", "FR") */
     prefixCountry?: CountryData['alpha2'];
@@ -31,17 +31,14 @@ interface OSSInfiniteSelectOptionComponentSignature {
     title: ReturnType<IntlService['t']>;
     /** Optional subtitle text displayed below the title */
     subtitle?: ReturnType<IntlService['t']>;
-    /** Optional icon displayed after the title. Object with properties: icon, style, tooltip */
+    /** Optional icon displayed after the title */
     icon?: IconSpec;
 
     /** Optional hint text displayed at the end of the option */
     suffixHint?: ReturnType<IntlService['t']>;
-    /**
-     * Optional tag displayed at the end of the option. Object with properties: label, skin, icon, suffixIcon,
-     * hasEllipsis, plain, htmlSafe, size
-     */
+    /** Optional tag displayed at the end of the option */
     suffixTag?: OSSTagArgs;
-    /** Optional icon displayed at the very end of the option. Object with properties: icon, style, tooltip */
+    /** Optional icon displayed at the very end of the option */
     suffixIcon?: IconSpec;
 
     /**

@@ -367,8 +367,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       ember-storybook:
-        specifier: ^0.5.1
-        version: 0.5.1(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8)
+        specifier: ^0.7.0
+        version: 0.7.0(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8)
       ember-template-lint:
         specifier: ^3.15.0
         version: 3.16.0
@@ -5214,11 +5214,11 @@ packages:
     peerDependencies:
       '@glimmer/component': '>= 1.1.2'
 
-  ember-storybook@0.5.1:
-    resolution: {integrity: sha512-fNaz9Q/Zh9QXcWAaxUq8RgT9g/Z1SfOa+tIV6H8o8Q8U5QE2SRsBVkhHyRdE1wBamFkD9UHL9u5xloR6hHUr9A==}
+  ember-storybook@0.7.0:
+    resolution: {integrity: sha512-D8Qnk4LOQkk38XZ3oTTr3GwiSQKY+YFOk2gqxxegx2wQWCE3mqJN3LTH2QP9HSrQeneg4Dc+SP3I7bvWwXfG1g==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
-      storybook: ^10.0.0
+      storybook: ^10.5.0
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
 
   ember-template-lint@3.16.0:
@@ -13092,14 +13092,14 @@ snapshots:
       '@types/ember__array': 4.0.10(@babel/core@7.29.13)
       '@types/ember__component': 4.0.22(@babel/core@7.29.13)
       '@types/ember__controller': 4.0.12(@babel/core@7.29.13)
-      '@types/ember__debug': 4.0.8
-      '@types/ember__engine': 4.0.11
+      '@types/ember__debug': 4.0.8(@babel/core@7.29.13)
+      '@types/ember__engine': 4.0.11(@babel/core@7.29.13)
       '@types/ember__error': 4.0.6
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__polyfills': 4.0.6
       '@types/ember__routing': 4.0.21(@babel/core@7.29.13)
       '@types/ember__runloop': 4.0.10(@babel/core@7.29.13)
-      '@types/ember__service': 4.0.9
+      '@types/ember__service': 4.0.9(@babel/core@7.29.13)
       '@types/ember__string': 3.0.15
       '@types/ember__template': 4.0.7
       '@types/ember__test': 4.0.6(@babel/core@7.29.13)
@@ -13114,7 +13114,7 @@ snapshots:
     dependencies:
       '@glimmer/component': 1.1.2(@babel/core@7.29.13)
       '@types/ember': 4.0.11(@babel/core@7.29.13)
-      '@types/ember__engine': 4.0.11
+      '@types/ember__engine': 4.0.11(@babel/core@7.29.13)
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__owner': 4.0.9
       '@types/ember__routing': 4.0.21(@babel/core@7.29.13)
@@ -13149,16 +13149,22 @@ snapshots:
       - supports-color
     optional: true
 
-  '@types/ember__debug@4.0.8':
+  '@types/ember__debug@4.0.8(@babel/core@7.29.13)':
     dependencies:
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__owner': 4.0.9
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
     optional: true
 
-  '@types/ember__engine@4.0.11':
+  '@types/ember__engine@4.0.11(@babel/core@7.29.13)':
     dependencies:
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
       '@types/ember__owner': 4.0.9
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
     optional: true
 
   '@types/ember__error@4.0.6':
@@ -13184,7 +13190,7 @@ snapshots:
       '@types/ember': 4.0.11(@babel/core@7.29.13)
       '@types/ember__controller': 4.0.12(@babel/core@7.29.13)
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
-      '@types/ember__service': 4.0.9
+      '@types/ember__service': 4.0.9(@babel/core@7.29.13)
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
@@ -13198,9 +13204,12 @@ snapshots:
       - supports-color
     optional: true
 
-  '@types/ember__service@4.0.9':
+  '@types/ember__service@4.0.9(@babel/core@7.29.13)':
     dependencies:
       '@types/ember__object': 4.0.12(@babel/core@7.29.13)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
     optional: true
 
   '@types/ember__string@3.0.15':
@@ -15948,12 +15957,12 @@ snapshots:
       - rsvp
       - supports-color
 
-  ember-storybook@0.5.1(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8):
+  ember-storybook@0.7.0(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8):
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@18.2.54)(react@18.3.1)
       '@storybook/builder-vite': 10.6.7(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(vite@8.3.8)
       '@storybook/global': 5.0.0
-      content-tag: 4.2.0
+      content-tag: 4.3.0
       ember-modifier: 4.3.0(@babel/core@7.29.13)
       oxc-parser: 0.153.0
       storybook: 10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1)
@@ -21536,7 +21545,7 @@ snapshots:
 
   typedoc-plugin-ember@0.0.3(typedoc@0.28.20(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
-      content-tag: 4.2.0
+      content-tag: 4.3.0
       typedoc: 0.28.20(typescript@5.9.3)
       typescript: 5.9.3
 

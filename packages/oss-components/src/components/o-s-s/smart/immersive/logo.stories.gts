@@ -49,19 +49,15 @@ export default {
     iconName: {
       name: 'Icon Name',
       description: 'Name of the icon to display, concatenated with iconColor to form "iconName:iconColor"',
-      control: {
-        type: 'select',
-        options: LOGO_ICONS
-      },
+      options: LOGO_ICONS,
+      control: { type: 'select' },
       table: { category: '@icon' }
     },
     iconColor: {
       name: 'Icon Color',
       description: 'Color of the icon to display, concatenated with iconName to form "iconName:iconColor"',
-      control: {
-        type: 'select',
-        options: LOGO_COLORS
-      },
+      options: LOGO_COLORS,
+      control: { type: 'select' },
       table: { category: '@icon' }
     }
   },
