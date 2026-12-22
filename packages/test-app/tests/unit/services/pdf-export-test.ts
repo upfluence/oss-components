@@ -67,6 +67,14 @@ module('Unit | Service | pdf-export', (hooks) => {
       assert.true(this.saveStub.calledOnceWithExactly(sinon.match.instanceOf(Blob), 'report.pdf'));
     });
 
+    test('it saves the PDF when the page is hidden and animation frames are paused', async function (this: TestContext, assert) {
+      sinon.stub(window, 'requestAnimationFrame').returns(0);
+
+      await this.service.export(this.report, { fileName: 'report.pdf' });
+
+      assert.true(this.saveStub.calledOnceWithExactly(sinon.match.instanceOf(Blob), 'report.pdf'));
+    });
+
     test('it rejects without saving when the footer is taller than a page', async function (this: TestContext, assert) {
       const footer = document.createElement('div');
       footer.setAttribute('style', 'width: 400px; height: 600px;');
