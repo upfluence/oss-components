@@ -367,8 +367,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       ember-storybook:
-        specifier: ^0.6.0
-        version: 0.6.0(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8)
+        specifier: ^0.7.0
+        version: 0.7.0(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8)
       ember-template-lint:
         specifier: ^3.15.0
         version: 3.16.0
@@ -5214,8 +5214,8 @@ packages:
     peerDependencies:
       '@glimmer/component': '>= 1.1.2'
 
-  ember-storybook@0.6.0:
-    resolution: {integrity: sha512-WuD6JTBJD2AD5O7ffv5QOK5WX/cFswrXeI7pAReffhTI7pxBB+6L+Hr3MLCmnNvFloaVxkFedJ0pwN5hBWLndQ==}
+  ember-storybook@0.7.0:
+    resolution: {integrity: sha512-D8Qnk4LOQkk38XZ3oTTr3GwiSQKY+YFOk2gqxxegx2wQWCE3mqJN3LTH2QP9HSrQeneg4Dc+SP3I7bvWwXfG1g==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
       storybook: ^10.5.0
@@ -15957,7 +15957,7 @@ snapshots:
       - rsvp
       - supports-color
 
-  ember-storybook@0.6.0(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8):
+  ember-storybook@0.7.0(@babel/core@7.29.13)(@types/react@18.2.54)(react@18.3.1)(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(typescript@5.9.3)(vite@8.3.8):
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@18.2.54)(react@18.3.1)
       '@storybook/builder-vite': 10.6.7(storybook@10.6.7(@types/react@18.2.54)(prettier@3.8.3)(react@18.3.1))(vite@8.3.8)
