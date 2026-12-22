@@ -29,6 +29,10 @@ export default {
       description: {
         component: 'A Panel component to display links & row components'
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=3-5654'
     }
   }
 };

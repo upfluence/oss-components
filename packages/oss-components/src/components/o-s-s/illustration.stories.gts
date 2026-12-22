@@ -23,6 +23,10 @@ export default {
       description: {
         component: 'A component that loads/diplays svg files'
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-12260'
     }
   }
 };

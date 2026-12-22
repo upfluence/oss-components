@@ -98,6 +98,10 @@ export default {
         component: 'Component used to create a smart skeleton effect.'
       },
       iframeHeight: 250
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-14624'
     }
   }
 };

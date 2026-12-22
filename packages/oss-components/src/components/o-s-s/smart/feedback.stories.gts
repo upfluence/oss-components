@@ -38,7 +38,7 @@ export default {
     },
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/IuFBmVBSUpaDxFVQFJ3P6y/%F0%9F%94%B2-Define-Jaice-bubble-patterns?node-id=21647-1142'
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-14510'
     }
   }
 };

@@ -28,6 +28,10 @@ export default {
       description: {
         component: `A header for the side panel component.`
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-16576'
     }
   }
 };
