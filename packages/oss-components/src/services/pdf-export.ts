@@ -18,9 +18,13 @@ const RENDER_SCALE = 2;
 const JPEG_QUALITY = 0.92;
 const IMAGE_DECODE_TIMEOUT = 5000;
 const OBJECT_URL_LIFETIME = 60_000;
+const HIDDEN_PAGE_FRAME_DELAY = 100;
 
 function nextFrame(): Promise<void> {
-  return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+  return Promise.race([
+    new Promise<void>((resolve) => requestAnimationFrame(() => resolve())),
+    new Promise<void>((resolve) => setTimeout(resolve, HIDDEN_PAGE_FRAME_DELAY))
+  ]);
 }
 
 function decodeImage(image: HTMLImageElement): Promise<void> {
