@@ -63,6 +63,10 @@ export default {
         component: 'Row component to display within a panel'
       },
       iframeHeight: 120
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=3-5526'
     }
   }
 };

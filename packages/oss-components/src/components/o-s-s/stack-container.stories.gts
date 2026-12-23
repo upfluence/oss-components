@@ -38,6 +38,10 @@ export default {
         component:
           'A stack container component that allows stacking elements in a row or column with customizable styles.'
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-16634'
     }
   }
 };
