@@ -16,6 +16,7 @@ export type RenderOptions = {
 
 const A4_WIDTH_PT = 595.28;
 const A4_HEIGHT_PT = 841.89;
+const PAGE_IMAGE_ALIAS = 'oss-pdf-export-page';
 const FOOTER_IMAGE_ALIAS = 'oss-pdf-export-footer';
 const USER_AGENT = navigator.userAgent;
 const NEEDS_REDRAW =
@@ -165,7 +166,7 @@ async function assemblePdf(element: HTMLElement, options: RenderOptions): Promis
 
       const height = page.bottom - page.top;
       const jpeg = await rasterize(image, { top: page.top, width, height, redraws }, options);
-      pdf.addImage(jpeg, 'JPEG', 0, 0, A4_WIDTH_PT, height * (A4_WIDTH_PT / width));
+      pdf.addImage(jpeg, 'JPEG', 0, 0, A4_WIDTH_PT, height * (A4_WIDTH_PT / width), `${PAGE_IMAGE_ALIAS}-${index}`);
 
       if (footerJpeg)
         pdf.addImage(footerJpeg, 'JPEG', 0, A4_HEIGHT_PT - footerHeight, A4_WIDTH_PT, footerHeight, FOOTER_IMAGE_ALIAS);
