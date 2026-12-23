@@ -576,6 +576,41 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
             .isFocused();
         });
 
+        module('when the new items are displayed before the current row', function (hooks) {
+          hooks.beforeEach(function () {
+            this.onSelect = sinon.stub();
+            this.state = new ItemsState(FAKE_DATA_GROUPED.slice(0, 4));
+          });
+
+          test('On keydown Enter it should select the current row', async function (assert) {
+            await renderWithItemsState();
+            await focusLettuceAndLoadMore(this.state);
+
+            await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+            assert.true(this.onSelect.calledOnceWithExactly(FAKE_DATA_GROUPED[1]));
+          });
+
+          test('On keydown ArrowDown it should focus the row after the current one', async function (assert) {
+            await renderWithItemsState();
+            await focusLettuceAndLoadMore(this.state);
+
+            await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+
+            assert
+              .dom('[data-control-name="infinite-select-group-vegetable"] .upf-infinite-select__item:nth-of-type(2)')
+              .isFocused();
+          });
+
+          async function focusLettuceAndLoadMore(state) {
+            await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+            await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+
+            state.items = FAKE_DATA_GROUPED;
+            await waitFor('.upf-infinite-select__item', { count: 7 });
+          }
+        });
+
         async function renderWithItemsState() {
           await render(
             hbs`<OSS::InfiniteSelect @items={{this.state.items}} @inline={{false}} @searchEnabled={{false}}
