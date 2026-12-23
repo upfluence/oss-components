@@ -1,0 +1,1 @@
+import{n as r}from"./rolldown-runtime-Db735jMf.js";import{i as s,n as a,r as o}from"./iframe-BEbg2Xjk.js";function i(){return(i=r(()=>{o()}))()}i();export{s as Figspec,a as default};
