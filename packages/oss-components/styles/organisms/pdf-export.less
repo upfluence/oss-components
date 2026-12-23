@@ -1,0 +1,20 @@
+.oss-pdf-export {
+  position: fixed;
+  top: 0;
+  left: -100000px;
+  pointer-events: none;
+
+  &__page,
+  &__footer {
+    position: relative;
+    contain: layout;
+    background-color: var(--color-white);
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

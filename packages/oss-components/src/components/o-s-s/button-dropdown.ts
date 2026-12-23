@@ -24,6 +24,11 @@ export interface OSSButtonDropdownArgs {
    * @default 'md'
    */
   size?: 'sm' | 'md';
+  /**
+   * Replaces the icon with a spinner, and blocks opening the dropdown and the main action
+   * @default false
+   */
+  loading?: boolean;
   /** An action that is triggered on click in the left part of the button. */
   mainAction?(): void;
 }
@@ -60,6 +65,8 @@ export default class OSSButtonDropdown extends Component<OSSButtonDropdownSignat
 
     computedClasses.push(`oss-button-dropdown--${this.args.size ?? 'md'}`);
 
+    if (this.args.loading) computedClasses.push('oss-button-dropdown--loading');
+
     return computedClasses.join(' ');
   }
 
@@ -68,6 +75,8 @@ export default class OSSButtonDropdown extends Component<OSSButtonDropdownSignat
     if (!this.args.mainAction) return;
 
     event.stopPropagation();
+    if (this.args.loading) return;
+
     this.args.mainAction();
   }
 
@@ -79,6 +88,9 @@ export default class OSSButtonDropdown extends Component<OSSButtonDropdownSignat
   @action
   toggleDropdown(event: MouseEvent): void {
     event.stopPropagation();
+
+    if (this.args.loading && !this.displayDropdown) return;
+
     this.displayDropdown = !this.displayDropdown;
   }
 
