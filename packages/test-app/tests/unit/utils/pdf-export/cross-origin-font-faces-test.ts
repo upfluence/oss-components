@@ -79,14 +79,31 @@ module('Unit | Utility | pdf-export/cross-origin-font-faces', (hooks) => {
       assert.strictEqual(exposedStyles().length, 0);
     });
 
-    test('it refetches the style sheet without cache when the cached copy is rejected', async function (this: TestContext, assert) {
+    test('it reloads the same URL when the cached copy is rejected', async function (this: TestContext, assert) {
       this.fetch.onFirstCall().rejects(new TypeError('Failed to fetch'));
       this.fetch.onSecondCall().resolves(new Response(SHEET_CSS));
 
       await exposeCrossOriginFontFaces(this.cache);
 
+      assert.deepEqual(this.fetch.args, [
+        [SHEET_URL, { mode: 'cors', cache: 'force-cache' }],
+        [SHEET_URL, { mode: 'cors', cache: 'reload' }]
+      ]);
+      assert.deepEqual(
+        exposedStyles().map((style) => style.textContent),
+        [EXPOSED_RULES]
+      );
+    });
+
+    test('it changes the URL when reloading the same one is rejected too', async function (this: TestContext, assert) {
+      this.fetch.onFirstCall().rejects(new TypeError('Failed to fetch'));
+      this.fetch.onSecondCall().rejects(new TypeError('Failed to fetch'));
+      this.fetch.onThirdCall().resolves(new Response(SHEET_CSS));
+
+      await exposeCrossOriginFontFaces(this.cache);
+
       assert.true(
-        this.fetch.secondCall.calledWithExactly(
+        this.fetch.thirdCall.calledWithExactly(
           sinon.match(/^https:\/\/cdn\.test\/fa\/css\/all\.min\.css\?pdf-export=\d+$/),
           {
             mode: 'cors',
