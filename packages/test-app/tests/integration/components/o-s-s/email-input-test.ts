@@ -1,6 +1,7 @@
 import { render, setupOnerror, typeIn, triggerKeyEvent } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
+import { addTranslations, setLocale } from 'ember-intl/test-support';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
 import sinon from 'sinon';
@@ -18,6 +19,19 @@ module('Integration | Component | o-s-s/email-input', function (hooks) {
   test('it renders the @placeholder', async function (assert) {
     await render(hbs`<OSS::EmailInput @value="" @placeholder="test" />`);
     assert.dom('.oss-input-container input').hasProperty('placeholder', 'test');
+  });
+
+  test('it renders the translated placeholder when no @placeholder is passed', async function (assert) {
+    await addTranslations('fr-fr', {
+      'oss-components': { 'email-input': { placeholder: 'ex. : jean.dupont@exemple.fr' } }
+    });
+    await render(hbs`<OSS::EmailInput @value="" />`);
+
+    assert.dom('.oss-input-container input').hasProperty('placeholder', 'e.g., john.doe@example.com');
+
+    await setLocale(['fr-fr', 'en-us']);
+
+    assert.dom('.oss-input-container input').hasProperty('placeholder', 'ex. : jean.dupont@exemple.fr');
   });
 
   test('it displays the error message when the @errorMessage is non-empty', async function (assert) {
@@ -52,6 +66,21 @@ module('Integration | Component | o-s-s/email-input', function (hooks) {
     await render(hbs`<OSS::EmailInput @value={{this.value}} />`);
     await typeIn('input', 'foo@f');
     assert.dom('.text-color-error').hasText('Please enter a valid email address.');
+  });
+
+  test('If the email regex isnt matched, the error message follows a locale switch in place', async function (assert) {
+    await addTranslations('fr-fr', {
+      'oss-components': { 'email-input': { regex_error: 'Veuillez saisir une adresse e-mail valide.' } }
+    });
+    this.value = '';
+    await render(hbs`<OSS::EmailInput @value={{this.value}} />`);
+    await typeIn('input', 'foo@f');
+
+    assert.dom('.text-color-error').hasText('Please enter a valid email address.');
+
+    await setLocale(['fr-fr', 'en-us']);
+
+    assert.dom('.text-color-error').hasText('Veuillez saisir une adresse e-mail valide.');
   });
 
   test('If the email regex is matched, and the @validates method is passed, then the status of the validation is returned', async function (assert) {
