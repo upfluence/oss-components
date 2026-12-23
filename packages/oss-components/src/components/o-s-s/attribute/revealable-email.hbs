@@ -18,7 +18,7 @@
   </:label>
   <:value>
     <div class="fx-row fx-xalign-center fx-gap-px-6">
-      <span class="fx-1">•••••@••••.•••</span>
+      <span class="fx-1">{{this.maskedEmail}}</span>
       {{#if this.loading}}
         <OSS::Icon @icon="fa-circle-notch fa-spin" />
       {{else if this.displayLockIcon}}

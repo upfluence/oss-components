@@ -27,6 +27,7 @@ export interface OSSAttributeRevealableEmailSignature {
 export default class OSSAttributeRevealableEmail extends Component<OSSAttributeRevealableEmailSignature> {
   @service declare intl: IntlService;
   @tracked loading: boolean = false;
+  maskedEmail: string = '•••••@••••.•••';
 
   constructor(owner: Owner, args: OSSAttributeRevealableEmailArgs) {
     super(owner, args);

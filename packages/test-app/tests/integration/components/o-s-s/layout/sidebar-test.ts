@@ -43,6 +43,7 @@ module('Integration | Component | o-s-s/layout/sidebar', function (hooks) {
 
       assert.dom('.oss-sidebar-container .logo-container img').hasAttribute('src', '/assets/images/brand-icon.svg');
       assert.dom('.oss-sidebar-container .logo-container a').hasAttribute('href', '/home');
+      assert.dom('.oss-sidebar-container .logo-container img').hasAttribute('alt', 'Home');
     });
 
     test('it properly renders the homeParameters.tooltip when present', async function (assert) {

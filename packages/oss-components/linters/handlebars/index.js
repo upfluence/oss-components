@@ -25,7 +25,7 @@ module.exports = {
         'no-action': false,
         'no-nested-interactive': false,
         'no-yield-only': false,
-        'no-bare-strings': false
+        'no-bare-strings': true
       }
     }
   }

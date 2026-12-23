@@ -13,6 +13,7 @@ module('Integration | Component | o-s-s/smart/button', function (hooks) {
     await render(hbs`<OSS::Smart::Button @icon="fab fa-facebook" @label="Label" />`);
 
     assert.dom('.upf-smart-btn span').hasText('Label');
+    assert.dom('.upf-smart-btn').doesNotHaveAttribute('aria-label');
   });
 
   test('it renders the icon when present', async function (assert) {
@@ -131,6 +132,13 @@ module('Integration | Component | o-s-s/smart/button', function (hooks) {
       await render(hbs`<OSS::Smart::Button @circle="true" @label="Test" />`);
 
       assert.dom('.upf-smart-square-btn').exists();
+    });
+
+    test('it names the button after its hidden label', async function (assert) {
+      await render(hbs`<OSS::Smart::Button @circle="true" @icon="fab fa-facebook" @label="Test" />`);
+
+      assert.dom('.upf-smart-square-btn span').doesNotExist();
+      assert.dom('.upf-smart-square-btn').hasAttribute('aria-label', 'Test');
     });
 
     test('if the icon and label are present, it renders only the icon', async function (assert) {

@@ -108,6 +108,7 @@ oss-components:
           message: Your changes have been saved.
   sidebar:
     collapse: Collapse
+    home: Home
   smart:
     feedback:
       retry: Retry

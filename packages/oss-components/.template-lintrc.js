@@ -7,6 +7,7 @@ module.exports = {
 
   rules: {
     'u-template-lint/no-bare-button': 'error',
+    'no-bare-strings': 'error',
     // Disabled: in v3 this rule also flags `keydown`, which is a known false positive. The rule enforces WCAG F101,
     // which only covers pointer-down events (mousedown / pointerdown) and never the keyboard. Upstream narrowed it
     // accordingly and renamed it `no-pointer-down-event-binding` in v5.0.0 (PR ember-template-lint#2054), so the
