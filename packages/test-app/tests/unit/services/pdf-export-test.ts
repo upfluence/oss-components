@@ -9,6 +9,7 @@ import type PdfExportService from '@upfluence/oss-components/services/pdf-export
 import { setupToast } from '@upfluence/oss-components/test-support';
 
 const PAGE_OBJECT = /\/Type \/Page\b(?!s)/g;
+const IMAGE_OBJECT = /\/Subtype \/Image\b/g;
 
 function buildReport(): HTMLElement {
   const root = document.createElement('div');
@@ -53,6 +54,18 @@ module('Unit | Service | pdf-export', (hooks) => {
       assert.strictEqual(blob.type, 'application/pdf');
       assert.true(text.startsWith('%PDF-'));
       assert.strictEqual(text.match(PAGE_OBJECT)?.length, 3);
+    });
+
+    test('it embeds one image per page, even when the pages look the same', async function (this: TestContext, assert) {
+      this.report.querySelectorAll('div').forEach((section: HTMLElement) => {
+        section.style.background = '#5d5fef';
+        section.textContent = 'Section';
+      });
+
+      await this.service.export(this.report, { fileName: 'report.pdf' });
+
+      const text = await readText(this.saveStub.firstCall.args[0]);
+      assert.strictEqual(text.match(IMAGE_OBJECT)?.length, 3);
     });
 
     test('it loads the lazy images of the element before the capture', async function (this: TestContext, assert) {
