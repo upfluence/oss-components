@@ -38,7 +38,7 @@ export default {
       description: 'Reports a close request to the caller.',
       table: {
         category: 'Actions',
-        type: { summary: '(event) => void' }
+        type: { summary: '() => void' }
       }
     },
     onAfterClose: {
@@ -57,7 +57,7 @@ export default {
     },
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/KERttQw7z9JRd1eU2P9HYp/Provide-Webhooks-for-Upfluence-Customers?node-id=45-561906'
+      url: 'https://www.figma.com/file/KERttQw7z9JRd1eU2P9HYp/Provide-Webhooks-for-Upfluence-Customers?node-id=45-561906'
     }
   }
 };

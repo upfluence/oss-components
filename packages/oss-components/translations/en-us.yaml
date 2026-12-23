@@ -1,4 +1,6 @@
 oss-components:
+  fullscreen-modal:
+    close: Close
   badge:
     image_alt: Badge Icon
   infinite-select:

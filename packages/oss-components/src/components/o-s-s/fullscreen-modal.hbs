@@ -1,40 +1,38 @@
-<div
-  class="oss-fullscreen-modal-backdrop
-    {{if @isOpen 'oss-fullscreen-modal-backdrop--open' 'oss-fullscreen-modal-backdrop--closed'}}"
-  aria-hidden={{if @isOpen "false" "true"}}
-  {{did-insert this.initialize}}
-  {{did-update this.handleOpenState @isOpen}}
-  {{will-destroy this.onDestroy}}
-  {{on "animationend" this.handleAnimationEnd}}
-  ...attributes
->
-  <section class="oss-fullscreen-modal" role="dialog" aria-modal="true" tabindex="-1">
-    <header class="oss-fullscreen-modal__header">
-      {{#if (has-block "header")}}
-        {{yield to="header"}}
-      {{/if}}
-      <OSS::Icon
-        @style="solid"
-        @icon="fa-times"
-        class="oss-fullscreen-modal__close"
-        role="button"
-        aria-label="Close"
-        tabindex="0"
-        data-control-name="fullscreen-modal-close-button"
-        {{on "click" this.closeModal}}
-      />
-    </header>
-
-    <div class="oss-fullscreen-modal__content">
-      {{#if (has-block "content")}}
-        {{yield to="content"}}
-      {{/if}}
-    </div>
-
-    {{#if (has-block "footer")}}
-      <footer class="oss-fullscreen-modal__footer">
-        {{yield to="footer"}}
-      </footer>
-    {{/if}}
-  </section>
+<div class="oss-fullscreen-modal-container" {{did-update this.handleOpenState @isOpen}} ...attributes>
+  {{#if this.isMounted}}
+    {{#in-element this.portalTarget insertBefore=null}}
+      <section
+        class="oss-fullscreen-modal {{if @isOpen 'oss-fullscreen-modal--open' 'oss-fullscreen-modal--closed'}}"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={{this.headerId}}
+        tabindex="-1"
+        {{did-insert this.initializeFullscreen}}
+        {{will-destroy this.onDestroy}}
+        {{on "animationend" this.handleAnimationEnd}}
+      >
+        <header class="oss-fullscreen-modal__header">
+          <div id={{this.headerId}}>{{yield to="header"}}</div>
+          {{! template-lint-disable u-template-lint/no-bare-button}}
+          <button
+            type="button"
+            class="oss-fullscreen-modal__close"
+            aria-label={{t "oss-components.fullscreen-modal.close"}}
+            data-control-name="fullscreen-modal-close-button"
+            {{on "click" @onClose}}
+          >
+            <OSS::Icon @style="solid" @icon="fa-times" />
+          </button>
+        </header>
+        <div class="oss-fullscreen-modal__content">
+          {{yield to="content"}}
+        </div>
+        {{#if (has-block "footer")}}
+          <footer class="oss-fullscreen-modal__footer">
+            {{yield to="footer"}}
+          </footer>
+        {{/if}}
+      </section>
+    {{/in-element}}
+  {{/if}}
 </div>
