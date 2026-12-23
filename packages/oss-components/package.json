@@ -359,6 +359,7 @@
       "./modifiers/register-form-field.js": "./dist/_app_/modifiers/register-form-field.js",
       "./modifiers/required-input.js": "./dist/_app_/modifiers/required-input.js",
       "./modifiers/scroll-shadow.js": "./dist/_app_/modifiers/scroll-shadow.js",
+      "./modifiers/scroll-up-handler.js": "./dist/_app_/modifiers/scroll-up-handler.js",
       "./modifiers/text-carousel.js": "./dist/_app_/modifiers/text-carousel.js",
       "./services/asset-map.js": "./dist/_app_/services/asset-map.js",
       "./services/base-uploader.js": "./dist/_app_/services/base-uploader.js",
