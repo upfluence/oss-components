@@ -556,9 +556,8 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
 
           this.state.items = FAKE_DATA;
-          await settled();
+          await waitFor('.upf-infinite-select__item', { count: 11 });
 
-          assert.dom('.upf-infinite-select__item').exists({ count: 11 });
           assert.dom('.upf-infinite-select__item:nth-of-type(2)').isFocused();
         });
 
@@ -568,9 +567,8 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
 
           this.state.items = FAKE_DATA_GROUPED;
-          await settled();
+          await waitFor('.upf-infinite-select__item', { count: 7 });
 
-          assert.dom('.upf-infinite-select__item').exists({ count: 7 });
           assert
             .dom('[data-control-name="infinite-select-group-fruit"] .upf-infinite-select__item:nth-of-type(2)')
             .isFocused();
