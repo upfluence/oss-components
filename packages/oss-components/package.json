@@ -1,6 +1,6 @@
 {
   "name": "@upfluence/oss-components",
-  "version": "5.2.6",
+  "version": "5.2.7",
   "repository": "https://github.com/upfluence/oss-components",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
