@@ -56,6 +56,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::ContextMenu',
+  tags: ['autodocs'],
   component: OSSContextMenu,
   render: Template,
   args: defaultArgs,
@@ -73,10 +74,18 @@ export default {
           'The `OSS::ContextMenu` component provides a button that, when clicked, displays a context menu with various options. It supports nested sub-menus, loading states, and customizable appearance through skins and sizes.'
       }
     },
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=3-5697'
-    }
+    design: [
+      {
+        type: 'figma',
+        name: 'Component',
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=3-5697'
+      },
+      {
+        type: 'figma',
+        name: "Do's & Don'ts",
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=465-3524'
+      }
+    ]
   }
 };
 
