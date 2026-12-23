@@ -71,6 +71,15 @@ function __hbsSource(template, source) {
   };
 }
 
+// ember-storybook 0.7.0 keys the stories outside this project as `./../…` where Storybook says `../…`, so their docs pages
+// can't find the component's signature. Remove once fixed upstream.
+function storyDataPaths() {
+  return {
+    name: 'test-app:story-data-paths',
+    transform: (code, id) => (id === '\0virtual:ember-storybook' ? code.replaceAll('"./../', '"../') : null)
+  };
+}
+
 export default {
   framework: 'ember-storybook',
 
@@ -99,6 +108,7 @@ export default {
         plugins: [
           resolveStorybookTest,
           storyHbsSource(),
+          storyDataPaths(),
           // Storybook builds with a relative base, so the same build works from any folder (`/v5.2/`, PR previews).
           ...config.plugins
             .flat(Infinity)
