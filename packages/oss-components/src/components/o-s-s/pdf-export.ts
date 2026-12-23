@@ -27,8 +27,11 @@ export interface OSSPdfExportArgs {
 export interface OSSPdfExportSignature {
   Args: OSSPdfExportArgs;
   Blocks: {
-    /** The content exported to the PDF. It calls the yielded `ready` action once it is fully rendered. */
-    content: [{ ready: () => void }];
+    /**
+     * The content exported to the PDF. It calls the yielded `ready` action once it is fully rendered,
+     * or `failed` when it cannot be, so that no incomplete file is downloaded.
+     */
+    content: [{ ready: () => void; failed: (error: unknown) => void }];
     /** Optional footer repeated at the bottom of every page */
     footer: [];
   };
@@ -79,11 +82,20 @@ export default class OSSPdfExport extends Component<OSSPdfExportSignature> {
 
   @action
   ready(): void {
-    if (this.started) return;
+    if (this.started || this.isFinished) return;
 
     this.started = true;
     this.restartTimeout();
     next(this, this.capture);
+  }
+
+  @action
+  fail(error: unknown): void {
+    if (this.isFinished) return;
+
+    clearTimeout(this.timeoutId);
+    this.controller.abort();
+    this.args.onError(error);
   }
 
   private restartTimeout(): void {
@@ -116,13 +128,5 @@ export default class OSSPdfExport extends Component<OSSPdfExportSignature> {
 
     clearTimeout(this.timeoutId);
     this.args.onSuccess();
-  }
-
-  private fail(error: unknown): void {
-    if (this.isFinished) return;
-
-    clearTimeout(this.timeoutId);
-    this.controller.abort();
-    this.args.onError(error);
   }
 }

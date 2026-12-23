@@ -1,4 +1,4 @@
-import { clearRender, render, waitUntil, type TestContext } from '@ember/test-helpers';
+import { clearRender, render, settled, waitUntil, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
@@ -72,6 +72,43 @@ module('Integration | Component | o-s-s/pdf-export', (hooks) => {
 
     assert.true(this.onError.calledOnceWithExactly(sinon.match.instanceOf(Error)));
     assert.false(this.exportStub.called);
+  });
+
+  test('it calls @onError without exporting when the content reports a failure, even if it is ready afterwards', async function (this: TestContext, assert) {
+    const error = new Error('posts not loaded');
+    this.load = (_element: HTMLElement, [pdf]: [{ ready(): void; failed(error: unknown): void }]) => {
+      pdf.failed(error);
+      pdf.ready();
+    };
+
+    await render(hbs`
+      <OSS::PdfExport @fileName="report.pdf" @width={{400}} @onSuccess={{this.onSuccess}} @onError={{this.onError}}>
+        <:content as |pdf|>
+          <div class="report-content" {{did-insert this.load pdf}}>Report</div>
+        </:content>
+      </OSS::PdfExport>
+    `);
+
+    assert.true(this.onError.calledOnceWithExactly(error));
+    assert.false(this.exportStub.called);
+  });
+
+  test('it does not export when the content is ready after the component is destroyed', async function (this: TestContext, assert) {
+    this.storeReady = (_element: HTMLElement, [ready]: [() => void]) => (this.ready = ready);
+
+    await render(hbs`
+      <OSS::PdfExport @fileName="report.pdf" @width={{400}} @onSuccess={{this.onSuccess}} @onError={{this.onError}}>
+        <:content as |pdf|>
+          <div class="report-content" {{did-insert this.storeReady pdf.ready}}>Report</div>
+        </:content>
+      </OSS::PdfExport>
+    `);
+    await clearRender();
+    this.ready();
+    await settled();
+
+    assert.false(this.exportStub.called);
+    assert.false(this.onError.called);
   });
 
   test('it calls @onError and aborts the export when it times out', async function (this: TestContext, assert) {
