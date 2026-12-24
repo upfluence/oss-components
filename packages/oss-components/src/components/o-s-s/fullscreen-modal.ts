@@ -8,7 +8,6 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
 import { isActiveFocusTrap, trapFocus } from '../../utils/private/focus-trap';
-
 import './fullscreen-modal.less';
 
 // Set by the other modals (OSS::Dialog, OSS::ModalDialog...) on their element once displayed.
