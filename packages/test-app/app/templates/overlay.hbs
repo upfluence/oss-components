@@ -9,6 +9,37 @@
     class="fx-col fx-1 background-color-white border border-color-default border-radius-md padding-px-12 fx-gap-px-12"
   >
     <div class="font-size-md font-weight-semibold">
+      Full-screen modal
+    </div>
+    <div class="fx-row fx-gap-px-24 fx-xalign-start">
+      <OSS::Button
+        @skin="primary"
+        @label="Open full-screen modal"
+        data-control-name="overlay-open-fullscreen-modal"
+        {{on "click" this.openFullscreenModal}}
+      />
+      <OSS::FullscreenModal @isOpen={{this.showFullscreenModal}} @onClose={{this.closeFullscreenModal}}>
+        <:header>
+          <span class="font-weight-semibold">Example full-screen modal</span>
+        </:header>
+        <:content>
+          <p>This is the content of the full-screen modal.</p>
+        </:content>
+        <:footer>
+          <OSS::Button
+            @label="Close"
+            data-control-name="overlay-close-fullscreen-modal"
+            {{on "click" this.closeFullscreenModal}}
+          />
+        </:footer>
+      </OSS::FullscreenModal>
+    </div>
+  </div>
+
+  <div
+    class="fx-col fx-1 background-color-white border border-color-default border-radius-md padding-px-12 fx-gap-px-12"
+  >
+    <div class="font-size-md font-weight-semibold">
       Dialog
     </div>
     <div class="fx-row fx-gap-px-24 fx-xalign-start">

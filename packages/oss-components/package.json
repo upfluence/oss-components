@@ -266,6 +266,7 @@
       "./components/o-s-s/feature-card.js": "./dist/_app_/components/o-s-s/feature-card.js",
       "./components/o-s-s/feature-cards-container.js": "./dist/_app_/components/o-s-s/feature-cards-container.js",
       "./components/o-s-s/form.js": "./dist/_app_/components/o-s-s/form.js",
+      "./components/o-s-s/fullscreen-modal.js": "./dist/_app_/components/o-s-s/fullscreen-modal.js",
       "./components/o-s-s/icon.js": "./dist/_app_/components/o-s-s/icon.js",
       "./components/o-s-s/illustration.js": "./dist/_app_/components/o-s-s/illustration.js",
       "./components/o-s-s/infinite-select.js": "./dist/_app_/components/o-s-s/infinite-select.js",

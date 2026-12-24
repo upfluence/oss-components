@@ -7,6 +7,7 @@ export default class Overlay extends Controller {
   @tracked showPopover: boolean = false;
   @tracked showDialog: boolean = false;
   @tracked showModalDialog: boolean = false;
+  @tracked showFullscreenModal: boolean = false;
   @tracked showSplitModal: boolean = false;
   @tracked showSidePanel: boolean = false;
 
@@ -53,6 +54,16 @@ export default class Overlay extends Controller {
   saveModalDialog(): void {
     console.log('Changes have been saved');
     this.showModalDialog = false;
+  }
+
+  @action
+  openFullscreenModal(): void {
+    this.showFullscreenModal = true;
+  }
+
+  @action
+  closeFullscreenModal(): void {
+    this.showFullscreenModal = false;
   }
 
   @action
