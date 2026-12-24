@@ -13,16 +13,13 @@
       >
         <header class="oss-fullscreen-modal__header">
           <div id={{this.headerId}}>{{yield to="header"}}</div>
-          {{! template-lint-disable u-template-lint/no-bare-button}}
-          <button
-            type="button"
-            class="oss-fullscreen-modal__close"
+          <OSS::Button
+            @icon="fa-times"
+            @square={{true}}
             aria-label={{t "oss-components.fullscreen-modal.close"}}
             data-control-name="fullscreen-modal-close-button"
             {{on "click" @onClose}}
-          >
-            <OSS::Icon @style="solid" @icon="fa-times" />
-          </button>
+          />
         </header>
         <div class="oss-fullscreen-modal__content">
           {{yield to="content"}}

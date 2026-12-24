@@ -29,26 +29,6 @@ export default {
     onClose: fn(),
     onAfterClose: fn()
   },
-  argTypes: {
-    isOpen: {
-      description: 'Controls whether the full-screen modal is open.',
-      control: { type: 'boolean' }
-    },
-    onClose: {
-      description: 'Reports a close request to the caller.',
-      table: {
-        category: 'Actions',
-        type: { summary: '() => void' }
-      }
-    },
-    onAfterClose: {
-      description: 'Called after the exit animation finishes.',
-      table: {
-        category: 'Actions',
-        type: { summary: '() => void' }
-      }
-    }
-  },
   parameters: {
     docs: {
       description: {
