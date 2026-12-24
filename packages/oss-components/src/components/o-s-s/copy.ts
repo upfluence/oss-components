@@ -8,10 +8,16 @@ import { tracked } from '@glimmer/tracking';
 import type { IntlService } from 'ember-intl';
 
 import ToastService from '../../services/toast';
+import type { SizeType } from './button';
 
 export interface OSSCopyArgs {
   /** The value to copy in the clipboard */
   value: string;
+  /**
+   * Set the copy button size. Note, this only applies when inline is false.
+   * @default 'sm'
+   */
+  size?: SizeType;
   /**
    * Set to true for inline copy
    * @default false
@@ -70,6 +76,10 @@ export default class OSSCopy extends Component<OSSCopySignature> {
 
   get icon(): string {
     return this.showCheckmark ? 'far fa-check' : (this.args.icon ?? 'far fa-copy');
+  }
+
+  get size(): SizeType {
+    return this.args.size ?? 'sm';
   }
 
   get tooltip(): string {

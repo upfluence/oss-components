@@ -13,7 +13,7 @@
     <OSS::Button
       @icon={{this.icon}}
       @square={{true}}
-      @size="sm"
+      @size={{this.size}}
       {{on "click" this.copy}}
       {{on "animationend" this.resetCheckmarkOnAnimationEnd}}
       {{enable-tooltip placement="top" title=this.tooltip trigger="hover"}}

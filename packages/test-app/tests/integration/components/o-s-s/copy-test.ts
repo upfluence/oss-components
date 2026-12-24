@@ -20,6 +20,20 @@ module('Integration | Component | o-s-s/copy', function (hooks) {
     assert.dom('.upf-btn--default').exists();
   });
 
+  module('for @size', () => {
+    test('defaults to sm', async function (assert) {
+      await render(hbs`<OSS::Copy />`);
+
+      assert.dom('.upf-btn--default').hasClass('upf-square-btn--sm');
+    });
+
+    test('uses the specified size', async function (assert) {
+      await render(hbs`<OSS::Copy @size="md" />`);
+
+      assert.dom('.upf-btn--default').hasClass('upf-square-btn--md');
+    });
+  });
+
   test('it renders when inline value is specified', async function (assert) {
     await render(hbs`<OSS::Copy @inline={{true}} />`);
     assert.dom('.oss-copy--inline').exists();
