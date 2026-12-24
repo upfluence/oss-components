@@ -345,6 +345,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
 
   module('when @onClose opens a confirmation', function () {
     test('with OSS::Dialog, focus moves to it, stays in it, and comes back once it is cancelled', async function (assert) {
+      assert.expect(6);
       this.state = EmberObject.create({ confirming: false } as object);
       this.requestClose = () => this.state.set('confirming', true);
       this.mainAction = { label: 'Discard', action: sinon.stub() };
