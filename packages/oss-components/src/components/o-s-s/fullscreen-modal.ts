@@ -141,7 +141,17 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
   private syncDialogFocus(): void {
     if (!this.element || (!this.dialog && !isActiveFocusTrap(this.element))) return;
 
-    const dialog = this.findDialogs().findLast((element) => !this.dialogsBelow.includes(element)) ?? null;
+    let dialog: HTMLElement | null = null;
+    const dialogs = this.findDialogs();
+
+    for (let index = dialogs.length - 1; index >= 0; index--) {
+      const element = dialogs[index];
+      if (element && !this.dialogsBelow.includes(element)) {
+        dialog = element;
+        break;
+      }
+    }
+
     if (dialog === this.dialog) return;
 
     this.releaseDialogFocus?.();

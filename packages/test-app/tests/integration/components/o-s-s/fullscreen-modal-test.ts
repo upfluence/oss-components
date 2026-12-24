@@ -1,5 +1,5 @@
 import EmberObject from '@ember/object';
-import { click, render, settled, triggerKeyEvent } from '@ember/test-helpers';
+import { click, render, settled, triggerKeyEvent, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
@@ -22,12 +22,12 @@ async function pressEscape(target: string): Promise<void> {
 module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
   setupRenderingTest(hooks);
 
-  hooks.beforeEach(function () {
+  hooks.beforeEach(function (this: TestContext) {
     this.onClose = sinon.stub();
     this.onAfterClose = sinon.stub();
   });
 
-  test('when opened, it renders named blocks', async function (assert) {
+  test('when opened, it renders named blocks', async function (this: TestContext, assert) {
     await render(
       hbs`
         <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} @onAfterClose={{this.onAfterClose}}>
@@ -49,7 +49,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.dom('[data-control-name="fullscreen-modal-footer-action"]').exists();
   });
 
-  test('when opened, it renders outside the caller container', async function (assert) {
+  test('when opened, it renders outside the caller container', async function (this: TestContext, assert) {
     await render(
       hbs`
         <div data-control-name="fullscreen-modal-caller">
@@ -68,7 +68,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     );
   });
 
-  test('when opening and closing, it slides vertically from and to the bottom', async function (this: {
+  test('when opening and closing, it slides vertically from and to the bottom', async function (this: TestContext & {
     helper: EmberObject;
   }, assert) {
     assert.expect(6);
@@ -109,7 +109,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     }
   });
 
-  test('when the close button is activated, it reports the close request', async function (assert) {
+  test('when the close button is activated, it reports the close request', async function (this: TestContext, assert) {
     await render(
       hbs`
         <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} @onAfterClose={{this.onAfterClose}} />
@@ -122,7 +122,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.ok(this.onAfterClose.notCalled);
   });
 
-  test('when Escape is pressed, it reports the close request', async function (assert) {
+  test('when Escape is pressed, it reports the close request', async function (this: TestContext, assert) {
     await render(
       hbs`
         <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} @onAfterClose={{this.onAfterClose}} />
@@ -134,7 +134,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.ok(this.onClose.calledOnce);
   });
 
-  test('when Tab reaches either end of the modal, focus wraps inside it', async function (assert) {
+  test('when Tab reaches either end of the modal, focus wraps inside it', async function (this: TestContext, assert) {
     await render(
       hbs`
         <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
@@ -155,7 +155,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.dom('[role="dialog"]').hasAttribute('aria-labelledby');
   });
 
-  test('when Escape is pressed outside the modal, it does not request another close', async function (assert) {
+  test('when Escape is pressed outside the modal, it does not request another close', async function (this: TestContext, assert) {
     await render(
       hbs`
         <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} />
@@ -169,7 +169,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.ok(this.onClose.notCalled);
   });
 
-  test('when the caller cancels a close request, the modal stays open', async function (assert) {
+  test('when the caller cancels a close request, the modal stays open', async function (this: TestContext, assert) {
     await render(
       hbs`
         <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} @onAfterClose={{this.onAfterClose}} />
@@ -183,7 +183,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.ok(this.onAfterClose.notCalled);
   });
 
-  test('when isOpen becomes false, it remains mounted until exit animation cleanup', async function (assert) {
+  test('when isOpen becomes false, it remains mounted until exit animation cleanup', async function (this: TestContext, assert) {
     this.helper = EmberObject.create({ isOpen: true } as object);
 
     await render(
@@ -215,7 +215,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.ok(this.onAfterClose.calledOnce);
   });
 
-  test('when exit animation cleanup finishes, it restores body scrolling and focus', async function (assert) {
+  test('when exit animation cleanup finishes, it restores body scrolling and focus', async function (this: TestContext, assert) {
     this.helper = EmberObject.create({ isOpen: false } as object);
     document.body.style.overflow = 'scroll';
     document.body.style.paddingRight = '12px';
@@ -256,14 +256,14 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     document.body.style.paddingRight = '';
   });
 
-  test('when initially closed, it does not block the page', async function (assert) {
+  test('when initially closed, it does not block the page', async function (this: TestContext, assert) {
     await render(hbs`<OSS::FullscreenModal @isOpen={{false}} @onClose={{this.onClose}} />`);
 
     assert.dom('.oss-fullscreen-modal').doesNotExist();
     assert.ok(this.onAfterClose.notCalled);
   });
 
-  test('when reopened during the exit animation, it stays open without firing onAfterClose', async function (assert) {
+  test('when reopened during the exit animation, it stays open without firing onAfterClose', async function (this: TestContext, assert) {
     this.helper = EmberObject.create({ isOpen: true } as object);
     await render(
       hbs`<OSS::FullscreenModal
@@ -290,7 +290,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.strictEqual(getComputedStyle(document.body).overflow, 'hidden');
   });
 
-  test('when Escape was pressed in a dropdown that closed, its release does not close the modal', async function (assert) {
+  test('when Escape was pressed in a dropdown that closed, its release does not close the modal', async function (this: TestContext, assert) {
     await render(hbs`<OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} />`);
 
     await triggerKeyEvent(CLOSE_BUTTON, 'keyup', 'Escape');
@@ -298,7 +298,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.ok(this.onClose.notCalled);
   });
 
-  test('when the last control has a negative tabindex, focus still wraps', async function (assert) {
+  test('when the last control has a negative tabindex, focus still wraps', async function (this: TestContext, assert) {
     await render(
       hbs`
         <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
@@ -318,7 +318,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.dom('[data-control-name="fullscreen-modal-save"]').isFocused();
   });
 
-  test('when focus is in a dropdown portaled to the body, Tab goes through it then back to the modal', async function (assert) {
+  test('when focus is in a dropdown portaled to the body, Tab goes through it then back to the modal', async function (this: TestContext, assert) {
     this.body = document.body;
     await render(
       hbs`
@@ -344,7 +344,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
   });
 
   module('when @onClose opens a confirmation', function () {
-    test('with OSS::Dialog, focus moves to it, stays in it, and comes back once it is cancelled', async function (assert) {
+    test('with OSS::Dialog, focus moves to it, stays in it, and comes back once it is cancelled', async function (this: TestContext, assert) {
       assert.expect(6);
       this.state = EmberObject.create({ confirming: false } as object);
       this.requestClose = () => this.state.set('confirming', true);
@@ -387,7 +387,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
       }
     });
 
-    test('with OSS::ModalDialog, the Escape press that opens it does not dismiss it, the next one does', async function (assert) {
+    test('with OSS::ModalDialog, the Escape press that opens it does not dismiss it, the next one does', async function (this: TestContext, assert) {
       this.state = EmberObject.create({ confirming: false } as object);
       this.requestClose = sinon.stub().callsFake(() => this.state.set('confirming', true));
       this.closeDialog = () => this.state.set('confirming', false);
