@@ -305,6 +305,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
           <:footer>
             <button type="button" data-control-name="fullscreen-modal-save">Save</button>
             <button type="button" tabindex="-1" data-control-name="fullscreen-modal-skipped">Skipped</button>
+            <button type="button" style="visibility: hidden">Hidden</button>
           </:footer>
         </OSS::FullscreenModal>
       `
@@ -343,14 +344,33 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.dom(CLOSE_BUTTON).isFocused();
   });
 
+  test('when opened above an OSS::ModalDialog, Escape only requests to close the full-screen modal', async function (this: TestContext, assert) {
+    this.state = EmberObject.create({ isOpen: false } as object);
+    this.closeDialog = sinon.stub();
+    await render(
+      hbs`
+        <OSS::ModalDialog @title="Below" @close={{this.closeDialog}} />
+        <OSS::FullscreenModal @isOpen={{this.state.isOpen}} @onClose={{this.onClose}} />
+      `
+    );
+
+    this.state.set('isOpen', true);
+    await settled();
+    await pressEscape(CLOSE_BUTTON);
+
+    assert.ok(this.onClose.calledOnce);
+    assert.ok(this.closeDialog.notCalled);
+  });
+
   module('when @onClose opens a confirmation', function () {
     test('with OSS::Dialog, focus moves to it, stays in it, and comes back once it is cancelled', async function (this: TestContext, assert) {
-      assert.expect(6);
+      assert.expect(8);
       this.state = EmberObject.create({ confirming: false } as object);
       this.requestClose = () => this.state.set('confirming', true);
       this.mainAction = { label: 'Discard', action: sinon.stub() };
       this.secondaryAction = { label: 'Cancel', action: () => this.state.set('confirming', false) };
       document.body.style.overflow = 'scroll';
+      document.body.style.paddingRight = '12px';
 
       try {
         await render(
@@ -382,8 +402,11 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
           'hidden',
           'the page is still locked behind the modal'
         );
+        assert.strictEqual(document.body.style.overflow, 'scroll', 'the original overflow is kept');
+        assert.strictEqual(document.body.style.paddingRight, '12px', 'the original padding is kept');
       } finally {
         document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
       }
     });
 

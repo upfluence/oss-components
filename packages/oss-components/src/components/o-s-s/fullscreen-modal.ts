@@ -45,6 +45,7 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
   private releaseDialogFocus?: () => void;
   private dialog: HTMLElement | null = null;
   private dialogsBelow: HTMLElement[] = [];
+  private bodyStyles = { overflow: '', paddingRight: '' };
   private dialogObserver = new MutationObserver(() => this.syncDialogFocus());
   private escapePressed = false;
   private closing = false;
@@ -80,7 +81,7 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
     this.dialogsBelow = this.findDialogs();
     this.dialogObserver.observe(document.body, { childList: true, subtree: true });
     document.addEventListener('keydown', this.trackEscape);
-    document.addEventListener('keyup', this.closeOnEscape);
+    document.addEventListener('keyup', this.closeOnEscape, true);
     this.focusModal();
   }
 
@@ -92,7 +93,7 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
   @action
   onDestroy(): void {
     document.removeEventListener('keydown', this.trackEscape);
-    document.removeEventListener('keyup', this.closeOnEscape);
+    document.removeEventListener('keyup', this.closeOnEscape, true);
     this.clearCloseTimer();
     this.dialogObserver.disconnect();
     this.releaseDialogFocus?.();
@@ -138,6 +139,7 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
   }
 
   // The other modals don't manage focus: hand it to the one opened above this modal, and take it back when it closes.
+  // Closing one also resets the body's inline styles, so they are put back as they were.
   private syncDialogFocus(): void {
     if (!this.element || (!this.dialog && !isActiveFocusTrap(this.element))) return;
 
@@ -156,9 +158,12 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
 
     this.releaseDialogFocus?.();
     this.releaseDialogFocus = undefined;
+    if (this.dialog) Object.assign(document.body.style, this.bodyStyles);
     this.dialog = dialog;
 
     if (dialog) {
+      const { overflow, paddingRight } = document.body.style;
+      this.bodyStyles = { overflow, paddingRight };
       this.releaseDialogFocus = trapFocus(dialog);
       if (dialog.contains(document.activeElement)) return;
       dialog.tabIndex = -1;
@@ -173,6 +178,7 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
 
   // Closes on keyup, like the other modals: on keydown, a confirmation opened by `@onClose` would be dismissed by the
   // release of the same key. The key must also have been pressed in the modal, not in a dropdown or dialog above it.
+  // Listens in the capture phase, so that a dialog below this modal doesn't close along with it.
   private closeOnEscape = (event: KeyboardEvent): void => {
     if (event.key !== 'Escape') return;
 
