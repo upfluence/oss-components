@@ -1,7 +1,7 @@
-import { render, setupOnerror, click, typeIn } from '@ember/test-helpers';
+import { render, setupOnerror, click, settled, typeIn } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
-import { setupIntl } from 'ember-intl/test-support';
+import { addTranslations, setLocale, setupIntl } from 'ember-intl/test-support';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
 import sinon from 'sinon';
@@ -71,6 +71,24 @@ module('Integration | Component | o-s-s/password-input', function (hooks) {
     };
     await render(hbs`<OSS::PasswordInput @value={{this.value}} @validates={{this.validates}} />`);
     await typeIn('input', 'a');
+  });
+
+  test('The regex error follows a locale switch in place', async function (assert) {
+    await addTranslations('fr-fr', {
+      'oss-components': { 'password-input': { regex_error: 'Votre mot de passe doit contenir au moins 8 caractères.' } }
+    });
+    this.value = '1A';
+    this.validates = () => {};
+    await render(hbs`<OSS::PasswordInput @value={{this.value}} @validates={{this.validates}} />`);
+    await typeIn('input', 'a');
+    this.set('validates', undefined);
+    await settled();
+
+    assert.dom('.text-color-error').hasText(this.intl.t('oss-components.password-input.regex_error'));
+
+    await setLocale(['fr-fr', 'en-us']);
+
+    assert.dom('.text-color-error').hasText('Votre mot de passe doit contenir au moins 8 caractères.');
   });
 
   test('The password validation is not enabled if the @validates method is not passed', async function (assert) {
