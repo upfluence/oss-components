@@ -89,6 +89,8 @@ export default {
     '@storybook/addon-designs'
   ],
 
+  staticDirs: [{ from: '../../oss-components/dist/tokens.json', to: '/tokens.json' }],
+
   viteFinal: async (config) => {
     const { mergeConfig } = await import('vite');
     const resolveStorybookTest = storybookTestFromTestApp();
