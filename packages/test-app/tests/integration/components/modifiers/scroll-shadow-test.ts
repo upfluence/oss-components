@@ -156,6 +156,14 @@ module('Integration | Component | modifiers/scroll-shadow', function (hooks) {
       assert.dom('.items-container').doesNotHaveClass('scroll-shadow--top');
     });
 
+    test('the gradient stops where the scrollbar starts', async function (this: TestContext, assert) {
+      await renderFollowScrollContainer();
+      await waitFor('.items-container.scroll-shadow--bottom', { timeout: 2000 });
+
+      const { offsetWidth, clientWidth } = document.querySelector('.items-container') as HTMLElement;
+      assert.dom('.items-container').hasPseudoElementStyle('::after', { right: `${offsetWidth - clientWidth}px` });
+    });
+
     test('it applies the color class', async function (this: TestContext, assert) {
       await render(hbs`
         <div style="position: relative">
