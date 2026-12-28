@@ -21,6 +21,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Alert',
+  tags: ['autodocs'],
   component: OSSAlert,
   render: Template,
   args: defaultArgs,
@@ -31,10 +32,18 @@ export default {
       },
       iframeHeight: 120
     },
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-14918'
-    }
+    design: [
+      {
+        type: 'figma',
+        name: 'Component',
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-14918'
+      },
+      {
+        type: 'figma',
+        name: "Do's & Don'ts",
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=471-25865'
+      }
+    ]
   }
 };
 

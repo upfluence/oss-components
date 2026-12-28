@@ -13,6 +13,7 @@ const DefaultUsageTemplate = (args) => ({
 
 export default {
   title: 'Components/OSS::InputContainer',
+  tags: ['autodocs'],
   component: OSSInputContainer,
   render: DefaultUsageTemplate,
   parameters: {
@@ -21,10 +22,18 @@ export default {
         component: 'The OSS version of the input component. Configurable & skinable.'
       }
     },
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=3-6275'
-    }
+    design: [
+      {
+        type: 'figma',
+        name: 'Component',
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=3-6275'
+      },
+      {
+        type: 'figma',
+        name: "Do's & Don'ts",
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=471-11500'
+      }
+    ]
   }
 };
 

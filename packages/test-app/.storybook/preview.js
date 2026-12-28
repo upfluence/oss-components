@@ -3,6 +3,7 @@ import { emitTransformCode, useEffect } from 'storybook/preview-api';
 import App from 'test-app/app';
 import StorybookComponent from 'test-app/components/storybook';
 
+import ComponentPage from './component-page.js';
 import './styles/preview.less';
 
 function dedent(text) {
@@ -51,7 +52,7 @@ function hbsSource(Story, context) {
 
 export const parameters = {
   ember: { app: App },
-  docs: { codePanel: true },
+  docs: { codePanel: true, page: ComponentPage },
   actions: { argTypesRegex: '^on[A-Z].*' },
   backgrounds: { disabled: true },
   layout: 'centered',

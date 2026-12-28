@@ -30,6 +30,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::Button',
+  tags: ['autodocs'],
   component: OSSButton,
   render: Template,
   args: defaultArgs,
@@ -46,10 +47,18 @@ export default {
         component: 'The OSS version of the button component. Configurable & skinable.'
       }
     },
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=2-1570'
-    }
+    design: [
+      {
+        type: 'figma',
+        name: 'Component',
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=2-1570'
+      },
+      {
+        type: 'figma',
+        name: "Do's & Don'ts",
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=465-4292'
+      }
+    ]
   }
 };
 

@@ -32,6 +32,7 @@ const defaultArgs = {
 
 export default {
   title: 'Components/OSS::ModalDialog',
+  tags: ['autodocs'],
   component: OSSModalDialog,
   render: BasicUsageTemplate,
   args: defaultArgs,
@@ -110,17 +111,27 @@ export default {
   },
   parameters: {
     docs: {
+      // The backdrop covers the whole page, so each story gets its own frame.
+      story: { inline: false, height: '400px' },
       description: {
-        component: `A lightweight version of the OSS Modal. Used mostly to confirm user actions.<br><br>
-        Notes:<br>
-        - The footer part of the component defaults to fx-row fx-gap-px-12 in desktop mode.<br>
-        - In mobile mode it defaults to fx-col (with column-reverse to have the cancel buttons at the bottom) and fx-gap-px-9`
+        component: `A lightweight version of the OSS Modal. Used mostly to confirm user actions.
+
+- The footer part of the component defaults to \`fx-row fx-gap-px-12\` in desktop mode.
+- In mobile mode it defaults to \`fx-col\` (with \`column-reverse\` to have the cancel buttons at the bottom) and \`fx-gap-px-9\``
       }
     },
-    design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-15525'
-    }
+    design: [
+      {
+        type: 'figma',
+        name: 'Component',
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-15525'
+      },
+      {
+        type: 'figma',
+        name: "Do's & Don'ts",
+        url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=474-27430'
+      }
+    ]
   }
 };
 
