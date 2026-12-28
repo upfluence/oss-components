@@ -3,6 +3,7 @@ import { setModifierManager, capabilities, type ModifierManager } from '@ember/m
 const SCROLL_SHADOW_CLASS = 'scroll-shadow';
 const SCROLL_SHADOW_TOP_CLASS = 'scroll-shadow--top';
 const SCROLL_SHADOW_BOTTOM_CLASS = 'scroll-shadow--bottom';
+const SCROLLBAR_WIDTH_PROPERTY = '--scroll-shadow-scrollbar-width';
 
 type ColorAvailable = 'field' | undefined;
 type ScrollShadowNamedArgs = {
@@ -44,12 +45,13 @@ function installScrollbarShadow(state: State, element: Element, named: ScrollSha
   state.resizeObserver.observe(element);
 }
 
-function installScrollPositionShadows(state: State, element: Element, named: ScrollShadowNamedArgs): void {
+function installScrollPositionShadows(state: State, element: HTMLElement, named: ScrollShadowNamedArgs): void {
   const updateShadows = (): void => {
     window.requestAnimationFrame(() => {
       const canScrollUp = element.scrollTop > 0;
       const canScrollDown = Math.ceil(element.scrollTop) + element.clientHeight < element.scrollHeight - 1;
 
+      element.style.setProperty(SCROLLBAR_WIDTH_PROPERTY, `${element.offsetWidth - element.clientWidth}px`);
       element.classList.toggle(SCROLL_SHADOW_TOP_CLASS, canScrollUp);
       element.classList.toggle(SCROLL_SHADOW_BOTTOM_CLASS, canScrollDown);
     });
@@ -78,7 +80,7 @@ export default setModifierManager(
         };
       },
 
-      installModifier(state: State, element: Element, args: { named: ScrollShadowNamedArgs }): void {
+      installModifier(state: State, element: HTMLElement, args: { named: ScrollShadowNamedArgs }): void {
         state.element = element;
 
         if (args.named.followScroll) {
