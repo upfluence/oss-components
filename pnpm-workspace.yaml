@@ -3,7 +3,7 @@ packages:
 
 catalog:
   'typescript': 5.9.3
-  '@upfluence/w-conf': ^0.5.1
+  '@upfluence/w-conf': github:upfluence/w-conf#21744832b8e40099c8da62059e6b434ff0c04cd9
 
 onlyBuiltDependencies:
   - '@upfluence/ember-blueprints'
