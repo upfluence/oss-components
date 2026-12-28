@@ -28,6 +28,11 @@ reference: `--color-border-default` points to `color.gray.200`, it isn't a copy 
 The format can't describe our gradients, percentages, or keywords like `auto`. The variables that use them are listed
 under `cssOnly` at the top of the file, with their CSS value. Figma won't import those.
 
+## Adding a token
+
+Declare it on `:root` in `styles/core/`. It shows up on the pages above by itself, next to the others of its scale, or
+under "Others" at the bottom of the page if it doesn't have a section yet.
+
 ## When a token changes
 
 Nothing tells the design team automatically. If you change a token, let them know which one, with its old and new value.
