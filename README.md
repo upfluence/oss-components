@@ -65,6 +65,8 @@ export default defineConfig({
 
 The entire LESS hierarchy, including variables and mixins, ships as raw LESS in `styles/` at the package root, next to `dist/` rather than inside it. `styles/oss-components.less` stays the complete stylesheet and the supported import, compiled by the consuming application. Component-level styles only cover rules that aren't in it: they're compiled into the addon's JavaScript and injected at runtime, with no setup on the consumer side.
 
+`@upfluence/oss-components/tokens.json` holds the custom properties the core styles declare on `:root` as [W3C design tokens](https://www.designtokens.org/tr/2025.10/format/), for tools such as Figma. The build generates it from the LESS, and each Storybook version serves its own (`https://storybook.upfluence.co/v5.x/tokens.json`).
+
 FontAwesome is owned by the consuming app: install your licensed FontAwesome package, include its CSS before OSS styles, and serve its matching webfonts. OSS does not install or copy FontAwesome. The workspace test app demonstrates this integration.
 
 ### Breaking migration changes

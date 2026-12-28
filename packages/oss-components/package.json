@@ -190,6 +190,7 @@
     },
     "./_app_/*": "./dist/_app_/*",
     "./styles/*": "./styles/*",
+    "./tokens.json": "./dist/tokens.json",
     "./build/classic-asset-map.cjs": "./build/classic-asset-map.cjs",
     "./build/less-paths.cjs": "./build/less-paths.cjs",
     "./build/vite-asset-map.mjs": "./build/vite-asset-map.mjs",
