@@ -58,6 +58,7 @@
     "@rollup/plugin-node-resolve": "^16.0.1",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@tsconfig/ember": "^3.0.3",
+    "@types/less": "^3.0.8",
     "@types/qunit": "^2.19.14",
     "@types/rsvp": "^4.0.8",
     "@types/sinon": "^22.0.2",

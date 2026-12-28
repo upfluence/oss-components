@@ -1,0 +1,15 @@
+// The Node files of the repo. Add `// @ts-check` to a file to have it checked.
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["**/*.mjs", "**/*.cjs", "packages/test-app/.storybook/main.mjs"],
+  "exclude": ["**/node_modules", "**/dist", "**/storybook-static"]
+}
