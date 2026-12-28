@@ -1,6 +1,14 @@
+// @ts-check
 import less from 'less';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+
+/** @import { Plugin } from 'rollup' */
+/** @typedef {{ $type: string, $value: unknown }} Token */
+/** @typedef {Map<string, string>} Properties */
+
+// rollup-plugin-styles declares its own `less` module, without `render`.
+const lessCompiler = /** @type {LessStatic} */ (/** @type {unknown} */ (less));
 
 const EXTENSION = 'com.upfluence.oss-components';
 const ROOT_BLOCK = /:root\s*\{([^}]*)\}/g;
@@ -13,29 +21,35 @@ const NUMBER = /^-?[\d.]+$/;
 const SHADOW_LAYER = /^((?:-?[\d.]+(?:px)? ){2,4})(.+)$/;
 const TOP_LEVEL_COMMA = /,\s*(?![^(]*\))/;
 
+/** @param {string} name */
 function reference(name) {
   return `{${name.replaceAll('-', '.')}}`;
 }
 
+/** @param {number} value */
 function px(value) {
   return { value, unit: 'px' };
 }
 
+/** @param {string} value */
 function channelsOf(value) {
   const hex = HEX.exec(value)?.[1];
-  if (hex)
-    return (hex.length < 6 ? [...hex].map((digit) => digit + digit) : hex.match(/../g)).map((c) => parseInt(c, 16));
+  if (hex) {
+    const digits = hex.length < 6 ? hex.replaceAll(/./g, '$&$&') : hex;
+    return [...digits.matchAll(/../g)].map(([pair]) => parseInt(pair, 16));
+  }
 
   const rgb = RGB.exec(value);
-  return rgb && [...rgb.slice(1, 4).map(Number), (rgb[4] ?? 1) * 255];
+  return rgb && [...rgb.slice(1, 4).map(Number), Number(rgb[4] ?? 1) * 255];
 }
 
+/** @param {string} value */
 function color(value) {
   const channels = channelsOf(value);
   if (!channels) return;
 
-  const [red, green, blue, alpha = 255] = channels;
-  const ratio = (channel) => Number((channel / 255).toFixed(3));
+  const [red = 0, green = 0, blue = 0, alpha = 255] = channels;
+  const ratio = (/** @type {number} */ channel) => Number((channel / 255).toFixed(3));
 
   return {
     colorSpace: 'srgb',
@@ -45,13 +59,19 @@ function color(value) {
   };
 }
 
+/**
+ * @param {string} value
+ * @param {Properties} properties
+ */
 function shadow(value, properties) {
   const layers = value.split(TOP_LEVEL_COMMA).map((layer) => {
     const [, lengths, colorValue] = SHADOW_LAYER.exec(layer) ?? [];
-    const parsedColor = colorValue && parse('', colorValue, properties);
+    if (!lengths || !colorValue) return;
+
+    const parsedColor = parse('', colorValue, properties);
     if (parsedColor?.$type !== 'color') return;
 
-    const [offsetX, offsetY, blur = 0, spread = 0] = lengths.trim().split(' ').map(parseFloat);
+    const [offsetX = 0, offsetY = 0, blur = 0, spread = 0] = lengths.trim().split(' ').map(parseFloat);
     return {
       color: parsedColor.$value,
       offsetX: px(offsetX),
@@ -64,16 +84,24 @@ function shadow(value, properties) {
   return layers.every(Boolean) ? layers : undefined;
 }
 
+/** @param {string} value */
 function fontFamily(value) {
   const families = value.split(TOP_LEVEL_COMMA).map((family) => family.replaceAll(/^['"]|['"]$/g, ''));
   return families.length > 1 ? families : families[0];
 }
 
+/**
+ * @param {string} name
+ * @param {string} value
+ * @param {Properties} properties
+ * @returns {Token | undefined}
+ */
 function parse(name, value, properties) {
   const alias = ALIAS.exec(value)?.[1];
   if (alias) {
-    const target = properties.has(alias) && parse(alias, properties.get(alias), properties);
-    return target && { $type: target.$type, $value: reference(alias) };
+    const aliased = properties.get(alias);
+    const target = aliased && parse(alias, aliased, properties);
+    return target ? { $type: target.$type, $value: reference(alias) } : undefined;
   }
 
   if (name.startsWith('font-family-')) return { $type: 'fontFamily', $value: fontFamily(value) };
@@ -90,14 +118,20 @@ function parse(name, value, properties) {
   return layers && { $type: 'shadow', $value: layers };
 }
 
+/** @param {string} css */
 function render(css) {
-  const properties = new Map(
-    [...css.matchAll(ROOT_BLOCK)].flatMap(([, block]) =>
-      [...block.matchAll(DECLARATION)].map(([, name, value]) => [name, value.replaceAll(/\s+/g, ' ')])
-    )
-  );
+  /** @type {Properties} */
+  const properties = new Map();
+  for (const [, block = ''] of css.matchAll(ROOT_BLOCK))
+    for (const [, name = '', value = ''] of block.matchAll(DECLARATION))
+      properties.set(name, value.replaceAll(/\s+/g, ' '));
+
+  /** @type {[string, Token][]} */
   const tokens = [];
-  // What DTCG can't express: percentages, keywords, gradient angles and radial gradients.
+  /**
+   * What DTCG can't express: percentages, keywords, gradient angles and radial gradients.
+   * @type {Record<string, string>}
+   */
   const cssOnly = {};
 
   for (const [name, value] of properties) {
@@ -106,13 +140,14 @@ function render(css) {
     else cssOnly[`--${name}`] = value;
   }
 
+  /** @type {Record<string, any>} */
   const root = { $extensions: { [EXTENSION]: { cssOnly } } };
   for (const [name, token] of tokens) {
     const nested = tokens.find(([other]) => other.startsWith(`${name}-`));
     if (nested) throw new Error(`--${name} can't be both a token and the group of --${nested[0]} in tokens.json.`);
 
     const segments = name.split('-');
-    const key = segments.pop();
+    const key = segments.pop() ?? name;
     const group = segments.reduce((parent, segment) => (parent[segment] ??= {}), root);
     group[key] = { ...token, $extensions: { [EXTENSION]: { cssVariable: `--${name}` } } };
   }
@@ -120,7 +155,11 @@ function render(css) {
   return `${JSON.stringify(root, null, 2)}\n`;
 }
 
-// Exports the custom properties declared on `:root` as design tokens: https://www.designtokens.org/tr/2025.10/format/
+/**
+ * Exports the custom properties declared on `:root` as design tokens: https://www.designtokens.org/tr/2025.10/format/
+ * @param {string} stylesheet
+ * @returns {Plugin}
+ */
 export default function designTokens(stylesheet) {
   const filename = path.resolve(stylesheet);
 
@@ -128,7 +167,7 @@ export default function designTokens(stylesheet) {
     name: 'design-tokens',
     buildStart() {
       return readFile(filename, 'utf8')
-        .then((source) => less.render(source, { filename, math: 'always' }))
+        .then((source) => lessCompiler.render(source, { filename, math: 'always' }))
         .then(({ css, imports }) => {
           [filename, ...imports].forEach((file) => this.addWatchFile(file));
           this.emitFile({ type: 'asset', fileName: 'tokens.json', source: render(css) });
