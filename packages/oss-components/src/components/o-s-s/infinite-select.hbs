@@ -31,6 +31,16 @@
       {{else}}
         {{#each-in this.groups key="@key" as |groupKey items|}}
           <ul class="group-container" data-control-name={{concat "infinite-select-group-" groupKey}}>
+            {{#let (get @groups groupKey) as |group|}}
+              {{#if group}}
+                <OSS::InfiniteSelect::GroupHeader
+                  @title={{group.title}}
+                  @icon={{group.icon}}
+                  @link={{group.link}}
+                  data-control-name={{concat "infinite-select-group-header-" groupKey}}
+                />
+              {{/if}}
+            {{/let}}
             {{#each items as |item|}}
               {{#let (this.findItemIndex item=item) as |index|}}
                 <li
