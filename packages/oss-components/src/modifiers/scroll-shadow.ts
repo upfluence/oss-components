@@ -49,6 +49,7 @@ function installScrollPositionShadows(state: State, element: HTMLElement, named:
       const canScrollDown = Math.ceil(element.scrollTop) + element.clientHeight < element.scrollHeight - 1;
 
       element.style.setProperty(SCROLLBAR_WIDTH_PROPERTY, `${element.offsetWidth - element.clientWidth}px`);
+      element.classList.add(colorCSSClass(named.color));
       element.classList.toggle(SCROLL_SHADOW_TOP_CLASS, canScrollUp);
       element.classList.toggle(SCROLL_SHADOW_BOTTOM_CLASS, canScrollDown);
     });
