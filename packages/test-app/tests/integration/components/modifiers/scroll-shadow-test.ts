@@ -164,6 +164,29 @@ module('Integration | Component | modifiers/scroll-shadow', function (hooks) {
       assert.dom('.items-container').hasPseudoElementStyle('::after', { right: `${offsetWidth - clientWidth}px` });
     });
 
+    test('it keeps the color class when the class attribute is updated along with the content', async function (this: TestContext, assert) {
+      this.itemNumbers = [];
+      await render(hbs`
+        <div style="position: relative">
+          <div
+            class="items-container {{unless this.itemNumbers.length 'items-container--empty'}}"
+            style="max-height: 80px;overflow: auto;"
+            {{scroll-shadow followScroll=true}}
+          >
+            {{#each this.itemNumbers as |itemNumber|}}
+              <div>Item {{itemNumber}}</div>
+            {{/each}}
+          </div>
+        </div>
+      `);
+
+      this.set('itemNumbers', itemNumbers);
+      await waitFor('.items-container.scroll-shadow--bottom', { timeout: 2000 });
+
+      assert.dom('.items-container').doesNotHaveClass('items-container--empty');
+      assert.dom('.items-container').hasClass('scroll-shadow--default');
+    });
+
     test('it applies the color class', async function (this: TestContext, assert) {
       await render(hbs`
         <div style="position: relative">
