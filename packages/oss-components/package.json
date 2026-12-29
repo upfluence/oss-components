@@ -269,6 +269,7 @@
       "./components/o-s-s/icon.js": "./dist/_app_/components/o-s-s/icon.js",
       "./components/o-s-s/illustration.js": "./dist/_app_/components/o-s-s/illustration.js",
       "./components/o-s-s/infinite-select.js": "./dist/_app_/components/o-s-s/infinite-select.js",
+      "./components/o-s-s/infinite-select/group-header.js": "./dist/_app_/components/o-s-s/infinite-select/group-header.js",
       "./components/o-s-s/infinite-select/option.js": "./dist/_app_/components/o-s-s/infinite-select/option.js",
       "./components/o-s-s/information-section.js": "./dist/_app_/components/o-s-s/information-section.js",
       "./components/o-s-s/input-container.js": "./dist/_app_/components/o-s-s/input-container.js",

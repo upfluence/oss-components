@@ -7,6 +7,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
 import type { SkinType } from './button';
+import type { OSSInfiniteSelectGroupHeaderArgs } from './infinite-select/group-header';
 
 export type InfiniteSelectAction = {
   skin?: SkinType;
@@ -15,6 +16,8 @@ export type InfiniteSelectAction = {
   onClick(event: PointerEvent): unknown;
   closeOnClick: boolean;
 };
+
+export type InfiniteSelectGroup = OSSInfiniteSelectGroupHeaderArgs;
 
 export interface InfiniteSelectArgs {
   /**
@@ -78,6 +81,12 @@ export interface InfiniteSelectArgs {
    * (function, required), `closeOnClick` (boolean, default: true).
    */
   action?: InfiniteSelectAction;
+  /**
+   * Header to display above the items of each group, by `groupKey`. A group without an entry has no header. Each entry
+   * accepts the following properties: `title` (string, required), `icon` (string, optional), `link` (object with `label`,
+   * `icon` and `onClick`, optional).
+   */
+  groups?: Record<string, InfiniteSelectGroup>;
 
   /** Function to be called with the clicked item */
   onSelect: (item: InfinityItem) => void;

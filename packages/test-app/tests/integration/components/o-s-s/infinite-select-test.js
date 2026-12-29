@@ -1042,6 +1042,56 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
         assert.dom('.upf-infinite-select__items-container ul:last-of-type + hr.group-separator').doesNotExist();
       });
     });
+
+    module('with the @groups argument', function (hooks) {
+      hooks.beforeEach(function () {
+        this.onSelect = sinon.stub();
+        this.onLinkClick = sinon.stub();
+        this.groups = {
+          fruit: { title: 'Fruits', icon: 'fa-apple-whole', link: { label: 'Learn', onClick: this.onLinkClick } },
+          vegetable: { title: 'Vegetables' }
+        };
+      });
+
+      test('The header is rendered at the top of each group that has an entry', async function (assert) {
+        await renderGroupedWithHeaders();
+
+        assert.dom('.oss-infinite-select-group-header').exists({ count: 2 });
+        assert
+          .dom('[data-control-name="infinite-select-group-fruit"] > :first-child')
+          .hasAttribute('data-control-name', 'infinite-select-group-header-fruit')
+          .hasText('Fruits Learn');
+        assert
+          .dom('[data-control-name="infinite-select-group-vegetable"] > :first-child')
+          .hasAttribute('data-control-name', 'infinite-select-group-header-vegetable')
+          .hasText('Vegetables');
+      });
+
+      test('Clicking on a header does not select an item', async function (assert) {
+        await renderGroupedWithHeaders();
+        await click('[data-control-name="infinite-select-group-header-fruit"]');
+
+        assert.true(this.onSelect.notCalled);
+      });
+
+      test('Clicking on the link of a header only calls its onClick function', async function (assert) {
+        await renderGroupedWithHeaders();
+        await click('[data-control-name="infinite-select-group-header-fruit"] .upf-link');
+
+        assert.true(this.onLinkClick.calledOnce);
+        assert.true(this.onSelect.notCalled);
+      });
+
+      test('The headers are skipped by the keyboard navigation', async function (assert) {
+        await renderGroupedWithHeaders();
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'ArrowDown');
+        await triggerKeyEvent('.upf-infinite-select__items-container', 'keydown', 'Enter');
+
+        assert.true(this.onSelect.calledOnceWithExactly(FAKE_DATA_GROUPED[1]));
+      });
+    });
   });
 
   async function renderGrouped() {
@@ -1053,6 +1103,21 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           >
             <:option as |item index|>
               <div class="index">{{item.label}}</div>
+            </:option>
+          </OSS::InfiniteSelect>`
+    );
+  }
+
+  async function renderGroupedWithHeaders() {
+    await render(
+      hbs`<OSS::InfiniteSelect
+            @items={{this.items}}
+            @groups={{this.groups}}
+            @searchEnabled={{false}}
+            @onSelect={{this.onSelect}}
+          >
+            <:option as |item|>
+              {{item.label}}
             </:option>
           </OSS::InfiniteSelect>`
     );
