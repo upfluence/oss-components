@@ -118,6 +118,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   @tracked elementId: string = guidFor(this);
 
   private registeredTriggerElement: HTMLElement | null = null;
+  private focusedItem?: InfinityItem;
 
   constructor(owner: Owner, args: InfiniteSelectArgs) {
     super(owner, args);
@@ -239,6 +240,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     if (this.searchEnabled) {
       this._focusInput();
     } else {
+      this._setFocusElement(0);
       this._focusElementAt(0);
     }
   }
@@ -269,6 +271,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   handleKeyEvent(e: KeyboardEvent): void {
     if (this.enableKeyboard) {
       this.focusStylesDisabled = false;
+      this._syncFocusElement();
     }
 
     const actionsForKeys: Record<string, (self: any, e: KeyboardEvent) => void> = {
@@ -308,8 +311,19 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
   @action
   handleItemHover(index: number): void {
-    this._focusElement = index;
+    this._setFocusElement(index);
     this.focusStylesDisabled = true;
+  }
+
+  private _setFocusElement(index: number): void {
+    this._focusElement = index;
+    this.focusedItem = this.itemsInDisplayOrder[index];
+  }
+
+  private _syncFocusElement(): void {
+    const index = this.itemsInDisplayOrder.findIndex((item) => item === this.focusedItem);
+
+    if (index >= 0) this._focusElement = index;
   }
 
   private _focusElementAt(index: number): void {
@@ -333,7 +347,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   }
 
   private _activateItemAt(index: number): void {
-    this._focusElement = index;
+    this._setFocusElement(index);
     this._itemElementAt(index)?.scrollIntoView({ block: 'nearest' });
   }
 
@@ -344,7 +358,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
   private handleArrowDown(self: any, e: KeyboardEvent): void {
     if (self.args.items.length - 1 > self._focusElement) {
-      self._focusElement++;
+      self._setFocusElement(self._focusElement + 1);
       self._focusOptionAt(self._focusElement);
     }
 
@@ -363,7 +377,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
     }
 
     if (self._focusElement > 0) {
-      self._focusElement--;
+      self._setFocusElement(self._focusElement - 1);
       self._focusOptionAt(self._focusElement);
     }
   }
@@ -402,7 +416,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
 
   private focusFirstItem(self: any, e: KeyboardEvent): void {
     self.focusStylesDisabled = false;
-    self._focusElement = Math.max(self._focusElement, 0);
+    self._setFocusElement(Math.max(self._focusElement, 0));
     self._focusOptionAt(self._focusElement);
     e.preventDefault();
   }
