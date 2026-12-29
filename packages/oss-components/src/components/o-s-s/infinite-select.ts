@@ -219,6 +219,7 @@ export default class OSSInfiniteSelect extends Component<InfiniteSelectSignature
   @action
   updateSearchKeyword(value: string): void {
     this._searchKeyword = value;
+    this._focusElement = this.shouldAutoFocus ? 0 : -1;
     this.args.onSearch?.(this._searchKeyword);
   }
 

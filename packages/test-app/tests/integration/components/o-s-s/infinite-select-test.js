@@ -389,6 +389,27 @@ module('Integration | Component | o-s-s/infinite-select', function (hooks) {
           assert.ok(_isFocused(document.querySelectorAll('.upf-infinite-select__item')[0]));
         });
 
+        test('On keydown Enter after a search it should focus the first result', async function (assert) {
+          this.items = FAKE_DATA;
+          this.onSearch = (keyword) => {
+            this.set(
+              'items',
+              FAKE_DATA.filter((item) => item.name.includes(keyword))
+            );
+          };
+          await render(
+            hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{true}} @onSearch={{this.onSearch}}
+                                     @onSelect={{this.onSelect}} @enableKeyboard={{this.enableKeyboard}} />`
+          );
+
+          await triggerEvent('.upf-infinite-select__item:last-of-type', 'mouseenter');
+          await typeIn('.upf-infinite-select--search input', FAKE_DATA[0].name, { delay: 0 });
+          await triggerKeyEvent('.upf-infinite-select--search input', 'keydown', 'Enter');
+
+          assert.dom('.upf-infinite-select__item').exists({ count: 1 });
+          assert.dom('.upf-infinite-select__item').isFocused();
+        });
+
         test('On keydown ArrowDown the focused element shows its focus state', async function (assert) {
           await render(
             hbs`<OSS::InfiniteSelect @items={{this.items}} @inline={{false}} @searchEnabled={{true}} @onSelect={{this.onSelect}}
