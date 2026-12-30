@@ -21,7 +21,7 @@
             {{on "click" @onClose}}
           />
         </header>
-        <div class="oss-fullscreen-modal__content">
+        <div class="oss-fullscreen-modal__content" role="region" aria-labelledby={{this.headerId}} tabindex="0">
           {{yield to="content"}}
         </div>
         {{#if (has-block "footer")}}

@@ -1,17 +1,18 @@
 /**
  * Keeps the keyboard focus inside a modal while it is open, so that Tab can't reach the page hidden behind it.
  *
- * - `trapFocus(root)` starts trapping the focus inside `root`. It returns a function that stops it and gives the focus
- *   back to the element that had it. The caller moves the initial focus.
+ * - `trapFocus(root, returnTo)` starts trapping the focus inside `root`. It returns a function that stops it and gives
+ *   the focus back to `returnTo`, by default the element that has it now. The caller moves the initial focus.
  * - Traps stack up, and only the last one is active: a confirmation opened above a modal takes over until it closes.
  * - Dropdowns opened from the modal are rendered after it in the page: Tab goes through them, then back to the modal.
+ * - Like the browser, Tab stops only once in a radio group: on its checked option when there is one.
  */
 type FocusTrap = {
   readonly root: HTMLElement;
   returnTo: HTMLElement | null;
 };
 
-const FOCUSABLE_SELECTOR = '[href], button, input, select, textarea, [tabindex]';
+const FOCUSABLE_SELECTOR = '[href], button, input, select, textarea, summary, iframe, [contenteditable], [tabindex]';
 
 const traps: FocusTrap[] = [];
 
@@ -23,11 +24,12 @@ export function isActiveFocusTrap(root: HTMLElement): boolean {
   return activeRoot() === root;
 }
 
-export function trapFocus(root: HTMLElement): () => void {
-  const trap: FocusTrap = {
-    root,
-    returnTo: document.activeElement instanceof HTMLElement ? document.activeElement : null
-  };
+export function focusedElement(): HTMLElement | null {
+  return document.activeElement instanceof HTMLElement ? document.activeElement : null;
+}
+
+export function trapFocus(root: HTMLElement, returnTo: HTMLElement | null = focusedElement()): () => void {
+  const trap: FocusTrap = { root, returnTo };
 
   if (traps.length === 0) document.addEventListener('keydown', handleTab);
   traps.push(trap);
@@ -69,10 +71,28 @@ function focusScope(root: HTMLElement, active: Element): Element | null {
   return scope;
 }
 
+function isTabStop(element: HTMLElement): boolean {
+  // Editable elements can be reached with Tab, but some browsers give them a `tabIndex` of -1 by default.
+  const isEditable = element.isContentEditable && !element.hasAttribute('tabindex');
+
+  return (element.tabIndex >= 0 || isEditable) && isRadioTabStop(element);
+}
+
+function isRadioTabStop(radio: HTMLElement): boolean {
+  if (!(radio instanceof HTMLInputElement) || radio.type !== 'radio' || !radio.name) return true;
+
+  const group = Array.from(document.querySelectorAll<HTMLInputElement>('input[type="radio"]:enabled')).filter(
+    ({ name, form }) => name === radio.name && form === radio.form
+  );
+  const current = group.find((option) => option.checked) ?? group.find((option) => option === document.activeElement);
+
+  return !current || current === radio;
+}
+
 function focusableElements(scope: Element): HTMLElement[] {
   return Array.from(scope.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
     (element) =>
-      element.tabIndex >= 0 &&
+      isTabStop(element) &&
       !element.matches(':disabled') &&
       !element.closest('[inert]') &&
       element.getClientRects().length > 0 &&

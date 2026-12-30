@@ -22,8 +22,9 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
       document.removeEventListener('keyup', this.closeOnEscape);
       document.removeEventListener('mousedown', this.trackInitialTarget);
     });
-    document.body.style.overflow = this.prevBodyOverflow || 'auto';
-    document.body.style.paddingRight = this.prevBodyPadding || '0';
+    if (this.prevBodyOverflow === null) return;
+    document.body.style.overflow = this.prevBodyOverflow;
+    document.body.style.paddingRight = this.prevBodyPadding ?? '';
   }
 
   @action

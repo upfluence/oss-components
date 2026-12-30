@@ -31,6 +31,29 @@ module('Integration | Component | o-s-s/modal-dialog', function (hooks) {
     assert.ok(this.closeModal.calledOnce);
   });
 
+  test('when it is removed without having locked the page, the body styles are left as they were', async function (assert) {
+    assert.expect(3);
+    this.state = EmberObject.create({ isOpen: true } as object);
+    // The page is already locked, so there is no scrollbar to hide.
+    document.body.style.overflow = 'hidden';
+    document.body.style.paddingRight = '12px';
+
+    try {
+      await render(
+        hbs`{{#if this.state.isOpen}}<OSS::ModalDialog @title="Example modal" @close={{this.closeModal}} />{{/if}}`
+      );
+      this.state.set('isOpen', false);
+      await settled();
+
+      assert.dom('.oss-modal-dialog').doesNotExist();
+      assert.strictEqual(document.body.style.overflow, 'hidden');
+      assert.strictEqual(document.body.style.paddingRight, '12px');
+    } finally {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+  });
+
   test('The cross button at the top right of the modal closes the modal', async function (assert) {
     await render(
       hbs`<OSS::ModalDialog @title="Example modal" @subtitle="subtitle" @close={{this.closeModal}} @size="md" />`
