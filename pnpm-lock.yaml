@@ -28,7 +28,7 @@ importers:
         version: 24.19.5
       '@upfluence/ember-blueprints':
         specifier: git+https://github.com/upfluence/ember-blueprints.git#pn/generators-support
-        version: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc
+        version: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/fac0e27c79b793ba9045d466a8a519ae4058e4b7
       '@upfluence/w-conf':
         specifier: 'catalog:'
         version: 0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
@@ -3336,8 +3336,8 @@ packages:
     resolution: {integrity: sha512-k4lsFVpRZICbltkIEEH4hZRkwXkqDF1GHBpClKQOHQY+RkoZAAuyc1ci3I6p+CB6v3U4jaHIUshc4RzzQXZWLg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@upfluence/ember-blueprints@https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc':
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc}
+  '@upfluence/ember-blueprints@https://codeload.github.com/upfluence/ember-blueprints/tar.gz/fac0e27c79b793ba9045d466a8a519ae4058e4b7':
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/fac0e27c79b793ba9045d466a8a519ae4058e4b7}
     version: 0.1.0
     engines: {node: ^22.13.0 || >=24}
     hasBin: true
@@ -13507,7 +13507,7 @@ snapshots:
       '@typescript-eslint/types': 8.73.0
       eslint-visitor-keys: 5.0.1
 
-  '@upfluence/ember-blueprints@https://codeload.github.com/upfluence/ember-blueprints/tar.gz/4160e62ff780fbd59712bd7459d4d6e6732697fc':
+  '@upfluence/ember-blueprints@https://codeload.github.com/upfluence/ember-blueprints/tar.gz/fac0e27c79b793ba9045d466a8a519ae4058e4b7':
     dependencies:
       '@codemod-utils/blueprints': 3.2.2
       '@codemod-utils/ember': 4.2.2

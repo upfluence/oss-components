@@ -1,4 +1,6 @@
-import { Meta, ColorPalette, ColorItem, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
+
+import { Others, Scales, TokenTable, pick } from './token-blocks';
 
 <Meta
   title="Core/Colors"
@@ -8,19 +10,76 @@ import { Meta, ColorPalette, ColorItem, Canvas } from '@storybook/addon-docs/blo
   }}
 />
 
-export const buildColors = (colors) => {
-  return colors.reduce((acc, v) => {
-    const humanized = v
-      .split('-')
-      .slice(1, v.split('-').length)
-      .map((x) => {
-        return x.toUpperCase();
-      })
-      .join(' ');
-    acc[humanized] = getComputedStyle(document.documentElement).getPropertyValue('--' + v);
-    return acc;
-  }, {});
-};
+export const brand = [
+  { title: 'Primary scale', tokens: '--color-primary-*' },
+  { title: 'Primary gradient scale', tokens: '--color-primary-gradient-*' },
+  { title: 'Accent', tokens: '--color-accent' }
+];
+
+export const neutral = [
+  { title: 'White', tokens: '--color-white' },
+  { title: 'Black', tokens: '--color-black' },
+  { title: 'Grays', tokens: '--color-gray-*' },
+  { title: 'Backdrop', tokens: '--color-backdrop' }
+];
+
+export const feedback = [
+  {
+    title: 'Info',
+    description:
+      'Info colors indicate elements that don’t require immediate action. As their name hint, they’re used to convey an information to the users. They can be used with banners, alerts, indicators that draw attention to new information...',
+    tokens: '--color-info-*'
+  },
+  {
+    title: 'Success',
+    description: 'Success colors indicate something positive, like the success of an action performed by a user.',
+    tokens: '--color-success-*'
+  },
+  {
+    title: 'Warning',
+    description: 'Warning colors let the user know they need to take action, and are applied to alerts, banners...',
+    tokens: '--color-warning-*'
+  },
+  {
+    title: 'Error',
+    description:
+      'Critical colors are for destructive interactive elements, errors, and critical events that require immediate action.',
+    tokens: '--color-error-*'
+  }
+];
+
+export const extended = [
+  { title: 'Orange', tokens: '--color-orange-*' },
+  { title: 'Yellow', tokens: '--color-yellow-*' },
+  { title: 'Lime', tokens: '--color-lime-*' },
+  { title: 'Cyan', tokens: '--color-cyan-*' },
+  { title: 'Blue', tokens: '--color-blue-*' },
+  { title: 'Violet', tokens: '--color-violet-*' },
+  { title: 'Melon', tokens: '--color-melon-*' }
+];
+
+export const social = [
+  { title: 'Facebook', tokens: '--color-facebook-*' },
+  { title: 'Youtube', tokens: '--color-youtube-*' },
+  { title: 'X / Twitter', tokens: '--color-twitter-*' },
+  { title: 'Tiktok', tokens: '--color-tiktok-*' },
+  { title: 'Blog', tokens: '--color-blog-*' },
+  { title: 'Twitch', tokens: '--color-twitch-*' },
+  { title: 'Pinterest', tokens: '--color-pinterest-*' },
+  { title: 'Instagram', tokens: '--color-instagram-*' }
+];
+
+export const gradients = [
+  { title: 'Primary gradient', tokens: '--primary-gradient-*' },
+  { title: 'Smart gradient', tokens: '--color-smart-gradient-*' },
+  { title: 'Smart font gradient', tokens: '--font-color-smart-gradient' }
+];
+
+export const roles = ['--color-border-default', '--color-content-separator'];
+
+export const listed = [...brand, ...neutral, ...feedback, ...extended, ...social, ...gradients]
+  .map(({ tokens }) => tokens)
+  .concat(roles);
 
 # Colors
 
@@ -43,219 +102,41 @@ Example: `<div class="background-color-primary-500 font-color-primary-50">`
 
 Use for primary actions or elements that communicate the Upfluence brand.
 
-<ColorPalette>
-  <ColorItem title="Primary Color" colors={buildColors(['color-primary-500'])} />
-  <ColorItem
-    title="Primary Scale"
-    subtitle="Primary color"
-    colors={buildColors([
-      'color-primary-50',
-      'color-primary-100',
-      'color-primary-200',
-      'color-primary-300',
-      'color-primary-400',
-      'color-primary-500',
-      'color-primary-600',
-      'color-primary-900'
-    ])}
-  />
-  <ColorItem title="Accent Color" colors={buildColors(['color-accent'])} />
-</ColorPalette>
+<Scales of={brand} />
 
 ## Neutral Colors
 
 Neutral colors apply to most backgrounds, borders, and shapes in our experiences. They don’t typically have a meaning associated with them, though they can imply things like disabled states or a delimited group.
 
-<ColorPalette>
-  <ColorItem
-    title="White"
-    colors={{ White: getComputedStyle(document.documentElement).getPropertyValue('--color-white') }}
-  />
-  <ColorItem
-    title="Black"
-    colors={{ Black: getComputedStyle(document.documentElement).getPropertyValue('--color-black') }}
-  />
-  <ColorItem
-    title="Grays"
-    colors={buildColors([
-      'color-gray-50',
-      'color-gray-100',
-      'color-gray-200',
-      'color-gray-300',
-      'color-gray-400',
-      'color-gray-500',
-      'color-gray-600',
-      'color-gray-900'
-    ])}
-  />
-</ColorPalette>
+<Scales of={neutral} />
+
+## Roles
+
+Colors named after what they're for, which point to a color of the scales. Components use `--color-border-default` for
+their borders, and `--color-content-separator` to separate elements, such as the lines of a table.
+
+<TokenTable tokens={pick(...roles)} />
 
 ## Feedback Colors
 
 Feedback colors help us convey messages to users to either warn them of a state or react to an action they performed.
 
-<ColorPalette>
-  <ColorItem
-    title="Info"
-    subtitle="Info colors indicate elements that don’t require immediate action. As their name hint, they’re used to convey an information to the users. They can be used with banners, alerts, indicators that draw attention to new information..."
-    colors={buildColors([
-      'color-info-50',
-      'color-info-100',
-      'color-info-400',
-      'color-info-500',
-      'color-info-600',
-      'color-info-900'
-    ])}
-  />
-  <ColorItem
-    title="Success"
-    subtitle="Success colors indicate something positive, like the success of an action performed by a user."
-    colors={buildColors([
-      'color-success-50',
-      'color-success-100',
-      'color-success-400',
-      'color-success-500',
-      'color-success-600',
-      'color-success-900'
-    ])}
-  />
-  <ColorItem
-    title="Warning"
-    subtitle="Warning colors let the user know they need to take action, and are applied to alerts, banners..."
-    colors={buildColors([
-      'color-warning-50',
-      'color-warning-100',
-      'color-warning-400',
-      'color-warning-500',
-      'color-warning-600',
-      'color-warning-900'
-    ])}
-  />
-  <ColorItem
-    title="Error"
-    subtitle="Critical colors are for destructive interactive elements, errors, and critical events that require immediate action."
-    colors={buildColors([
-      'color-error-50',
-      'color-error-100',
-      'color-error-400',
-      'color-error-500',
-      'color-error-600',
-      'color-error-900'
-    ])}
-  />
-</ColorPalette>
+<Scales of={feedback} />
 
 ## Extended
 
 All other type of colors
 
-<ColorPalette>
-  <ColorItem
-    title="Orange"
-    colors={buildColors([
-      'color-orange-50',
-      'color-orange-100',
-      'color-orange-400',
-      'color-orange-500',
-      'color-orange-600',
-      'color-orange-900'
-    ])}
-  />
-  <ColorItem
-    title="Yellow"
-    colors={buildColors([
-      'color-yellow-50',
-      'color-yellow-100',
-      'color-yellow-400',
-      'color-yellow-500',
-      'color-yellow-600',
-      'color-yellow-900'
-    ])}
-  />
-  <ColorItem
-    title="Lime"
-    colors={buildColors([
-      'color-lime-50',
-      'color-lime-100',
-      'color-lime-400',
-      'color-lime-500',
-      'color-lime-600',
-      'color-lime-900'
-    ])}
-  />
-  <ColorItem
-    title="Cyan"
-    colors={buildColors([
-      'color-cyan-50',
-      'color-cyan-100',
-      'color-cyan-400',
-      'color-cyan-500',
-      'color-cyan-600',
-      'color-cyan-900'
-    ])}
-  />
-  <ColorItem
-    title="Blue"
-    colors={buildColors([
-      'color-blue-50',
-      'color-blue-100',
-      'color-blue-400',
-      'color-blue-500',
-      'color-blue-600',
-      'color-blue-900'
-    ])}
-  />
-  <ColorItem
-    title="Violet"
-    colors={buildColors([
-      'color-violet-50',
-      'color-violet-100',
-      'color-violet-400',
-      'color-violet-500',
-      'color-violet-600',
-      'color-violet-900'
-    ])}
-  />
-  <ColorItem
-    title="Melon"
-    colors={buildColors([
-      'color-melon-50',
-      'color-melon-100',
-      'color-melon-400',
-      'color-melon-500',
-      'color-melon-600',
-      'color-melon-900'
-    ])}
-  />
-</ColorPalette>
+<Scales of={extended} />
 
 ## Social Media
 
-<ColorPalette>
-  <ColorItem title="Facebook" colors={buildColors(['color-facebook-50', 'color-facebook-500'])} />
-  <ColorItem title="Youtube" colors={buildColors(['color-youtube-50', 'color-youtube-500'])} />
-  <ColorItem title="X / Twitter" colors={buildColors(['color-twitter-50', 'color-twitter-500'])} />
-  <ColorItem title="Tiktok" colors={buildColors(['color-tiktok-50', 'color-tiktok-500'])} />
-  <ColorItem title="Blog" colors={buildColors(['color-blog-50', 'color-blog-500'])} />
-  <ColorItem title="Twitch" colors={buildColors(['color-twitch-50', 'color-twitch-500'])} />
-  <ColorItem title="Pinterest" colors={buildColors(['color-pinterest-50', 'color-pinterest-500'])} />
-  <ColorItem
-    title="Instagram"
-    colors={buildColors(['color-instagram-50', 'color-instagram-500', 'color-instagram-accent'])}
-  />
-</ColorPalette>
+<Scales of={social} />
 
-## Smart Gradient
+## Gradients
 
-<ColorPalette>
-  <ColorItem
-    title="Background Gradient"
-    colors={buildColors([
-      'color-smart-gradient-50',
-      'color-smart-gradient-400',
-      'color-smart-gradient-500',
-      'color-smart-gradient-600'
-    ])}
-  />
-  <ColorItem title="Font Gradient" colors={buildColors(['font-color-smart-gradient'])} />
-</ColorPalette>
+Figma doesn't import those from `tokens.json`: the format can't describe them.
+
+<Scales of={gradients} />
+
+<Others page="colors" except={listed} />

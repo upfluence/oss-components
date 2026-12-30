@@ -2,6 +2,7 @@
 if (typeof module !== 'undefined')
   module.exports = {
     test_page: 'tests/index.html?hidepassed&dockcontainer',
+    reporter: process.env.CI ? 'dot' : 'tap',
     disable_watching: true,
     launch_in_ci: ['Chrome', 'Firefox'],
     launch_in_dev: ['Chrome', 'Firefox'],

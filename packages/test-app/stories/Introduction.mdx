@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import EmberTomster from './assets/images/ember-tomster.png';
-import JavascriptBundlers from './assets/images/javascript-bundlers.jpg';
+
+import logo from './assets/images/upfluence-full-blue-logo.svg';
 
 <Meta
   title="Getting Started/Introduction"
@@ -10,54 +10,72 @@ import JavascriptBundlers from './assets/images/javascript-bundlers.jpg';
   }}
 />
 
-<div class="upf-align--center margin-top-xx-sm padding-sm">
-  <img
-    src="https://s3.amazonaws.com/creators-upfluence-com-assets/assets/images/upf-logo-white-e708bc155baf08f397439dcdbd3a2b5b.svg"
-    alt="upfluence-logo"
-    width="50%"
-  />
+export const cards = {
+  display: 'grid',
+  gap: 18,
+  gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))',
+  margin: '30px 0'
+};
+
+export const card = {
+  border: '1px solid var(--color-border-default)',
+  borderRadius: 'var(--border-radius-sm)',
+  padding: '20px 24px 8px'
+};
+
+<img src={logo} alt="Upfluence" width="220" style={{ margin: '12px 0 24px' }} />
+
+# Upfluence's Design System
+
+OSS holds the components, styles and tokens our products are built with. We solve an interaction once, then reuse it
+everywhere, so our users only have to learn it once.
+
+<div style={cards}>
+<div style={card}>
+
+### Design
+
+- [Design Tokens](?path=/docs/core-design-tokens--docs): the values behind our components, in a file Figma can import.
+- [Colors](?path=/docs/core-colors--docs), [Typography](?path=/docs/core-typography--docs) and
+  [Variables](?path=/docs/core-variables--docs): what each token looks like.
+- [OSS core components](https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components): the components in
+  Figma.
+
+</div>
+<div style={card}>
+
+### Build a screen
+
+- Components: pick one in the sidebar, such as the [Button](?path=/story/components-oss-button--default). **Controls**
+  changes its args, **Code** has the template to copy, and **Design** shows it in Figma.
+- [Patterns](?path=/docs/patterns-confirmation--docs): a behavior to add to an existing action, such as asking for
+  confirmation.
+- [Helpers](?path=/docs/helpers-modifiers-helpers-general--docs) and
+  [modifiers](?path=/docs/helpers-modifiers-modifiers-general--docs) for your templates.
+
+</div>
+<div style={card}>
+
+### Change OSS
+
+- [Developer Guidelines](?path=/docs/getting-started-developer-guidelines--docs): from a new component to its pull
+  request.
+- [README](https://github.com/upfluence/oss-components#readme): how the addon is built, packaged and released.
+
+</div>
+<div style={card}>
+
+### Review and test
+
+- Pull requests: the `actions/fe-deploy-preview` label deploys a PR's Storybook. The link is in the PR's description.
+- Versions: the version menu of the toolbar opens the Storybook of another release.
+- [Test helpers](?path=/docs/testing-test-helpers--docs) and custom assertions, such as
+  [`assert.dcn`](?path=/docs/custom-assertions-dcn--docs), for your app's tests.
+
+</div>
 </div>
 
-<div class="upf-align--center">
-  <h1>Welcome to Upfluence's Design System</h1>
-</div>
+## Set up a new app
 
-OSS is a design system built to help Upfluence's developers and designers quickly
-create the best experience for our clients. At Upfluence, we love to create
-harmonious experiences for our users, solving challenging interactions once then
-applying the solutions consistently across our products — making sure users only
-have to learn them once.
-
-## What is a design system?
-
-Modern user interfaces are constructed from hundreds of UI components that are
-endlessly reused to deliver different user experiences. Design systems catalog all the
-reusable UI components to help teams assemble complex, yet durable UIs faster. Since
-both designers and developers contribute to the UI components, the design system
-serves as a bridge between disciplines. It is also the “source of truth” for an
-organization’s common components.
-
-## Installation 💻
-
-<p class="upf-align--center">
-  <img src={EmberTomster} width="8%" />
-</p>
-
-<p>
-  Yay 🎊 if you are going with Ember JS, our framework of choice at Upfluence. In order to install and use OSS, just
-  follow these simple steps:
-</p>
-
-```console
-john@acme:~$ ember install ember-cli-less
-john@acme:~$ pnpm add @upfluence/oss-components
-```
-
-```css
-// app/styles/app.less
-
-@import '@upfluence/oss-components/styles/oss-components.less';
-```
-
-Configure LESS package lookup as shown in the repository README, including OSS's Bootstrap dependency.
-Your app also supplies FontAwesome: load its CSS before OSS styles and serve the matching webfonts.
+The [README](https://github.com/upfluence/oss-components#installation-and-styles) has the steps: the package and its peer
+dependencies, the LESS setup for classic and Vite apps, and FontAwesome.
