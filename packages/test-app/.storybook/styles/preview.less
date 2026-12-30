@@ -4,6 +4,11 @@
 @import 'stories/tags.less';
 @import 'stories/flex.less';
 
+// Storybook already frames its code blocks, Bootstrap adds a second one.
+.docblock-source pre {
+  border: 0;
+}
+
 .flex-row {
   display: flex;
   flex-direction: row;
