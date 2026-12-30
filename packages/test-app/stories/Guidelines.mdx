@@ -41,8 +41,8 @@ The generator creates the component, its story and its test:
 pnpm generate component o-s-s/example-card
 ```
 
-It still names the story `example-card.stories.js`: rename it to `.stories.gts`, or Storybook won't read the component's
-args. The [README](https://github.com/upfluence/oss-components#generators) lists the other generators.
+The story it creates is out of date, and Storybook can't read the component's args from it: rename it to
+`example-card.stories.gts`, and write it [as shown below](#write-its-story). The [README](https://github.com/upfluence/oss-components#generators) lists the other generators.
 
 ### Component signature
 
