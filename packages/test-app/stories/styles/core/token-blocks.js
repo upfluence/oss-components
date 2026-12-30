@@ -135,8 +135,8 @@ function Sample({ name, type, css }) {
       `${TEXT} jumps over a lazy dog`
     );
   if (name.startsWith('--border-radius-'))
-    return box({ borderRadius: css, background: '#e7e7fd', border: '1px solid #0d0de6' });
-  if (type === 'dimension') return h('div', { style: { width: css, height: 12, background: '#0d0de6' } });
+    return box({ borderRadius: css, background: 'var(--color-gray-200)', border: '1px solid var(--color-gray-500)' });
+  if (type === 'dimension') return h('div', { style: { width: css, height: 12, background: 'var(--color-gray-500)' } });
   return null;
 }
 
