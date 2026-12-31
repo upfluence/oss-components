@@ -130,6 +130,19 @@ module('Unit | Service | pdf-export', (hooks) => {
 
       assert.true(this.saveStub.calledOnceWithExactly(sinon.match.instanceOf(Blob), 'report.pdf'));
     });
+
+    test('it removes only its own toast once the download is clicked', async function (this: TestContext, assert) {
+      sinon.stub(this.service, 'canDownloadDirectly').returns(false);
+      const otherToast = { id: 1, onclick: (): void => {} };
+      this.toastInfoStub.callsFake((_message: string, _title: string, { onclick }: { onclick(): void }) => {
+        this.service.toast.toasts = [otherToast, { id: 2, onclick }];
+      });
+
+      await this.service.export(this.report, { fileName: 'report.pdf' });
+      this.toastInfoStub.firstCall.args[2].onclick();
+
+      assert.deepEqual(this.service.toast.toasts, [otherToast]);
+    });
   });
 
   module('#save', (hooks) => {

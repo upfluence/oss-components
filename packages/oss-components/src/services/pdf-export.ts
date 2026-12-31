@@ -80,10 +80,15 @@ export default class PdfExportService extends Service {
   }
 
   private offerDownload(blob: Blob, fileName: string): void {
+    const download = (): void => {
+      this.save(blob, fileName);
+      this.toast.toasts.filter(({ onclick }) => onclick === download).forEach(({ id }) => this.toast.dismiss(id));
+    };
+
     this.toast.info(
       this.intl.t('oss-components.pdf-export.download.message'),
       this.intl.t('oss-components.pdf-export.download.title'),
-      { timeout: 'none', onclick: () => this.save(blob, fileName) }
+      { timeout: 'none', onclick: download }
     );
   }
 
