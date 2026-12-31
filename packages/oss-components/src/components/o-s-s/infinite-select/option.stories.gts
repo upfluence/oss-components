@@ -12,6 +12,8 @@ const Template = (args) => ({
         @selectionType={{this.selectionType}}
         @selected={{this.selected}}
         @disabled={{this.disabled}}
+        @tooltip={{this.tooltip}}
+        @skin={{this.skin}}
         @prefixAvatar={{this.prefixAvatar}}
         @prefixBadge={{this.prefixBadge}}
         @prefixIcon={{this.prefixIcon}}
@@ -33,6 +35,8 @@ const defaultArgs = {
   selectionType: 'single',
   selected: false,
   disabled: false,
+  tooltip: undefined,
+  skin: 'default',
   prefixAvatar: undefined,
   prefixBadge: undefined,
   prefixIcon: undefined,
@@ -183,6 +187,27 @@ export const Disabled = {
     title: 'Disabled Option',
     subtitle: 'This option cannot be selected',
     disabled: true
+  }
+};
+
+export const DisabledWithTooltip = {
+  args: {
+    title: 'Disabled Option',
+    disabled: true,
+    tooltip: {
+      title: 'Select at least one creator to use this action',
+      placement: 'right'
+    }
+  }
+};
+
+export const Danger = {
+  args: {
+    title: 'Remove from list',
+    skin: 'danger',
+    prefixIcon: {
+      icon: 'fa-trash'
+    }
   }
 };
 

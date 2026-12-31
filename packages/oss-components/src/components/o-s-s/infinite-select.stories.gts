@@ -20,7 +20,7 @@ const Template = (args) => ({
         @searchPlaceholder={{this.searchPlaceholder}} @onSelect={{this.onSelect}} @loading={{this.loading}}
         @loadingMore={{this.loadingMore}} @inline={{this.inline}} @onBottomReached={{this.onBottomReached}}
         @skin={{this.skin}} @didRender={{this.didRender}} @enableKeyboard={{this.enableKeyboard}} @action={{this.action}}
-        class="upf-align--absolute-center"/>
+        @autoFocus={{this.autoFocus}} @groups={{this.groups}} class="upf-align--absolute-center"/>
   `,
   context: args
 });
@@ -34,6 +34,7 @@ const defaultArgs = {
   loadingMore: false,
   inline: false,
   enableKeyboard: true,
+  autoFocus: true,
   skin: 'default',
   action: {
     skin: 'tertiary',
@@ -100,5 +101,19 @@ export const WithGroupsBlock = {
       ...item,
       groupKey: index % 2 === 0 ? 'Group A' : 'Group B'
     }))
+  }
+};
+
+export const WithGroupHeaders = {
+  args: {
+    ...WithGroupsBlock.args,
+    groups: {
+      'Group A': {
+        title: 'Group A',
+        icon: 'fa-bolt',
+        link: { label: 'Learn', icon: 'far fa-book-open', onClick: fn() }
+      },
+      'Group B': { title: 'Group B', icon: 'fa-pen' }
+    }
   }
 };

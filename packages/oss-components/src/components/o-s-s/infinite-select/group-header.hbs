@@ -1,0 +1,9 @@
+<div class="oss-infinite-select-group-header" ...attributes>
+  {{#if @icon}}
+    <OSS::Icon @style={{fa-icon-style @icon}} @icon={{fa-icon-value @icon}} />
+  {{/if}}
+  <span class="oss-infinite-select-group-header__title">{{@title}}</span>
+  {{#if @link}}
+    <OSS::Link @icon={{@link.icon}} @label={{@link.label}} {{on "click" @link.onClick}} />
+  {{/if}}
+</div>

@@ -1,7 +1,6 @@
 <div
   class={{this.classNames}}
   data-toggle="oss-dropdown"
-  {{did-insert (fn this.ensureBlockPresence (has-block "option"))}}
   {{did-insert this.registerContainer}}
   {{will-destroy this.disconnectObserver}}
   ...attributes
@@ -47,17 +46,36 @@
           {{on "click" this.noop}}
         >
           <:option as |item index|>
-            <div
-              class="item-wrapper fx-row fx-xalign-center fx-malign-space-between {{if (eq @value item) 'selected'}}"
-            >
-              {{#if (has-block "option")}}
+            {{#if (has-block "row")}}
+              {{yield
+                item
+                (component
+                  "o-s-s/infinite-select/option"
+                  selectionType="single"
+                  selected=(this.isSelected item=item)
+                  onSelect=(fn this.onSelect item)
+                )
+                index
+                to="row"
+              }}
+            {{else if (has-block "option")}}
+              <div
+                class="item-wrapper fx-row fx-xalign-center fx-malign-space-between
+                  {{if (this.isSelected item=item) 'selected'}}"
+              >
                 {{yield item index to="option"}}
-              {{/if}}
 
-              {{#if (eq @value item)}}
-                <OSS::Icon @icon="fa-check" class="font-color-primary-500 padding-right-px-6" />
-              {{/if}}
-            </div>
+                {{#if (this.isSelected item=item)}}
+                  <OSS::Icon @icon="fa-check" class="font-color-primary-500 padding-right-px-6" />
+                {{/if}}
+              </div>
+            {{else}}
+              <OSS::InfiniteSelect::Option
+                @title={{concat (get item this.targetValue)}}
+                @selected={{this.isSelected item=item}}
+                @onSelect={{fn this.onSelect item}}
+              />
+            {{/if}}
           </:option>
           <:empty-state>
             {{yield to="empty-state"}}
@@ -78,17 +96,36 @@
           {{on "click" this.noop}}
         >
           <:option as |item index|>
-            <div
-              class="item-wrapper fx-row fx-xalign-center fx-malign-space-between {{if (eq @value item) 'selected'}}"
-            >
-              {{#if (has-block "option")}}
+            {{#if (has-block "row")}}
+              {{yield
+                item
+                (component
+                  "o-s-s/infinite-select/option"
+                  selectionType="single"
+                  selected=(this.isSelected item=item)
+                  onSelect=(fn this.onSelect item)
+                )
+                index
+                to="row"
+              }}
+            {{else if (has-block "option")}}
+              <div
+                class="item-wrapper fx-row fx-xalign-center fx-malign-space-between
+                  {{if (this.isSelected item=item) 'selected'}}"
+              >
                 {{yield item index to="option"}}
-              {{/if}}
 
-              {{#if (eq @value item)}}
-                <OSS::Icon @icon="fa-check" class="font-color-primary-500 padding-right-px-6" />
-              {{/if}}
-            </div>
+                {{#if (this.isSelected item=item)}}
+                  <OSS::Icon @icon="fa-check" class="font-color-primary-500 padding-right-px-6" />
+                {{/if}}
+              </div>
+            {{else}}
+              <OSS::InfiniteSelect::Option
+                @title={{concat (get item this.targetValue)}}
+                @selected={{this.isSelected item=item}}
+                @onSelect={{fn this.onSelect item}}
+              />
+            {{/if}}
           </:option>
         </OSS::InfiniteSelect>
       {{/if}}

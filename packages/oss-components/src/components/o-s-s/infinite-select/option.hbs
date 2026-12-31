@@ -3,11 +3,12 @@
   role="button"
   tabindex="0"
   {{on "click" (fn this.onSelect (not this.selected))}}
+  {{enable-tooltip title=@tooltip.title placement=@tooltip.placement}}
   ...attributes
 >
   <div class="oss-infinite-select-option__container">
     {{#if this.isSelectionMultiple}}
-      <OSS::Checkbox @checked={{this.selected}} @disabled={{@disabled}} @onChange={{this.onSelect}} />
+      <OSS::Checkbox @checked={{this.selected}} @size="sm" @disabled={{@disabled}} @onChange={{this.onSelect}} />
     {{/if}}
     {{#if @prefixAvatar}}
       <OSS::Avatar
