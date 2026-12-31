@@ -44,6 +44,10 @@ export default {
       description: {
         component: 'Container which automatically handle scroll behavior with top and bottom shadow'
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-16408'
     }
   }
 };

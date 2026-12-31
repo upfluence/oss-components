@@ -44,6 +44,10 @@ export default {
       description: {
         component: `A side panel to display various contents. Features a header, a content and a footer named blocks.`
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-15223'
     }
   }
 };

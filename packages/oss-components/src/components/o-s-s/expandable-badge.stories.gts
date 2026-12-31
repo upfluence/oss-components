@@ -139,6 +139,10 @@ export default {
         component:
           'A badge component with the ability to expand to display additional content. On desktop, it expands on hover whereas on mobile, it expands on tap.'
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-11752'
     }
   }
 };

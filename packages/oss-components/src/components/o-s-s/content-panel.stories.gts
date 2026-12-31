@@ -26,6 +26,10 @@ export default {
       description: {
         component: 'Used to display content in pages with default styling.'
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-16089'
     }
   }
 };

@@ -12,7 +12,7 @@
     "lint:js": "pnpm -r --parallel --no-bail lint:js",
     "lint:hbs": "pnpm -r --parallel --no-bail lint:hbs",
     "lint:fix": "pnpm exec prettier . --write && pnpm --filter @upfluence/oss-components --filter test-app lint:fix",
-    "typecheck": "pnpm --filter @upfluence/oss-components --filter test-app typecheck",
+    "typecheck": "tsc && pnpm --filter @upfluence/oss-components --filter test-app typecheck",
     "start": "pnpm --workspace-root run --color --parallel --stream \"/^start:.*/\"",
     "start:addon": "pnpm --filter @upfluence/oss-components start",
     "start:test-app": "pnpm --filter test-app start",
@@ -28,6 +28,7 @@
   "devDependencies": {
     "@release-it-plugins/workspaces": "^3.2.0",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@types/node": "^24.19.5",
     "@upfluence/ember-blueprints": "git+https://github.com/upfluence/ember-blueprints.git#pn/generators-support",
     "@upfluence/w-conf": "catalog:",
     "@vitejs/devtools": "^0.8.3",
@@ -40,6 +41,7 @@
     "prettier": "^3.8.1",
     "prettier-plugin-ember-template-tag": "^2.1.8",
     "release-it": "^15.9.3",
+    "typescript": "catalog:",
     "typescript-eslint": "^8.66.0",
     "vite-plugin-checker": "^1.0.0"
   },

@@ -20,6 +20,6 @@ Related to: #<!-- enter issue number here -->
 - [ ] Only addresses one issue
 - [ ] Properly assigned
 - [ ] Added/updated tests
-- [ ] Added/updated documentation with Figma design link. Don't forget to replace "design" by "file" in the URL. For example https://www.figma.com/file/example
+- [ ] Added/updated documentation with the Figma design link: in the [OSS core components](https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components) file, use "Copy link to selection" on the component set, and paste it as is in the story's `design.url`
 - [ ] Migrated touched components to Glimmer Components
 - [ ] Properly labeled

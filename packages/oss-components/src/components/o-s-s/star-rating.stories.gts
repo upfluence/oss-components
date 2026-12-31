@@ -52,7 +52,7 @@ export default {
     },
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=1521-25950&p=f&t=pVIlyZlo6oyvIQxs-0'
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=3-9213'
     }
   }
 };

@@ -117,6 +117,10 @@ export default {
       description: {
         component: 'A modifier to generate a tooltip on a selected target'
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=628-265'
     }
   }
 };

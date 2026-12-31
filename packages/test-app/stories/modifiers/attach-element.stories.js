@@ -23,7 +23,7 @@ const DefaultUsageTemplate = (args) => ({
           I am the reference element
         </span>
 
-        <div style="background-color: var(--color-primary-500); color: var(--color-white); position: absolute;" {{attach-element to=".attached-element-reference" placement=this.placement}}>
+        <div style="background-color: var(--color-gray-900); color: var(--color-white); position: absolute;" {{attach-element to=".attached-element-reference" placement=this.placement}}>
           Floating element
         </div>
       </div>

@@ -1,21 +1,14 @@
 @import (reference) '@upfluence/oss-components/styles/oss-components.less';
 
-@import 'stories/variables.less';
-@import 'stories/tags.less';
+@import 'stories/deprecated.less';
 @import 'stories/flex.less';
 
-.flex-row {
-  display: flex;
-  flex-direction: row;
+// Storybook already frames its code blocks, Bootstrap adds a second one.
+.docblock-source pre {
+  border: 0;
 }
 
 .flex-column {
   display: flex;
   flex-direction: column;
 }
-
-/*.sb-main-centered,*/
-/*.sbdocs:not(.sbdocs-div):not(.sbdocs-span) {*/
-/*background-color: #1c1c1c !important;*/
-/*color: #e2e2e2 !important;*/
-/*}*/

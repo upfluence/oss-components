@@ -62,7 +62,7 @@ export const parameters = {
         'Getting Started',
         ['Introduction', 'Developer Guidelines'],
         'Core',
-        ['Typography', 'Variables', 'Colors', 'Flexbox'],
+        ['Design Tokens', 'Typography', 'Variables', 'Colors', 'Flexbox'],
         'Helpers & Modifiers',
         'Components',
         'Wizard',

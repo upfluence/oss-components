@@ -49,19 +49,15 @@ export default {
     iconName: {
       name: 'Icon Name',
       description: 'Name of the icon to display, concatenated with iconColor to form "iconName:iconColor"',
-      control: {
-        type: 'select',
-        options: LOGO_ICONS
-      },
+      options: LOGO_ICONS,
+      control: { type: 'select' },
       table: { category: '@icon' }
     },
     iconColor: {
       name: 'Icon Color',
       description: 'Color of the icon to display, concatenated with iconName to form "iconName:iconColor"',
-      control: {
-        type: 'select',
-        options: LOGO_COLORS
-      },
+      options: LOGO_COLORS,
+      control: { type: 'select' },
       table: { category: '@icon' }
     }
   },
@@ -73,7 +69,7 @@ export default {
     },
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/file/N7SDuH9mvC9zTlsLN49N4L/2.0-UI-Kit-%F0%9F%92%A0?node-id=12107-30401&t=YjH2opXU05NndeSa-0'
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-14614'
     }
   }
 };
