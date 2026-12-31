@@ -1,7 +1,7 @@
 import { click, render, triggerEvent, waitFor, settled } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
-import { setupIntl } from 'ember-intl/test-support';
+import { addTranslations, setLocale, setupIntl } from 'ember-intl/test-support';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
 import sinon from 'sinon';
@@ -258,6 +258,27 @@ module('Integration | Component | o-s-s/upload-area', function (hooks) {
         assert
           .dom(`.oss-upload-area-container .font-color-error-500`)
           .hasText(this.intl.t('oss-components.upload-area.errors.filesize.feedback', { max_filesize: '1B' }));
+      });
+
+      test('the local feedback message follows a locale switch in place', async function (assert) {
+        await addTranslations('fr-fr', {
+          'oss-components': {
+            'upload-area': { errors: { filesize: { feedback: 'Taille invalide, {max_filesize} maximum.' } } }
+          }
+        });
+        this.validationRules = [{ type: 'filesize', value: '1B' }];
+
+        await render(hbs`
+          <OSS::UploadArea
+            @uploader={{this.mockUploader}} @rules={{this.validationRules}} @size={{this.size}}
+            @subtitle={{this.subtitle}} @onUploadSuccess={{this.onUploadSuccess}} />
+        `);
+        await triggerEvent('.oss-upload-area', 'drop', {
+          dataTransfer: { files: [this.file] }
+        });
+        await setLocale(['fr-fr', 'en-us']);
+
+        assert.dom(`.oss-upload-area-container .font-color-error-500`).hasText('Taille invalide, 1B maximum.');
       });
 
       test('for filetype rules, it renders the correct local feedback message', async function (assert) {

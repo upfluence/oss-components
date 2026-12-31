@@ -7,8 +7,8 @@ settings:
 catalogs:
   default:
     '@upfluence/w-conf':
-      specifier: ^0.5.1
-      version: 0.5.1
+      specifier: ^0.6.0
+      version: 0.6.0
     typescript:
       specifier: 5.9.3
       version: 5.9.3
@@ -31,7 +31,7 @@ importers:
         version: https://codeload.github.com/upfluence/ember-blueprints/tar.gz/fac0e27c79b793ba9045d466a8a519ae4058e4b7
       '@upfluence/w-conf':
         specifier: 'catalog:'
-        version: 0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
+        version: 0.6.0(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
       '@vitejs/devtools':
         specifier: ^0.8.3
         version: 0.8.3(@vitejs/devtools-rolldown@0.8.3)(@vitejs/devtools-vite@0.8.3)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.3.8)
@@ -164,7 +164,7 @@ importers:
         version: 22.0.2
       '@upfluence/w-conf':
         specifier: 'catalog:'
-        version: 0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
+        version: 0.6.0(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
       babel-plugin-ember-template-compilation:
         specifier: ^2.2.1
         version: 2.2.1
@@ -329,7 +329,7 @@ importers:
         version: link:../oss-components
       '@upfluence/w-conf':
         specifier: 'catalog:'
-        version: 0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
+        version: 0.6.0(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)
       babel-plugin-ember-template-compilation:
         specifier: ^3.1.0
         version: 3.1.0
@@ -3342,8 +3342,8 @@ packages:
     engines: {node: ^22.13.0 || >=24}
     hasBin: true
 
-  '@upfluence/w-conf@0.5.1':
-    resolution: {integrity: sha512-/Y8wYVrsUEUwPMfcL9X2rBUXPhboOn++LlLmdEtYGwy5xmprjmK2dPBW/XsxtLY5pnRRkSxlNXgnhmgiH+barg==, tarball: https://npm.pkg.github.com/download/@upfluence/w-conf/0.5.1/27554b15bd0c239fd82add6e40ce71dc239fb263}
+  '@upfluence/w-conf@0.6.0':
+    resolution: {integrity: sha512-luQei/K4h4beiCO0JktD9rsbbfOqutyqyhV6Lx1JA9D0wQnQhRkZH7qWK4B0+ULc43aRJfgnlPcOXdadZ8Dq1g==, tarball: https://npm.pkg.github.com/download/@upfluence/w-conf/0.6.0/bd50f80e01c57c2dc03b0b2623d271c825fdd713}
     engines: {node: '>=22.13.0'}
     peerDependencies:
       '@trivago/prettier-plugin-sort-imports': ^5.2.2
@@ -13513,7 +13513,7 @@ snapshots:
       '@codemod-utils/ember': 4.2.2
       yargs: 18.2.0
 
-  '@upfluence/w-conf@0.5.1(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)':
+  '@upfluence/w-conf@0.6.0(@trivago/prettier-plugin-sort-imports@6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3))(@typescript-eslint/parser@8.73.0(eslint@10.8.0)(typescript@5.9.3))(eslint@10.8.0)(prettier@3.8.3)(typescript@5.9.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.8.0)
       '@trivago/prettier-plugin-sort-imports': 6.0.2(prettier-plugin-ember-template-tag@2.1.8(prettier@3.8.3))(prettier@3.8.3)

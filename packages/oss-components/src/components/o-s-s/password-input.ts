@@ -83,7 +83,7 @@ const STATE_ICON_MAPPING: Record<ValidationState, ValidationStateIcon> = {
 
 export default class OSSPasswordInput extends Component<OSSPasswordInputSignature> {
   @service intl: any;
-  @tracked regexError: string | null = null;
+  @tracked hasRegexError: boolean = false;
   @tracked visibility: 'text' | 'password' = 'password';
 
   private runValidation: boolean = typeof this.args.validates === 'function';
@@ -108,6 +108,10 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
 
   get visibilityIcon(): 'fa-eye' | 'fa-eye-slash' {
     return this.visibility === 'password' ? 'fa-eye' : 'fa-eye-slash';
+  }
+
+  get regexError(): string | null {
+    return this.hasRegexError ? this.intl.t('oss-components.password-input.regex_error') : null;
   }
 
   get errorMessage(): string | null {
@@ -149,10 +153,10 @@ export default class OSSPasswordInput extends Component<OSSPasswordInputSignatur
   @action
   validateInput(event: InputEvent): void {
     const value = (event?.target as HTMLInputElement)?.value;
-    this.regexError = '';
+    this.hasRegexError = false;
     if (!this.runValidation || !value) this.args.validates?.(true);
     else if (!this.testAllValidators(value)) {
-      this.regexError = this.intl.t('oss-components.password-input.regex_error');
+      this.hasRegexError = true;
       this.args.validates?.(false);
     } else this.args.validates?.(true);
   }

@@ -109,7 +109,7 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
   @tracked dragging: boolean = false;
   @tracked hover: boolean = false;
   @tracked alreadyTriggerAnimation: boolean = false;
-  @tracked localFeedbackMessage?: FeedbackMessage;
+  @tracked failedRule?: FileValidator;
 
   constructor(owner: Owner, args: OSSUploadAreaArgs) {
     super(owner, args);
@@ -165,6 +165,18 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
 
   get hasFeedbackMessageValue(): boolean {
     return !isBlank(this.args.feedbackMessage?.value);
+  }
+
+  get localFeedbackMessage(): FeedbackMessage | undefined {
+    return this.failedRule
+      ? {
+          type: 'error',
+          value: this.intl.t(
+            `oss-components.upload-area.errors.${this.failedRule.type}.feedback`,
+            this.ruleIntlArgs(this.failedRule)
+          )
+        }
+      : undefined;
   }
 
   get feedbackMessage(): FeedbackMessage | undefined {
@@ -284,7 +296,7 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
   private async _handleFileUpload(file: File): Promise<void> {
     if (this.args.disabled) return;
     this.args.onHandleFileUpload?.();
-    this.localFeedbackMessage = undefined;
+    this.failedRule = undefined;
     if (!(await this._validateFile(file))) return;
 
     if (this.args.onDryRun) {
@@ -313,14 +325,9 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
     validationResponse.validations
       .filter((v) => !v.passes)
       .forEach((v) => {
-        const intlArgs: { [key: string]: string } = {};
+        const intlArgs = this.ruleIntlArgs(v.rule);
 
-        if (v.rule.type === 'filesize') intlArgs.max_filesize = v.rule.value;
-
-        this.localFeedbackMessage = {
-          type: 'error',
-          value: this.intl.t(`oss-components.upload-area.errors.${v.rule.type}.feedback`, intlArgs)
-        };
+        this.failedRule = v.rule;
 
         this.toast.error(
           this.intl.t(`oss-components.upload-area.errors.${v.rule.type}.description`, intlArgs),
@@ -330,5 +337,9 @@ export default class OSSUploadArea extends Component<OSSUploadAreaSignature> {
 
     this.args.onVerificationFailure?.();
     return false;
+  }
+
+  private ruleIntlArgs(rule: FileValidator): { [key: string]: string } {
+    return rule.type === 'filesize' ? { max_filesize: rule.value } : {};
   }
 }
