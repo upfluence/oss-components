@@ -1,5 +1,5 @@
 import EmberObject from '@ember/object';
-import { render, setupOnerror, settled, triggerKeyEvent, click } from '@ember/test-helpers';
+import { render, setupOnerror, settled, triggerKeyEvent, click, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupRenderingTest } from 'ember-qunit';
@@ -29,6 +29,88 @@ module('Integration | Component | o-s-s/modal-dialog', function (hooks) {
 
     await triggerKeyEvent('.oss-modal-dialog', 'keyup', 27);
     assert.ok(this.closeModal.calledOnce);
+  });
+
+  test('when it is removed without having locked the page, the body styles are left as they were', async function (assert) {
+    assert.expect(3);
+    this.state = EmberObject.create({ isOpen: true } as object);
+    // The page is already locked, so there is no scrollbar to hide.
+    document.body.style.overflow = 'hidden';
+    document.body.style.paddingRight = '12px';
+
+    try {
+      await render(
+        hbs`{{#if this.state.isOpen}}<OSS::ModalDialog @title="Example modal" @close={{this.closeModal}} />{{/if}}`
+      );
+      this.state.set('isOpen', false);
+      await settled();
+
+      assert.dom('.oss-modal-dialog').doesNotExist();
+      assert.strictEqual(document.body.style.overflow, 'hidden');
+      assert.strictEqual(document.body.style.paddingRight, '12px');
+    } finally {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+  });
+
+  module('focus', function (hooks) {
+    hooks.beforeEach(function (this: TestContext) {
+      this.portalTarget = document.getElementById('ember-testing');
+      this.state = EmberObject.create({ isOpen: false } as object);
+    });
+
+    test('when opened, it takes the focus and leaves the page usable, then gives the focus back', async function (this: TestContext, assert) {
+      await render(
+        hbs`
+          <button type="button" data-control-name="modal-trigger">Open</button>
+          {{#if this.state.isOpen}}
+            {{#in-element this.portalTarget insertBefore=null}}
+              <OSS::ModalDialog @title="Example modal" @close={{this.closeModal}} />
+            {{/in-element}}
+          {{/if}}
+        `
+      );
+      const trigger = document.querySelector<HTMLElement>('[data-control-name="modal-trigger"]');
+      trigger?.focus();
+      this.state.set('isOpen', true);
+      await settled();
+      assert.dom('.oss-modal-dialog').isFocused();
+      assert.dom('[inert]', this.portalTarget).doesNotExist();
+
+      this.state.set('isOpen', false);
+      await settled();
+      assert.dom('[data-control-name="modal-trigger"]').isFocused();
+    });
+
+    test('when an input is autofocused, it keeps the focus', async function (this: TestContext, assert) {
+      await render(
+        hbs`
+          <OSS::ModalDialog @title="Example modal" @close={{this.closeModal}}>
+            <:content><input type="text" data-control-name="modal-input" {{enable-input-autofocus}} /></:content>
+          </OSS::ModalDialog>
+        `
+      );
+
+      assert.dom('[data-control-name="modal-input"]').isFocused();
+    });
+
+    test('when the user has moved to another part of the page, closing it does not take the focus back', async function (this: TestContext, assert) {
+      this.state.set('isOpen', true);
+      await render(
+        hbs`
+          <input type="text" data-control-name="chat-input" />
+          {{#if this.state.isOpen}}
+            <OSS::ModalDialog @title="Example modal" @close={{this.closeModal}} />
+          {{/if}}
+        `
+      );
+
+      document.querySelector<HTMLElement>('[data-control-name="chat-input"]')?.focus();
+      this.state.set('isOpen', false);
+      await settled();
+      assert.dom('[data-control-name="chat-input"]').isFocused();
+    });
   });
 
   test('The cross button at the top right of the modal closes the modal', async function (assert) {
