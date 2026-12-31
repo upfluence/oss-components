@@ -5,6 +5,8 @@ import copy from 'rollup-plugin-copy';
 import styles from 'rollup-plugin-styles';
 import { visualizer } from 'rollup-plugin-visualizer';
 
+import designTokens from './rollup/design-tokens.mjs';
+
 const addon = new Addon({ srcDir: 'src', destDir: 'dist' });
 
 export default {
@@ -34,6 +36,7 @@ export default {
     // Components can `import './x.less'`: the compiled CSS is inlined into their JS and injected into <head> at
     // runtime. `url()` is left as is, since those assets are served from the addon's public assets.
     styles({ url: false }),
+    designTokens('styles/core/_all.less'),
     babel({ babelHelpers: 'bundled', extensions: ['.js', '.ts'] }),
     addon.hbs(),
     addon.declarations('declarations'),

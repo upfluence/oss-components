@@ -1,4 +1,6 @@
-import { Meta, Typeset, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+import { Others, TokenTable, pick } from './token-blocks';
 
 <Meta
   title="Core/Typography"
@@ -8,47 +10,13 @@ import { Meta, Typeset, ColorPalette, ColorItem } from '@storybook/addon-docs/bl
   }}
 />
 
-export const typography = {
-  type: {
-    primary: getComputedStyle(document.documentElement).getPropertyValue('--font-family-stack')
-  },
-  weight: {
-    regular: '400',
-    semibold: '600'
-  },
-  fontSizes: {
-    xs: 10,
-    sm: 12,
-    md: 14,
-    lg: 16,
-    h1: 30,
-    h2: 25,
-    h3: 20,
-    h4: 15
-  }
-};
-
-export const monoTypography = {
-  type: {
-    primary: getComputedStyle(document.documentElement).getPropertyValue('--font-family-mono')
-  },
-  weight: {
-    regular: '400',
-    semibold: '600'
-  },
-  fontSizes: {
-    xs: 10,
-    sm: 12,
-    md: 14,
-    lg: 16,
-    h1: 30,
-    h2: 25,
-    h3: 20,
-    h4: 15
-  }
-};
-
-export const SampleText = 'The quick brown fox jumps over a lazy dog.';
+export const listed = [
+  '--font-family-*',
+  '--font-weight-*',
+  '--font-size-*',
+  '--font-size-heading-*',
+  '--font-*-line-height'
+];
 
 # Typography
 
@@ -62,12 +30,14 @@ creating clear visual patterns.
 **[Roboto Mono](https://fonts.google.com/specimen/Roboto+Mono)** is the second typeface used in Upfluence products.
 It can be set using the class `.font-family-mono` of the font family variable `--font-family-mono`.
 
-Both fonts can be used in 2 different weights:
+<TokenTable
+  tokens={pick('--font-family-*')}
+  classFor={(name) => ['--font-family-mono', '--font-family-smart'].includes(name) && name.replace('--', '.')}
+/>
 
-| Name     | Weight | Class                 |
-| -------- | ------ | --------------------- |
-| Regular  | 400    | -                     |
-| Semibold | 600    | .font-weight-semibold |
+Both fonts can be used in 2 different weights, regular (400) and semibold:
+
+<TokenTable tokens={pick('--font-weight-*')} classFor={(name) => name.replace('--', '.')} />
 
 ## Type styles
 
@@ -77,102 +47,9 @@ flexibility and a wide range of applications within the user interface.
 
 ### Body styles
 
-<div class="fx-row fx-gap-px-30">
-  <div>
-    <table class="margin-bottom-px-30">
-      <thead>
-        <tr>
-          <th>Font size</th>
-          <th>Class</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>10px</td>
-          <td>.font-size-xs</td>
-        </tr>
-        <tr>
-          <td>12px</td>
-          <td>.font-size-sm</td>
-        </tr>
-        <tr>
-          <td>14px</td>
-          <td>.font-size-md</td>
-        </tr>
-        <tr>
-          <td>16px</td>
-          <td>.font-size-lg</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div>
-    <p>Body styles are used within components and blocks of text.</p>
-    <p>
-      The default body text font size is: <strong>12px</strong>.
-    </p>
-  </div>
-</div>
+Body styles are used within components and blocks of text. The default body text font size is: **12px**.
 
-<div class="fx-row fx-gap-px-12">
-  <div class="fx-1">
-    <div class="fx-col">
-      <span>Regular Inter font</span>
-      <Typeset
-        fontSizes={[typography.fontSizes.xs, typography.fontSizes.sm, typography.fontSizes.md, typography.fontSizes.lg]}
-        fontWeight={typography.weight.regular}
-        sampleText={SampleText}
-        fontFamily={typography.type.primary}
-      />
-    </div>
-  </div>
-  <div class="fx-1">
-    <div class="fx-col">
-      <span>Semibold Inter font</span>
-      <Typeset
-        fontSizes={[typography.fontSizes.xs, typography.fontSizes.sm, typography.fontSizes.md, typography.fontSizes.lg]}
-        fontWeight={typography.weight.semibold}
-        sampleText={SampleText}
-        fontFamily={typography.type.primary}
-      />
-    </div>
-  </div>
-</div>
-
-<div class="fx-row fx-gap-px-12">
-  <div class="fx-1">
-    <div class="fx-col">
-      <span>Regular Monospace font</span>
-      <Typeset
-        fontSizes={[
-          monoTypography.fontSizes.xs,
-          monoTypography.fontSizes.sm,
-          monoTypography.fontSizes.md,
-          monoTypography.fontSizes.lg
-        ]}
-        fontWeight={monoTypography.weight.regular}
-        sampleText={SampleText}
-        fontFamily={monoTypography.type.primary}
-      />
-    </div>
-  </div>
-  <div class="fx-1">
-    <div class="fx-col">
-      <span>Semibold Monospace font</span>
-      <Typeset
-        fontSizes={[
-          monoTypography.fontSizes.xs,
-          monoTypography.fontSizes.sm,
-          monoTypography.fontSizes.md,
-          monoTypography.fontSizes.lg
-        ]}
-        fontWeight={monoTypography.weight.semibold}
-        sampleText={SampleText}
-        fontFamily={monoTypography.type.primary}
-      />
-    </div>
-  </div>
-</div>
+<TokenTable tokens={pick('--font-size-*')} classFor={(name) => name.replace('--', '.')} />
 
 #### Migrating legacy body styles
 
@@ -212,56 +89,16 @@ flexibility and a wide range of applications within the user interface.
 
 ### Header styles
 
-Header sizes are defined from `h1` to `h4` :
+Header sizes are defined from `h1` to `h4`:
 
-<div class="fx-row fx-gap-px-12">
-  <div class="margin-top-px-12">
-    <table>
-      <thead>
-        <tr>
-          <th>Header type</th>
-          <th>Font size</th>
-          <th>Class</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>h1</td>
-          <td>30px</td>
-          <td>.font-size-h1</td>
-        </tr>
-        <tr>
-          <td>h2</td>
-          <td>25px</td>
-          <td>.font-size-h2</td>
-        </tr>
-        <tr>
-          <td>h3</td>
-          <td>20px</td>
-          <td>.font-size-h3</td>
-        </tr>
-        <tr>
-          <td>h4</td>
-          <td>15px</td>
-          <td>.font-size-h4</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="fx-1">
-    <Typeset
-      fontSizes={[
-        Number(typography.fontSizes.h1),
-        Number(typography.fontSizes.h2),
-        Number(typography.fontSizes.h3),
-        Number(typography.fontSizes.h4)
-      ]}
-      fontWeight={typography.weight.regular}
-      sampleText={SampleText}
-      fontFamily={typography.type.primary}
-    />
-  </div>
-</div>
+<TokenTable
+  tokens={pick('--font-size-heading-*')}
+  classFor={(name) => name.replace('--font-size-heading-', '.font-size-h')}
+/>
+
+### Line heights
+
+<TokenTable tokens={pick('--font-*-line-height')} />
 
 ## Color
 
@@ -327,3 +164,5 @@ The `text-ellipsis` class has multiple variants to determine the max length of t
     <span>With no ellipsis, you can read all this text</span>
   </div>
 </div>
+
+<Others page="typography" except={listed} />

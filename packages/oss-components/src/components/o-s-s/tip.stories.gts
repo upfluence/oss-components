@@ -27,7 +27,13 @@ export default {
   title: 'Components/OSS::Tip',
   component: OSSTip,
   render: DefaultUsageTemplate,
-  args: defaultArgs
+  args: defaultArgs,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-14316'
+    }
+  }
 };
 
 const CustomContentTemplate = (args) => ({

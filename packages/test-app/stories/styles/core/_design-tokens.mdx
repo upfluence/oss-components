@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta
+  title="Core/Design Tokens"
+  parameters={{
+    viewMode: 'docs',
+    previewTabs: { canvas: { hidden: true } }
+  }}
+/>
+
+# Design Tokens
+
+The colors, spacing, radii, shadows and fonts our components are built with. In the code, they're CSS variables such as
+`--color-gray-200`. See them on the [Colors](?path=/docs/core-colors--docs),
+[Variables](?path=/docs/core-variables--docs) and [Typography](?path=/docs/core-typography--docs) pages.
+
+## Get them as a file
+
+Download <a href="./tokens.json" download>tokens.json</a>: all the tokens of this version, in the
+[W3C design tokens format](https://www.designtokens.org/tr/2025.10/format/). Figma can import its colors, pixel sizes and
+line heights as variables.
+
+Names come from the code: `--color-gray-200` is `color.gray.200` in the file. A token that points to another one stays a
+reference: `--color-border-default` points to `color.gray.200`, it isn't a copy of its value.
+
+## What's left out
+
+The format can't describe our gradients, percentages, or keywords like `auto`. The variables that use them are listed
+under `cssOnly` at the top of the file, with their CSS value. Figma won't import those.
+
+## Adding a token
+
+Declare it on `:root` in `styles/core/`. It shows up on the pages above by itself, next to the others of its scale, or
+under "Others" at the bottom of the page if it doesn't have a section yet.
+
+## When a token changes
+
+Nothing tells the design team automatically. If you change a token, let them know which one, with its old and new value.

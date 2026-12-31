@@ -113,6 +113,10 @@ export default {
         component:
           'A badge component that displays a progress ring around the badge content. It can be used to indicate completion status or progress of a task.'
       }
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-12033'
     }
   }
 };

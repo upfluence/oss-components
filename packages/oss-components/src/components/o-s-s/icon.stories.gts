@@ -27,6 +27,10 @@ export default {
         component: 'An fontawesome icon at 5.15.4 version'
       },
       iframeHeight: 200
+    },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/49e54sxFVAcmorjazl967B/OSS-core-components?node-id=6-12255'
     }
   }
 };
