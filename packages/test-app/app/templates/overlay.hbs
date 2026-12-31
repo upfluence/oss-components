@@ -18,21 +18,55 @@
         data-control-name="overlay-open-fullscreen-modal"
         {{on "click" this.openFullscreenModal}}
       />
-      <OSS::FullscreenModal @isOpen={{this.showFullscreenModal}} @onClose={{this.closeFullscreenModal}}>
+      <OSS::FullscreenModal @isOpen={{this.showFullscreenModal}} @onClose={{this.requestFullscreenModalClose}}>
         <:header>
           <span class="font-weight-semibold">Example full-screen modal</span>
         </:header>
         <:content>
-          <p>This is the content of the full-screen modal.</p>
+          <div class="fx-col fx-gap-px-12 fx-xalign-start">
+            <p>This is the content of the full-screen modal.</p>
+            <input
+              type="text"
+              class="upf-input"
+              placeholder="A text field"
+              aria-label="A text field"
+              data-control-name="overlay-fullscreen-modal-input"
+            />
+            <OSS::Select
+              @value={{this.selectedItem}}
+              @items={{this.filteredItems}}
+              @targetLabel="name"
+              @onChange={{this.onSelect}}
+              @onSearch={{this.onSearch}}
+            >
+              <:option as |item|>
+                {{item.name}}
+              </:option>
+            </OSS::Select>
+            <OSS::Button
+              @label="Show a toast"
+              data-control-name="overlay-fullscreen-modal-toast"
+              {{on "click" this.showToast}}
+            />
+          </div>
         </:content>
         <:footer>
           <OSS::Button
             @label="Close"
             data-control-name="overlay-close-fullscreen-modal"
-            {{on "click" this.closeFullscreenModal}}
+            {{on "click" this.requestFullscreenModalClose}}
           />
         </:footer>
       </OSS::FullscreenModal>
+      {{#if this.showDiscardDialog}}
+        <div>
+          <OSS::Dialog
+            @title="Discard changes?"
+            @mainAction={{hash action=this.closeFullscreenModal label="Discard changes"}}
+            @secondaryAction={{hash action=this.keepEditing label="Keep editing"}}
+          />
+        </div>
+      {{/if}}
     </div>
   </div>
 

@@ -3,6 +3,8 @@ import { run } from '@ember/runloop';
 import { isTesting } from '@embroider/macros';
 import Component from '@glimmer/component';
 
+import ModalBackground from '../../../utils/private/modal-background';
+
 export interface BaseModalArgs {
   close(event: PointerEvent | KeyboardEvent | MouseEvent | Event): void;
   disableClickOutside?: boolean;
@@ -14,6 +16,7 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
   declare protected initialTarget: HTMLElement | null;
   private prevBodyOverflow: string | null = null;
   private prevBodyPadding: string | null = null;
+  private background = new ModalBackground(document.querySelectorAll('.oss-fullscreen-modal'));
 
   @action
   onDestroy(): void {
@@ -22,6 +25,7 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
       document.removeEventListener('keyup', this.closeOnEscape);
       document.removeEventListener('mousedown', this.trackInitialTarget);
     });
+    this.background.restore();
     if (this.prevBodyOverflow === null) return;
     document.body.style.overflow = this.prevBodyOverflow;
     document.body.style.paddingRight = this.prevBodyPadding ?? '';
@@ -42,11 +46,15 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
       this.prevBodyPadding = document.body.style.paddingRight;
       document.body.style.paddingRight = '16px';
     }
+
+    const focused = elem.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
     if (!isTesting() && elem.parentElement) {
       this._parent = elem.parentElement;
       document.body.append(this._parent);
     }
     this._elem = elem;
+    this.background.disable(elem);
+    this.takeFocus(elem, focused);
   }
 
   @action
@@ -56,7 +64,8 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
 
   @action
   closeOnEscape(event: KeyboardEvent): void {
-    if (event.key !== 'Escape') return;
+    // A full-screen modal is open above this one.
+    if (event.key !== 'Escape' || this._elem.closest('[inert]')) return;
 
     event.stopPropagation();
     this.closeModal(event);
@@ -72,6 +81,14 @@ export default class BaseModal<T extends BaseModalArgs> extends Component<T> {
     if (this.args.disableClickOutside) return;
 
     if (event.target === this.initialTarget) this.closeModal(event);
+  }
+
+  private takeFocus(elem: HTMLElement, focused: HTMLElement | null): void {
+    if (!focused && !elem.hasAttribute('tabindex')) {
+      elem.tabIndex = -1;
+      elem.style.outline = 'none';
+    }
+    (focused ?? elem).focus({ preventScroll: true });
   }
 
   private scrollbarVisible(): boolean {

@@ -7,11 +7,8 @@ import { isTesting } from '@embroider/macros';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
-import { focusedElement, isActiveFocusTrap, trapFocus } from '../../utils/private/focus-trap';
+import ModalBackground, { disableElement, enableElement } from '../../utils/private/modal-background';
 import './fullscreen-modal.less';
-
-// Set by the other modals (OSS::Dialog, OSS::ModalDialog...) on their element once displayed.
-const DIALOG_SELECTOR = '.show-modal';
 
 export interface OSSFullscreenModalArgs {
   /** Whether the modal is open. The caller controls it: the modal never closes itself. */
@@ -41,16 +38,8 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
   portalTarget: HTMLElement = (isTesting() && document.getElementById('ember-testing')) || document.body;
 
   private element: HTMLElement | null = null;
-  private releaseFocus?: () => void;
-  private releaseDialogFocus?: () => void;
-  private dialog: HTMLElement | null = null;
-  private dialogsBelow: HTMLElement[] = [];
-  // Saved before the modal is rendered, as its content can take the focus while rendering (autofocus).
-  private returnFocusTo = focusedElement();
-  private dialogObserver = new MutationObserver(() => this.syncDialogFocus());
-  private escapePressed = false;
+  private background = this.createBackground();
   private closing = false;
-  private closeTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(owner: Owner, args: OSSFullscreenModalArgs) {
     super(owner, args);
@@ -62,28 +51,19 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
 
   @action
   handleOpenState(_element: HTMLElement, [isOpen]: [boolean]): void {
-    if (isOpen) {
-      this.clearCloseTimer();
-      this.closing = false;
-      if (!this.isMounted) this.returnFocusTo = focusedElement();
+    if (!isOpen) this.startExit();
+    else if (this.isMounted) this.cancelExit();
+    else {
+      this.background = this.createBackground();
       this.isMounted = true;
-      if (this.element) this.element.inert = false;
-      scheduleOnce('afterRender', this, this.focusModal);
-    } else if (this.isMounted) {
-      this.closing = true;
-      if (this.element) this.element.inert = true;
-      scheduleOnce('afterRender', this, this.awaitExit);
     }
   }
 
   @action
   initializeFullscreen(element: HTMLElement): void {
     this.element = element;
-    this.releaseFocus = trapFocus(element, this.returnFocusTo);
-    this.dialogsBelow = this.findDialogs();
-    this.dialogObserver.observe(document.body, { childList: true, subtree: true });
-    document.addEventListener('keydown', this.trackEscape);
-    document.addEventListener('keyup', this.closeOnEscape, true);
+    this.background.disable(element);
+    document.addEventListener('keyup', this.closeOnEscape);
     this.focusModal();
   }
 
@@ -94,30 +74,39 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
 
   @action
   onDestroy(): void {
-    document.removeEventListener('keydown', this.trackEscape);
-    document.removeEventListener('keyup', this.closeOnEscape, true);
-    this.clearCloseTimer();
-    this.dialogObserver.disconnect();
-    this.releaseDialogFocus?.();
-    this.releaseDialogFocus = undefined;
-    this.dialog = null;
-    this.releaseFocus?.();
+    document.removeEventListener('keyup', this.closeOnEscape);
     this.element = null;
+    this.closing = false;
+    this.background.restore();
   }
 
-  private awaitExit(): void {
-    if (!this.closing || !this.element) return;
-    const style = window.getComputedStyle(this.element);
-    const duration = Math.max(...style.animationDuration.split(',').map((value) => parseFloat(value) || 0));
-    const delay = Math.max(...style.animationDelay.split(',').map((value) => parseFloat(value) || 0));
-    if (style.animationName === 'none' || duration === 0) this.completeExit();
-    else this.closeTimer = setTimeout(() => this.completeExit(), (duration + delay) * 1000 + 50);
+  private createBackground(): ModalBackground {
+    const page = Array.from(this.portalTarget.children);
+    return new ModalBackground(page.filter((element) => !element.querySelector(':scope > .toasts-container')));
+  }
+
+  private startExit(): void {
+    if (!this.element || this.closing) return;
+    this.closing = true;
+    disableElement(this.element);
+    // `animationend` is never fired when the page disables animations.
+    if (this.element.getAnimations().length === 0) this.completeExit();
+  }
+
+  private cancelExit(): void {
+    if (!this.element || !this.closing) return;
+    this.closing = false;
+    enableElement(this.element);
+    this.focusModal();
+  }
+
+  private focusModal(): void {
+    if (!this.element || this.element.contains(document.activeElement)) return;
+    this.element.querySelector<HTMLElement>('[data-control-name="fullscreen-modal-close-button"]')?.focus();
   }
 
   private completeExit(): void {
-    if (!this.closing || this.args.isOpen) return;
-    this.clearCloseTimer();
-    this.closing = false;
+    if (this.args.isOpen) return;
     this.isMounted = false;
     scheduleOnce('afterRender', this, this.notifyAfterClose);
   }
@@ -126,75 +115,9 @@ export default class OSSFullscreenModal extends Component<OSSFullscreenModalSign
     if (!this.args.isOpen && !this.isMounted) this.args.onAfterClose?.();
   }
 
-  private clearCloseTimer(): void {
-    if (this.closeTimer !== null) clearTimeout(this.closeTimer);
-    this.closeTimer = null;
-  }
-
-  private focusModal(): void {
-    if (!this.args.isOpen || !this.element || this.element.contains(document.activeElement)) return;
-    this.element.querySelector<HTMLElement>('[data-control-name="fullscreen-modal-close-button"]')?.focus();
-  }
-
-  private findDialogs(): HTMLElement[] {
-    return Array.from(document.querySelectorAll<HTMLElement>(DIALOG_SELECTOR));
-  }
-
-  // The other modals don't manage focus: hand it to the one opened above this modal, and take it back when it closes.
-  private syncDialogFocus(): void {
-    if (!this.element || (!this.dialog && !isActiveFocusTrap(this.element))) return;
-
-    let dialog: HTMLElement | null = null;
-    const dialogs = this.findDialogs();
-
-    for (let index = dialogs.length - 1; index >= 0; index--) {
-      const element = dialogs[index];
-      if (element && !this.dialogsBelow.includes(element)) {
-        dialog = element;
-        break;
-      }
-    }
-
-    if (dialog === this.dialog) return;
-
-    this.releaseDialogFocus?.();
-    this.releaseDialogFocus = undefined;
-    this.dialog = dialog;
-
-    if (dialog) {
-      this.releaseDialogFocus = trapFocus(dialog);
-      if (dialog.contains(document.activeElement)) return;
-      dialog.tabIndex = -1;
-      dialog.style.outline = 'none';
-      dialog.focus({ preventScroll: true });
-    } else this.focusModal();
-  }
-
-  private trackEscape = (event: KeyboardEvent): void => {
-    if (event.key === 'Escape') this.escapePressed = !event.defaultPrevented && this.ownsKeyboardEvent(event);
-  };
-
-  // Closes on keyup, like the other modals: on keydown, a confirmation opened by `@onClose` would be dismissed by the
-  // release of the same key. The key must also have been pressed in the modal, not in a dropdown or dialog above it.
-  // Listens in the capture phase, so that a dialog below this modal doesn't close along with it.
-  private closeOnEscape = (event: KeyboardEvent): void => {
-    if (event.key !== 'Escape') return;
-
-    const shouldClose = this.escapePressed && this.ownsKeyboardEvent(event);
-    this.escapePressed = false;
-    if (!shouldClose) return;
-
-    event.stopPropagation();
-    this.args.onClose();
-  };
-
   // The browser moves the focus to the body when the focused element is removed from the modal.
-  private ownsKeyboardEvent(event: KeyboardEvent): boolean {
-    return (
-      this.args.isOpen &&
-      this.element !== null &&
-      isActiveFocusTrap(this.element) &&
-      (event.target === document.body || this.element.contains(event.target as Node))
-    );
-  }
+  private closeOnEscape = (event: KeyboardEvent): void => {
+    if (event.key !== 'Escape' || !this.args.isOpen || !this.element || this.element.inert) return;
+    if (event.target === document.body || this.element.contains(event.target as Node)) this.args.onClose();
+  };
 }

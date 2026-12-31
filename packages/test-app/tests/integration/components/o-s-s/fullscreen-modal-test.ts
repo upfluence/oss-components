@@ -8,12 +8,6 @@ import sinon from 'sinon';
 
 const CLOSE_BUTTON = '[data-control-name="fullscreen-modal-close-button"]';
 
-function pressTab(options: KeyboardEventInit = {}): KeyboardEvent {
-  const event = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true, ...options });
-  (document.activeElement ?? document.body).dispatchEvent(event);
-  return event;
-}
-
 async function pressEscape(target: string | Element): Promise<void> {
   await triggerKeyEvent(target, 'keydown', 'Escape');
   await triggerKeyEvent(target, 'keyup', 'Escape');
@@ -25,6 +19,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
   hooks.beforeEach(function (this: TestContext) {
     this.onClose = sinon.stub();
     this.onAfterClose = sinon.stub();
+    this.portalTarget = document.getElementById('ember-testing');
   });
 
   test('when opened, it renders named blocks', async function (this: TestContext, assert) {
@@ -47,6 +42,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.dom('[data-control-name="fullscreen-modal-header"]').hasText('Header');
     assert.dom('[data-control-name="fullscreen-modal-content"]').hasText('Content');
     assert.dom('[data-control-name="fullscreen-modal-footer-action"]').exists();
+    assert.dom('[role="dialog"]').hasAttribute('aria-labelledby');
   });
 
   test('when opened, it renders outside the caller container', async function (this: TestContext, assert) {
@@ -132,27 +128,6 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     await pressEscape(CLOSE_BUTTON);
 
     assert.ok(this.onClose.calledOnce);
-  });
-
-  test('when Tab reaches either end of the modal, focus wraps inside it', async function (this: TestContext, assert) {
-    await render(
-      hbs`
-        <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
-          <:header>Example</:header>
-          <:footer><button type="button" data-control-name="fullscreen-modal-save">Save</button></:footer>
-        </OSS::FullscreenModal>
-      `
-    );
-
-    const close = document.querySelector<HTMLElement>('[data-control-name="fullscreen-modal-close-button"]');
-    const save = document.querySelector<HTMLElement>('[data-control-name="fullscreen-modal-save"]');
-    save?.focus();
-    save?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
-    assert.dom('[data-control-name="fullscreen-modal-close-button"]').isFocused();
-
-    close?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }));
-    assert.dom('[data-control-name="fullscreen-modal-save"]').isFocused();
-    assert.dom('[role="dialog"]').hasAttribute('aria-labelledby');
   });
 
   test('when Escape is pressed outside the modal, it does not request another close', async function (this: TestContext, assert) {
@@ -288,60 +263,6 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.strictEqual(getComputedStyle(document.body).overflow, 'hidden');
   });
 
-  test('when Escape was pressed in a dropdown that closed, its release does not close the modal', async function (this: TestContext, assert) {
-    await render(hbs`<OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} />`);
-
-    await triggerKeyEvent(CLOSE_BUTTON, 'keyup', 'Escape');
-
-    assert.ok(this.onClose.notCalled);
-  });
-
-  test('when the last control has a negative tabindex, focus still wraps', async function (this: TestContext, assert) {
-    await render(
-      hbs`
-        <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
-          <:footer>
-            <button type="button" data-control-name="fullscreen-modal-save">Save</button>
-            <button type="button" tabindex="-1" data-control-name="fullscreen-modal-skipped">Skipped</button>
-            <button type="button" style="visibility: hidden">Hidden</button>
-          </:footer>
-        </OSS::FullscreenModal>
-      `
-    );
-
-    document.querySelector<HTMLElement>('[data-control-name="fullscreen-modal-save"]')?.focus();
-    pressTab();
-    assert.dom(CLOSE_BUTTON).isFocused();
-
-    pressTab({ shiftKey: true });
-    assert.dom('[data-control-name="fullscreen-modal-save"]').isFocused();
-  });
-
-  test('when focus is in a dropdown portaled to the body, Tab goes through it then back to the modal', async function (this: TestContext, assert) {
-    this.body = document.body;
-    await render(
-      hbs`
-        <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
-          <:content>
-            {{#in-element this.body insertBefore=null}}
-              <ul>
-                <li tabindex="0" data-control-name="dropdown-first-item">First</li>
-                <li tabindex="0" data-control-name="dropdown-last-item">Last</li>
-              </ul>
-            {{/in-element}}
-          </:content>
-        </OSS::FullscreenModal>
-      `
-    );
-
-    document.querySelector<HTMLElement>('[data-control-name="dropdown-first-item"]')?.focus();
-    assert.notOk(pressTab().defaultPrevented);
-
-    document.querySelector<HTMLElement>('[data-control-name="dropdown-last-item"]')?.focus();
-    assert.ok(pressTab().defaultPrevented);
-    assert.dom(CLOSE_BUTTON).isFocused();
-  });
-
   test('when the focused element is removed from the modal, Escape still requests to close it', async function (this: TestContext, assert) {
     this.state = EmberObject.create({ step: 1 } as object);
     await render(
@@ -394,7 +315,7 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.dom('[data-control-name="fullscreen-modal-trigger"]').isFocused();
   });
 
-  test('when the content has no control, it can still be reached with Tab to be scrolled', async function (this: TestContext, assert) {
+  test('when its content is scrollable, it can be focused to be scrolled with the keyboard', async function (this: TestContext, assert) {
     await render(
       hbs`
         <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
@@ -403,80 +324,81 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
       `
     );
 
-    assert.dom(CLOSE_BUTTON).isFocused();
-    assert.notOk(pressTab().defaultPrevented, 'the browser moves the focus to the content');
-
-    pressTab({ shiftKey: true });
+    document.querySelector<HTMLElement>('.oss-fullscreen-modal__content')?.focus();
     assert.dom('.oss-fullscreen-modal__content').isFocused();
   });
 
-  test('when the last control is an editable region, focus wraps to it', async function (this: TestContext, assert) {
-    await render(
-      hbs`
-        <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
-          <:footer>
-            <div contenteditable="true" data-control-name="fullscreen-modal-editor">Text</div>
-            <div contenteditable="false">Read only</div>
-          </:footer>
-        </OSS::FullscreenModal>
-      `
-    );
+  test('when animations are disabled, it still closes', async function (this: TestContext, assert) {
+    assert.expect(2);
+    const style = document.createElement('style');
+    style.textContent = '.oss-fullscreen-modal { animation: none !important; }';
+    document.head.append(style);
+    this.state = EmberObject.create({ isOpen: true } as object);
 
-    pressTab({ shiftKey: true });
-    assert.dom('[data-control-name="fullscreen-modal-editor"]').isFocused();
-  });
-
-  test('when the last control is an iframe, focus wraps to it', async function (this: TestContext, assert) {
-    await render(
-      hbs`
-        <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
-          <:footer>
-            <iframe title="Preview" srcdoc="<p>Preview</p>" data-control-name="fullscreen-modal-iframe"></iframe>
-          </:footer>
-        </OSS::FullscreenModal>
-      `
-    );
-
-    pressTab({ shiftKey: true });
-    assert.dom('[data-control-name="fullscreen-modal-iframe"]').isFocused();
-  });
-
-  module('when the last control is a radio group', function () {
-    test('with a checked option, focus wraps from and to that option', async function (this: TestContext, assert) {
+    try {
       await render(
         hbs`
-          <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
-            <:footer>
-              <input type="radio" name="mode" aria-label="One" data-control-name="fullscreen-modal-radio-one" checked />
-              <input type="radio" name="mode" aria-label="Two" />
-            </:footer>
-          </OSS::FullscreenModal>
+          <OSS::FullscreenModal
+            @isOpen={{this.state.isOpen}}
+            @onClose={{this.onClose}}
+            @onAfterClose={{this.onAfterClose}}
+          />
         `
       );
+      this.state.set('isOpen', false);
+      await settled();
 
-      document.querySelector<HTMLElement>('[data-control-name="fullscreen-modal-radio-one"]')?.focus();
-      pressTab();
-      assert.dom(CLOSE_BUTTON).isFocused();
+      assert.dom('.oss-fullscreen-modal').doesNotExist();
+      assert.ok(this.onAfterClose.calledOnce);
+    } finally {
+      style.remove();
+    }
+  });
 
-      pressTab({ shiftKey: true });
-      assert.dom('[data-control-name="fullscreen-modal-radio-one"]').isFocused();
+  module('when the page has other elements', function (hooks) {
+    hooks.beforeEach(function (this: TestContext) {
+      this.state = EmberObject.create({ isDisplayed: true } as object);
+      this.addToPage = (html: string): HTMLElement => {
+        const element = document.createElement('div');
+        element.innerHTML = html;
+        this.portalTarget.append(element);
+        this.added.push(element);
+        return element;
+      };
+      this.added = [];
     });
 
-    test('without a checked option, focus wraps from any of its options', async function (this: TestContext, assert) {
-      await render(
-        hbs`
-          <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
-            <:footer>
-              <input type="radio" name="mode" aria-label="One" data-control-name="fullscreen-modal-radio-one" />
-              <input type="radio" name="mode" aria-label="Two" />
-            </:footer>
-          </OSS::FullscreenModal>
-        `
-      );
+    hooks.afterEach(function (this: TestContext) {
+      this.added.forEach((element: HTMLElement) => element.remove());
+    });
 
-      document.querySelector<HTMLElement>('[data-control-name="fullscreen-modal-radio-one"]')?.focus();
-      pressTab();
-      assert.dom(CLOSE_BUTTON).isFocused();
+    test('they are inert while it is displayed, then usable again', async function (this: TestContext, assert) {
+      const page = this.addToPage('<button type="button">Behind</button>');
+      const alreadyInert = this.addToPage('<button type="button">Unavailable</button>');
+      alreadyInert.inert = true;
+
+      await render(
+        hbs`{{#if this.state.isDisplayed}}<OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} />{{/if}}`
+      );
+      assert.true(page.inert);
+      assert.dom('.oss-fullscreen-modal').doesNotHaveAttribute('inert');
+
+      this.state.set('isDisplayed', false);
+      await settled();
+      assert.false(page.inert);
+      assert.true(alreadyInert.inert, 'what was inert before stays inert');
+    });
+
+    test('the toasts and what is added later stay usable', async function (this: TestContext, assert) {
+      const toasts = this.addToPage('<div class="toasts-container"></div>');
+
+      await render(hbs`<OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} />`);
+      const dropdown = this.addToPage('<button type="button">Option</button>');
+
+      assert.false(toasts.inert);
+      assert.false(dropdown.inert);
+      dropdown.querySelector('button')?.focus();
+      assert.dom('button', dropdown).isFocused();
     });
   });
 
@@ -498,9 +420,27 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
     assert.ok(this.closeDialog.notCalled);
   });
 
+  test('when its content is portaled in the same render, that content stays usable', async function (this: TestContext, assert) {
+    await render(
+      hbs`
+        <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}}>
+          <:content>
+            {{#in-element this.portalTarget insertBefore=null}}
+              <div data-control-name="fullscreen-modal-calendar"><button type="button">1</button></div>
+            {{/in-element}}
+          </:content>
+        </OSS::FullscreenModal>
+      `
+    );
+
+    assert.dom('[data-control-name="fullscreen-modal-calendar"]').doesNotHaveAttribute('inert');
+    await pressEscape('[data-control-name="fullscreen-modal-calendar"] button');
+    assert.ok(this.onClose.notCalled, 'Escape in a portaled element does not close the modal');
+  });
+
   module('when @onClose opens a confirmation', function () {
-    test('with OSS::Dialog, focus moves to it, stays in it, and comes back once it is cancelled', async function (this: TestContext, assert) {
-      assert.expect(8);
+    test('with OSS::Dialog, the page stays locked once it is cancelled', async function (this: TestContext, assert) {
+      assert.expect(5);
       this.state = EmberObject.create({ confirming: false } as object);
       this.requestClose = () => this.state.set('confirming', true);
       this.mainAction = { label: 'Discard', action: sinon.stub() };
@@ -521,17 +461,10 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
           `
         );
         await click(CLOSE_BUTTON);
-        assert.dom('.oss-dialog').isFocused();
-
-        document.querySelector<HTMLElement>('[data-control-name="dialog-secondary-action-button"]')?.focus();
-        pressTab();
-        assert.dom('[data-control-name="dialog-primary-action-button"]').isFocused();
-        pressTab({ shiftKey: true });
-        assert.dom('[data-control-name="dialog-secondary-action-button"]').isFocused();
+        assert.dom('.oss-dialog').exists();
 
         await click('[data-control-name="dialog-secondary-action-button"]');
         assert.dom('.oss-dialog').doesNotExist();
-        assert.dom(CLOSE_BUTTON).isFocused();
         assert.strictEqual(
           getComputedStyle(document.body).overflow,
           'hidden',
@@ -543,6 +476,103 @@ module('Integration | Component | o-s-s/fullscreen-modal', function (hooks) {
         document.body.style.overflow = '';
         document.body.style.paddingRight = '';
       }
+    });
+
+    test('it takes the focus and gives it back once cancelled', async function (this: TestContext, assert) {
+      this.state = EmberObject.create({ confirming: false } as object);
+      this.requestClose = () => this.state.set('confirming', true);
+      this.mainAction = { label: 'Discard', action: sinon.stub() };
+      this.secondaryAction = { label: 'Cancel', action: () => this.state.set('confirming', false) };
+
+      await render(
+        hbs`
+          <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.requestClose}} />
+          {{#if this.state.confirming}}
+            {{#in-element this.portalTarget insertBefore=null}}
+              <OSS::Dialog
+                @title="Discard?"
+                @mainAction={{this.mainAction}}
+                @secondaryAction={{this.secondaryAction}}
+              />
+            {{/in-element}}
+          {{/if}}
+        `
+      );
+      await click(CLOSE_BUTTON);
+      assert.dom('.oss-dialog').isFocused();
+      assert.dom('.oss-fullscreen-modal').hasAttribute('inert');
+
+      await click('[data-control-name="dialog-secondary-action-button"]');
+      assert.dom('.oss-fullscreen-modal').doesNotHaveAttribute('inert');
+      assert.dom(CLOSE_BUTTON).isFocused();
+    });
+
+    test('when two dialogs are open above the modal, it stays inert until both are closed', async function (this: TestContext, assert) {
+      this.state = EmberObject.create({ first: false, second: false } as object);
+      this.closeDialog = sinon.stub();
+      await render(
+        hbs`
+          <OSS::FullscreenModal @isOpen={{true}} @onClose={{this.onClose}} />
+          {{#in-element this.portalTarget insertBefore=null}}
+            <div>{{#if this.state.first}}<OSS::ModalDialog @title="First" @close={{this.closeDialog}} />{{/if}}</div>
+            <div>{{#if this.state.second}}<OSS::ModalDialog @title="Second" @close={{this.closeDialog}} />{{/if}}</div>
+          {{/in-element}}
+        `
+      );
+      this.state.set('first', true);
+      await settled();
+      this.state.set('second', true);
+      await settled();
+
+      this.state.set('first', false);
+      await settled();
+      assert.dom('.oss-fullscreen-modal').hasAttribute('inert');
+
+      this.state.set('second', false);
+      await settled();
+      assert.dom('.oss-fullscreen-modal').doesNotHaveAttribute('inert');
+    });
+
+    test('when both close in the same render, the modal is inert while it slides out and the page is restored', async function (this: TestContext, assert) {
+      this.state = EmberObject.create({ isOpen: false, confirming: false } as object);
+      this.requestClose = () => this.state.set('confirming', true);
+      this.mainAction = {
+        label: 'Discard',
+        action: () => this.state.setProperties({ isOpen: false, confirming: false })
+      };
+      this.secondaryAction = { label: 'Cancel', action: sinon.stub() };
+
+      await render(
+        hbs`
+          <button type="button" data-control-name="fullscreen-modal-trigger">Open</button>
+          <OSS::FullscreenModal @isOpen={{this.state.isOpen}} @onClose={{this.requestClose}} />
+          {{#if this.state.confirming}}
+            {{#in-element this.portalTarget insertBefore=null}}
+              <OSS::Dialog
+                @title="Discard?"
+                @mainAction={{this.mainAction}}
+                @secondaryAction={{this.secondaryAction}}
+              />
+            {{/in-element}}
+          {{/if}}
+        `
+      );
+      document.querySelector<HTMLElement>('[data-control-name="fullscreen-modal-trigger"]')?.focus();
+      this.state.set('isOpen', true);
+      await settled();
+      await click(CLOSE_BUTTON);
+      await click('[data-control-name="dialog-primary-action-button"]');
+      assert.dom('.oss-fullscreen-modal').hasAttribute('inert');
+
+      document
+        .querySelector('.oss-fullscreen-modal')
+        ?.dispatchEvent(
+          new AnimationEvent('animationend', { animationName: 'oss-fullscreen-modal-slide-out', bubbles: true })
+        );
+      await settled();
+      assert.dom('.oss-fullscreen-modal').doesNotExist();
+      assert.strictEqual(document.querySelectorAll('#ember-testing > [inert]').length, 0);
+      assert.dom('[data-control-name="fullscreen-modal-trigger"]').isFocused();
     });
 
     test('when it is removed together with the modal, the body styles are left as they were', async function (this: TestContext, assert) {
