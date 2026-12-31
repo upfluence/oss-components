@@ -114,8 +114,8 @@ export default class OSSSelect extends BaseDropdown<OSSSelectArgs> {
   }
 
   @action
-  onClickOutside(_: Element, event: PointerEvent): void {
-    event.stopPropagation();
+  onClickOutside(element: HTMLElement, event: PointerEvent): void {
+    super.onClickOutside(element, event);
     this.hideSelector();
   }
 
