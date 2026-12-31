@@ -10,6 +10,7 @@ import {
 } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
+import { addTranslations, setLocale } from 'ember-intl/test-support';
 import { setupRenderingTest } from 'ember-qunit';
 import { module, test } from 'qunit';
 import sinon from 'sinon';
@@ -74,6 +75,17 @@ module('Integration | Component | o-s-s/phone-number-input', function (hooks) {
       const clickableRows = findAll('.upf-infinite-select__item');
       assert.strictEqual(clickableRows.length, 1);
       assert.dom(clickableRows[0]).hasText('France (+33)');
+    });
+
+    test('The search placeholder follows the locale', async function (assert) {
+      await addTranslations('fr-fr', { 'oss-components': { 'phone-input': { search: 'Rechercher' } } });
+      await render(hbs`<OSS::PhoneNumberInput @prefix="" @number="" @onChange={{this.onChange}} />`);
+
+      await click('.country-selector');
+      assert.dom('.upf-infinite-select input').hasAttribute('placeholder', 'Search');
+
+      await setLocale(['fr-fr', 'en-us']);
+      assert.dom('.upf-infinite-select input').hasAttribute('placeholder', 'Rechercher');
     });
 
     test('Searching by Country Code Prefix works', async function (assert) {
@@ -144,6 +156,25 @@ module('Integration | Component | o-s-s/phone-number-input', function (hooks) {
 
       assert.ok(this.onValidation.calledWithExactly(false));
       assert.dom('.font-color-error-500').exists();
+    });
+
+    test('the + symbol error follows a locale switch in place', async function (assert) {
+      this.prefix = '+1';
+      this.number = '';
+      await addTranslations('fr-fr', {
+        'oss-components': { 'phone-input': { invalid_input: 'Veuillez sélectionner votre pays' } }
+      });
+
+      await render(
+        hbs`<OSS::PhoneNumberInput @prefix={{this.prefix}} @number={{this.number}} @onChange={{this.onChange}} @validates={{this.onValidation}} />`
+      );
+      await typeIn('input', '+1');
+
+      assert.dom('.font-color-error-500').hasText('Please select your country from the selector');
+
+      await setLocale(['fr-fr', 'en-us']);
+
+      assert.dom('.font-color-error-500').hasText('Veuillez sélectionner votre pays');
     });
   });
 

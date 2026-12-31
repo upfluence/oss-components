@@ -33,7 +33,7 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   private _countries = countries;
   cleanupDrodpownAutoplacement?: () => void;
 
-  @tracked invalidInputError = '';
+  @tracked hasInvalidInput: boolean = false;
   @tracked selectedCountry: CountryData;
   @tracked filteredCountries: CountryData[] = this._countries;
   @tracked placeholder: string = this.args.placeholder ?? '(415) 000 0000';
@@ -57,6 +57,10 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
 
     this.selectedCountry = this._countries[0]!;
     this.loadExistingNumber();
+  }
+
+  get invalidInputError(): string | null {
+    return this.hasInvalidInput ? this.intl.t('oss-components.phone-input.invalid_input') : null;
   }
 
   get displayErrorBorder(): boolean {
@@ -162,12 +166,8 @@ export default class OSSPhoneNumberInput extends BaseDropdown<OSSPhoneNumberInpu
   }
 
   private validateInput(): void {
-    this.invalidInputError = '';
-
-    if (this.args.number.startsWith('+')) {
-      this.invalidInputError = this.intl.t('oss-components.phone-input.invalid_input');
-      this.args.validates?.(false);
-    } else this.args.validates?.(true);
+    this.hasInvalidInput = this.args.number.startsWith('+');
+    this.args.validates?.(!this.hasInvalidInput);
   }
 
   private loadExistingNumber(): void {

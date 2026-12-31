@@ -5,6 +5,8 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 
+import type { IntlService } from 'ember-intl';
+
 import type { FeedbackMessage } from '../../types';
 
 export interface OSSEmailInputArgs {
@@ -40,19 +42,17 @@ export interface OSSEmailInputSignature {
   Element: HTMLElement;
 }
 
-const DEFAULT_PLACEHOLDER = 'e.g., john.doe@example.com';
-
 export const EMAIL_REGEXP = new RegExp(
   // eslint-disable-next-line no-control-regex
   /^(?:[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-zA-Z0-9-]*[a-zA-Z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])$/
 );
 
 export default class OSSEmailInput extends Component<OSSEmailInputSignature> {
-  @service intl: any;
+  @service declare intl: IntlService;
 
   private _runValidation: boolean = true;
 
-  @tracked regexError: string | null = null;
+  @tracked hasRegexError: boolean = false;
 
   constructor(owner: Owner, args: OSSEmailInputArgs) {
     super(owner, args);
@@ -63,21 +63,25 @@ export default class OSSEmailInput extends Component<OSSEmailInputSignature> {
   }
 
   get placeholder(): string {
-    return this.args.placeholder ?? DEFAULT_PLACEHOLDER;
+    return this.args.placeholder ?? this.intl.t('oss-components.email-input.placeholder');
+  }
+
+  get regexError(): string | null {
+    return this.hasRegexError ? this.intl.t('oss-components.email-input.regex_error') : null;
   }
 
   get errorMessage(): string | null {
-    return this.args.errorMessage || this.regexError || null;
+    return this.args.errorMessage || this.regexError;
   }
 
   @action
   validateInput(): void {
-    this.regexError = '';
+    this.hasRegexError = false;
     this.args.onChange?.(this.args.value ? this.args.value.toLowerCase() : this.args.value);
 
     if (!this._runValidation || !this.args.value) this.args.validates?.(true);
     else if (!EMAIL_REGEXP.test(this.args.value)) {
-      this.regexError = this.intl.t('oss-components.email-input.regex_error');
+      this.hasRegexError = true;
       this.args.validates?.(false);
     } else this.args.validates?.(true);
   }
