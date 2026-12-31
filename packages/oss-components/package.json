@@ -1,6 +1,6 @@
 {
   "name": "@upfluence/oss-components",
-  "version": "5.2.4",
+  "version": "5.2.10",
   "repository": "https://github.com/upfluence/oss-components",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -58,6 +58,7 @@
     "@rollup/plugin-node-resolve": "^16.0.1",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@tsconfig/ember": "^3.0.3",
+    "@types/less": "^3.0.8",
     "@types/qunit": "^2.19.14",
     "@types/rsvp": "^4.0.8",
     "@types/sinon": "^22.0.2",
@@ -190,6 +191,7 @@
     },
     "./_app_/*": "./dist/_app_/*",
     "./styles/*": "./styles/*",
+    "./tokens.json": "./dist/tokens.json",
     "./build/classic-asset-map.cjs": "./build/classic-asset-map.cjs",
     "./build/less-paths.cjs": "./build/less-paths.cjs",
     "./build/vite-asset-map.mjs": "./build/vite-asset-map.mjs",

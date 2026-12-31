@@ -223,6 +223,22 @@ module('Integration | Component | o-s-s/togglable-section', function (hooks) {
       await click('.inner-header');
       assert.true(this.onChange.notCalled);
     });
+
+    test('If @switchable is not passed, the header has the button role', async function (assert) {
+      await render(
+        hbs`<OSS::TogglableSection @title={{this.title}} @toggled={{this.toggled}} @onChange={{this.onChange}} />`
+      );
+
+      assert.dom('.inner-header').hasAttribute('role', 'button');
+    });
+
+    test('If @switchable is false, the header does not have the button role', async function (assert) {
+      await render(
+        hbs`<OSS::TogglableSection @title={{this.title}} @toggled={{this.toggled}} @onChange={{this.onChange}} @switchable={{false}} />`
+      );
+
+      assert.dom('.inner-header').doesNotHaveAttribute('role');
+    });
   });
 
   test('When `header-actions` named block is passed, the content is rendered in the header', async function (assert) {

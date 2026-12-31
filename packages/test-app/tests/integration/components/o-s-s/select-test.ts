@@ -1,4 +1,4 @@
-import { click, render, setupOnerror, typeIn } from '@ember/test-helpers';
+import { click, render, setupOnerror, typeIn, type TestContext } from '@ember/test-helpers';
 
 import { hbs } from 'ember-cli-htmlbars';
 import { setupIntl } from 'ember-intl/test-support';
@@ -346,6 +346,64 @@ module('Integration | Component | o-s-s/select', function (hooks) {
       assert.dom('.upf-infinite-select .upf-infinite-select__item').exists({ count: 1 });
       assert.dom('.upf-infinite-select .upf-infinite-select__item').hasText('foo');
     });
+  });
+
+  module('clicking outside of the dropdown', () => {
+    test('the dropdown closes and the clicked element receives the click', async function (this: TestContext, assert) {
+      this.onOutsideClick = sinon.stub();
+      await renderWithOutsideElement();
+
+      await click('.oss-select-container .upf-input');
+      assert.dom('.upf-infinite-select').exists();
+
+      await click('.outside-element');
+      assert.dom('.upf-infinite-select').doesNotExist();
+      assert.true(this.onOutsideClick.calledOnceWithExactly(sinon.match.instanceOf(MouseEvent)));
+    });
+
+    module('with @captureClickOutside', (hooks) => {
+      hooks.beforeEach(function (this: TestContext) {
+        this.captureClickOutside = true;
+        this.onOutsideClick = sinon.stub().callsFake((event: MouseEvent) => event.stopPropagation());
+      });
+
+      test('the dropdown closes and the clicked element receives the click, even if it stops the propagation', async function (this: TestContext, assert) {
+        await renderWithOutsideElement();
+
+        await click('.oss-select-container .upf-input');
+        assert.dom('.upf-infinite-select').exists();
+
+        await click('.outside-element');
+        assert.dom('.upf-infinite-select').doesNotExist();
+        assert.true(this.onOutsideClick.calledOnceWithExactly(sinon.match.instanceOf(MouseEvent)));
+      });
+
+      test('clicking on the select closes the dropdown', async function (this: TestContext, assert) {
+        await renderWithOutsideElement();
+
+        await click('.oss-select-container .upf-input');
+        assert.dom('.upf-infinite-select').exists();
+
+        await click('.oss-select-container .upf-input');
+        assert.dom('.upf-infinite-select').doesNotExist();
+      });
+    });
+
+    async function renderWithOutsideElement(): Promise<void> {
+      await render(hbs`
+        <OSS::Select
+          @onChange={{this.onChange}}
+          @items={{this.items}}
+          @value={{this.value}}
+          @captureClickOutside={{this.captureClickOutside}}
+        >
+          <:option as |item|>
+            {{item.name}}
+          </:option>
+        </OSS::Select>
+        <div class="outside-element" role="button" {{on "click" this.onOutsideClick}}></div>
+      `);
+    }
   });
 
   module('with @addressableAs', () => {
