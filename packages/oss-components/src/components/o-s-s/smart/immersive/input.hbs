@@ -25,7 +25,7 @@
             placeholder={{this.placeholder}}
             disabled={{@disabled}}
             class="smart-immersive--input"
-            aria-label="input"
+            aria-label={{@placeholder}}
             {{on "input" (fn this.onChange @value)}}
           />
         </div>

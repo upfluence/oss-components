@@ -3,7 +3,11 @@
     {{#if this.isFontAwesomeIcon}}
       <OSS::Icon @style={{fa-icon-style this.iconDefinition}} @icon={{fa-icon-value this.iconDefinition}} />
     {{else}}
-      <img src={{asset-map (concat "@upfluence/oss-components/assets/icons/" this.iconDefinition)}} alt="icon" />
+      <img
+        src={{asset-map (concat "@upfluence/oss-components/assets/icons/" this.iconDefinition)}}
+        alt=""
+        role="presentation"
+      />
     {{/if}}
   </div>
 </div>

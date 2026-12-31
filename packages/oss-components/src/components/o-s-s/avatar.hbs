@@ -3,7 +3,14 @@
     {{#if this.displayInitials}}
       <span class="text-style-uppercase">{{@initials}}</span>
     {{else}}
-      <img src={{this.image}} alt="avatar" class={{this.imageClass}} onerror={{this.imageLoadError}} loading="lazy" />
+      <img
+        src={{this.image}}
+        alt=""
+        role="presentation"
+        class={{this.imageClass}}
+        onerror={{this.imageLoadError}}
+        loading="lazy"
+      />
     {{/if}}
     {{#if @badge}}
       <OSS::Badge
